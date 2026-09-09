@@ -29,3 +29,10 @@ Main explanations describe implemented behavior at an identified code revision. 
 Implementation explanations identify the inspected revision and date. They do not certify the behavior of a running deployment. Disagreements between implementation and architectural decisions are made explicit.
 
 The wiki links to ADRs; ADRs remain self-contained and do not depend on wiki content. Revising or agreeing with a wiki diagram does not amend an ADR or establish that a change has shipped.
+
+<details>
+<summary>Maintaining these notes</summary>
+
+Use the [page template](https://github.com/leonapivato/ai-assistant/wiki/Page-template) for concept pages. It defines the reading layout, diagram conventions, and placement of supporting evidence.
+
+</details>

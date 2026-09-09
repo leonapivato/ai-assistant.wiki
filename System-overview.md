@@ -1,5 +1,3 @@
-# System overview
-
 **What are the major parts of the assistant, and what does each own?**
 
 The system centers on a **hub**: a service that stays running, coordinates requests, and owns persistent assistant state. Browsers and the command-line interface are clients of that hub. Models, information sources, and tools supply capabilities that the hub coordinates.

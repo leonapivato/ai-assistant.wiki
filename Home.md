@@ -1,5 +1,3 @@
-# Understanding ai-assistant
-
 [ai-assistant](https://github.com/leonapivato/ai-assistant) is a project building a personalized assistant around interchangeable language models, long-term memory, and tools. Its design centers on coordinating these parts to understand requests, gather information, and carry out work under explicit permissions.
 
 This wiki explains the system through diagrams, plain-language descriptions, and worked examples. It is intended for readers exploring the architecture and contributors reviewing its design. No knowledge of earlier project discussions is assumed.

@@ -1,9 +1,8 @@
-# Page template
-
 Use this template for concept pages. Home is the entry point and can use its own structure. Replace the bracketed instructions and omit sections that do not help explain the subject.
 
 ## Writing conventions
 
+- GitHub supplies the page title. Do not repeat it as a `#` heading in the body; begin with the introduction and use `##` for sections.
 - Start with the question the page answers and a short explanation. Define unfamiliar terms where they first appear.
 - Keep one main diagram at one level of detail. Use short labels, wrap longer labels, and explain the arrows. Add detail in the prose or a focused linked page.
 - Provide a larger-view link when the map is difficult to read inline. The link below uses [Mermaid Live's diagram view](https://mermaid.js.org/intro/getting-started.html); generate it from the page's Mermaid block and regenerate it whenever that block changes. The wiki block remains the maintained source.
@@ -14,8 +13,6 @@ Use this template for concept pages. Home is the entry point and can use its own
 ## Copyable template
 
 ````markdown
-# [Concept name]
-
 **[The question this page answers.]**
 
 [A short explanation of the concept and its place in the system.]

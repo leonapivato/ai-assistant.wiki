@@ -4,7 +4,8 @@ Use this template for concept pages. Home is the entry point and can use its own
 
 - GitHub supplies the page title. Do not repeat it as a `#` heading in the body; begin with the introduction and use `##` for sections.
 - Start with the question the page answers and a short explanation. Define unfamiliar terms where they first appear.
-- Keep one main diagram at one level of detail. Use short labels, wrap longer labels, and explain the arrows. Add detail in the prose or a focused linked page.
+- Keep one main diagram at one level of detail. Use short labels, wrap longer labels, and explain the arrows.
+- Keep the explanation and examples at the diagram's level of abstraction. Attribute behavior to the components shown at that level: a hub overview says what the hub does; its internal planner belongs on a page that opens up the hub. Examples may name concrete instances of the roles shown without tracing their internal mechanisms. Put deeper explanations on focused pages and supporting implementation notes in the collapsed footer.
 - Provide a larger-view link when the map is difficult to read inline. The link below uses [Mermaid Live's diagram view](https://mermaid.js.org/intro/getting-started.html); generate it from the page's Mermaid block and regenerate it whenever that block changes. The wiki block remains the maintained source.
 - Keep implementation hashes, inspection dates, source references, and supporting technical notes in the collapsed **Sources and verification** section at the end.
 - Keep qualifications that change how the diagram should be understood visible. A proposed design, an unresolved contradiction, or a known outdated explanation must be labeled beside the affected content.
@@ -36,7 +37,9 @@ Responsibilities table instead. Keep names consistent with the diagram.]
 
 ## Example
 
-[One concrete example, if it makes the explanation easier to understand.]
+[One concrete example at the same level of abstraction, if it makes the
+explanation easier to understand. Name concrete instances of the roles shown;
+keep their internal mechanisms out of the walkthrough.]
 
 [Optional links to published related pages.]
 

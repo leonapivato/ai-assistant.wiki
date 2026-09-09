@@ -33,4 +33,6 @@ The wiki links to ADRs; ADRs remain self-contained and do not depend on wiki con
 
 Use the [page template](https://github.com/leonapivato/ai-assistant/wiki/Page-template) for concept pages. It defines the reading layout, diagram conventions, and placement of supporting evidence.
 
+The [maintainer guide](https://github.com/leonapivato/ai-assistant/wiki/Maintaining-the-wiki) explains how to continue this work, including the review workflow, source authority, and publishing process.
+
 </details>

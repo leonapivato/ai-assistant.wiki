@@ -6,7 +6,7 @@ This wiki explains the system through diagrams, plain-language descriptions, and
 
 ## Reading the system
 
-The reading order moves from the system's major parts to the path of a single request, then into planning, memory and learning, and background work. The planner loop is the repeated process of deciding what to do next, gathering results, and deciding whether to continue or finish.
+Start with [System overview](https://github.com/leonapivato/ai-assistant/wiki/System-overview) for a map of the major components, their responsibilities, and where work and data live.
 
 Each page answers one focused question and links to deeper explanations where needed. Navigation includes published pages only. For installation and operating instructions, use the [user guides](https://github.com/leonapivato/ai-assistant/tree/main/docs/guide).
 

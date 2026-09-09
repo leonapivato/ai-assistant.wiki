@@ -8,7 +8,8 @@ Use this template for concept pages. Home is the entry point and can use its own
 - Keep the explanation and examples at the diagram's level of abstraction. Attribute behavior to the components shown at that level: a hub overview says what the hub does; its internal planner belongs on a page that opens up the hub. Examples may name concrete instances of the roles shown without tracing their internal mechanisms. Put deeper explanations on focused pages and supporting implementation notes in the collapsed footer.
 - Provide a larger-view link when the map is difficult to read inline. The link below uses [Mermaid Live's diagram view](https://mermaid.js.org/intro/getting-started.html); generate it from the page's Mermaid block and regenerate it whenever that block changes. The wiki block remains the maintained source.
 - Keep implementation hashes, inspection dates, source references, and supporting technical notes in the collapsed **Sources and verification** section at the end.
-- Keep qualifications that change how the diagram should be understood visible. A proposed design, an unresolved contradiction, or a known outdated explanation must be labeled beside the affected content.
+- Follow Home's future-vision framing: describe the intended system without per-feature availability labels, implementation-status legends, or repeated future-vision notices. Keep unresolved design choices or contradictions with governing ADRs explicit; use linked issues for work and status.
+- Use feature-driven examples to show why the architecture matters to the user. They may describe the intended future experience under Home's framing; an illustration does not create a milestone commitment.
 - Use public, illustrative examples. Link published related pages only; omit discussion transcripts, progress logs, and future-page lists.
 
 ## Copyable template
@@ -46,10 +47,11 @@ keep their internal mechanisms out of the walkthrough.]
 <details>
 <summary>Sources and verification</summary>
 
-Implementation inspected at [SHORT_REVISION](COMMIT_URL), on YYYY-MM-DD.
+[Identify the governing design sources. If code informed the explanation,
+record: Implementation inspected at SHORT_REVISION (linked), on YYYY-MM-DD.]
 
-[State what was inspected and any limits on the evidence. A code inspection
-does not establish the configuration or behavior of a running deployment.]
+[State how these sources inform the intended design and any unresolved design
+questions. Keep implementation status in code, tests, and linked issues.]
 
 - [Relevant implementation](REVISION_PINNED_CODE_URL).
 - [Governing ADR, including relevant amendments](ADR_URL).

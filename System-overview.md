@@ -6,21 +6,21 @@ A spoke can serve three roles: **client**, **sensor**, and **actuator**. These a
 
 ## The map
 
-[Open a larger diagram view (Mermaid Live)](https://mermaid.live/view#pako:eJxFkMFOAjEQhl-lKdddjSCaNIRksx4wMSGBo3jobmfdhm4Hp1MRgXd32ULsrZ3_-_5Jj7JGA1LJxuG-bjWxeFttvOhP-b6RpbPgeVbR_fzVM5Cu2aLfyA8xy_P5aQVfEQIHob0RBGGHPkA4iUWPLmI1cCUiGev1BRxyHXRIh96RatZ9dg0-IA3xZRWAvvWtJr8bahzoAEbg__DSkgSLFCoit0j2t4_tkbYnUfTiouao-aoubssnrkjcMnKNHSRfmgQ-OOi9jXVOjUwFuoEsMOEW1Gg8fZpAdb3me2u4VZPdT1ajQ1Kjh-fxdPooM9kBddoaqY6SW-guf2yg0dGxPGdSR8b1wddSMUXIZNwZzfBi9SfpLj2e_wDeZYvL)
+[Open a larger diagram view (Mermaid Live)](https://mermaid.live/view#pako:eJxFkMFqAjEQhl8lxOtKqdYWFhEWe7BQEPRYe8gms91gNmMnk1qrvnvjRjG3ZP7v-4ccpUYDspSNw71uFbF4X228SGf-sZFzZ8HztKaH2ZtnIKXZot_ITzEdDmenFXxHCByE8kYQhB36AOEkFgldxLrn5ohkrFcXsM910CEdkiPXrFN2DT4g9fFlHYB-1K0mtzhQAYzA--xSkvlFn6kit0j2L6X2SNuTqJK20hwVX8XVbfWMVT22jKyxg2zLg8AHB8naWOfKgalBNVAEJtxCORhNnsdQX6_DvTXcluPdb6HRIZWDx5fRZPIkC9kBdcoaWR4lt9BdPthAo6JjeS6kiozrg9eyZIpQyLgziuHVqi9SXX48_wOeA4tB)
 
 ```mermaid
 flowchart LR
     C["Client<br/>Interaction"] <-->|Requests and responses| H["Hub<br/>Coordination and memory"]
-    S["Sensor<br/>Observation"] -.->|Released observations| H
-    H -.->|Authorized work| A["Actuator<br/>Action"]
-    A -.->|Outcomes| H
+    S["Sensor<br/>Observation"] -->|Released observations| H
+    H -->|Authorized work| A["Actuator<br/>Action"]
+    A -->|Outcomes| H
 
     style H fill:#dbeafe,stroke:#2563eb,stroke-width:3px,color:#172554
 ```
 
 Arrows show information and work passing through the hub. Every spoke initiates its connection to the hub; an arrow pointing toward a spoke does not mean the hub opens a connection to it.
 
-**Implementation scope:** solid lines show the implemented client interaction. Dotted lines show the sensor and actuator spoke roles defined by the architecture; dedicated spokes for those roles are not present in the inspected implementation. The map shows roles, not a count of devices.
+The map shows roles, not a count of devices.
 
 ## Responsibilities
 
@@ -37,24 +37,22 @@ Spokes can run on the hub's machine or on another admitted device. Connecting fr
 
 ## Example
 
-In the implemented browser and command-line setup, two client spokes reach the same hub:
+You start a conversation on the web about getting the house ready for the evening. Later, you continue it from your phone. The assistant still has the conversation and your preferences because they belong to the hub; changing devices changes where you interact with it.
 
-```text
-Browser ⇄ Gateway ⇄ Hub ⇄ Command-line client
-```
+You ask for a reminder on your home device when it is time to wind down. The hub keeps the reminder, and the home device presents the notification when it is due. Your browser can be closed by then.
 
-The **gateway** is the browser's spoke: it serves the interface and relays requests to the hub. The **command-line client** connects to the hub directly. Both use the same assistant state.
+You also give the assistant permission to dim the living-room lights and adjust the thermostat within limits you choose. A connected home spoke reports the room temperature as a **sensor** and carries out the permitted changes as an **actuator**. The hub coordinates the work and keeps the outcome available when you next check from your phone.
 
-Suppose the browser user asks, “Summarize the project note.” In this example, the assistant has access to the note. The gateway relays the request, the hub prepares the summary, and the gateway presents the answer in the browser. Conversation records remain at the hub when the browser closes.
+The web, phone, and home device are different ways to reach the same assistant. Conversations, preferences, and permission decisions stay together as devices are added or changed.
+
+Continue with [Hub](https://github.com/leonapivato/ai-assistant/wiki/Hub) for what it owns and how its responsibilities fit together.
 
 <details>
 <summary>Sources and verification</summary>
 
 Implementation inspected at [c1ba38e7](https://github.com/leonapivato/ai-assistant/commit/c1ba38e7c7a5fdae99be65a701fa2780d08197fd), on 2026-09-09.
 
-The role vocabulary comes from ADR-0094. The concrete example was checked against the hub, client interfaces, and component wiring at this revision. This is a code and architecture inspection, not a check of a running deployment. The sensor and actuator roles describe the accepted architecture, not implemented dedicated spokes.
-
-The example abstracts over the hub's internal information gathering and answer generation. Its file reader runs inside the hub and is not a sensor spoke. Existing tool integrations likewise do not establish that an actuator spoke has been built.
+The role vocabulary and connection direction come from ADR-0094. The client interfaces and component wiring inform the explanation of shared state. The example illustrates the owner's intended experience of continuity and home-device coordination, consistent with the broader [project vision](https://github.com/leonapivato/ai-assistant/blob/c1ba38e7c7a5fdae99be65a701fa2780d08197fd/VISION.md). It does not settle device protocols or create a milestone commitment.
 
 - [ADR-0094: spoke roles and boundaries](https://github.com/leonapivato/ai-assistant/blob/c1ba38e7c7a5fdae99be65a701fa2780d08197fd/docs/adr/0094-client-sensor-and-actuator-are-profiles-of-one-spoke.md), especially §§1–3, 6, 9–10.
 - [ADR-0083: resident hub](https://github.com/leonapivato/ai-assistant/blob/c1ba38e7c7a5fdae99be65a701fa2780d08197fd/docs/adr/0083-the-hub-is-a-resident-process.md) and [ADR-0084: client API](https://github.com/leonapivato/ai-assistant/blob/c1ba38e7c7a5fdae99be65a701fa2780d08197fd/docs/adr/0084-the-local-api-and-the-cli-as-a-client.md), including their amendment records.

@@ -1,8 +1,13 @@
+[Home](https://github.com/leonapivato/ai-assistant/wiki) → **Page template**
+
 Use this template for concept pages. Home is the entry point and can use its own structure. Replace the bracketed instructions and omit sections that do not help explain the subject.
 
 ## Writing conventions
 
-- GitHub supplies the page title. Do not repeat it as a `#` heading in the body; begin with the introduction and use `##` for sections.
+- GitHub supplies the page title. Do not repeat it as a `#` heading in the body; place a compact breadcrumb first, then the introduction, and use `##` for sections.
+- Begin with a breadcrumb of linked ancestors and the current page in bold, such as Home → System overview → **Hub**. Home is the root and needs no breadcrumb.
+- Close the explanation with **Explore this part of the system**, before the collapsed sources. Use a compact table of published child or related pages, each with a short description of what the reader will learn. Prefer deeper pages; a leaf can link back to its broader context. Omit an empty section.
+- Link related concepts naturally within the explanation, including across branches. Give each topic one primary home and link to its details. Replace the generic “Back to Home” footer with these navigation elements.
 - Start with the question the page answers and a short explanation. Define unfamiliar terms where they first appear.
 - Keep one main diagram at one level of detail. Use short labels, wrap longer labels, and explain the arrows.
 - Keep the explanation and examples at the diagram's level of abstraction. Attribute behavior to the components shown at that level: a hub overview says what the hub does; its internal planner belongs on a page that opens up the hub. Examples may name concrete instances of the roles shown without tracing their internal mechanisms. Put deeper explanations on focused pages and supporting implementation notes in the collapsed footer.
@@ -15,6 +20,10 @@ Use this template for concept pages. Home is the entry point and can use its own
 ## Copyable template
 
 ````markdown
+[Home](https://github.com/leonapivato/ai-assistant/wiki) → [Parent page](PARENT_PAGE_URL) → **Current page**
+
+[Use the actual ancestor chain; omit Parent page when Home is the direct parent.]
+
 **[The question this page answers.]**
 
 [A short explanation of the concept and its place in the system.]
@@ -42,7 +51,13 @@ Responsibilities table instead. Keep names consistent with the diagram.]
 explanation easier to understand. Name concrete instances of the roles shown;
 keep their internal mechanisms out of the walkthrough.]
 
-[Optional links to published related pages.]
+## Explore this part of the system
+
+| Page | What you’ll understand |
+| --- | --- |
+| [Published child or related page](PAGE_URL) | [The question this page helps answer.] |
+
+[Include published destinations only. Omit this section if there are none.]
 
 <details>
 <summary>Sources and verification</summary>
@@ -61,5 +76,10 @@ it does not amend their decisions.]
 
 </details>
 
-[Back to Home](https://github.com/leonapivato/ai-assistant/wiki)
 ````
+
+## Related guidance
+
+| Page | What you’ll understand |
+| --- | --- |
+| [Maintaining the wiki](https://github.com/leonapivato/ai-assistant/wiki/Maintaining-the-wiki) | How reviews, source authority, and publishing work. |

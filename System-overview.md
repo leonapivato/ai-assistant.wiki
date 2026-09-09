@@ -1,3 +1,5 @@
+[Home](https://github.com/leonapivato/ai-assistant/wiki) → **System overview**
+
 **How do the hub and its spokes work together?**
 
 The assistant has one **hub** at its center: a service that stays running, coordinates work, and owns the assistant's memory and durable state. A **spoke** connects to that hub from a separate process. Spokes bring the user and the outside world into contact with the assistant.
@@ -45,7 +47,11 @@ You also give the assistant permission to dim the living-room lights and adjust 
 
 The web, phone, and home device are different ways to reach the same assistant. Conversations, preferences, and permission decisions stay together as devices are added or changed.
 
-Continue with [Hub](https://github.com/leonapivato/ai-assistant/wiki/Hub) for what it owns and how its responsibilities fit together.
+## Explore this part of the system
+
+| Page | What you’ll understand |
+| --- | --- |
+| [Hub](https://github.com/leonapivato/ai-assistant/wiki/Hub) | What the hub owns and how its internal responsibilities fit together. |
 
 <details>
 <summary>Sources and verification</summary>
@@ -61,5 +67,3 @@ The role vocabulary and connection direction come from ADR-0094. The client inte
 - [Remote hub arrangement](https://github.com/leonapivato/ai-assistant/blob/c1ba38e7c7a5fdae99be65a701fa2780d08197fd/docs/guide/remote-hub.md) and [ADR-0124: remote connection and device admission](https://github.com/leonapivato/ai-assistant/blob/c1ba38e7c7a5fdae99be65a701fa2780d08197fd/docs/adr/0124-the-hop-is-a-third-egress-boundary-and-a-device-is-admitted-by-two-facts.md).
 
 </details>
-
-[Back to Home](https://github.com/leonapivato/ai-assistant/wiki)

@@ -6,7 +6,10 @@ It is intended for readers exploring the architecture and contributors reviewing
 
 ## Reading the system
 
-Start with [System overview](https://github.com/leonapivato/ai-assistant/wiki/System-overview) for the hub-and-spokes architecture, then read [Hub](https://github.com/leonapivato/ai-assistant/wiki/Hub) for the responsibilities inside the hub.
+| Page | What you’ll understand |
+| --- | --- |
+| [System overview](https://github.com/leonapivato/ai-assistant/wiki/System-overview) | The hub-and-spokes architecture and the experiences it enables. |
+| [Hub](https://github.com/leonapivato/ai-assistant/wiki/Hub) | What the hub owns and how its internal responsibilities fit together. |
 
 Each page answers one focused question and links to deeper explanations where needed. Navigation includes published pages only. For installation and operating instructions, use the [user guides](https://github.com/leonapivato/ai-assistant/tree/main/docs/guide).
 

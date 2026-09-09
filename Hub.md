@@ -1,3 +1,5 @@
+[Home](https://github.com/leonapivato/ai-assistant/wiki) → [System overview](https://github.com/leonapivato/ai-assistant/wiki/System-overview) → **Hub**
+
 **What does the hub own, and how does it keep the assistant working across interactions?**
 
 The hub is the assistant's resident service. It brings together the work requested through spokes, the information the assistant keeps, and the work that continues between conversations. One running hub owns one data directory: the place where its durable records live.
@@ -48,7 +50,11 @@ You connect a calendar source and later close the browser. While the hub remains
 
 When you return through a client, a request can use that updated context. The browser did not have to stay open to perform the update or preserve its result.
 
-See [System overview](https://github.com/leonapivato/ai-assistant/wiki/System-overview) for how the hub relates to client, sensor, and actuator spokes.
+## Explore this part of the system
+
+| Page | What you’ll understand |
+| --- | --- |
+| [System overview](https://github.com/leonapivato/ai-assistant/wiki/System-overview) | How the hub fits into the wider system and relates to its spokes. |
 
 <details>
 <summary>Sources and verification</summary>
@@ -66,5 +72,3 @@ The calendar example is informed by the configured calendar input-file reader an
 - [Remote hub and data ownership](https://github.com/leonapivato/ai-assistant/blob/34b3f9e9cc9aec6af051e13fb0ce06bd1c3f2e63/docs/guide/remote-hub.md) and [ADR-0017: disclosure boundaries](https://github.com/leonapivato/ai-assistant/blob/34b3f9e9cc9aec6af051e13fb0ce06bd1c3f2e63/docs/adr/0017-egress-boundaries.md).
 
 </details>
-
-[Back to Home](https://github.com/leonapivato/ai-assistant/wiki)

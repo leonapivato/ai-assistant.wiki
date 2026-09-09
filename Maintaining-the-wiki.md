@@ -1,3 +1,5 @@
+[Home](https://github.com/leonapivato/ai-assistant/wiki) → **Maintaining the wiki**
+
 This guide lets a new contributor or assistant continue the wiki without access to earlier conversations. Read [Home](https://github.com/leonapivato/ai-assistant/wiki), the [page template](https://github.com/leonapivato/ai-assistant/wiki/Page-template), and the page being discussed before editing.
 
 ## Purpose and audience
@@ -12,7 +14,7 @@ Build a small, coherent handbook that helps readers understand and review the sy
 4. The owner gives ideas and corrections in ordinary language; the assistant edits the diagrams. Do not require the owner to use an editor or manipulate diagram source.
 5. Incorporate feedback into the maintained page. Clearly separate explanatory corrections from proposals to change the system. Refine the page before expanding into other subjects.
 
-Avoid accumulating noise: no conversation transcripts, speculative page lists, milestone tables, or repeated workflow instructions in concept pages. Link deeper explanations instead of duplicating them. The template owns presentation conventions, including the native page title, readable diagrams, larger-view links, and collapsed evidence.
+Avoid accumulating noise: no conversation transcripts, speculative page lists, milestone tables, or repeated workflow instructions in concept pages. Link deeper explanations instead of duplicating them. The template owns presentation conventions, including breadcrumbs, descriptive navigation, readable diagrams, larger-view links, and collapsed evidence. When publishing a new concept page, add it to its parent’s exploration section. Link related concepts in the prose where useful; each topic has a primary home rather than being repeated across pages.
 
 ## Authority and design changes
 
@@ -42,4 +44,8 @@ Read the live wiki to establish what exists; Git history holds prior revisions. 
 
 The owner's original planner questions concerned when more information is requested, how reads and actions differ, where permissions apply, what permits revision, and what stops the loop. Preserve these questions as motivation when developing those explanations; recheck implementation rather than inheriting earlier answers as facts.
 
-[Back to Home](https://github.com/leonapivato/ai-assistant/wiki)
+## Related guidance
+
+| Page | What you’ll understand |
+| --- | --- |
+| [Page template](https://github.com/leonapivato/ai-assistant/wiki/Page-template) | How to structure a page, its diagram, and its navigation. |

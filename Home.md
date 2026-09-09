@@ -1,25 +1,27 @@
-# Understanding the system
+# Understanding ai-assistant
 
-These notes explain how the AI assistant works, using diagrams, plain-language explanations, and concrete examples. They also serve as our shared workspace for reviewing its design.
+[ai-assistant](https://github.com/leonapivato/ai-assistant) is a project building a personalized assistant around interchangeable language models, long-term memory, and tools. Its design centers on coordinating these parts to understand requests, gather information, and carry out work under explicit permissions.
+
+This wiki explains the system through diagrams, plain-language descriptions, and worked examples. It is intended for readers exploring the architecture and contributors reviewing its design. No knowledge of earlier project discussions is assumed.
 
 ## Reading the system
 
-Start with the system overview to understand the major parts and their responsibilities. Follow a request through the system, then explore the planner loop, memory and learning, and background work in more detail.
+The reading order moves from the system's major parts to the path of a single request, then into planning, memory and learning, and background work. The planner loop is the repeated process of deciding what to do next, gathering results, and deciding whether to continue or finish.
 
-Each page answers one focused question. Navigation links are added as pages are published.
+Each page answers one focused question and links to deeper explanations where needed. Navigation includes published pages only. For installation and operating instructions, use the [user guides](https://github.com/leonapivato/ai-assistant/tree/main/docs/guide).
 
 ## Reviewing the design
 
-You give feedback in conversation; I revise the explanations and diagrams here. The maintained page captures the resulting understanding. Discussion transcripts and task lists stay out of the notes.
+The diagrams provide a shared basis for design review. Questions, corrections, and proposed changes can be recorded in [design-review issues](https://github.com/leonapivato/ai-assistant/issues?q=is%3Aissue%20label%3Adesign-review). Maintainers incorporate clarified explanations into the relevant pages; issues retain the discussion and development work.
 
-Implemented behavior and proposed changes are clearly distinguished. A proposal shown during review is labeled separately from the implementation diagram. Agreed changes that require development are linked to tracked work and any required architectural decision.
+Main explanations describe implemented behavior at an identified code revision. Exploratory designs are labeled as proposals and kept separate from implementation diagrams. Agreed changes link to tracked work and any required architectural decision.
 
 ## Sources and authority
 
 | Source | What it establishes |
 | --- | --- |
-| This wiki | Our maintained explanations and diagrams. |
-| [Architecture decision records](https://github.com/leonapivato/ai-assistant/tree/main/docs/adr) | Architectural decisions, constraints, and rationale, including amendments. |
+| This wiki | Maintained explanations and diagrams. |
+| [Architecture decision records (ADRs)](https://github.com/leonapivato/ai-assistant/tree/main/docs/adr) | Architectural decisions, constraints, and rationale, including amendments. |
 | [Code and tests](https://github.com/leonapivato/ai-assistant) | Evidence of implementation at the revision identified on a page. |
 | [Issues](https://github.com/leonapivato/ai-assistant/issues) | Development work, unresolved decisions, and milestone status. |
 | [User guides](https://github.com/leonapivato/ai-assistant/tree/main/docs/guide) | Installation and operating instructions. |

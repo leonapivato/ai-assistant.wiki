@@ -6,7 +6,7 @@ Orchestration supplies the goal and the information available to this turn. The 
 
 ## The map
 
-[Open a larger diagram view (Mermaid Live)](https://mermaid.live/view#pako:eJxdkMFq3EAMhl9FaK_rmqbdFkwIlLRNDz0sDfTiyUGekddix6NhRt7tEvLuxSwtIVfxfb_06xlnLjNJwO4ZbeKZscPAIy3R8GWLtJg-XpLHzsrCW1xyIOOvQodC87-h17BqY9Szn6gY_PzlEgDAQ-_wQSk6fIKmuYN973AfKcGBExcy0eTw6cre9w7vl1I4GXhNxn_sv3YlvvUOH5eco3AAPkng5PkN87t3-CWcuJhUDuAp0yBR7AKJZq5v6O9r4qTnBKNErrdDae8oBeA526UpTAFG8vZau4o-ij_CHhxOZrl2bXsQm5bhnde5jayJspzItCVpqFapRsnasxylXfs3r_uDwx96Bpu4MkjKi1UY2OvMQJCLZq3rB6-Lq10iw369N3abMDCNvK1W9Mjd5mb36QMPW69RS7d5__lmt_uIL38BAf-gJw)
+[Open a larger diagram view (Mermaid Live)](https://mermaid.live/view#pako:eJydkkFr3EAMhf-K0F7tmibdFkwJlCRNDz0sDeTiyUGekddixzPDjLybJeS_F3dLs-SQQ6_iPemTnp7RRsfY4uDjwY6UFX7-MgEA4K4zeBfJG3yEur6CTWdw4ynAlgNnUonB4ONJe90ZvJ5z5qBgY1B-0n-2k-K2M3g_p-SFHfBeHAfLbzQPncFvbs9ZpbADS4l68aJHCDRxeaP-vnQc4yHAIJ7L1z43VxQc8JT0WGcmBwNZPbedjNaL3cEDGBxVU2mbZis6zv0HG6fGcwyUZE8aG5KaSpGiFLQ5yE6aV7r6la7-SwcGb3iQIMtp4A_KE03Jc4E4AL232DnY5n_AlmDq82DA4I94AB25MEhIsxbo2caJgSDlmGJZoj0NLnr0DJvlkL5duZ5p4KpojjtuVxfrz5fcVzb6mNvVxy8X6_UnrHDiPJE4bJ9RR56WH3I80OwVXyqkWeP9MVhsNc9c4ZwcKd8IbTNNp-LLb1Cp1-8)
 
 ```mermaid
 flowchart LR
@@ -16,6 +16,7 @@ flowchart LR
     V["Advertised capability names"] --> P
     F["Shown files<br/>and empty-read facts"] --> P
 
+    click V "https://github.com/leonapivato/ai-assistant/wiki/Advertised-capability-names" "Definition and examples of advertised capability names"
     click P "https://github.com/leonapivato/ai-assistant/wiki/Plan-generation" "How these inputs become a proposal"
     style P fill:#dbeafe,stroke:#2563eb,color:#172554
 ```
@@ -28,12 +29,18 @@ The arrows show the information supplied to one planning call. They do not presc
 | --- | --- |
 | Goal and current context | The request, its goal details, and situational information such as time. |
 | Supplied evidence | Conversation and retrieved records; on revision, the accumulated read evidence. |
-| Advertised capabilities | Names from the registry that Execution also uses. |
+| [Advertised capability names](https://github.com/leonapivato/ai-assistant/wiki/Advertised-capability-names) | Names of operations represented in the registry that Execution also uses. |
 | Shown files and empty-read facts | File labels the model may name, and qualifying structured reads that returned nothing. |
 
-**The capability input contains names only.** It does not include tool definitions, argument schemas, risk, or cost. The model's general knowledge cannot create a capability the assistant lacks. Execution still resolves the proposed capability, validates arguments, and determines permission.
+**The capability input tells the planner which operations it may propose.** It contains names only; Execution still selects a tool, validates arguments, and determines permission. Select **Advertised capability names** in the map for its definition and examples.
 
 **A revision receives updated evidence.** Orchestration supplies the accumulated records and refreshes capability names before another planner call. The shown-file listing stays the same across the turn. A qualifying empty structured read supplies the ask that returned no records; it does not establish that the requested information cannot exist elsewhere.
+
+## Explore deeper
+
+| Page | What you’ll understand |
+| --- | --- |
+| [Advertised capability names](https://github.com/leonapivato/ai-assistant/wiki/Advertised-capability-names) | Definition and examples of the operation names supplied to the planner. |
 
 ## Related pages
 

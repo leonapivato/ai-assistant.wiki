@@ -12,6 +12,10 @@ It is intended for readers exploring the architecture and contributors reviewing
 
 The overview offers three routes: the hub’s responsibilities, the spokes at its edges, and a request’s journey across them. Each page answers one focused question and links to deeper explanations where needed. Navigation includes published pages only. For installation and operating instructions, use the [user guides](https://github.com/leonapivato/ai-assistant/tree/main/docs/guide).
 
+**Process pages** explain how work moves through the system. Read each map at its stated level, then follow a linked activity for its detailed process or a linked term for its definition. Overview maps show responsibilities and relationships rather than a sequence of steps.
+
+**Definition pages** explain what a term means, show an example, and link back to the processes that use it. For example, [Advertised capability names](https://github.com/leonapivato/ai-assistant/wiki/Advertised-capability-names) explains one input to planning without adding another process map.
+
 ## Reviewing the design
 
 The diagrams provide a shared basis for design review. Questions, corrections, and proposed changes can be recorded in [design-review issues](https://github.com/leonapivato/ai-assistant/issues?q=is%3Aissue%20label%3Adesign-review). Maintainers incorporate clarified explanations into the relevant pages; issues retain the discussion and development work.

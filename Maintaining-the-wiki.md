@@ -8,11 +8,11 @@ Build a small, coherent handbook that helps readers understand and review the sy
 
 ## Working with the owner
 
-1. Work on one focused page at a time. Consult governing ADRs, relevant code, and the owner's design direction to ground the explanation.
-2. Maintain a concise explanation and a main Mermaid diagram. Follow the page template for layout and supporting evidence.
+1. Refine existing pages before choosing missing topics. Work in coherent batches of a focused page, its definitions, and their navigation. Consult governing ADRs, their amendments, relevant code, and the owner's design direction to ground the explanation.
+2. On process pages, maintain a concise explanation and a main Mermaid diagram at one level of detail. On definition pages, give a direct definition and a concrete example; no process map is required. Follow the page template for layout and supporting evidence.
 3. Publish the requested page or revision, link it in the conversation, and show the diagram when it helps the review. Routine authorized wiki edits do not need another approval round.
 4. The owner gives ideas and corrections in ordinary language; the assistant edits the diagrams. Do not require the owner to use an editor or manipulate diagram source.
-5. Incorporate feedback into the maintained page. Clearly separate explanatory corrections from proposals to change the system. Refine the page before expanding into other subjects.
+5. Incorporate feedback into the maintained pages. Make routine editorial, example, and navigation decisions independently. Ask focused questions when preferences materially affect the result or the sources leave a substantive design choice unresolved. Clearly separate explanatory corrections from proposals to change the system.
 
 Avoid accumulating noise: no conversation transcripts, speculative page lists, milestone tables, or repeated workflow instructions in concept pages. Link deeper explanations instead of duplicating them. The template owns presentation conventions, including breadcrumbs, descriptive navigation, readable diagrams, larger-view links, and collapsed evidence. When publishing a new concept page, register its primary parent and add it to that parent’s **Explore deeper** section (or Home’s reading entry points). Link related concepts in the prose where useful; each topic has a primary home rather than being repeated across pages.
 
@@ -29,6 +29,7 @@ The primary-parent map below is the maintained navigation structure. Each publis
 | Hub | System overview |
 | Planning | Hub |
 | Planner inputs | Planning |
+| Advertised capability names | Planner inputs |
 | Plan generation | Planning |
 | Read servicing | Planning |
 | Plan revision | Planning |
@@ -38,7 +39,9 @@ The primary-parent map below is the maintained navigation structure. Each publis
 | Page template | Home |
 | Maintaining the wiki | Home |
 
-Breadcrumbs follow the parent chain. **Explore deeper** lists direct children. **Related pages** connects other branches. Home keeps maintenance guidance separate from the system's reading entry points. Do not create empty pages to fill out the hierarchy.
+Breadcrumbs follow the parent chain. **Explore deeper** lists direct children, including definitions, and describes whether the destination explains a process or a term. **Related pages** connects other branches. A definition's parent is its primary explanatory home, not a restriction on which maps may link to it. Home keeps maintenance guidance separate from the system's reading entry points. Do not create empty pages to fill out the hierarchy.
+
+Use two reading formats: process pages answer how work proceeds, and definition pages answer what a term means. Existing responsibility and input maps remain useful overview pages; do not turn their arrows into an invented sequence. A linked process expands an activity; a linked definition explains a term and shows an example. Keep a short explanation beside the original map so readers can understand its flow without opening every link. Create a definition when it resolves a meaningful ambiguity or serves several explanations, rather than making a separate page for every label.
 
 Before publishing, check that every page is registered, each parent exists, every parent chain reaches Home without a cycle, breadcrumbs match the chain, and child links match the map. Check that cross-links resolve, but allow them in either direction. GitHub does not enforce this structure.
 

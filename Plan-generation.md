@@ -6,7 +6,7 @@ The hub's planner adapter prepares the model's inputs and converts its response 
 
 ## The map
 
-[Open a larger diagram view (Mermaid Live)](https://mermaid.live/view#pako:eJydVFtP2zAU_itH7muyiEtBqiYmGDB4YFQwoU0NDyf2aWPVsTP7pAW1_PfJDqSd9rZXH3-38znZCOkUiYmYG7eWNXqGH5elBQC4nZXim0OTgXSW6YUzoJVWZCV9rnxxhlYBqhV51oEUSGyx0kazplCKZ8jzM5jOSnEeAjWVIdA2sO8ka2fDQMA1gaffHQUuxXMvPE3Yu4RdphuNU2QSZu48ILTetS6gGSB3CXIxK8XVC3uUDJ5C62wgiCpVp43qNWGFRitkUnCevEwN2oHnIvE8bUoRjxOOv5TirZ8-xen2F4Ut3M9K8UDceQutQTvkcW3kRAOeUP2TrCf47rbwsIn4FrUHZKam5UThqUFttV3sRB92otdxJapfmrYpyJBzcPCeTzsLcyJVoVwO-tf9ZveJo5mrFKZ1niHGjvpX3jv_93q3U-9i_x4oDrfwc1aKqXctLpApdrI3HaD3SfJmty52g0i61F-TRssl3EIpauY2TIpiobnuqk_SNYUhZ7HVK2RXoM4xBB0YLRdrvdRFZMsXZMmn1KN1jZxzTXksxpLPPUnSq_gqoRS3tu04RBdxDDtcKfad3Pyvk5hrFMvP38snlXS_OsvadgRrzXVqsH_EpJKRD_XAr4bgHubamMlIVYRzygJ7t6TJ6HB8ckRVJp1xfjI6OD0cj4_3YTcfMDmXdDrADk7w6BgH2PH46FCJTDTkG9RKTDaCa2riT0DRHDvD4i0T2LF7fLVSTNh3lImujR_NpcaFx6Y_fPsD7ABuUA)
+[Open a larger diagram view (Mermaid Live)](https://mermaid.live/view#pako:eJydVN1P2zAQ_1dO7muzio-CVE1MMGDwwKhgQpsaNF3sa2PVsT370oJa_vfJDks77W2vvvt93V2yEdIpEhMxN24tawwM3y5LCwBwOyvFF4dmCNJZphceAq20IivpYxVGZ2gVoFpRYB1JgUSPlTaaNcVSPENRnMF0VorzGKmpDIG2kUMrWTsbewKuCQL9ailyKZ474WnG3mXsMnc0TpHJmLkLgOCD8y6i6SF3GXIxK8XVCweUDIGidzYSJJWq1UZ1mrBCoxUyKTjPXqYGbc9zkXmeNqVIzxnHn0rx1lWfUnX7g-IW7meleCBugwVv0PZ5nE-caCAQqn-SdQRf3RYeNgnvUQdAZmo8Z4pADWqr7WIn-rATvU4jUd3QtM1B-py9g_d82lmYE6kK5bLXv-4mu0-czFzlMN4FhhQ76V-F4MLf491Og0v7D0CpuIXvs1JMg_O4QKa0k71qD73Pkje7cbHrRXJT1yaNlku4hVLUzD5ORqOF5rqtPkjXjAw5i16vkN0IdYEx6shoebTWSz1KbMWCLIWcetBGCkU-WcvFukYuuKYibclSKAJJ0qt0olCKW-tbjslSKsOOpBTwk53f93bzv95S0kE6h-L9HEhl8c_OsrYtwVpznXfanTWp7KYUnXrkV0NwD3NtzGSgKsI5DSMHt6TJ4HB8ckTVUDrjwmRwcHo4Hh_vw27-wORc0mkPOzjBo2PsYcfjo0MlhqKh0KBWYrIRXFOTfguK5tgaFm9DgS27x1crxYRDS0PR-vQZXWpcBGy6x7ff8n91Ng)
 
 ```mermaid
 flowchart TD
@@ -22,7 +22,7 @@ flowchart TD
     M -->|Provider error| X["Propagate provider error"]
     O --> H["Return to Planning"]
 
-    click I "https://github.com/leonapivato/ai-assistant/wiki/Plan-generation#what-the-planner-receives" "Inputs to plan generation"
+    click I "https://github.com/leonapivato/ai-assistant/wiki/Plan-generation#user-content-what-the-planner-receives" "Inputs to plan generation" _top
     click H "https://github.com/leonapivato/ai-assistant/wiki/Planning#read-requested" "Continue with the proposed plan"
     style O fill:#dbeafe,stroke:#2563eb,color:#172554
     style H fill:#dcfce7,stroke:#16a34a,color:#14532d

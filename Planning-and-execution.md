@@ -6,29 +6,36 @@ The **planner** proposes what to do using the request, available context, and in
 
 ## The map
 
-[Open a larger diagram view (Mermaid Live)](https://mermaid.live/view#pako:eJxdU01v2kAQ_Suj5dALtGpaWglVSBEB1AtC0CoHO4dld1xWWe-Y2VkIivPfK69TQnqz7Pcx7834WRmyqCaq8nQye80Cv-7KAADwsyjVBg8Jo4AOFgwFwScp1QOMRlNYF6Vaex0C8o8df5p2zxlHjTgK2gOjtsC9QqkeetV1R26XWvbIgEdnMRhsYVOUaot8dAahQa6dCNqsEC_UDYw-jqbt_JUEh6S9qxzGbOtd7SSC9p5OLayv3Vb0bha0LSyKUi1cN2Xjdbi26PFV4jwh49FFR6GFRY9YZMSaqaGIFoTIw4n4sYVtjuDRCGiIyYneecyAi_w2k3sQWjDa-xaWRalum8af--CxswNOHt-SLzPvNj6Cbhqmo_Yt3BelutdOoCIG2SOkiPwhgkWTJ76Q7zP5d0QGHeIJuYXlO9muMbS5REZDbLuC5kWp5k9okuDVF6Akhmq8iM_zLcyKUs2o7ioBxi7Kyck-n8U_RcAs1mXTxlAK8l-6DVYpds6z665W9FYlMaTgDgnB7Ml1VzO73smK3rYBzeuCMqZHRTl7hDVUzvvJwO5QVziMwvSIk8HN-NsX3A0NeeLJ4PP3m_H4qxqqGrnWzqrJs5I91t2PYrHSyYt6GSqdhLbnYNREOOFQpcZqwTun_7Cu-5cvfwFXTCCO)
+[Open a larger diagram view (Mermaid Live)](https://mermaid.live/view#pako:eJxdVMFy2jAU_JU3yqEXaKdpSDqeTjoZCKSHpgy0k4Odw0N6YA2y5D7JEAbn3zuSA4T6JMu7-3bXsvdCOkUiE0vjtrJEDvB7VFgAgB95IWb0tyEfAK0C6Wygl1CIZ-j3b2HaoXyzWDHWJUwf8kJMDVqr7SoRaKMVWUmwwlASa7sqxHPHitf0gCf-tuBPt3GdeK4O2lk0wIQKuLNwTo0O2kmSPY5pYZYXYliSXCcZT7zRkpKKP6PPUoDRPubbaE8QSoLaoP1eiNcTbAT9j_3bduis0tGRT7JGVzp4QGPctj20QFZ1i87ZozvzTqqFcV6IsY6p4qAU-CfuUqmoLXjaEKMBH6g-mR0d1JYNp6wc_WpnWxh3iHFC_LKUmOBLt7VQElML87wQczIkAyAE5wwsHUMotU_Y45B5kuiQpECiMS1M8kLc1bXZQU1caR-HAjeGTuYmiXfn14B1zW6DpoWnvBBPqMPbKILGE3_woEgm30fyUyL_8cSA1m-JW5icycZ6SaXGmaRjFUu8zwtx_0KyCfTuCbgmSFfRUfw-vd9hPA2uqp2PZyBG2epQpuYPikBJLGZDKV1jw3_pZrRsfJw8fN_VowPf6IALQ12xMawmBYv4rUi0SisM5I-08YGW0FvHa6jZRWed9NunFHaGYApLbUx2oRaES-r5wG5N2cXl4PoLLXrSGcfZxeeby8Hg6oz20PGssyfS9dXN1dfF221_q1Uos8v65bCh0JfIjLtsAAPRExVxhVqJbC9CSVX8LShaYmOCeO0JbIKb76wUWeCGeqKpY8iRxhVj1W2-_gOH4mvl)
 
 ```mermaid
 flowchart TD
-    I["Request and context"] --> P["Planner<br/>Plan and optional read request"]
-    P -->|Gather evidence| R["Service permitted reads"]
-    R -.->|Evidence qualifies and limits allow| P
-    P -->|No read requested| F["Final plan"]
-    R -->|No further revision| F
-    F -->|Proposed tool work| S["Select a suitable tool"]
+    I["Request and context"] --> P
+    subgraph PH["Planning and evidence gathering"]
+        P["Planner<br/>Plan and optional read request"]
+        P -->|Gather evidence| R["Check and service reads"]
+        R --> D{"Revise the plan?"}
+        D -.->|Conditions and limits allow| P
+    end
+    P -->|No read requested| F["Final plan<br/>May contain several steps"]
+    D -->|No further revision| F
+    F -->|One step shown here| S["Select a tool for this step"]
     S -->|Selected call| G["Apply permission rules"]
     G -->|Ask approval| W["Wait for the user's decision"]
     W -->|User answer| G
     G -->|Allowed and recorded| E["Execute and record outcome"]
     E --> C["Compose reply with<br/>recorded execution account"]
     G -->|Refused| C
-    S -->|No suitable or unique choice| C
+    S -->|No suitable tool or tied best candidates| C
     F -->|No tool work proposed| C
 
     style P fill:#dbeafe,stroke:#2563eb,color:#172554
+    style PH fill:none,stroke:#64748b,stroke-width:2px,stroke-dasharray:5 5
 ```
 
 The boxes show stages coordinated inside the hub, not separate services. Arrows show the order of work. A planner response can contain **both proposed tool work and a request for evidence**. When no read is requested, the plan proceeds directly. When a read is requested, orchestration services it and either calls the planner again under the revision rules or proceeds with the existing plan. The final plan then determines what tool work is considered; a plan proposing none proceeds to the reply.
+
+The dotted boundary groups planning and evidence gathering. **The revision decision follows read servicing**: orchestration assesses what the read returned and whether another planning pass is allowed. Checks that determine whether a read may run happen before it; a refused read provides no basis for revision. “Check and service reads” includes those checks and the possibility of returning without new evidence.
 
 **Final plan means the plan being used, not necessarily a plan revised using every piece of evidence gathered.** Information from the last read remains available when composing the reply, even if no further planning pass is allowed. This is an information dependency, not a shortcut past the final plan or execution.
 
@@ -45,6 +52,10 @@ The dotted return is a **bounded planning revision after a read**. The approval 
 **A missing detail and missing permission are different problems.** “How far are you willing to travel?” clarifies the goal and can be answered in a later conversational turn. “May I make this booking?” concerns a particular action. The approval path in the diagram is for the latter; the hub keeps the pending decision tied to the call it concerns. An answer about travel distance cannot substitute for booking approval.
 
 **Selection finds a tool; permissions determine whether it may run.** A capability name alone is insufficient. The hub needs a suitable tool and valid arguments, and it must resolve the applicable permission decision before execution. A rule may allow the call without another prompt, require the user's approval, or refuse it. For a call that discloses information, authorization also covers the destination and payload. Changing the proposed call cannot silently reuse permission for the old one.
+
+**Several plan steps and several candidate tools are different.** A plan can contain several steps, while several tools may offer the capability needed by one step. The execution path here follows one step through selection. Selection chooses the one candidate that ranks ahead of all others under the declared selection rules. If the best candidates tie, it selects none; it does not choose whichever appears first or ask the user to break the tie. Once a tool has been selected and its permission decision recorded, that step does not switch to the next candidate on refusal or failure.
+
+Driving a sequence of steps also requires rules for dependencies and for what may continue after a failure. This map does not specify that policy. Advancing to a different planned step, retrying the same call, and choosing a replacement action are separate decisions; the fallback question is recorded in [design note #2202](https://github.com/leonapivato/ai-assistant/issues/2202).
 
 **Execution establishes what happened.** The hub records a claim before invoking the tool, then records the outcome. Successful, failed, and indeterminate outcomes are different facts. If an interrupted action may have taken effect, the hub must preserve that uncertainty rather than automatically retrying and risking a duplicate action. Retry and recovery rules belong to deterministic execution code, not model judgment.
 
@@ -79,7 +90,7 @@ A confirmed reservation supports “Your campsite is booked.” A refusal suppor
 <details>
 <summary>Sources and verification</summary>
 
-The read-to-final-plan flow was rechecked on 2026-09-10 against [orchestration at 4e150836](https://github.com/leonapivato/ai-assistant/blob/4e150836f0a3b95352d36ce98bd41b123aecfef9/src/ai_assistant/orchestration/loop.py), including the no-request exit, revision guard, and returned plan with accumulated evidence. ADR-0228 §§2–3, read with ADR-0240, requires proceeding with the existing plan when revision conditions fail and lets the second plan's read inform the reply without a third planner call. These governing clauses are unchanged at this revision.
+The read-to-final-plan flow was rechecked on 2026-09-10 against [orchestration at 4e150836](https://github.com/leonapivato/ai-assistant/blob/4e150836f0a3b95352d36ce98bd41b123aecfef9/src/ai_assistant/orchestration/loop.py), including the no-request exit, revision guard, and returned plan with accumulated evidence. ADR-0228 §§2–3, read with ADR-0240, requires proceeding with the existing plan when revision conditions fail and lets the second plan's read inform the reply without a third planner call. These governing clauses are unchanged at this revision. The phase boundary and post-servicing decision were checked against the same control flow. Tool-candidate ties and the prohibition on reselecting a step after a recorded decision were checked against ADR-0144 §§1, 5–6 and [selection code at this revision](https://github.com/leonapivato/ai-assistant/blob/4e150836f0a3b95352d36ce98bd41b123aecfef9/src/ai_assistant/orchestration/selection.py). The engine still drives at most the final plan's first step; ADR-0014 §7 defers dependency and parallel-execution design, and #242 tracks broader plan driving.
 
 Implementation inspected at [b9bac0a7](https://github.com/leonapivato/ai-assistant/commit/b9bac0a79c34dd43609cab087e3e5053ea6fd295), on 2026-09-10 (UTC). This is a source review, not an end-to-end booking test.
 

@@ -6,7 +6,7 @@ The **planner** proposes what to do using the request, available context, and in
 
 ## The map
 
-[Open a larger diagram view (Mermaid Live)](https://mermaid.live/view#pako:eJxdUk2P0zAQ_Ssj98ClBbFQkCK00qpbVVxQ1CL1kOzBtSfUwvFkx-N2q83-dxSHfsDVfh_z5s2rMmRRFarxdDR7zQI_H-sAAPC9qtUanxNGAR0sGAqCL1KrJ5jN7qGsalV6HQLytx1_uC-ZOooIGjqvQ62eRpVyAPdnHRca4laLo9DDuqrVBvngDEKH3DoRtMCobbzQ1zB7n_kHFx2FYQjrBnqEFqWH8tblwQw_EAU7EALL7oA9bLKNRyOgISYneucRhMhfXDaZPoLQgtHe97CqavXQdf40DhezPyeP1-lWo23XMR20h4Bo0fawrWq11U6gIQbZI6SI_C6CRZNTXPjbkR_iEXmYeMAyGmKbF5F31sPqHzPv6Yg2N3KG9rCsarV8QZMEb36Akhhq8eK3zM0tqlotqM1tMQ4Bj072ucSLOWaxIbE2hlKQ_zKvsUlxcF7cbvAHXRdMDCm454Rg9uQMXqDlGarHurrxcK5a6zHoQTuflfDgLIa_CiMkyskjlNA474uJ3aFucBqF6TcWk7v5l0-4mxryxMXk49e7-fyzmqoWudXOquJVyR7b4egtNjp5UW9TpZPQ5hSMKoQTTlXqrBZ8dPoX63Z8fPsDq_gPtw)
+[Open a larger diagram view (Mermaid Live)](https://mermaid.live/view#pako:eJxdUk1v2zAM_SuEetgl2bBu2YBgKFCkQbDLYCQbcrB7YCR6ESqLrkQ5Der-98Hy8rFdpffBx8dXpdmQmqva8UHvMQj8fKg8AMD3slJrek4UBdAb0OyFXqRSjzCd3kFRVqpw6D2Fb7vw4a4I3HIkQGgd-ko9jirFAO5POtbXHBoUy76HdVmpDYXOaoKWQmNFyEAgNPFMX8P0feZ3Nlr2wxDGDvQIDUkPxbXLvR5-IAq1IAwm2I562GQbR1oAISYruHMEwuzOLptMH0FkQKNzPazKSt23rTuOw8XsH5Kjy3Sr0TY-AbZt4A5dD9uyUlu0AjUHkD1BihTeRTCkc4QzeZvJvyIFQB8PFHpY_SPrHB_I5N0H0hwMmR6WZaWWL6ST0NUPcBLNDZ3Fl7mjRVmpBTe5l0BDlIOVfa7rpAiUxYZsqDUnL_-lW1Od4uC8uN7VD76skgMkb58Tgd6z1XSGFicojsW044lctNZj0A6ty0rUWUP-r8IIiXJ0BAXU1rn5jdkR1jSJEviJ5je3sy-faDfR7DjMbz5-vZ3NPquJaig0aI2avyrZUzOct6EakxP1NlGYhDdHr9VcQqKJSq1BoQeLvwM24-PbHyZNB3s)
 
 ```mermaid
 flowchart TD
@@ -15,8 +15,8 @@ flowchart TD
     R -.->|Revision conditions met| P
     P -->|Action step to drive| S["Select a suitable tool"]
     S -->|Selected call| G["Apply permission rules"]
-    G -->|Approval needed| W["Wait for the user's decision"]
-    W -->|Answer to the recorded request| G
+    G -->|Ask approval| W["Wait for the user's decision"]
+    W -->|User answer| G
     G -->|Allowed and recorded| E["Execute and record outcome"]
     E --> C["Compose reply with<br/>recorded execution account"]
     G -->|Refused| C

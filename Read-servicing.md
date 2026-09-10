@@ -57,7 +57,7 @@ The web-search servicer does not pause to ask the user for permission. A search 
 
 ## What comes back?
 
-**Successful servicing adds evidence and read outcomes.** The records become available for a permitted revision and for the reply. A completed empty structured read also supplies a fact about that specific search, even though it adds no records.
+**Successful servicing adds evidence and read outcomes.** The records join the [supplied evidence](https://github.com/leonapivato/ai-assistant/wiki/Supplied-evidence) for a permitted revision and for the reply. A qualifying empty structured read also supplies an [empty-read fact](https://github.com/leonapivato/ai-assistant/wiki/Empty-read-facts) about that specific ask, even though it adds no records.
 
 **A refusal is distinct from a servicing failure.** For example, a file fetch may refuse the named entry, adding nothing while other reads continue. A handled servicing failure stops the remaining reads and discards this servicing's new records. Evidence from before this servicing, including an earlier servicing's results, remains. The hub records what occurred.
 

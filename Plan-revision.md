@@ -41,7 +41,7 @@ The time check occurs immediately before starting another planner call. It does 
 
 ## Which empty or failed reads count?
 
-A completed empty structured read establishes that its particular search returned no records. The next planner call receives the ask that came back empty, so it can reason about that result.
+A qualifying [empty-read fact](https://github.com/leonapivato/ai-assistant/wiki/Empty-read-facts) establishes that its particular structured read returned no records. The next planner call receives that ask unchanged, so it can reason about the result. The definition lists the exact qualifying conditions and shows an example.
 
 Failed or partial servicing does not qualify. Neither does a read whose returned records were all duplicates, a read skipped because its allowance was exhausted, or an empty web search. These outcomes must not be treated as interchangeable evidence of absence.
 

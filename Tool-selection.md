@@ -6,7 +6,7 @@ Tool selection resolves the step's capability, finds tools that advertise it, ch
 
 ## The map
 
-[Open a larger diagram view (Mermaid Live)](https://mermaid.live/view#pako:eJydVMtu2zAQ_JUFc-jFrpGHE8AoUhiOg-aSGnGSorB6WJErizBFEiTlxLXz7wUpR3IM9JKrMDszO8PVlnEjiI1YocwLL9EFeLzJNADA3SJjM2es8STAB7Lfcje4nqDFXCoZNoBagEWHFQVyPmN_oN-_hskiYw_kjVoT8A6ssaJEcCu1ABRrckF6qZcQjFFxulGdJJLxNmNjvWkIFDWY7xl7a0DjCNrdmx3cJzVrXABtPsBbxgb8m_wOnhcZm5TEV0DIS-CohRQY6ItP1tAt64p0AM9LqrBleE4M0zWqGoM0GgqUyu_gthOXeo1KHuXxn2luKqsoREPTds-9Ew_IOdmQ_ISS4N3TwfbTdvvbww9pw4doCfUKSMmljFl01Ikz34AgrtCRAOuMjTVQZ_Yhxf-0zdhPTZCTDx1B5-ApCT5KEkcQv4PHLhSscrmsTe0PHkKr9NSZni8yNidFPEAoMXysb54czWJzRgep61gvTF-J1zHNtNTYWrUBS66S3seIXa32SzUkXEm-gjvIWBmC9aPBYClDWedfuakGioxGK9cYzABlH72XPqAOgxe5koMxjzJ9q1BnDDJ2Q4XUMhUZD4BeMbYJpgDUgAkMDfhQevIp6f2VkOh3AfbjJflk5VcMC1vQ8bl5qOjYx-wzPtqwk-oP8wLxZfrUWJJVCqQHrENpnPxLYp9MnCLxbsCHjSKYQyGVGp2InLCgng_OrGh0cja8PKe8x40ybnRyenU2HF4cjs3ex3jB6aodO73E8wtsxy6G52eC9VhFrkIp2GjLQklV_L8JKrBWgb31GNbBzDeas1FwNfVYbePTvZG4dFg1H9_-ARePvP0)
+[Open a larger diagram view (Mermaid Live)](https://mermaid.live/view#pako:eJydVMtu2zAQ_JUFc-jFqpGHE8AoUhhOguaSGnGSorB6WJErizBFEiTl1LDz7wWpWHIM9JKbIczMzs4svWXcCGJjVirzyit0AZ5ucg0AcL_I2cwZazwJ8IHst8INr6dosZBKhg2gFmDRYU2BnM_ZH8iya5gucvZI3qg1Ae_BGmtKAndSC0CxJhekl3oJwRgV2e3UaRKZbHM20ZtWQFGL-Z6ztxY0iaDdg9nBQ5pmjQugzQd4p9iCf5PfwcsiZ9OK-AoIeQUctZACA33xyRq6ZVOTDuB5RTV2Ci9J4XaNqsEgjYYSpfI7uOuHS71GJY_y-A-bm9oqCtHQbbfnuxMPyDnZkPyEimDv6WD72277u8MPacPHaAn1CkjJpYxZ9NJJs9iAIK7QkQDrjI01UG_2McX_vM3ZT01QkA-9QO_gOQ18kiSOIH4HT30oWBdy2ZjGHxxCN-m5Nz1f5GxOiniAUGH4WN88OZrF5owOUjex3rTKjFwtvY-RxlNEa51ZY8tsuVxJvoJ7yFkVgvXj4XApQ9UUX7mph4qMRivXGMwQZYbeSx9Qh-GrXMnhhMeuMqtQ5wxydkOl1DLsh9FfjCWCKQE1YAJDCz4cPf3U6PfHQSLrc8viA_LJyq-YEXag41fmoaZjH7PP-OjzzVCLrM8XcvbDvEI8T59qSyaUAkec5DoeMdi-HEFcxh97Sz5sFMEcSqnU-EQUhCUNfHBmReOTs9HlORUDbpRx45PTq7PR6OKQNtvTeMnpqqOdXuL5BXa0i9H5mWADVpOrUQo23rJQUR3_6ASV2KjA3gYMm2DmG83ZOLiGBqyx8YZvJC4d1u3Ht3_MDMCA)
 
 ```mermaid
 flowchart TD
@@ -21,11 +21,11 @@ flowchart TD
     R --> U{"One best candidate?"}
     U -->|Tied best candidates| T["Report ambiguous capability"]
     U -->|Yes| S["Select that tool"]
-    S --> P["Continue to Execution<br/>Apply permission rules"]
+    S --> P["Continue to<br/>Permission and approval"]
 
     click I "https://github.com/leonapivato/ai-assistant/wiki/Action-plan" "Definition and example of an action plan"
     click C "https://github.com/leonapivato/ai-assistant/wiki/Advertised-capability-names" "What advertised capability names mean"
-    click P "https://github.com/leonapivato/ai-assistant/wiki/Execution" "How the selected call is authorized and executed"
+    click P "https://github.com/leonapivato/ai-assistant/wiki/Permission-and-approval" "How the selected call receives a permission decision"
     style S fill:#dbeafe,stroke:#2563eb,color:#172554
     style P fill:#dcfce7,stroke:#16a34a,color:#14532d
 ```
@@ -74,7 +74,7 @@ Booking B still needs the applicable permission checks. If a fourth eligible too
 | Ambiguous capability | Several eligible tools share the best rank. The step remains pending with no committed selection or permission decision. |
 | Selected tool | One candidate won. Execution can construct the request and apply disclosure and permission checks. Selection grants no authorization. |
 
-Once Execution records a selected call and its permission decision, refusal is not a reason to try the next candidate. Approval resumes the recorded work under its own checks. Those paths belong to [Execution](https://github.com/leonapivato/ai-assistant/wiki/Execution).
+Once Execution records a selected call and its permission decision, refusal is not a reason to try the next candidate. Approval resumes the recorded work under its own checks. [Permission and approval](https://github.com/leonapivato/ai-assistant/wiki/Permission-and-approval) explains those paths within Execution.
 
 ## Related pages
 
@@ -82,6 +82,7 @@ Once Execution records a selected call and its permission decision, refusal is n
 | --- | --- |
 | [Advertised capability names](https://github.com/leonapivato/ai-assistant/wiki/Advertised-capability-names) | Definition and examples of the names matched before selection. |
 | [Action plan](https://github.com/leonapivato/ai-assistant/wiki/Action-plan) | The proposal containing the step and its parameters. |
+| [Permission and approval](https://github.com/leonapivato/ai-assistant/wiki/Permission-and-approval) | How the selected call can proceed, pause, or be refused. |
 
 <details>
 <summary>Sources and verification</summary>

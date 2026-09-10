@@ -38,7 +38,7 @@ The model uses the following fields inside `read_request`. These are the support
 
 | Model field | Read kind | What it asks for |
 | --- | --- | --- |
-| `file` | Local file | One label from the file listing shown to the planner, such as `F2`. A label is not a freely chosen filesystem path. |
+| `file` | Local file | One label from the [shown files](https://github.com/leonapivato/ai-assistant/wiki/Shown-files), such as `F2`. A label is not a freely chosen filesystem path. |
 | `web_search: true` | Web search | A web search whose query is composed separately from the turn's own words. The planner supplies the request flag, not the outgoing query. |
 | `labels` | Citation hop | Up to two record labels shown in this planning call, such as `["M3"]`, to reach those records and their supporting evidence. These are not arbitrary stored-record identifiers. |
 | `structured` | Structured read | Past conversation records selected by supported time-window and label filters, optionally with its own query. The window concerns when the conversation was recorded. It can request records without a query. |
@@ -54,7 +54,7 @@ These rows follow the hub's servicing order. A structured read's label filters c
 
 **A request is not a dependency condition.** A plan can propose a booking while requesting its missing campsite identifier. If the read is refused or no revision is allowed, the incomplete proposal can remain final. Execution must still check its arguments.
 
-**Request, evidence, and outcome are different objects.** The request says what was wanted. Returned records supply evidence with their provenance. Read outcomes distinguish what happened, including refusals and completed empty reads. A qualifying empty structured read can inform a revision without adding a record.
+**Request, evidence, and outcome are different objects.** The request says what was wanted. Returned records join the [supplied evidence](https://github.com/leonapivato/ai-assistant/wiki/Supplied-evidence) with their provenance. Read outcomes distinguish what happened, including refusals and completed empty reads. A qualifying [empty-read fact](https://github.com/leonapivato/ai-assistant/wiki/Empty-read-facts) can inform a revision without adding a record.
 
 ## Related pages
 

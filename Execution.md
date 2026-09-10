@@ -6,7 +6,7 @@ This page follows the **final plan for this turn from [Planning](https://github.
 
 ## The map
 
-[Open a larger diagram view (Mermaid Live)](https://mermaid.live/view#pako:eJydVU1vGzkM_SuEcrXrTZo0XaPowmjdJlhsXMTdpoWnB1rD8QjWSFqJimvE-e8LSZPUTm7xacwh3-PHI-dOSFuTGItG241s0TN8_VgZAIDLRSU-KYManEYDjfXArQrA0Zt3Sz96_8nbDr5oNEaZVSV-wnD4Hi7uKpFsIK1hVCZAYHLhr0rcF9iL5Lb7QWEHV_uWK1s8gS3QL5KRaQez4hHicuXRtTD9vqjENL9V1lTiZ3mffld3lZhqtVJLTRkJPHWoUm6J_DfrfFGJf5BlCxIdLpVWvAU0NaBfxY4Mh1zdnDRJBmsIlhQY2Fp9QDjPkMWNapCo9Q4-LyoxcU5vwZHvVAjKGvBRUwG9Jml9ndk8YQ1LlGuoSarwtJz5Y1OiYkw1pQQgDUFRXVKSaGpVI6eqJok4BAoBnLcrnx7Q1Jl10xK35GFj_ToF5dkoE-mA8XNmnGhtN1TvYLqoxAeNqoMlNdZTLjDDlf4ThIfSn7WmQF1TE0OCmjwjCWtA57y9Rb2Dm0UlvmAMlDX2YM9UfxO5oro80dS3lMYB2U2G_DeQBzRhQ34H31LuLcl13-lg9S1lQG4JfB5CGpk1jfIdPtPSt_1W9BglZgfTp259mWk0Eo2xnAhjRwd1T_NyXC8q0UsgRCkphAE0qHT0JTvrIRpJPi0O2MjSdoczus4we7iTkqmxecC5SR1ukwQkpWz7FSNTl4erXlY7mKWuewpkUsJJsQ9yQbPtNzCJF6W00fBjGoXxg-2cJqZUdWDrXCLrt_UGhq9yX5z1DLhBxcqs9gY-q0zxlFrJNVxCJVpmF8aj0UpxG5evpO1GmqxBp26R7QjVEENQgdHwaKPWavT77kAlZo4MpNG63godukrsk1y8hGQiUwuGCTXz3LTIgOUeJlUo7oWpVWDoKLntk85fQvrVWj0su5V1CZW4sJv9Y9Wl66XMavB4skAmtYdB0SqadepBwQDs93M_sdlLErum_yIFHmrVkNxKTY-5la1KGvKEsqWQLVIrSsLpbzhvNcElNErr8VEtG0nng8Derml8dPwGX5_iQFpt_fjo-PTs9Um9Hzbrw5rj5qz58zHszen56dvlQ9gfzfH5Ce6HTb-XOGMNPQ0qf4cbVXM7PnG_Hgw1hha9x-34DM7EQHTkO1S1GN8JbqlL38qaGoyaxf1AYGQ73xopxuwjDUR06R5_VLjy2BXj_f_EHngf)
+[Open a larger diagram view (Mermaid Live)](https://mermaid.live/view#pako:eJy1VsFuGzcQ_ZUBfZWi2rGTVihSCI5iG0XtwErtFNocRtxZLSEuyZJcK4Llfy-GXMkr-2agOq0ozrw3M2_e6lFIW5IYi0rbtazRR_j2uTAAAFfzQnxRBjU4jQYq6yHWKkBsvfl94UefvnjbwFeNxiizLMQPGA4_weVjIfgMpDURlQkQIrnwRyGectpLvrb9h8IWrvsn1zbfhGiBfpJsI23hJt8I7WLp0dUw_T4vxDT9qqwpxI_8O3-uHwsx1WqpFppSJvDUoGJuDP6MOpsX4i-MsgaJDhdKq7gBNCWgX7YNmRhSdTPSJCNYQ7CgECFaqw8AZyllvkYlSNR6CxfzQkyc0xtw5BsVgrIGfKspJ70laX2Z0DxhCQuUKyhJqvCynNm-Ka2KyDUxAeAhKCozJYmmVCVGrmrCwCFQCOC8XXp-QFMm1HVNsSYPa-tXHJRmo0xLB4gXCXGitV1TuYXpvBDnGlUDC6qsp1RgSpf7TxB2pb9qTU51S1UbONXkFUhYATrn7QPqLdzPC_EV20BJY7vzBPUnkcuqSxPlvjGNA7D7lPLvQB7QhDX5Ldwx95rkqut0sPqBUsJYE_g0BB6ZNZXyDb7S0l2_FV2OHLOF6ctrXZk8GonG2MiAbUMHdU_TctzOC9FJILRSUggDqFDp1md21kNrJHleHLBtlLY5nNFtStPLO8lMjU0DTk1qcMMSkMRsuxUjU-aH605WW7jhrnsKZJgwK3YnFzSbbgNZvCilbU3c08iI57ZxmiJx1SFa5xis29Z7GL5LfXHWR8A1qqjMsjfwm8Lkm1IruYIrKEQdowvj0WipYt0u3knbjDRZg049YLQjVEMMQYWIJo7WaqVGz74DhbhxZIBH67pTaNAVog9y-RaQieQWDDlrwrmvMQJmP2RVqNgJU6sQoSG-1gedvQX0m7V6mHcr6RIKcWnXfbNq2L2UWQ72lgWS1R4GWatoVtyDnAOw288-sYs3tXzvaEM05XA3zz1DBLlTBS8p7wypBwqAzyvXc8Vn2-szu38Ls_ODRd4NigXRsi0EopAdPvlDgHWt2FDr7kWhAjj2n_KQyt3_0aQDA_q3pZCXrDM2QDZanmXy-OS7yU1cfNWpm7fQu6WEOdSqIrmRml4QYx_whLKmkE6kVsTL372H40YTXEGltB4flbKS9HEQorcrGh8df8D3pziQVls_Pjo-PXt_UvbDbrqw6rg6q37bh304_Xj662IX9kt1_PEE-2HT7znOWEMvg_LX4VqVsR6fuJ-7gxJDjd7jZnwGZ2IgGvINqlKMH0WsqeH_OyVV2OoongYC22hnGyPFOPqWBqJ1_E79rHDpscmHT_8Bl1YbQQ)
 
 ```mermaid
 flowchart TD
@@ -34,6 +34,9 @@ flowchart TD
     click I "https://github.com/leonapivato/ai-assistant/wiki/Planning" "Open the planning map"
     click H "https://github.com/leonapivato/ai-assistant/wiki/Action-plan" "What a plan and its step list mean"
     click S "https://github.com/leonapivato/ai-assistant/wiki/Tool-selection" "How capability matching, argument checks, and ranking select a tool"
+    click G "https://github.com/leonapivato/ai-assistant/wiki/Permission-and-approval" "How a complete call receives a recorded permission decision"
+    click W "https://github.com/leonapivato/ai-assistant/wiki/Confirmation" "What the user sees and answers while the step is paused"
+    click V "https://github.com/leonapivato/ai-assistant/wiki/Permission-and-approval" "How the recorded question and call are checked before resumption"
     click O "https://github.com/leonapivato/ai-assistant/wiki/Request-lifecycle" "How the reply reaches the client"
     style I fill:#dcfce7,stroke:#16a34a,color:#14532d
     style O fill:#f1f5f9,stroke:#64748b,color:#0f172a
@@ -54,9 +57,9 @@ The outer loop expresses the adopted dependent-workflow direction in [#2171](htt
 
 **Selection chooses one tool for the step.** [Tool selection](https://github.com/leonapivato/ai-assistant/wiki/Tool-selection) opens the matching, argument checks, and ranking process. One eligible candidate must rank ahead of all others; a tie leaves no selection. This chooses how to perform a step, not which workflow step should happen next.
 
-**Permission applies to the selected call.** A rule can allow it, require approval, or refuse it. The hub records the decision and reads that record back before acting. For a disclosure, authorization covers the destination and payload as well as the operation. A proposal from Planning is not authorization.
+**Permission applies to the selected call.** [Permission and approval](https://github.com/leonapivato/ai-assistant/wiki/Permission-and-approval) opens the immediate ruling and later-answer paths. A rule can allow the call, require approval, or refuse it. The hub acts from the recorded decision, with disclosure authorization covering the destination and payload as well as the operation.
 
-**Approval preserves the pending work.** The hub retains the step, selected tool, and recorded question while waiting. A later answer must resolve that same confirmation, with the checks needed to resume it. An approval cannot silently be reused after the proposed call changes. Refusal is not a signal to select the next candidate.
+**Approval preserves the pending work.** The hub retains the step, selected tool, and recorded question while waiting. A [confirmation](https://github.com/leonapivato/ai-assistant/wiki/Confirmation) presents that work to the user. A later answer must resolve the same question under the resume checks. Approval cannot silently be reused after the proposed call changes, and refusal does not select the next candidate.
 
 **Execution records what happened.** The hub records a claim before invoking the selected tool, then records its outcome. Success, failure, and uncertainty remain distinct. Tool acceptance supports only what that integration actually confirmed; it may not establish that the user's intended real-world outcome occurred.
 
@@ -91,6 +94,7 @@ If booking succeeds but the calendar step fails, the account must preserve both 
 | Page | What you’ll understand |
 | --- | --- |
 | [Tool selection](https://github.com/leonapivato/ai-assistant/wiki/Tool-selection) | How a step's capability and arguments lead to one eligible tool, or a reported selection problem. |
+| [Permission and approval](https://github.com/leonapivato/ai-assistant/wiki/Permission-and-approval) | How a selected call is allowed, refused, or paused, and how a valid answer resumes it. |
 
 ## Related pages
 

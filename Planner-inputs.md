@@ -6,7 +6,7 @@ Orchestration supplies the goal and the information available to this turn. The 
 
 ## The map
 
-[Open a larger diagram view (Mermaid Live)](https://mermaid.live/view#pako:eJydkkFr3EAMhf-K0F7tmibdFkwJlCRNDz0sDeTiyUGekddixzPDjLybJeS_F3dLs-SQQ6_iPemTnp7RRsfY4uDjwY6UFX7-MgEA4K4zeBfJG3yEur6CTWdw4ynAlgNnUonB4ONJe90ZvJ5z5qBgY1B-0n-2k-K2M3g_p-SFHfBeHAfLbzQPncFvbs9ZpbADS4l68aJHCDRxeaP-vnQc4yHAIJ7L1z43VxQc8JT0WGcmBwNZPbedjNaL3cEDGBxVU2mbZis6zv0HG6fGcwyUZE8aG5KaSpGiFLQ5yE6aV7r6la7-SwcGb3iQIMtp4A_KE03Jc4E4AL232DnY5n_AlmDq82DA4I94AB25MEhIsxbo2caJgSDlmGJZoj0NLnr0DJvlkL5duZ5p4KpojjtuVxfrz5fcVzb6mNvVxy8X6_UnrHDiPJE4bJ9RR56WH3I80OwVXyqkWeP9MVhsNc9c4ZwcKd8IbTNNp-LLb1Cp1-8)
+[Open a larger diagram view (Mermaid Live)](https://mermaid.live/view#pako:eJy1VMtu2zAQ_JUFfTVrNK1bQIcAReKkhx6MBkiBmDmsyJXFhiJVcmnHCPLvhSQ_UyAHAz0JkIaa4czsvggdDIlCVC6sdY2R4cdP5QEAbhdK3AZ0SjyClJcwXygxd-hhSZ4isg1eiccBe7VQ4irHSJ5BB8_0zPtjA2K2UOIut62zZIBW1pDX9AZzv1Dim1lRZJvIgMYWS-ssb8BjQ-kN-qb7Yx3WHirr_vn6sFBi1rS8gUhooELNx5ABpJ3VT3ALStTMbSomk6XlOpcfdGgmjoLH1q6QwwStxJRsYvQ8WdsnO-mckeiN1MO15f7aoMSvGhm4Jgjlb9JsVwToDSTLufcN3c6l_hltmZmUOBZ19X9E6dOQwFDS0Zadfcfss3PYd_HKQ7zHXqRd-jr4FcXUO9H7EkmHaBI0hP5Ux_05Og4VkocKyW2FQIlrqqy3e3Z6xqZ1lCBUgO-171jYzVkGdW2V27a-LyTtiw3UFeQt_8M5_P08yG4e5HYedvkg_MnobLWxfgnUj03imDXnSGaYICbnUh9k69B7iqeC5ucI6taJPF4noMT3sO5YEoH1beYEJenQECC0MbQhdQtpIE68cQTzziVXjExJWNE4cQxPVIwupl8-UTnWwYVYjD5-vZhOP4uxaCg2aI0oXgTX1HSbz1CF2bF4HQvMHO42XouCY6axyK1BpmuLy4jN8PL1L1lB0I8)
 
 ```mermaid
 flowchart LR
@@ -14,9 +14,15 @@ flowchart LR
     C["Current context"] --> P
     E["Supplied evidence"] --> P
     V["Advertised capability names"] --> P
-    F["Shown files<br/>and empty-read facts"] --> P
+    F["Shown files"] --> P
+    Z["Empty read facts"] --> P
 
+    click G "https://github.com/leonapivato/ai-assistant/wiki/Goal-and-current-context" "What the objective and situational context contribute"
+    click C "https://github.com/leonapivato/ai-assistant/wiki/Goal-and-current-context" "What current context describes"
+    click E "https://github.com/leonapivato/ai-assistant/wiki/Supplied-evidence" "What the supplied conversation and records mean"
     click V "https://github.com/leonapivato/ai-assistant/wiki/Advertised-capability-names" "Definition and examples of advertised capability names"
+    click F "https://github.com/leonapivato/ai-assistant/wiki/Shown-files" "Definition and examples of shown file entries"
+    click Z "https://github.com/leonapivato/ai-assistant/wiki/Empty-read-facts" "What a qualifying empty structured read tells the planner"
     click P "https://github.com/leonapivato/ai-assistant/wiki/Plan-generation" "How these inputs become a proposal"
     style P fill:#dbeafe,stroke:#2563eb,color:#172554
 ```
@@ -27,20 +33,25 @@ The arrows show the information supplied to one planning call. They do not presc
 
 | Input | What it contributes |
 | --- | --- |
-| Goal and current context | The request, its goal details, and situational information such as time. |
-| Supplied evidence | Conversation and retrieved records; on revision, the accumulated read evidence. |
+| [Goal and current context](https://github.com/leonapivato/ai-assistant/wiki/Goal-and-current-context) | The objective, its goal details, and situational information such as time. |
+| [Supplied evidence](https://github.com/leonapivato/ai-assistant/wiki/Supplied-evidence) | Conversation and retrieved records; on revision, the accumulated read evidence. |
 | [Advertised capability names](https://github.com/leonapivato/ai-assistant/wiki/Advertised-capability-names) | Names of operations represented in the registry that Execution also uses. |
-| Shown files and empty-read facts | File labels the model may name, and qualifying structured reads that returned nothing. |
+| [Shown files](https://github.com/leonapivato/ai-assistant/wiki/Shown-files) | Listed file entries the planner may name in a read request, before receiving their contents. |
+| [Empty read facts](https://github.com/leonapivato/ai-assistant/wiki/Empty-read-facts) | The earlier structured asks whose qualifying reads returned no records. |
 
 **The capability input tells the planner which operations it may propose.** It contains names only; Execution still selects a tool, validates arguments, and determines permission. Select **Advertised capability names** in the map for its definition and examples.
 
-**A revision receives updated evidence.** Orchestration supplies the accumulated records and refreshes capability names before another planner call. The shown-file listing stays the same across the turn. A qualifying empty structured read supplies the ask that returned no records; it does not establish that the requested information cannot exist elsewhere.
+**A revision receives updated evidence.** Orchestration supplies the accumulated records and refreshes capability names before another planner call. The shown-file listing stays the same across the turn. Empty read facts describe qualifying earlier asks, and are absent on the first planning call. Each input in the map opens a definition and example.
 
 ## Explore deeper
 
 | Page | What you’ll understand |
 | --- | --- |
 | [Advertised capability names](https://github.com/leonapivato/ai-assistant/wiki/Advertised-capability-names) | Definition and examples of the operation names supplied to the planner. |
+| [Goal and current context](https://github.com/leonapivato/ai-assistant/wiki/Goal-and-current-context) | Definition and example of the objective and the situation in which it is pursued. |
+| [Supplied evidence](https://github.com/leonapivato/ai-assistant/wiki/Supplied-evidence) | What conversation and records contribute, and how their source and labels should be read. |
+| [Shown files](https://github.com/leonapivato/ai-assistant/wiki/Shown-files) | What file listings and F-labels mean before a fetch. |
+| [Empty read facts](https://github.com/leonapivato/ai-assistant/wiki/Empty-read-facts) | What a qualifying empty structured read contributes without adding a record. |
 
 ## Related pages
 

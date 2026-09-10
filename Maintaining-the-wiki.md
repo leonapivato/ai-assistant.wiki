@@ -29,7 +29,11 @@ The primary-parent map below is the maintained navigation structure. Each publis
 | Hub | System overview |
 | Planning | Hub |
 | Planner inputs | Planning |
+| Goal and current context | Planner inputs |
+| Supplied evidence | Planner inputs |
 | Advertised capability names | Planner inputs |
+| Shown files | Planner inputs |
+| Empty read facts | Planner inputs |
 | Plan generation | Planning |
 | Action plan | Plan generation |
 | Read servicing | Planning |
@@ -37,6 +41,9 @@ The primary-parent map below is the maintained navigation structure. Each publis
 | Plan revision | Planning |
 | Execution | Hub |
 | Tool selection | Execution |
+| Permission and approval | Execution |
+| Permission decision | Permission and approval |
+| Confirmation | Permission and approval |
 | Spokes | System overview |
 | Request lifecycle | System overview |
 | Page template | Home |

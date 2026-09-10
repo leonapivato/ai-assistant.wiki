@@ -4,6 +4,8 @@
 
 A read request asks the hub to obtain evidence for planning or answering. Orchestration handles it after a proposal returns. A request can contain several kinds of read, each subject to its own source and authorization rules.
 
+**“Read requested?” checks whether the plan carries a usable read request.** If it does, the hub proceeds to the servicing checks below. If it does not, the current plan goes to the handoff. A proposal can contain both steps and a read request; the request alone grants no permission to read.
+
 ## The map
 
 [Open a larger diagram view (Mermaid Live)](https://mermaid.live/view#pako:eJydlE9r20AQxb_KsD70YtXkjxMwJSXETSiGUBznUKwexrtja_BqV90dWQ12vnvRqpbdHnsSEvve_N68RXulvSE1UWvrG11gEFhMcwcA8HWZqzmhgUA_a4ryaRVGd-gM6DoEcgK0Y0NOU65-QJbdwf0-V4s6OKgolCwxCULrECnsWLPbfM7Ve-d-30oOz_4Az2mO9sGAFCinw9BgBEPasiOTzGZEFVQWHbQcZ_M7z-eE8bjM1YN3wq4maFgKkIJ66FbdCzqI7xQP8JAoorc7AoclGYi-DppiHxuryr4BoS6gDfUhgi5Ib2Pv9pDGPy1z9YRSUEiQhkxdWdYoBCGl7BxbMHYJLRYYyIDlkqU3e0pm032uXvp9aF9WloTMaY3TU4LZMldpQY6afjc9ferB16J9SSfkTv6IbOtA4ANUGITRnko4wOvR1wfesEP7t3lfHZ01t-4c-zmzlGa-zNWXHdq6XUaqMdCOI_tTI6_dwdx1r9qy3sIj5KoQqeJkNNqwFPXqo_blyJJ3WPEOxY-QM4yRo6CTUcNbHn2z6By7zaApULIKY6SYic_oF-la0kzI1eKfqwGBSmQXYd0mzdU5xvx_MbJjzIEUlJVYpdFT0mwImoL-XBafni0pcAS01jdkjghR3izBDNZs7WRgVoRrGkYJfkuTweX45opWQ-2tD5PBxe3leHx9LpsfZXqt6baXXdzg1TX2suvx1aVRQ1VSKJGNmuyVFFS2fwdDa6ytqPehwlr8y5vTaiKhpqGqK4NCU8ZNwLL7-P4bcrd4Vw)

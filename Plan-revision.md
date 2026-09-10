@@ -1,0 +1,78 @@
+[Home](https://github.com/leonapivato/ai-assistant/wiki) → [System overview](https://github.com/leonapivato/ai-assistant/wiki/System-overview) → [Hub](https://github.com/leonapivato/ai-assistant/wiki/Hub) → [Planning](https://github.com/leonapivato/ai-assistant/wiki/Planning) → **Plan revision**
+
+**When does read evidence permit another planning pass, and what happens when revision stops?**
+
+Orchestration makes this decision after read servicing. It uses the read outcome and the operation's limits. The model is not asked to judge whether its own revision allowance has been exhausted.
+
+## The map
+
+[Open a larger diagram view (Mermaid Live)](https://mermaid.live/view#pako:eJydk91qGzEQhV9lkG-9XfLjBJaSUuJCSyCYtAQXKxdjadY7WCttpVm7Icm7h5WTJWnvcivmnPOdkfSgTLCkKlW7sDcNRoFfc-0BAH6stLrsYyQv0Dn0n9exvEBvIVHcsSFbREILoRcTWtLqDoriAuYPWn11DiLtOHHwYIK3LBx8ygYJhVPNZL9o9XQImg_Cx9-UHuF2pdUN1ZFSA2h3FIUTWTDY4ZodC1MaMQw6B9JQhvMUATfIXqu7g-ttxlmstLqmfZ6BSJ1DQymrzL_Vroi6g18kS4ZSChEc--1ouciWN5lR-uhBAiyGcPabbLFnabJFbk8Wuhi6kNCNFoeu1-ERrlZajZH_wQwF0Zi-7R0KWaAdW_KGRqOrzLIc7ih4Yd_TQPPtL5l-WHaeO0wax2YLt6BVI9Klqiw3LE2__mRCWzoKHjveoYQSucCUOAl6Kfe85XIoV2zIU8TBdCINFS12WoFW38Me0AdpKI41gRO8jJPV6m3-zUfzh-VOhpdWRPrTU8rOoNVlQ2b7ftnDHdchAkJ-mS_z7zmWH-EY1_p-A-ito4xQs0eXAV7Tktw7ggXU7Fw1sWvCmqZJYthSNTmenZ3QemqCC7GaHJ0fz2anb2XLV5mpDZ2PsqMzPDnFUXY6Ozm2aqpaii2yVdWDkoba4TdbqrF3op6mCnsJP--9UZXEnqaq7ywKzRk3EdvD4dMzkiNhmw)
+
+```mermaid
+flowchart TD
+    I["Current plan<br/>and serviced-read outcome"] --> D{"All revision conditions<br/>satisfied?"}
+    D -->|Yes| V["Refresh advertised capabilities<br/>and call the planner again"]
+    V --> P["New plan replaces the current plan<br/>Keep the predecessor link"]
+    P --> R["Return to Planning<br/>with the revised proposal"]
+    D -->|No| K["Keep the current plan<br/>and accumulated evidence"]
+    K --> X["Continue to Execution"]
+
+    click V "https://github.com/leonapivato/ai-assistant/wiki/Plan-generation#the-map" "How another proposal is generated"
+    click R "https://github.com/leonapivato/ai-assistant/wiki/Planning#read-requested" "Check the revised plan for a read request"
+    click X "https://github.com/leonapivato/ai-assistant/wiki/Execution#the-map" "Handle the final plan"
+    style P fill:#dbeafe,stroke:#2563eb,color:#172554
+    style X fill:#dcfce7,stroke:#16a34a,color:#14532d
+```
+
+The diamond groups conditions that must all hold. Its position is after servicing; the map does not prescribe the order used to report a stopping reason. A revised proposal returns to Planning's read-request decision.
+
+## What permits another pass?
+
+All of these conditions must hold:
+
+- The operation declares a planning budget and permits read servicing.
+- The current plan requested a read, and its servicing completed successfully.
+- The servicing contributed a record not already supplied, or completed a structured read that returned no records at all.
+- Fewer than two planner calls have occurred, and elapsed time remains below the operation's planning budget.
+
+The governing bound is **two planner calls per turn: the initial proposal and at most one revision**. A revised plan's read can still be serviced, but it cannot trigger a third planning pass.
+
+The time check occurs immediately before starting another planner call. It does not cancel a call already running. On a permitted revision, the hub refreshes capability names and supplies the accumulated evidence. The new plan has its own identity and a `supersedes` reference to its predecessor; the engine saves the plans before starting execution.
+
+## Which empty or failed reads count?
+
+A completed empty structured read establishes that its particular search returned no records. The next planner call receives the ask that came back empty, so it can reason about that result.
+
+Failed or partial servicing does not qualify. Neither does a read whose returned records were all duplicates, a read skipped because its allowance was exhausted, or an empty web search. These outcomes must not be treated as interchangeable evidence of absence.
+
+## What happens when revision stops?
+
+The hub uses the current plan for the handoff. Newly gathered evidence remains available for the reply even if no further planning pass can use it. Stopping does not certify that the plan is complete, executable, or sufficient to achieve the user's goal.
+
+A second planner call that fails to produce a plan is a planning failure; it is not the normal “keep current plan” branch. [Plan generation](https://github.com/leonapivato/ai-assistant/wiki/Plan-generation) explains response repair and errors.
+
+This loop revises a proposal before execution. Replanning after a tool failure remains a separate question in [design note #2202](https://github.com/leonapivato/ai-assistant/issues/2202).
+
+## Example
+
+The [campsite read](https://github.com/leonapivato/ai-assistant/wiki/Planning#example) returns a previously unseen reservation containing `PR-07`. With a revision available and time remaining, the hub requests another proposal that can include that identifier. If the time budget has already expired, it keeps the first plan; the evidence can still inform the reply, and Execution must handle the proposal's incomplete arguments.
+
+## Related pages
+
+| Page | What you’ll understand |
+| --- | --- |
+| [Plan generation](https://github.com/leonapivato/ai-assistant/wiki/Plan-generation) | What one planner call produces and how malformed output is handled. |
+| [Read servicing](https://github.com/leonapivato/ai-assistant/wiki/Read-servicing) | Where the evidence and completion facts come from. |
+| [Execution](https://github.com/leonapivato/ai-assistant/wiki/Execution) | What happens after the final plan is chosen. |
+
+<details>
+<summary>Sources and verification</summary>
+
+Implementation and governing clauses inspected at [4e150836](https://github.com/leonapivato/ai-assistant/commit/4e150836f0a3b95352d36ce98bd41b123aecfef9), on 2026-09-10. This is a source review, not an end-to-end workflow test.
+
+- **Conditions and limits:** [ADR-0228](https://github.com/leonapivato/ai-assistant/blob/4e150836f0a3b95352d36ce98bd41b123aecfef9/docs/adr/0228-a-serviced-read-may-revise-the-plan-once-and-the-turn-stops-looking-at-a-bound-or-a-deadline.md) §§2–4, partially superseded by [ADR-0240](https://github.com/leonapivato/ai-assistant/blob/4e150836f0a3b95352d36ce98bd41b123aecfef9/docs/adr/0240-the-planner-asks-by-window-and-label-and-an-empty-structured-read-sends-it-back-to-plan.md) §6 for completed empty structured reads and §7 for their planner input. Checked against [LearningLoop.respond, _stop_reason, and _planned](https://github.com/leonapivato/ai-assistant/blob/4e150836f0a3b95352d36ce98bd41b123aecfef9/src/ai_assistant/orchestration/loop.py). The bound is two calls to Planner.plan, distinct from model-response repair attempts inside one call.
+- **Operation budgets:** ADR-0228 §4 declares a 20-second planning-start budget, measured from loop entry, for converse and converse_streaming. Converse_spoken declares no revision budget and does not service these reads. The code requires elapsed time strictly below the budget.
+- **History and handoff:** ADR-0228 §5, [_stamped](https://github.com/leonapivato/ai-assistant/blob/4e150836f0a3b95352d36ce98bd41b123aecfef9/src/ai_assistant/orchestration/loop.py), and [plan persistence and execution handoff](https://github.com/leonapivato/ai-assistant/blob/4e150836f0a3b95352d36ce98bd41b123aecfef9/src/ai_assistant/orchestration/engine.py). Orchestration stamps the predecessor; the model does not supply it. The prior plan remains in the stored chain.
+- **Reporting:** ADR-0228 §10 with [ADR-0242](https://github.com/leonapivato/ai-assistant/blob/4e150836f0a3b95352d36ce98bd41b123aecfef9/docs/adr/0242-the-act-that-trusts-a-destination-has-its-own-surface-and-a-search-that-did-not-happen-is-explained-in-the-reply.md)'s limited reporting supersession. Stop and read facts reach reply composition as recorded data. This page does not add fallback execution or recovery from a failed planner call.
+
+</details>

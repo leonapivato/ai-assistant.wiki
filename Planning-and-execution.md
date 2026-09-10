@@ -6,14 +6,15 @@ The **planner** proposes what to do using the request, available context, and in
 
 ## The map
 
-[Open a larger diagram view (Mermaid Live)](https://mermaid.live/view#pako:eJxdU01vGjEQ_Ssj59ALtGpaWglVSBEB1EuEoFUOuzkYe7ZYeD3LeAxB2fz3ar0J0N6s9fuYN8_7ogxZVGNVeTqarWaBX_dlAAD4WZRqhfuEUUAHC4aC4LOU6gmGwwksi1ItvQ4B-ceGP026c8ZRI46C9sCoLXCvUKqnXnXZkduFli0y4MFZDAZbWBWlWiMfnEFokGsngjYrxDN1BcOPw0k7eyPBPmnvKocx23pXO4mgvadjC8trt7tKkHuxDGU8uOgoxBbmRanmrpu28TqcreaZt2RqKKIFIfJwJN61sM6DejQCGmJyojceM-BMXmdyD0ILRnvfwqIo1V3T-FMfL3b-wMnjJd-iHzbuQDcN00H7Fh6LUj1qJ1ARg2wRUkT-EMGiyRHO5MdM_h2RQYd4RG5h8Y9stxe0b_kNsUXbwqwo1ewZTRK8ugFKYqjGs_gsNz4tSjWlulsJMHZRjk62ufx3RcAs1mXTxlAK8l-6FVYpds7T61090GWVxJCC2ycEsyXXvY3pdScPdGkDmreCzphVn_Wgnc9ilwc2LUMPiXLyCEuonPfjG7tBXeEgCtMOxze3o29fcDMw5InHN5-_345GX9VA1ci1dlaNX5Rsse7-F4uVTl7U60DpJLQ-BaPGwgkHKjVWC947_Yd13X98_QtoaSMO)
+[Open a larger diagram view (Mermaid Live)](https://mermaid.live/view#pako:eJxdU01v2kAQ_Suj5dALtGpaWglVSBEB1AtC0CoHO4dld1xWWe-Y2VkIivPfK69TQnqz7Pcx7834WRmyqCaq8nQye80Cv-7KAADwsyjVBg8Jo4AOFgwFwScp1QOMRlNYF6Vaex0C8o8df5p2zxlHjTgK2gOjtsC9QqkeetV1R26XWvbIgEdnMRhsYVOUaot8dAahQa6dCNqsEC_UDYw-jqbt_JUEh6S9qxzGbOtd7SSC9p5OLayv3Vb0bha0LSyKUi1cN2Xjdbi26PFV4jwh49FFR6GFRY9YZMSaqaGIFoTIw4n4sYVtjuDRCGiIyYneecyAi_w2k3sQWjDa-xaWRalum8af--CxswNOHt-SLzPvNj6Cbhqmo_Yt3BelutdOoCIG2SOkiPwhgkWTJ76Q7zP5d0QGHeIJuYXlO9muMbS5REZDbLuC5kWp5k9okuDVF6Akhmq8iM_zLcyKUs2o7ioBxi7Kyck-n8U_RcAs1mXTxlAK8l-6DVYpds6z665W9FYlMaTgDgnB7Ml1VzO73smK3rYBzeuCMqZHRTl7hDVUzvvJwO5QVziMwvSIk8HN-NsX3A0NeeLJ4PP3m_H4qxqqGrnWzqrJs5I91t2PYrHSyYt6GSqdhLbnYNREOOFQpcZqwTun_7Cu-5cvfwFXTCCO)
 
 ```mermaid
 flowchart TD
     I["Request and context"] --> P["Planner<br/>Plan and optional read request"]
     P -->|Gather evidence| R["Service permitted reads"]
     R -.->|Evidence qualifies and limits allow| P
-    P -->|After reads and revisions| F["Final plan"]
+    P -->|No read requested| F["Final plan"]
+    R -->|No further revision| F
     F -->|Proposed tool work| S["Select a suitable tool"]
     S -->|Selected call| G["Apply permission rules"]
     G -->|Ask approval| W["Wait for the user's decision"]
@@ -23,12 +24,13 @@ flowchart TD
     G -->|Refused| C
     S -->|No suitable or unique choice| C
     F -->|No tool work proposed| C
-    R -->|Available evidence| C
 
     style P fill:#dbeafe,stroke:#2563eb,color:#172554
 ```
 
-The boxes show stages coordinated inside the hub, not separate services. A planner response can contain **both proposed tool work and a request for evidence**. These are not mutually exclusive branches: requested reads are serviced first, any permitted revision follows, and the final plan determines what tool work is considered. A plan proposing no tool work may still request evidence for the reply.
+The boxes show stages coordinated inside the hub, not separate services. Arrows show the order of work. A planner response can contain **both proposed tool work and a request for evidence**. When no read is requested, the plan proceeds directly. When a read is requested, orchestration services it and either calls the planner again under the revision rules or proceeds with the existing plan. The final plan then determines what tool work is considered; a plan proposing none proceeds to the reply.
+
+**Final plan means the plan being used, not necessarily a plan revised using every piece of evidence gathered.** Information from the last read remains available when composing the reply, even if no further planning pass is allowed. This is an information dependency, not a shortcut past the final plan or execution.
 
 The distinction is how work is handled, not whether it reads or changes something. A read request supplies evidence for planning or answering; a plan step goes through tool selection and recorded execution. A tool can retrieve information too. Each read follows its own access and disclosure rules even though it is drawn separately from the tool work's permission check.
 
@@ -76,6 +78,8 @@ A confirmed reservation supports “Your campsite is booked.” A refusal suppor
 
 <details>
 <summary>Sources and verification</summary>
+
+The read-to-final-plan flow was rechecked on 2026-09-10 against [orchestration at 4e150836](https://github.com/leonapivato/ai-assistant/blob/4e150836f0a3b95352d36ce98bd41b123aecfef9/src/ai_assistant/orchestration/loop.py), including the no-request exit, revision guard, and returned plan with accumulated evidence. ADR-0228 §§2–3, read with ADR-0240, requires proceeding with the existing plan when revision conditions fail and lets the second plan's read inform the reply without a third planner call. These governing clauses are unchanged at this revision.
 
 Implementation inspected at [b9bac0a7](https://github.com/leonapivato/ai-assistant/commit/b9bac0a79c34dd43609cab087e3e5053ea6fd295), on 2026-09-10 (UTC). This is a source review, not an end-to-end booking test.
 

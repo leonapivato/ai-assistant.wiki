@@ -28,6 +28,7 @@ The primary-parent map below is the maintained navigation structure. Each publis
 | System overview | Home |
 | Hub | System overview |
 | Planning | Hub |
+| Plan generation | Planning |
 | Execution | Hub |
 | Spokes | System overview |
 | Request lifecycle | System overview |

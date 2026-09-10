@@ -1,12 +1,12 @@
 [Home](https://github.com/leonapivato/ai-assistant/wiki) → [System overview](https://github.com/leonapivato/ai-assistant/wiki/System-overview) → [Hub](https://github.com/leonapivato/ai-assistant/wiki/Hub) → **Planning**
 
-**How does the hub gather enough evidence to propose a plan, and decide when to stop revising it?**
+**How does the hub turn a request into a plan, gather missing information, and decide when to hand the plan to Execution?**
 
 The planner proposes work from the request, available context, and capabilities advertised by the hub. Orchestration—the code coordinating the hub's work—services its requests for evidence and decides whether another planning pass is allowed. The output is a **final plan for this turn**, which may contain several steps or propose no tool work.
 
 ## The map
 
-[Open a larger diagram view (Mermaid Live)](https://mermaid.live/view#pako:eJxtVG1P2zAQ_isn92u7ir4AiyYmtMI0gViBCbE1fLjEl8ZqYnv2pbSi_PcpSZNQhr_5Xp6XOycvIjaSRCCSzDzHKTqGX7NQAwD8WITijv4W5BlQS4iNZtpwKJ5gMDiDh7rKF9HSoU1hfr0IxTxDrZVehuKpTpfnoQJCCSjX5Fh5khCjxUhliregMSf_JXLDs8SZHDglYGMycLRUnt22IZx3iPOGihxYZ6zx5AHBZqgroFKusayMxhIHJbjaSIN1-7KXtI-T_BqK147gtqza_Sa_g_Mu2nq9KC19R07JAa2VJB3TgeXynDccOW4hIvDk1iqumTr4u0Uo7utMJ6bS_B_gXSX9ahGKKyLbEreOK6Om4Njkh2pIy-5yVaHMKnFr5ZXR5WalKqflW6xM5Yo9eGTlE_V-PLNGfwCoTTUGu988WPR-17yOrvjGQFK4qtTteXdwuQjFpSqXVLZDYhxwqjxw4epF_iFnwDjIjSPwTNYfGDvfQwewqiayUZ4rDRmW6O_3eWPaYDuSy2ocj4tQfDOalS7K1wcXG4qLciIVXV0ZZypewSOEImW2PhgOl4rTIvoUm3yYkdFo1RrZDFEN0HvlGTUPn9VKDVu4Hqc0yNGGAkLx05Kunjs1aahS-w-LtxnBHBKVZUFPRoQJ9T07s6KgN5oejynqxyYzLugdnYym08nbtsemLU5iOmnbjo5xPMG2bTIdj-QB23Xdp43uuI4nJ5PTaH8dPCvJaTCymyYg0afoHG6DKUzfgl08fAD2eYLj6PTDXtEXObkclRTBi-CU8vK_JCnBImPx2hdYsLnf6lgE7Arqi8JKZJopXDrM6-DrP1jBjds)
+[Open a larger diagram view (Mermaid Live)](https://mermaid.live/view#pako:eJydVN1P2zAQ_1dO5mWT2lXQFlg0MaEB0wRiBSbE1vBwiS-NRWJ79qW0Av73yUmTULan5c338fu4s_MkUiNJRCIrzGOao2P4cRJrAIBv81hc0--KPANqCanRTCuOxT0Mh0dw21T5Klk4tDnMLuaxmBWotdKLWNw36fDd1kAoAeWSHCtPElK0mKhC8Ro0luQ_JW50lDlTAucEbEwBjhbKs1u3hLMecdZSkQPrjDWePCDYAnUNFOQay8poDDgowTVGWqyrp42kTZzk51i89ARXoer5J_lnOO6jndfTYOkrck4OaKkk6ZS2LIfvuOUocQ0JgSe3VGnD1MNfz2Nx02R6MbXmvwCva-nn81icE9mOuHNcGzUVp6bcVkNa9ofzGuWkFrdUXhkdNitVmJbvsApVKvbgkZXP1NvxnLT6I0Bt6jHYzebBovfP7e3oiy8NZJWrS92G9xnO5rE4U2FJoR0y44Bz5YEr1yzyFzkDxkFpHIFnsn7L2PEGOoKHeiIr5bnWUGBAf7vPS9MFu5Gc1eO4m8fii9GsdBVuH5yuKK3CRGq6pjItVPoAM4hFzmx9NBotFOdV8iE15aggo9GqJbIZoRqi98ozah49qgc1Cnd1uCBNDhtQiMV3SxpCAvoEvLMFppSbQpJ7H4vXxHf_Q9z52OGchiXanjq8M2rTUKc2L5rXBcEMMlUU0Y5MCDMaeHbmgaKdven-mJJBagrjop3dg73pdPK67a5tS7OUDrq23X0cT7Brm0zHe3KL7aLp00b3XPuTg8lhsjkOH5XkPNqzqzYg0efoHK6jKUxfg53e_gPs4wTHyeE_e8VAlORKVFJET4JzKsMPUVKGVcHiZSCwYnOz1qmI2FU0EJWVyHSicOGwbIIvfwAQFLjS)
 
 ```mermaid
 flowchart TD
@@ -27,6 +27,7 @@ flowchart TD
     end
     F --> X["Continue to Execution"]
 
+    click P "https://github.com/leonapivato/ai-assistant/wiki/Plan-generation" "Open Plan generation (placeholder)"
     click X "https://github.com/leonapivato/ai-assistant/wiki/Execution#the-map" "Open the execution map"
     style P fill:#dbeafe,stroke:#2563eb,color:#172554
     style X fill:#dcfce7,stroke:#16a34a,color:#14532d
@@ -155,6 +156,12 @@ The added `campsite_id` is the evidence's effect on the proposal. Code assigns t
 This artifact proposes a reservation. It contains no selected tool, permission decision, or successful booking result. Those belong to [Execution](https://github.com/leonapivato/ai-assistant/wiki/Execution#the-map).
 
 Adding the confirmed booking to the calendar extends the example into [dependent work](https://github.com/leonapivato/ai-assistant/wiki/Execution#example). Its output-reference contract remains an open design detail, so the JSON above does not invent a way to encode that dependency.
+
+## Explore deeper
+
+| Page | What you’ll understand |
+| --- | --- |
+| [Plan generation](https://github.com/leonapivato/ai-assistant/wiki/Plan-generation) | Placeholder for how the planner produces a structured proposal. |
 
 ## Related pages
 

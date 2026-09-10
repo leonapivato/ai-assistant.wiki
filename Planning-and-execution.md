@@ -6,14 +6,15 @@ The **planner** proposes what to do using the request, available context, and in
 
 ## The map
 
-[Open a larger diagram view (Mermaid Live)](https://mermaid.live/view#pako:eJxdUk1v2zAM_SuEetgl2bBu2YBgKFCkQbDLYCQbcrB7YCR6ESqLrkQ5Der-98Hy8rFdpffBx8dXpdmQmqva8UHvMQj8fKg8AMD3slJrek4UBdAb0OyFXqRSjzCd3kFRVqpw6D2Fb7vw4a4I3HIkQGgd-ko9jirFAO5POtbXHBoUy76HdVmpDYXOaoKWQmNFyEAgNPFMX8P0feZ3Nlr2wxDGDvQIDUkPxbXLvR5-IAq1IAwm2I562GQbR1oAISYruHMEwuzOLptMH0FkQKNzPazKSt23rTuOw8XsH5Kjy3Sr0TY-AbZt4A5dD9uyUlu0AjUHkD1BihTeRTCkc4QzeZvJvyIFQB8PFHpY_SPrHB_I5N0H0hwMmR6WZaWWL6ST0NUPcBLNDZ3Fl7mjRVmpBTe5l0BDlIOVfa7rpAiUxYZsqDUnL_-lW1Od4uC8uN7VD76skgMkb58Tgd6z1XSGFicojsW044lctNZj0A6ty0rUWUP-r8IIiXJ0BAXU1rn5jdkR1jSJEviJ5je3sy-faDfR7DjMbz5-vZ3NPquJaig0aI2avyrZUzOct6EakxP1NlGYhDdHr9VcQqKJSq1BoQeLvwM24-PbHyZNB3s)
+[Open a larger diagram view (Mermaid Live)](https://mermaid.live/view#pako:eJxdU01vGjEQ_Ssj59ALtGpaWglVSBEB1EuEoFUOuzkYe7ZYeD3LeAxB2fz3ar0J0N6s9fuYN8_7ogxZVGNVeTqarWaBX_dlAAD4WZRqhfuEUUAHC4aC4LOU6gmGwwksi1ItvQ4B-ceGP026c8ZRI46C9sCoLXCvUKqnXnXZkduFli0y4MFZDAZbWBWlWiMfnEFokGsngjYrxDN1BcOPw0k7eyPBPmnvKocx23pXO4mgvadjC8trt7tKkHuxDGU8uOgoxBbmRanmrpu28TqcreaZt2RqKKIFIfJwJN61sM6DejQCGmJyojceM-BMXmdyD0ILRnvfwqIo1V3T-FMfL3b-wMnjJd-iHzbuQDcN00H7Fh6LUj1qJ1ARg2wRUkT-EMGiyRHO5MdM_h2RQYd4RG5h8Y9stxe0b_kNsUXbwqwo1ewZTRK8ugFKYqjGs_gsNz4tSjWlulsJMHZRjk62ufx3RcAs1mXTxlAK8l-6FVYpds7T61090GWVxJCC2ycEsyXXvY3pdScPdGkDmreCzphVn_Wgnc9ilwc2LUMPiXLyCEuonPfjG7tBXeEgCtMOxze3o29fcDMw5InHN5-_345GX9VA1ci1dlaNX5Rsse7-F4uVTl7U60DpJLQ-BaPGwgkHKjVWC947_Yd13X98_QtoaSMO)
 
 ```mermaid
 flowchart TD
-    I["Request and context"] --> P["Planner<br/>Propose a plan"]
-    P -->|Request information| R["Service permitted reads"]
-    R -.->|Revision conditions met| P
-    P -->|Action step to drive| S["Select a suitable tool"]
+    I["Request and context"] --> P["Planner<br/>Plan and optional read request"]
+    P -->|Gather evidence| R["Service permitted reads"]
+    R -.->|Evidence qualifies and limits allow| P
+    P -->|After reads and revisions| F["Final plan"]
+    F -->|Proposed tool work| S["Select a suitable tool"]
     S -->|Selected call| G["Apply permission rules"]
     G -->|Ask approval| W["Wait for the user's decision"]
     W -->|User answer| G
@@ -21,13 +22,15 @@ flowchart TD
     E --> C["Compose reply with<br/>recorded execution account"]
     G -->|Refused| C
     S -->|No suitable or unique choice| C
-    P -->|No action proposed| C
+    F -->|No tool work proposed| C
     R -->|Available evidence| C
 
     style P fill:#dbeafe,stroke:#2563eb,color:#172554
 ```
 
-The boxes show stages coordinated inside the hub, not separate services. Arrows show what a stage supplies or hands off; they do not mean every branch runs. The action branch uses the final plan after information gathering; the read branch also supplies evidence for the reply. Each read follows its own access and disclosure rules even though it is drawn separately from the action's permission check.
+The boxes show stages coordinated inside the hub, not separate services. A planner response can contain **both proposed tool work and a request for evidence**. These are not mutually exclusive branches: requested reads are serviced first, any permitted revision follows, and the final plan determines what tool work is considered. A plan proposing no tool work may still request evidence for the reply.
+
+The distinction is how work is handled, not whether it reads or changes something. A read request supplies evidence for planning or answering; a plan step goes through tool selection and recorded execution. A tool can retrieve information too. Each read follows its own access and disclosure rules even though it is drawn separately from the tool work's permission check.
 
 The dotted return is a **bounded planning revision after a read**. The approval return resolves a recorded permission request. Neither is an instruction to keep acting until the model decides it is finished. There is deliberately no automatic arrow from execution back to the planner.
 
@@ -35,7 +38,7 @@ The dotted return is a **bounded planning revision after a read**. The approval 
 
 **The planner proposes; it does not operate tools.** It describes steps in terms of capabilities—what needs doing—rather than choosing an implementation to invoke. It may instead propose no action, because the request can be answered from available information or no advertised capability can perform the requested act. Those two reasons should lead to different explanations to the user.
 
-**More information can change the proposal.** The planner may ask for a supported read. Orchestration services it under the applicable rules and, when the revision conditions hold, calls the planner again with the resulting information. A revision is a new plan; it does not overwrite the earlier decision. The hub enforces the limits on this process. A failed read does not give the planner permission to try indefinitely, and useful information may still reach the reply even when no further revision is allowed.
+**More information can change the proposal.** Orchestration services the planner's supported read requests under the applicable rules. When the conditions below hold, it calls the planner again. A revision is a new plan; it does not overwrite the earlier decision.
 
 **A missing detail and missing permission are different problems.** “How far are you willing to travel?” clarifies the goal and can be answered in a later conversational turn. “May I make this booking?” concerns a particular action. The approval path in the diagram is for the latter; the hub keeps the pending decision tied to the call it concerns. An answer about travel distance cannot substitute for booking approval.
 
@@ -44,6 +47,18 @@ The dotted return is a **bounded planning revision after a read**. The approval 
 **Execution establishes what happened.** The hub records a claim before invoking the tool, then records the outcome. Successful, failed, and indeterminate outcomes are different facts. If an interrupted action may have taken effect, the hub must preserve that uncertainty rather than automatically retrying and risking a duplicate action. Retry and recovery rules belong to deterministic execution code, not model judgment.
 
 **The reply explains the record.** The composing stage receives the available evidence and an account of actions, including steps that were not driven. The client displays the execution account alongside the prose. A fluent answer cannot turn an unexecuted plan into a completed action, and a failure to compose an answer does not undo a successful action.
+
+## When does the planner get another pass?
+
+Another pass requires a requested read to be permitted and completed, and to contribute something that qualifies for reconsideration. Usually that means at least one record the planner did not already have. There is one specific exception: a completed structured search of the owner's records that returns nothing can also justify revision. For example, finding no records for a particular time window gives the planner a reason to reconsider that window. A failed read or records that are all duplicates do not satisfy this condition; an empty web search does not receive the structured-read exception.
+
+The operation must also allow revision, and both its planning-count limit and time budget must leave room. These conditions are enforced by orchestration. The planner's desire for more information cannot override them, and orchestration cannot invent a broader search in place of the one requested.
+
+The governing rule allows **one revision per turn**. A read requested by that revised plan can still supply evidence for the reply, but it cannot trigger a third planning pass. The time budget controls whether another pass may start; it does not cancel a planning call already in progress. Exact operation budgets are recorded in the sources below.
+
+Stopping revision means proceeding with the plan and evidence available, still subject to selection and permissions. It does not establish that the user's goal is complete or that every question has been answered. If the count or time limit stops the process while the planner is still requesting information, the reply is instructed to explain that it could not finish gathering information.
+
+Whether an execution failure should trigger a backup plan is a separate open question, recorded in [design note #2202](https://github.com/leonapivato/ai-assistant/issues/2202). The read-revision rules above do not authorize that additional loop.
 
 ## Example
 
@@ -64,7 +79,7 @@ A confirmed reservation supports “Your campsite is booked.” A refusal suppor
 
 Implementation inspected at [b9bac0a7](https://github.com/leonapivato/ai-assistant/commit/b9bac0a79c34dd43609cab087e3e5053ea6fd295), on 2026-09-10 (UTC). This is a source review, not an end-to-end booking test.
 
-The map separates the read/revision path from driving an action step. [ADR-0228](https://github.com/leonapivato/ai-assistant/blob/b9bac0a79c34dd43609cab087e3e5053ea6fd295/docs/adr/0228-a-serviced-read-may-revise-the-plan-once-and-the-turn-stops-looking-at-a-bound-or-a-deadline.md) §§2–4 permits at most two planner calls per turn and gates revision by the operation's planning budget; [ADR-0240](https://github.com/leonapivato/ai-assistant/blob/b9bac0a79c34dd43609cab087e3e5053ea6fd295/docs/adr/0240-the-planner-asks-by-window-and-label-and-an-empty-structured-read-sends-it-back-to-plan.md) §6 expands the empty-structured-read condition without raising that bound. The inspected engine drives at most the first action step of the final plan. Multi-step plan driving, dependencies, and cancellation are tracked in [#242](https://github.com/leonapivato/ai-assistant/issues/242); no execution-to-planner loop is inferred from the read loop. A broader action-driven replanning mechanism needs its own governing decision.
+The map separates the read/revision path from driving an action step. [ADR-0228](https://github.com/leonapivato/ai-assistant/blob/b9bac0a79c34dd43609cab087e3e5053ea6fd295/docs/adr/0228-a-serviced-read-may-revise-the-plan-once-and-the-turn-stops-looking-at-a-bound-or-a-deadline.md) §§2–4 permits at most two planner calls per turn and gates revision by the operation's planning budget; [ADR-0240](https://github.com/leonapivato/ai-assistant/blob/b9bac0a79c34dd43609cab087e3e5053ea6fd295/docs/adr/0240-the-planner-asks-by-window-and-label-and-an-empty-structured-read-sends-it-back-to-plan.md) §6 expands the empty-structured-read condition without raising that bound. ADR-0228 §4 declares a 20-second planning-start budget for converse and converse_streaming, measured from entry into the turn loop; converse_spoken declares no revision budget. Equality with the budget stops a new pass, and an in-flight planner call is not cancelled by this guard. The conditions were rechecked against LearningLoop._stop_reason and the planner's optional read_request envelope at this revision. The inspected engine drives at most the first action step of the final plan. Multi-step plan driving, dependencies, and cancellation are tracked in [#242](https://github.com/leonapivato/ai-assistant/issues/242); no execution-to-planner loop is inferred from the read loop. A broader action-driven replanning mechanism needs its own governing decision.
 
 Planner reads have their own rules. [ADR-0226](https://github.com/leonapivato/ai-assistant/blob/b9bac0a79c34dd43609cab087e3e5053ea6fd295/docs/adr/0226-the-planner-names-one-more-read-beside-its-plan-and-the-loop-services-it-into-the-supply.md) and [ADR-0231](https://github.com/leonapivato/ai-assistant/blob/b9bac0a79c34dd43609cab087e3e5053ea6fd295/docs/adr/0231-the-planner-asks-for-a-search-the-turns-own-words-compose-it-and-the-results-come-back-as-records.md) distinguish read requests from action steps; the web-search send still needs recorded authorization. The search servicer does not park for approval. The later authorization and reporting changes in [ADR-0235](https://github.com/leonapivato/ai-assistant/blob/b9bac0a79c34dd43609cab087e3e5053ea6fd295/docs/adr/0235-the-establishing-act-rides-an-answer-to-a-confirmation-live-or-recorded-and-a-refused-search-reaches-the-user-as-history-and-not-as-work.md), [ADR-0238](https://github.com/leonapivato/ai-assistant/blob/b9bac0a79c34dd43609cab087e3e5053ea6fd295/docs/adr/0238-a-destination-the-user-chose-may-be-told-what-the-turn-knows-and-the-searching-that-follows-runs-under-a-per-conversation-budget.md), [ADR-0241](https://github.com/leonapivato/ai-assistant/blob/b9bac0a79c34dd43609cab087e3e5053ea6fd295/docs/adr/0241-the-search-seam-is-handed-the-deadline-it-runs-under-and-an-expiry-is-an-outcome-of-its-own.md) and [ADR-0242](https://github.com/leonapivato/ai-assistant/blob/b9bac0a79c34dd43609cab087e3e5053ea6fd295/docs/adr/0242-the-act-that-trusts-a-destination-has-its-own-surface-and-a-search-that-did-not-happen-is-explained-in-the-reply.md) do not turn it into the action-confirmation path shown here.
 

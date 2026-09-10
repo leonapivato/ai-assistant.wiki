@@ -50,7 +50,8 @@ When you return through a client, a request can use that updated context. The br
 
 | Page | What you’ll understand |
 | --- | --- |
-| [Planning and execution](https://github.com/leonapivato/ai-assistant/wiki/Planning-and-execution) | How proposals, permission decisions, execution, and reporting fit together inside the hub. |
+| [Planning](https://github.com/leonapivato/ai-assistant/wiki/Planning) | How advertised capabilities and evidence shape the work the hub proposes. |
+| [Execution](https://github.com/leonapivato/ai-assistant/wiki/Execution) | How plans lead to permitted work or a zero-step reply, with an honest account of the outcome. |
 
 ## Related pages
 
@@ -61,6 +62,8 @@ When you return through a client, a request can use that updated context. The br
 
 <details>
 <summary>Sources and verification</summary>
+
+The Planning and Execution links and division of responsibility were rechecked at [4e150836](https://github.com/leonapivato/ai-assistant/commit/4e150836f0a3b95352d36ce98bd41b123aecfef9), on 2026-09-10, against ADR-0211, ADR-0176 §6, and the orchestration loop and engine. The broader source review below retains its inspected revision.
 
 Implementation inspected at [34b3f9e9](https://github.com/leonapivato/ai-assistant/commit/34b3f9e9cc9aec6af051e13fb0ce06bd1c3f2e63), on 2026-09-09.
 

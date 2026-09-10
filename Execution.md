@@ -1,16 +1,18 @@
-[Home](https://github.com/leonapivato/ai-assistant/wiki) → [System overview](https://github.com/leonapivato/ai-assistant/wiki/System-overview) → [Hub](https://github.com/leonapivato/ai-assistant/wiki/Hub) → [Planning and execution](https://github.com/leonapivato/ai-assistant/wiki/Planning-and-execution) → **Execution**
+[Home](https://github.com/leonapivato/ai-assistant/wiki) → [System overview](https://github.com/leonapivato/ai-assistant/wiki/System-overview) → [Hub](https://github.com/leonapivato/ai-assistant/wiki/Hub) → **Execution**
 
 **How does the hub carry out a plan's steps, and decide whether work can continue after each result?**
 
-Execution starts with the **final plan for this turn from [Planning](https://github.com/leonapivato/ai-assistant/wiki/Planning#the-map)**. Orchestration coordinates the steps: it selects tools, applies permission rules, records outcomes, and assesses what can proceed. Earlier results remain part of the execution account as the workflow advances.
+This page follows the **final plan for this turn from [Planning](https://github.com/leonapivato/ai-assistant/wiki/Planning#the-map)**. Orchestration first checks whether it contains steps. When it does, the hub coordinates tool selection, permission decisions, execution, and progress through the work. A plan with no steps proceeds to a reply without starting an execution.
 
 ## The map
 
-[Open a larger diagram view (Mermaid Live)](https://mermaid.live/view#pako:eJylVF1vWjkQ_Ssj5xXKJk2aLlq1Qi1to6qhSnabrrh9GOy5XAtf27LHoSjkv69sQwTJ4_J0sX0-5szYD0I6RWIsWuPWssPA8PfHxgIAXM0b8UlbNOANWmhdAO50BE7B_rUIo3efguvhu0FrtV024hcMh-_guoJjWiwD-g6mP-eNmP4mmVg724hfdT__rh8aMTV6qReGIDJ5CNSjzmzvG_GY6bb_UtzC7bwR35BlBxI9LrTRvAG0CjAsU0-WY_FzS4Ykg7MEC4oM7Jw5ErwtlPUYKZBozBY-zxsx8d5swFPodYzaWQjJUCW9IemCKmqBUMEC5QoUSR2fl1PZrx3EpBlzTdkA5Ng0qWpJolVaIeeqJlk4RooRfHDLkD_QqqK67og7CrB2YZVBIJ1lbRMdKX4uihNj3JrUFqbzRnwwqHtYUOsClQILXc2fIO5LfxFNpbqhNsVMNXkhEleA3gd3j2YLd_NGfMcUqUzFfr1IfSXydU5KR3Nu2caR2F2h_CdSALRxTWELP7L3juRql3R05p4KIXcEoTQht8zZVoceX8zSj8ModhwVs4Xp82O7MnNrJFrrOAumno7qnpZxvpk3YjcCMUlJMQ6gRW1SqO5cgGQlBUZtwSWWrj_u0U2hOeCdVKfWlQaXkHrc5BGQlN3uLhBZVT-ud2O1hVnxkq8f0P5CAUrpkuUalYOcljSaLD-5qIIfXO8NMeWiIzvvs9asnriD4asSi3eBAdeoWdvlQb9nja0npdFyBVfQiI7Zx_FotNTcpcUr6fqRIWfR63tkN0I9xBh1ZLQ8WuuVHu0fihPuaNijbwQ0YubJFs9-twtl51Bs9n_EhmjV8CmsIh3Im00R_-LWB3nlgSF9TxHqxMVkeO8k8sYQXEGrjRmfKNlKuhxEDm5F45PTN_j6HAfSGRfGJ6fnF6_P1CFstoO1p-1F--cT7M355fnbxR72R3t6eYaHsOnPirPO0nNQ_Ttca8Xd-Mz_3i8ojB2GgJvxBVyIgegp9KiVGD8I7qjP77yiFpNh8TgQmNjdbqwUYw6JBiL5_DJ91LgM2NfFx_8AhokIHw)
+[Open a larger diagram view (Mermaid Live)](https://mermaid.live/view#pako:eJydVVFv2zgM_iuE-posa9euW3DYIdiytRjWDM3dukO8B0amYyGyJEhUs6Dpfz9IcnpJ-3Z-siny-8iPpPwgpK1JjEWj7Ua26Bn--lQZAIDrRSU-K4ManEYDjfXArQrA0Zs_ln704bO3HXzXaIwyq0r8guHwA1w9VCLZQFrDqEyAwOTCn5V4LLBXyW33D4Ud3BxabmzxBLZAv0lGph3MikeIy5VH18L056IS03yqrKnEr3KenpuHSky1WqmlpowEnjpUKbdE_h_rfFGJb8iyBYkOl0or3gKaGtCvYkeGQ65uTpokgzUESwoMbK0-IpxnyOJGNUjUegdfFpWYOKe34Mh3KgRlDfioqYDekrS-zmyesIYlyjXUJFV4Xs78SZSoGFNNKQFITVBUl5QkmlrVyKmqSSIOgUIA5-3Kpxc0dWbdtMQtedhYv05BuTfKRDpi_JIZJ1rbDdU7mC4q8VGj6mBJjfWUC8xwRX-CsC_9hTQF6paaGBLU5AVJWAM65-096h3cLSrxHWOgPGN7e6b6SuTK1OWOJt1SGkdkdxny70Ae0IQN-R38SLm3JNe90sHqe8qA3BL43ITUMmsa5Tt8MUs_DqXoMUrMDqbP3foyU2skGmM5EcaOjuqe5uW4XVSiH4EQpaQQBtCg0tGX7KyHaCT5tDhgI0vbHffoNsMc4E5KpsbmBmeROtymEZCUsu1XjExdXm76sdrBLKnuKZBJCaeJ3Y8Lmm2_gWl4UUobDT-lURg_2s5pYkpVB7bOJbJ-W-9g-Crr4qxnwA0qVmZ10PBZZYqn1Equ4Roq0TK7MB6NVorbuHwlbTfSZA06dY9sR6iGGIIKjIZHG7VWo_29c8ItDTt0lYBKzBwZSC12_Snkk0Oy2f8he7pxMltWK_Nd2U2mk1oVGSWpewpQpixEzXvywFtNcA2N0np8UstG0uUgsLdrGp-cvsU35ziQVls_Pjk9v3hzVh-Gzfqw5rS5aN4_hb09vzx_t9yHvW5OL8_wMGz6s8QZa-h5UPkcblTN7fjM_d4bagwteo_b8QVciIHoyHeoajF-ENxSl_4UNTUYNYvHgcDIdr41UozZRxqI6NJt9EnhymNXjI__AhLsHNo)
 
 ```mermaid
 flowchart TD
-    I["Final plan for this turn<br/>From Planning"] --> N
+    I["Final plan for this turn<br/>From Planning"] --> H{"Plan contains steps?"}
+    H -->|Yes| N
+    H -->|No steps to execute| O
     subgraph EX["Execution"]
         N{"Eligible step remaining?"} -->|Yes| S["Match capability and arguments<br/>Select one best tool"]
         S -->|Selected call| G["Apply permission rules<br/>Record and read back decision"]
@@ -25,24 +27,26 @@ flowchart TD
         R --> A
         A -->|Another step may proceed| N
     end
-    N -->|No| O["Return execution account<br/>to the client"]
+    N -->|No| O["Present reply and<br/>any execution account"]
     A -->|Complete or stopped| O
     W -.->|Report awaiting approval| O
 
     click I "https://github.com/leonapivato/ai-assistant/wiki/Planning#the-map" "Open the planning map"
-    click O "https://github.com/leonapivato/ai-assistant/wiki/Planning-and-execution#the-reply" "How the client receives the result"
+    click O "https://github.com/leonapivato/ai-assistant/wiki/Execution#the-reply" "How the client receives the result"
     style I fill:#dcfce7,stroke:#16a34a,color:#14532d
     style O fill:#f1f5f9,stroke:#64748b,color:#0f172a
     style EX fill:none,stroke:#64748b,stroke-width:2px,stroke-dasharray:5 5
 ```
 
-**Input: [Planning → final plan](https://github.com/leonapivato/ai-assistant/wiki/Planning#what-passes-to-execution). Output: [the reply and execution account](https://github.com/leonapivato/ai-assistant/wiki/Planning-and-execution#the-reply).**
+**Input: [Planning → final plan](https://github.com/leonapivato/ai-assistant/wiki/Planning#what-passes-to-execution). Output: [the reply and execution account](https://github.com/leonapivato/ai-assistant/wiki/Execution#the-reply).**
 
-Read downward. The long return arrow advances through **different eligible steps of the existing plan**. The approval path resumes the **same step and selected call**. The dotted arrow reports a pause while the hub awaits the user's answer; it does not mark the step complete.
+Read downward. The initial decision belongs to orchestration and sits outside the execution box. A zero-step plan reaches the reply without entering that box. The long return arrow advances through **different eligible steps of the existing plan**. The approval path resumes the **same step and selected call**. The dotted arrow reports a pause while the hub awaits the user's answer; it does not mark the step complete.
 
 The outer loop expresses the adopted dependent-workflow direction in [#2171](https://github.com/leonapivato/ai-assistant/issues/2171), with recovery and steering in [#2172](https://github.com/leonapivato/ai-assistant/issues/2172) and [#2173](https://github.com/leonapivato/ai-assistant/issues/2173). Exact dependency, failure-continuation, and workflow-approval contracts remain to be ratified. The per-step path does not settle those wider choices.
 
 ## How it works
+
+**No steps means no execution is started.** The hub still saves the plan and its reason, then composes a reply from the available evidence. It creates no step outcome. The reason matters: answering directly is different from being unable to perform a requested act. Neither the empty plan nor the absence of an error proves the user's goal was achieved.
 
 **Eligibility comes before another step runs.** A remaining step must have the prerequisites needed to proceed. Completing an attempt is not enough: a step that requires a confirmed reservation cannot use an uncertain booking as its input. The return arrow preserves earlier results instead of starting the plan again.
 
@@ -61,6 +65,12 @@ The assessment asks whether the remaining work may proceed given what actually h
 A confirmed result can satisfy another step's prerequisite. A failure may prevent dependent work while leaving an independent step potentially useful; whether to continue requires the workflow's continuation rules. An uncertain external effect needs reconciliation or an explicitly unresolved state. Cancellation must prevent later actions after it is acknowledged, while completed or uncertain effects remain in the account.
 
 Continuing, retrying, and replanning are different decisions. The loop shown here continues within the existing plan. A permitted retry repeats the selected call under execution's safety and attempt limits. A replacement plan changes the proposed work and must preserve earlier outcomes and applicable authorization. [Design note #2202](https://github.com/leonapivato/ai-assistant/issues/2202) explores that fallback boundary; this map does not add an automatic return to the planner.
+
+## The reply
+
+The reply uses the available evidence, the plan's reason, and any execution account to explain what happened. Where steps were considered, the account distinguishes successful, failed, uncertain, unattempted, and pending work. An approval pause presents the pending question; it need not have a composed answer.
+
+The client shows the recorded execution account alongside any composed explanation. If the prose claims success and the record disagrees, the prose is wrong. A failure to compose an answer does not undo a successful action. A zero-step plan has no execution account to invent; its reply explains the answer or the reason the requested work could not be performed.
 
 ## Example
 
@@ -88,6 +98,7 @@ Implementation and governing clauses inspected at [4e150836](https://github.com/
 
 The outer loop illustrates the adopted requirements in [#2171](https://github.com/leonapivato/ai-assistant/issues/2171), [#2172](https://github.com/leonapivato/ai-assistant/issues/2172), and [#2173](https://github.com/leonapivato/ai-assistant/issues/2173), checked live during this review. [ADR-0014](https://github.com/leonapivato/ai-assistant/blob/4e150836f0a3b95352d36ce98bd41b123aecfef9/docs/adr/0014-planning-model.md) §7 defers dependency and output-reference design. [ADR-0170](https://github.com/leonapivato/ai-assistant/blob/4e150836f0a3b95352d36ce98bd41b123aecfef9/docs/adr/0170-a-reply-is-not-a-tool-the-turn-composes-its-answer-and-the-outcome-carries-it.md) §5 retains the first-step limit until plan driving lands; the inspected [engine](https://github.com/leonapivato/ai-assistant/blob/4e150836f0a3b95352d36ce98bd41b123aecfef9/src/ai_assistant/orchestration/engine.py) drives at most `turn.plan.steps[0]`. The diagram is not evidence that the missing multi-step contracts are ratified. ADR-0170's parenthetical issue #242 resolves to unrelated confirmation-recovery work, not the workflow tracker.
 
+- **Zero-step path:** [ADR-0176](https://github.com/leonapivato/ai-assistant/blob/4e150836f0a3b95352d36ce98bd41b123aecfef9/docs/adr/0176-a-planner-may-decline-to-name-a-capability-and-the-decline-is-asserted-rather-than-empty.md) §6, with [ADR-0211](https://github.com/leonapivato/ai-assistant/blob/4e150836f0a3b95352d36ce98bd41b123aecfef9/docs/adr/0211-the-planner-is-told-which-capabilities-exist-and-an-act-nothing-advertises-is-declined.md) §§4–7's two grounds for proposing no steps. Checked against the [engine's empty-plan branch](https://github.com/leonapivato/ai-assistant/blob/4e150836f0a3b95352d36ce98bd41b123aecfef9/src/ai_assistant/orchestration/engine.py). The goal and every plan produced are saved, the reply is composed with no step outcome, no execution is started, and no step-execution capacity slot is taken. The initial diamond explains that orchestration branch outside the execution box.
 - **Plans and handoff:** [ADR-0014](https://github.com/leonapivato/ai-assistant/blob/4e150836f0a3b95352d36ce98bd41b123aecfef9/docs/adr/0014-planning-model.md) §§2–4 and [ADR-0228](https://github.com/leonapivato/ai-assistant/blob/4e150836f0a3b95352d36ce98bd41b123aecfef9/docs/adr/0228-a-serviced-read-may-revise-the-plan-once-and-the-turn-stops-looking-at-a-bound-or-a-deadline.md) §5. Checked against [planner](https://github.com/leonapivato/ai-assistant/blob/4e150836f0a3b95352d36ce98bd41b123aecfef9/src/ai_assistant/planning/planner.py), [orchestration loop](https://github.com/leonapivato/ai-assistant/blob/4e150836f0a3b95352d36ce98bd41b123aecfef9/src/ai_assistant/orchestration/loop.py), and [engine](https://github.com/leonapivato/ai-assistant/blob/4e150836f0a3b95352d36ce98bd41b123aecfef9/src/ai_assistant/orchestration/engine.py). Execution state is distinct from the immutable proposal.
 - **Selection:** [ADR-0037](https://github.com/leonapivato/ai-assistant/blob/4e150836f0a3b95352d36ce98bd41b123aecfef9/docs/adr/0037-joining-selection-permission-and-execution.md) §1, as superseded by [ADR-0144](https://github.com/leonapivato/ai-assistant/blob/4e150836f0a3b95352d36ce98bd41b123aecfef9/docs/adr/0144-selection-prefers-the-least-severe-capable-declaration-and-opens-no-question-of-its-own.md) §§1, 5–6 and supplemented by [ADR-0145](https://github.com/leonapivato/ai-assistant/blob/4e150836f0a3b95352d36ce98bd41b123aecfef9/docs/adr/0145-arguments-are-checked-before-anyone-is-asked-and-one-dialect-is-read.md)'s argument validation. Checked against [selection](https://github.com/leonapivato/ai-assistant/blob/4e150836f0a3b95352d36ce98bd41b123aecfef9/src/ai_assistant/orchestration/selection.py) and [step runner](https://github.com/leonapivato/ai-assistant/blob/4e150836f0a3b95352d36ce98bd41b123aecfef9/src/ai_assistant/orchestration/runner.py). A tie or invalid arguments can leave the step pending without a committed decision; “assess progress” does not imply recording a skipped step for every selection failure. Once a choice and its permission decision are recorded, the step does not switch to another candidate.
 - **Permission and approval:** [ADR-0037](https://github.com/leonapivato/ai-assistant/blob/4e150836f0a3b95352d36ce98bd41b123aecfef9/docs/adr/0037-joining-selection-permission-and-execution.md) §§2–5, including [ADR-0041](https://github.com/leonapivato/ai-assistant/blob/4e150836f0a3b95352d36ce98bd41b123aecfef9/docs/adr/0041-a-refusal-is-recorded-in-one-transition.md)'s direct-denial transition, and [ADR-0148](https://github.com/leonapivato/ai-assistant/blob/4e150836f0a3b95352d36ce98bd41b123aecfef9/docs/adr/0148-an-egress-call-is-authorised-as-one-whole-and-nothing-in-it-moves-after-the-ruling.md) with its recorded supersessions in [ADR-0192](https://github.com/leonapivato/ai-assistant/blob/4e150836f0a3b95352d36ce98bd41b123aecfef9/docs/adr/0192-an-authorisation-is-spent-by-the-act-it-authorises-and-the-trail-gains-an-invocation-row.md) and [ADR-0231](https://github.com/leonapivato/ai-assistant/blob/4e150836f0a3b95352d36ce98bd41b123aecfef9/docs/adr/0231-the-planner-asks-for-a-search-the-turns-own-words-compose-it-and-the-results-come-back-as-records.md). Checked against [step runner](https://github.com/leonapivato/ai-assistant/blob/4e150836f0a3b95352d36ce98bd41b123aecfef9/src/ai_assistant/orchestration/runner.py). The map expands decide → record → read back → claim and distinguishes `run` from `resume`, which checks and resolves the recorded confirmation. The approval arrow covers both refusal and inability to resume; these can leave different durable states.

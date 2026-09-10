@@ -1,17 +1,18 @@
-[Home](https://github.com/leonapivato/ai-assistant/wiki) → [System overview](https://github.com/leonapivato/ai-assistant/wiki/System-overview) → [Hub](https://github.com/leonapivato/ai-assistant/wiki/Hub) → [Planning and execution](https://github.com/leonapivato/ai-assistant/wiki/Planning-and-execution) → **Planning**
+[Home](https://github.com/leonapivato/ai-assistant/wiki) → [System overview](https://github.com/leonapivato/ai-assistant/wiki/System-overview) → [Hub](https://github.com/leonapivato/ai-assistant/wiki/Hub) → **Planning**
 
 **How does the hub gather enough evidence to propose a plan, and decide when to stop revising it?**
 
-The planner proposes work from the request and available context. Orchestration—the code coordinating the hub's work—services its requests for evidence and decides whether another planning pass is allowed. The output is a **final plan for this turn**, which may contain several steps or propose no tool work.
+The planner proposes work from the request, available context, and capabilities advertised by the hub. Orchestration—the code coordinating the hub's work—services its requests for evidence and decides whether another planning pass is allowed. The output is a **final plan for this turn**, which may contain several steps or propose no tool work.
 
 ## The map
 
-[Open a larger diagram view (Mermaid Live)](https://mermaid.live/view#pako:eJydVG1v2jAQ_isn8xXGeCttNHWqoN2mVh1tUdWJ9MORXBoLx85shxdB__sUhyTAKk1avvnOz8vdk2TLAhUS81gk1CqIUVuYjn0JAPBj5rNH-p2RsYAyhEBJS2vrs1dotS5hUtwy2fxNYxrD5G7ms4lAKbl889lr0c6fSdkgDalWqTJkACEVKL_MdfsyJ1ep5UqiAE0Ygi5kS6mHbe6krlP41WfvtcBDfmv3i8wOrupq5ez6eeazb2hj0kBLHpIM6Mhg_lyVGgluYE5gSC95UCjV9I8znz0VndqM8_wX4aOzfjvz2S1RWglXE7tBVWYDlRy7IRnWh1vHMnbmltxwJfMcQp5vy1RcgifcGjBouYn46XrGpX8PUCq3hnSfE6RozK7Msr58ryDKtLuq97o7uJn57IbnIeVwiJQGG3MDNtPyaIKrPYcHCzf6mhvrxATmNKfB3auj4o0bebr12VQpASulF-VrczBYtaVpnc7LzGcjJS2XGYFVcL2mIMs35Rb1T-vTys3ohMjGedyp2Dii632UUK0eXRyOqKAKBA8W8AI-i61Njdduv3EbZ_NPgUragpTElC_RqjbyFhrDjUVp2yu-4O3KdMPG1Eow9Rn47GdK0tmgsg2udSg3-h-58ottoQxbdKTtJnbq39Wq3gFk-fdbHE0mbGnC2I0gmEDEhfAa4ZwwoqaxWi3Ia3QHZz2aNwMllPYanWF3MOgfwl5KWBAFNKxgnTPs9bGC9Qe9bngIG-1hUScaRBcV7Kw_7J9Xap-jzrCLRybvCpxUkk5BxbG14qGNvW66Lgshmhi1xo03gMEh2fXzB2QXfezNzz_EsiZLSCfIQ-ZtmY0pyf-_IUWYCcvemwwzq542MmCe1Rk1WZaGaGnM8U1jUhTf_wAZwtyG)
+[Open a larger diagram view (Mermaid Live)](https://mermaid.live/view#pako:eJxtVG1P2zAQ_isn92u7ir4AiyYmtMI0gViBCbE1fLjEl8ZqYnv2pbSi_PcpSZNQhr_5Xp6XOycvIjaSRCCSzDzHKTqGX7NQAwD8WITijv4W5BlQS4iNZtpwKJ5gMDiDh7rKF9HSoU1hfr0IxTxDrZVehuKpTpfnoQJCCSjX5Fh5khCjxUhliregMSf_JXLDs8SZHDglYGMycLRUnt22IZx3iPOGihxYZ6zx5AHBZqgroFKusayMxhIHJbjaSIN1-7KXtI-T_BqK147gtqza_Sa_g_Mu2nq9KC19R07JAa2VJB3TgeXynDccOW4hIvDk1iqumTr4u0Uo7utMJ6bS_B_gXSX9ahGKKyLbEreOK6Om4Njkh2pIy-5yVaHMKnFr5ZXR5WalKqflW6xM5Yo9eGTlE_V-PLNGfwCoTTUGu988WPR-17yOrvjGQFK4qtTteXdwuQjFpSqXVLZDYhxwqjxw4epF_iFnwDjIjSPwTNYfGDvfQwewqiayUZ4rDRmW6O_3eWPaYDuSy2ocj4tQfDOalS7K1wcXG4qLciIVXV0ZZypewSOEImW2PhgOl4rTIvoUm3yYkdFo1RrZDFEN0HvlGTUPn9VKDVu4Hqc0yNGGAkLx05Kunjs1aahS-w-LtxnBHBKVZUFPRoQJ9T07s6KgN5oejynqxyYzLugdnYym08nbtsemLU5iOmnbjo5xPMG2bTIdj-QB23Xdp43uuI4nJ5PTaH8dPCvJaTCymyYg0afoHG6DKUzfgl08fAD2eYLj6PTDXtEXObkclRTBi-CU8vK_JCnBImPx2hdYsLnf6lgE7Arqi8JKZJopXDrM6-DrP1jBjds)
 
 ```mermaid
 flowchart TD
-    I["Request and context"] --> P
+    I["Request and context"] --> V
     subgraph PL["Planning"]
+        V["Read advertised capability names<br/>from the tool registry"] --> P
         P["Planner proposes a plan<br/>and optional read request"] --> Q{"Read requested?"}
         Q -->|Yes| A
         subgraph EV["Gather evidence"]
@@ -19,31 +20,37 @@ flowchart TD
             R --> K["Keep evidence<br/>and read outcome"]
         end
         K --> D{"Revision conditions<br/>and limits satisfied?"}
-        D -->|Yes: another planning pass| P
-        D -->|No further revision| F["Final plan for this turn"]
+        D -->|Yes: another planning pass| V
+        D -->|No further revision| F["Final plan for this turn<br/>Zero or more steps"]
         A -->|No: keep existing plan| F
         Q -->|No| F
-        F --> T{"Tool work proposed?"}
     end
-    T -->|Yes| X["Continue to Execution<br/>Final plan for this turn"]
-    T -->|No| C["Continue to the reply<br/>Evidence and limitations"]
+    F --> X["Continue to Execution"]
 
     click X "https://github.com/leonapivato/ai-assistant/wiki/Execution#the-map" "Open the execution map"
-    click C "https://github.com/leonapivato/ai-assistant/wiki/Planning-and-execution#the-reply" "How the reply uses the result"
     style P fill:#dbeafe,stroke:#2563eb,color:#172554
     style X fill:#dcfce7,stroke:#16a34a,color:#14532d
-    style C fill:#f1f5f9,stroke:#64748b,color:#0f172a
     style PL fill:none,stroke:#64748b,stroke-width:2px,stroke-dasharray:5 5
     style EV fill:none,stroke:#94a3b8,stroke-dasharray:5 5
 ```
 
-**Continue to [Execution → the map](https://github.com/leonapivato/ai-assistant/wiki/Execution#the-map)** with the final plan when tool work is proposed. Otherwise continue to [the reply](https://github.com/leonapivato/ai-assistant/wiki/Planning-and-execution#the-reply).
+**Continue to [Execution → the map](https://github.com/leonapivato/ai-assistant/wiki/Execution#the-map)** with the final plan, including a plan with no steps. That page explains both carrying out work and the zero-step path to a reply.
 
-Read downward; the return arrow is another call to the planner. The dotted boxes group work coordinated inside the hub. A proposal can contain both steps and a read request, so asking for evidence does not discard the proposed steps. **The revision decision comes after read servicing.** Access and disclosure checks happen before the read they govern; a read that is refused or cannot complete provides no basis for revision.
+Read downward; the return arrow refreshes the advertised capabilities before another call to the planner. The dotted boxes group work coordinated inside the hub. A proposal can contain both steps and a read request, so asking for evidence does not discard the proposed steps. **The revision decision comes after read servicing.** Access and disclosure checks happen before the read they govern; a read that is refused or cannot complete provides no basis for revision.
+
+## How does the planner know what it can propose?
+
+**The hub supplies the assistant's advertised capabilities.** Before each planning call, including a revision, orchestration reads the capability names from the tool registry and passes them into the planner with the request and context. Execution selects tools from that same registry. The planner does not discover tools for itself.
+
+The planner is instructed to propose steps using those names. For the campsite example, booking and calendar work need corresponding advertised capabilities. The model's general knowledge of how reservations work does not give the assistant a booking capability. If the request needs an act that no advertised capability can perform, the planner should propose no steps and explain what the assistant cannot do. It can also propose no steps when the available information is sufficient to answer.
+
+**An advertised capability is not a promise that a particular call can run.** The capability input contains names, not full tool definitions, argument schemas, or risk and cost information. Execution still has to find a suitable tool, validate the proposed arguments, and determine permission. A model can also produce an unsupported proposal despite its instructions; if selection cannot resolve it to a capable tool, that work does not run and the outcome must say so.
+
+This list is the vocabulary for plan steps. The planner's supported read requests use the separate evidence-gathering path shown in the map.
 
 ## How it works
 
-**The planner proposes capabilities.** A step describes what needs doing and its parameters. It does not select a concrete tool or authorize a call. A plan can propose no tool work because the available information is enough to answer, or because no advertised capability can perform the requested act. The reply must distinguish those reasons.
+**The proposal names capabilities and parameters.** It describes what needs doing without selecting a concrete tool or authorizing a call.
 
 **Evidence gathering can change the proposal.** Supported reads may retrieve information from the owner's records, files, or a permitted search. Orchestration services the requested read under its applicable rules; it does not invent a broader search when that read fails. A permitted revision produces a new plan with its own identity and a reference to the plan it replaces.
 
@@ -67,7 +74,7 @@ The governing rule allows **one revision per turn**. A read requested by that re
 
 **The final plan is the plan being used for this turn.** It may be the first proposal or its revision. It need not have been revised using the last read's evidence: that evidence remains available for the reply even when another planning pass is disallowed. Stopping revision does not establish that the user's goal is complete or that an action is safe to run.
 
-Execution receives the proposed steps through orchestration and applies its own selection and permission rules. The plan is neither approval nor a record of completed work. How execution results should trigger a replacement plan is a separate boundary under [design note #2202](https://github.com/leonapivato/ai-assistant/issues/2202); the read-revision loop above does not authorize it.
+Orchestration handles the final plan as described on Execution: a plan with steps enters selection and permission checks; a zero-step plan is saved with its reason and proceeds to a reply without starting an execution. The plan is neither approval nor a record of completed work. How execution results should trigger a replacement plan is a separate boundary under [design note #2202](https://github.com/leonapivato/ai-assistant/issues/2202); the read-revision loop above does not authorize it.
 
 ## Example
 
@@ -87,11 +94,12 @@ When you later ask to reserve a particular campsite and add the confirmed bookin
 
 Implementation and governing clauses inspected at [4e150836](https://github.com/leonapivato/ai-assistant/commit/4e150836f0a3b95352d36ce98bd41b123aecfef9), on 2026-09-10. This is a source review, not an end-to-end workflow test.
 
+- **Capability awareness:** [ADR-0211](https://github.com/leonapivato/ai-assistant/blob/4e150836f0a3b95352d36ce98bd41b123aecfef9/docs/adr/0211-the-planner-is-told-which-capabilities-exist-and-an-act-nothing-advertises-is-declined.md) §§1, 3–7 supplies the registry's names before each planning call and preserves selection's handling of unsupported names. Checked against [capability projection](https://github.com/leonapivato/ai-assistant/blob/4e150836f0a3b95352d36ce98bd41b123aecfef9/src/ai_assistant/tools/registry.py), [orchestration's planning call](https://github.com/leonapivato/ai-assistant/blob/4e150836f0a3b95352d36ce98bd41b123aecfef9/src/ai_assistant/orchestration/loop.py), [planner prompt](https://github.com/leonapivato/ai-assistant/blob/4e150836f0a3b95352d36ce98bd41b123aecfef9/src/ai_assistant/planning/planner.py), and [shared registry wiring](https://github.com/leonapivato/ai-assistant/blob/4e150836f0a3b95352d36ce98bd41b123aecfef9/src/ai_assistant/app/composition.py). The projection is sorted, deduplicated capability names, not tool definitions or argument schemas. No post-parse membership filter is added: a name still reaches the alias and tool-selection path. Advertising a capability grants no permission.
 - **Proposal and evidence:** [ADR-0014](https://github.com/leonapivato/ai-assistant/blob/4e150836f0a3b95352d36ce98bd41b123aecfef9/docs/adr/0014-planning-model.md) §2, [ADR-0047](https://github.com/leonapivato/ai-assistant/blob/4e150836f0a3b95352d36ce98bd41b123aecfef9/docs/adr/0047-the-model-backed-planner.md), [ADR-0176](https://github.com/leonapivato/ai-assistant/blob/4e150836f0a3b95352d36ce98bd41b123aecfef9/docs/adr/0176-a-planner-may-decline-to-name-a-capability-and-the-decline-is-asserted-rather-than-empty.md), [ADR-0211](https://github.com/leonapivato/ai-assistant/blob/4e150836f0a3b95352d36ce98bd41b123aecfef9/docs/adr/0211-the-planner-is-told-which-capabilities-exist-and-an-act-nothing-advertises-is-declined.md), and [ADR-0226](https://github.com/leonapivato/ai-assistant/blob/4e150836f0a3b95352d36ce98bd41b123aecfef9/docs/adr/0226-the-planner-names-one-more-read-beside-its-plan-and-the-loop-services-it-into-the-supply.md). Checked against [planner](https://github.com/leonapivato/ai-assistant/blob/4e150836f0a3b95352d36ce98bd41b123aecfef9/src/ai_assistant/planning/planner.py), [orchestration loop](https://github.com/leonapivato/ai-assistant/blob/4e150836f0a3b95352d36ce98bd41b123aecfef9/src/ai_assistant/orchestration/loop.py), and [read servicing](https://github.com/leonapivato/ai-assistant/blob/4e150836f0a3b95352d36ce98bd41b123aecfef9/src/ai_assistant/orchestration/reads.py).
 - **Revision and handoff:** [ADR-0228](https://github.com/leonapivato/ai-assistant/blob/4e150836f0a3b95352d36ce98bd41b123aecfef9/docs/adr/0228-a-serviced-read-may-revise-the-plan-once-and-the-turn-stops-looking-at-a-bound-or-a-deadline.md) §§2–5, with [ADR-0240](https://github.com/leonapivato/ai-assistant/blob/4e150836f0a3b95352d36ce98bd41b123aecfef9/docs/adr/0240-the-planner-asks-by-window-and-label-and-an-empty-structured-read-sends-it-back-to-plan.md) §6's empty-structured-read exception and [ADR-0242](https://github.com/leonapivato/ai-assistant/blob/4e150836f0a3b95352d36ce98bd41b123aecfef9/docs/adr/0242-the-act-that-trusts-a-destination-has-its-own-surface-and-a-search-that-did-not-happen-is-explained-in-the-reply.md)'s search-not-serviced reporting supersession. Checked against `LearningLoop.respond`, `_stop_reason`, and the [engine](https://github.com/leonapivato/ai-assistant/blob/4e150836f0a3b95352d36ce98bd41b123aecfef9/src/ai_assistant/orchestration/engine.py). The last plan and accumulated evidence leave planning together; evidence can inform the reply without causing another plan. The engine persists every plan produced before starting execution.
 - **Operation budgets:** [ADR-0228](https://github.com/leonapivato/ai-assistant/blob/4e150836f0a3b95352d36ce98bd41b123aecfef9/docs/adr/0228-a-serviced-read-may-revise-the-plan-once-and-the-turn-stops-looking-at-a-bound-or-a-deadline.md) §§3–4 permits at most two planner calls, with a 20-second planning-start budget from loop entry for `converse` and `converse_streaming`. `converse_spoken` declares no revision budget. The limit check follows servicing and requires elapsed time strictly below the budget.
 - **Read authorization and reporting:** [ADR-0231](https://github.com/leonapivato/ai-assistant/blob/4e150836f0a3b95352d36ce98bd41b123aecfef9/docs/adr/0231-the-planner-asks-for-a-search-the-turns-own-words-compose-it-and-the-results-come-back-as-records.md), including its supersessions in [ADR-0235](https://github.com/leonapivato/ai-assistant/blob/4e150836f0a3b95352d36ce98bd41b123aecfef9/docs/adr/0235-the-establishing-act-rides-an-answer-to-a-confirmation-live-or-recorded-and-a-refused-search-reaches-the-user-as-history-and-not-as-work.md), [ADR-0238](https://github.com/leonapivato/ai-assistant/blob/4e150836f0a3b95352d36ce98bd41b123aecfef9/docs/adr/0238-a-destination-the-user-chose-may-be-told-what-the-turn-knows-and-the-searching-that-follows-runs-under-a-per-conversation-budget.md), [ADR-0241](https://github.com/leonapivato/ai-assistant/blob/4e150836f0a3b95352d36ce98bd41b123aecfef9/docs/adr/0241-the-search-seam-is-handed-the-deadline-it-runs-under-and-an-expiry-is-an-outcome-of-its-own.md), and [ADR-0242](https://github.com/leonapivato/ai-assistant/blob/4e150836f0a3b95352d36ce98bd41b123aecfef9/docs/adr/0242-the-act-that-trusts-a-destination-has-its-own-surface-and-a-search-that-did-not-happen-is-explained-in-the-reply.md). Search servicing needs recorded authorization; its servicer does not itself park for user approval. Checked against [read servicing](https://github.com/leonapivato/ai-assistant/blob/4e150836f0a3b95352d36ce98bd41b123aecfef9/src/ai_assistant/orchestration/reads.py) and [reply composition](https://github.com/leonapivato/ai-assistant/blob/4e150836f0a3b95352d36ce98bd41b123aecfef9/src/ai_assistant/orchestration/composing.py).
-- **No-tool-work replies:** [ADR-0170](https://github.com/leonapivato/ai-assistant/blob/4e150836f0a3b95352d36ce98bd41b123aecfef9/docs/adr/0170-a-reply-is-not-a-tool-the-turn-composes-its-answer-and-the-outcome-carries-it.md) §§5–6 and [ADR-0176](https://github.com/leonapivato/ai-assistant/blob/4e150836f0a3b95352d36ce98bd41b123aecfef9/docs/adr/0176-a-planner-may-decline-to-name-a-capability-and-the-decline-is-asserted-rather-than-empty.md). The absence of proposed tool work is not proof that the user's goal was satisfied.
+- **No-tool-work replies:** [ADR-0170](https://github.com/leonapivato/ai-assistant/blob/4e150836f0a3b95352d36ce98bd41b123aecfef9/docs/adr/0170-a-reply-is-not-a-tool-the-turn-composes-its-answer-and-the-outcome-carries-it.md) §§5–6 and [ADR-0176](https://github.com/leonapivato/ai-assistant/blob/4e150836f0a3b95352d36ce98bd41b123aecfef9/docs/adr/0176-a-planner-may-decline-to-name-a-capability-and-the-decline-is-asserted-rather-than-empty.md). The absence of proposed tool work is not proof that the user's goal was satisfied. The map's handoff is a reading route to the Execution page; it does not start an execution for a zero-step plan. ADR-0176 §6 requires saving that plan and composing the turn without a step outcome.
 
 The diagram groups read authorization and servicing for explanation; it is not a list of every read-kind check. The detailed multi-step dependency and fallback contracts remain with [#2171](https://github.com/leonapivato/ai-assistant/issues/2171), [#2172](https://github.com/leonapivato/ai-assistant/issues/2172), and [design note #2202](https://github.com/leonapivato/ai-assistant/issues/2202).
 

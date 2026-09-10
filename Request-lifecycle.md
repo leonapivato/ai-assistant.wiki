@@ -38,7 +38,7 @@ The diagram shows handoffs, not a fixed ordering of permission checks. Every cap
 
 **The hub resolves what it needs.** Missing information may come from the user or a permitted source. A permission decision may allow an operation, require approval, or refuse it. Asking what the user means and asking whether an operation is authorized are different exchanges, even when both appear in the same interface.
 
-Inside the hub, the planner proposes a plan and may request more information. The hub's orchestration coordinates that work and enforces permission decisions and stopping limits; the planner does not authorize or execute its own proposals. [Planning and execution](https://github.com/leonapivato/ai-assistant/wiki/Planning-and-execution) explains that division of responsibility and the different reasons work may repeat or stop.
+Inside the hub, the planner proposes a plan and may request more information. The hub's orchestration coordinates that work and enforces permission decisions and stopping limits; the planner does not authorize or execute its own proposals. [Planning](https://github.com/leonapivato/ai-assistant/wiki/Planning) explains how advertised capabilities and evidence shape the proposal; [Execution](https://github.com/leonapivato/ai-assistant/wiki/Execution) explains how the hub handles that plan and reports the outcome.
 
 **A capability returns evidence of what happened.** It may provide information, complete an action, or report a failure. A capability can be accessed through the hub's integrations or through an appropriate spoke; it is not necessarily another device. The hub uses the outcome to determine what to tell the user and which records to retain.
 
@@ -59,11 +59,14 @@ The final account separates the plan from the reservation's outcome. A confirmed
 | Page | What you’ll understand |
 | --- | --- |
 | [Hub](https://github.com/leonapivato/ai-assistant/wiki/Hub) | Who coordinates the work and keeps its state. |
-| [Planning and execution](https://github.com/leonapivato/ai-assistant/wiki/Planning-and-execution) | How the hub turns proposals into permitted work and reports what happened. |
+| [Planning](https://github.com/leonapivato/ai-assistant/wiki/Planning) | How available capabilities and evidence shape the hub's proposal. |
+| [Execution](https://github.com/leonapivato/ai-assistant/wiki/Execution) | How the hub carries out permitted work and reports what happened. |
 | [Spokes](https://github.com/leonapivato/ai-assistant/wiki/Spokes) | How interfaces and devices carry requests, observations, and outcomes. |
 
 <details>
 <summary>Sources and verification</summary>
+
+The Planning and Execution links and division of responsibility were rechecked at [4e150836](https://github.com/leonapivato/ai-assistant/commit/4e150836f0a3b95352d36ce98bd41b123aecfef9), on 2026-09-10, against ADR-0211, ADR-0176 §6, and the orchestration loop and engine. The broader source review below retains its inspected revision.
 
 Implementation inspected at [b9bac0a7](https://github.com/leonapivato/ai-assistant/commit/b9bac0a79c34dd43609cab087e3e5053ea6fd295), on 2026-09-10.
 

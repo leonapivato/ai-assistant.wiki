@@ -58,6 +58,8 @@ Clone it separately from the application repository. Inspect local changes and p
 
 Wiki changes stay in this repository; do not automatically copy pages into the application's `docs/`, change agent instructions, or create an application PR. Wiki edits do not move the application's `main` branch or require its gates and rebases. Changes to application code, ADRs, or repository instructions follow that repository's existing process.
 
+For every revision, verify the changed explanation against the relevant ADRs, their amendments and supersessions, and the code. Record the inspected application revision in the page's sources; distinguish intended behavior from implementation evidence and make conflicts explicit. After publishing, verify that the live wiki contains the checked revision.
+
 Before publishing, check Markdown, page links, evidence references, and diagram syntax. Check visual rendering when a renderer is available, and distinguish that from checking Markdown output alone. Regenerate any larger-view link from the exact Mermaid source whenever the diagram changes.
 
 ## Continuing in a new session

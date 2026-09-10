@@ -6,7 +6,7 @@ A request starts at a client spoke, is coordinated by the hub, and ends with an 
 
 ## The map
 
-[Open a larger diagram view (Mermaid Live)](https://mermaid.live/view#pako:eJxtkr1uAjEMx1_Fyny8wA0nITpchw4tqsTAYhIDEbk4dRwQQrx7FR1HocJTFP9t__xxMZYdmdZk-ikULb153AkOa1lHAICEot76hFFhAZhhETxFhZz4QK9EfRX1ZfPKt6q-JRexBCyAVj1HsJhw44PX8xSzmHVd38J3JgGpXFknV2BOMM8QiRw5OO19IDixHMBiBMtRfSw0aqtxUvjwOfu4A0eKPuRaumb1Qg4wJeEjhr-Iav1s1nWLFj5r6cpYaW_KO9FTxDNyThzzAwVF94w0h0QyeFVyD_2Dnxr7j9N1qxaWlhO51_VXsxHgPW5ZBrxDjyPmopaHV0D1cRttP2b4IsviQPcEQoGOdXFT_F05jmce84mkqQ2XoM04WMwcx41k5ZTImcYMJAN6Z9qL0T0N9d4cbbEENdfGYFFenqM1rUqhxpTkUKdDHD-vv7gT3Ac)
+[Open a larger diagram view (Mermaid Live)](https://mermaid.live/view#pako:eJxtksFuwjAMhl_Fyrl9gR4qoe7QHXbY0CQOXExiIFobZ44DQoh3n6JSGIicovj_7S9_cjaWHZnGJPrNFCy9edwJjmtZBwCAiKLe-ohBoQNM0A2egkKK_EOvRH0R9XnzqrYqtSVnsQQsgFY9B7AYceMHr6fZ09Vt2zfwnUhAClfSuTQwR1hY4ZRAs4RUlZ6ByJEDDA4iyehVyU36sjgqfPiUfNiBI0U_pDK-dPZSbDEKH3C4O8rq67ptuwY-y_jCWYivyhvVg-MRO0UOie4KCk9IizvrvwzAz9d5xmnbVQNLy5Hc6_mregJ4D1uWEW_QU8yc1fL4CqhsrvH2U4cvsiwOdE8gNNChPN7svymneBYhHUmqcuE8aDUFi4kDHFl-ICnHSM5UZiQZ0TvTnI3uaSx_ztEW86DmUhnMystTsKZRyVSZHB3q_Bmnw8sfpH_diA)
 
 ```mermaid
 sequenceDiagram
@@ -14,7 +14,7 @@ sequenceDiagram
     participant H as Hub
     participant X as Source or action capability
     C->>H: User request
-    loop As needed while work can continue
+    loop Across turns, as needed and permitted
         opt Missing details or required approval
             H-->>C: Question or approval request
             C->>H: User response
@@ -28,7 +28,7 @@ sequenceDiagram
     H-->>C: Answer, result, or reason work stopped
 ```
 
-Read downward. The loop shows that resolving one request may take several questions, several capability calls, or a mixture of both. `opt` means an exchange is optional: a pass may use either exchange or both. A capability result may prompt a question or another scoped request on the next pass. A request that needs neither can proceed directly to an answer.
+Read downward. The loop follows work across a conversation, which may span several turns. Resolving a request may take several questions, several capability calls, or a mixture of both. `opt` means an exchange is optional: a pass may use either exchange or both. A result may inform a later question or scoped request. A request that needs neither can proceed directly to an answer. The loop does not prescribe how many planning or execution steps run within one turn.
 
 The diagram shows handoffs, not a fixed ordering of permission checks. Every capability use must satisfy its applicable access, disclosure, and action rules before it happens.
 
@@ -38,11 +38,13 @@ The diagram shows handoffs, not a fixed ordering of permission checks. Every cap
 
 **The hub resolves what it needs.** Missing information may come from the user or a permitted source. A permission decision may allow an operation, require approval, or refuse it. Asking what the user means and asking whether an operation is authorized are different exchanges, even when both appear in the same interface.
 
-The hub's planner coordinates this repeated work: it uses each response or outcome to decide what is needed next and when to stop. This page shows the resulting exchanges across the hub's boundary; how the planner selects and revises its steps is a deeper question inside the hub. Repetition does not mean retrying indefinitely: work may pause for the user or stop without completing the requested action.
+Inside the hub, the planner proposes a plan and may request more information. The hub's orchestration coordinates that work and enforces permission decisions and stopping limits; the planner does not authorize or execute its own proposals. How plans are revised and actions are driven belongs in a closer look inside the hub. Repetition here does not mean retrying indefinitely: work may pause for the user or stop without completing the requested action.
 
 **A capability returns evidence of what happened.** It may provide information, complete an action, or report a failure. A capability can be accessed through the hub's integrations or through an appropriate spoke; it is not necessarily another device. The hub uses the outcome to determine what to tell the user and which records to retain.
 
 **The request reaches an honest stopping point.** That may be a completed answer, confirmed action, a request waiting for the user, or an explanation that work could not finish. Sending a command alone does not establish success, and an uncertain outcome should remain visible rather than being reported as complete.
+
+For an action, the client shows the recorded execution result alongside the assistant's explanation. The explanation does not replace that record: if the prose claims success but the recorded result says otherwise, the prose is wrong.
 
 ## Example
 
@@ -62,10 +64,18 @@ The final account separates the plan from the reservation's outcome. A confirmed
 <details>
 <summary>Sources and verification</summary>
 
-Design informed by client, coordination, and authorization boundaries inspected at [34b3f9e9](https://github.com/leonapivato/ai-assistant/commit/34b3f9e9cc9aec6af051e13fb0ce06bd1c3f2e63), on 2026-09-09. The walkthrough describes the intended interaction across those boundaries. It does not prescribe an internal iteration budget, recovery algorithm, or thermostat integration.
+Implementation inspected at [b9bac0a7](https://github.com/leonapivato/ai-assistant/commit/b9bac0a79c34dd43609cab087e3e5053ea6fd295), on 2026-09-10.
 
-- [Coordination engine](https://github.com/leonapivato/ai-assistant/blob/34b3f9e9cc9aec6af051e13fb0ce06bd1c3f2e63/src/ai_assistant/orchestration/engine.py) and [component wiring](https://github.com/leonapivato/ai-assistant/blob/34b3f9e9cc9aec6af051e13fb0ce06bd1c3f2e63/src/ai_assistant/app/composition.py).
-- [ADR-0084: client API](https://github.com/leonapivato/ai-assistant/blob/34b3f9e9cc9aec6af051e13fb0ce06bd1c3f2e63/docs/adr/0084-the-local-api-and-the-cli-as-a-client.md), including amendment records.
-- [ADR-0017: disclosure boundaries](https://github.com/leonapivato/ai-assistant/blob/34b3f9e9cc9aec6af051e13fb0ce06bd1c3f2e63/docs/adr/0017-egress-boundaries.md) and [ADR-0148: authorization of a complete call](https://github.com/leonapivato/ai-assistant/blob/34b3f9e9cc9aec6af051e13fb0ce06bd1c3f2e63/docs/adr/0148-an-egress-call-is-authorised-as-one-whole-and-nothing-in-it-moves-after-the-ruling.md).
+The diagram describes handoffs across a conversation, not a single autonomous execution loop. ADR-0228 §§2–4 limits planning within a turn to two planner calls and an operation-specific budget; ADR-0240 §6 changes the empty-read revision condition without raising that bound. These limits are enforced by orchestration, not chosen by the planner. The broader plan-driving work is tracked in [#242](https://github.com/leonapivato/ai-assistant/issues/242). The outing is an illustrative user experience, not a specification of a booking integration or recovery algorithm.
+
+ADR-0170 §§5–6 requires the execution account beside the composed reply and makes the record authoritative when they disagree. ADR-0014 §4 preserves indeterminate outcomes rather than guessing or automatically retrying them. A planner read request is not an action step: ADR-0231 §9 requires recorded authorization for web search, but its servicer does not ask or park the user. Its later supersessions distinguish establishing authorization from resuming a search and require an explanation when a search was not serviced.
+
+- [ADR-0014: plans, deterministic execution state, and uncertainty](https://github.com/leonapivato/ai-assistant/blob/b9bac0a79c34dd43609cab087e3e5053ea6fd295/docs/adr/0014-planning-model.md) and [ADR-0228: bounded plan revision](https://github.com/leonapivato/ai-assistant/blob/b9bac0a79c34dd43609cab087e3e5053ea6fd295/docs/adr/0228-a-serviced-read-may-revise-the-plan-once-and-the-turn-stops-looking-at-a-bound-or-a-deadline.md), including [ADR-0240: empty structured reads](https://github.com/leonapivato/ai-assistant/blob/b9bac0a79c34dd43609cab087e3e5053ea6fd295/docs/adr/0240-the-planner-asks-by-window-and-label-and-an-empty-structured-read-sends-it-back-to-plan.md).
+- [ADR-0170: replies and the authoritative execution account](https://github.com/leonapivato/ai-assistant/blob/b9bac0a79c34dd43609cab087e3e5053ea6fd295/docs/adr/0170-a-reply-is-not-a-tool-the-turn-composes-its-answer-and-the-outcome-carries-it.md), including its streaming and routed-outcome supersessions.
+- [ADR-0084: client API](https://github.com/leonapivato/ai-assistant/blob/b9bac0a79c34dd43609cab087e3e5053ea6fd295/docs/adr/0084-the-local-api-and-the-cli-as-a-client.md), including its amendment and supersession records.
+- [ADR-0017: disclosure boundaries](https://github.com/leonapivato/ai-assistant/blob/b9bac0a79c34dd43609cab087e3e5053ea6fd295/docs/adr/0017-egress-boundaries.md) and [ADR-0148: whole-call authorization](https://github.com/leonapivato/ai-assistant/blob/b9bac0a79c34dd43609cab087e3e5053ea6fd295/docs/adr/0148-an-egress-call-is-authorised-as-one-whole-and-nothing-in-it-moves-after-the-ruling.md), including their recorded supersessions.
+- [ADR-0231: web-search authorization and servicing](https://github.com/leonapivato/ai-assistant/blob/b9bac0a79c34dd43609cab087e3e5053ea6fd295/docs/adr/0231-the-planner-asks-for-a-search-the-turns-own-words-compose-it-and-the-results-come-back-as-records.md), read with its supersessions in [ADR-0235](https://github.com/leonapivato/ai-assistant/blob/b9bac0a79c34dd43609cab087e3e5053ea6fd295/docs/adr/0235-the-establishing-act-rides-an-answer-to-a-confirmation-live-or-recorded-and-a-refused-search-reaches-the-user-as-history-and-not-as-work.md), [ADR-0238](https://github.com/leonapivato/ai-assistant/blob/b9bac0a79c34dd43609cab087e3e5053ea6fd295/docs/adr/0238-a-destination-the-user-chose-may-be-told-what-the-turn-knows-and-the-searching-that-follows-runs-under-a-per-conversation-budget.md), [ADR-0241](https://github.com/leonapivato/ai-assistant/blob/b9bac0a79c34dd43609cab087e3e5053ea6fd295/docs/adr/0241-the-search-seam-is-handed-the-deadline-it-runs-under-and-an-expiry-is-an-outcome-of-its-own.md), [ADR-0242](https://github.com/leonapivato/ai-assistant/blob/b9bac0a79c34dd43609cab087e3e5053ea6fd295/docs/adr/0242-the-act-that-trusts-a-destination-has-its-own-surface-and-a-search-that-did-not-happen-is-explained-in-the-reply.md).
+- [Planner](https://github.com/leonapivato/ai-assistant/blob/b9bac0a79c34dd43609cab087e3e5053ea6fd295/src/ai_assistant/planning/planner.py), [orchestration loop](https://github.com/leonapivato/ai-assistant/blob/b9bac0a79c34dd43609cab087e3e5053ea6fd295/src/ai_assistant/orchestration/loop.py), [step runner](https://github.com/leonapivato/ai-assistant/blob/b9bac0a79c34dd43609cab087e3e5053ea6fd295/src/ai_assistant/orchestration/runner.py), and [engine](https://github.com/leonapivato/ai-assistant/blob/b9bac0a79c34dd43609cab087e3e5053ea6fd295/src/ai_assistant/orchestration/engine.py).
+- [Search servicing](https://github.com/leonapivato/ai-assistant/blob/b9bac0a79c34dd43609cab087e3e5053ea6fd295/src/ai_assistant/orchestration/reads.py), [reply composition](https://github.com/leonapivato/ai-assistant/blob/b9bac0a79c34dd43609cab087e3e5053ea6fd295/src/ai_assistant/orchestration/composing.py), and [client rendering](https://github.com/leonapivato/ai-assistant/blob/b9bac0a79c34dd43609cab087e3e5053ea6fd295/src/ai_assistant/interfaces/cli.py).
 
 </details>

@@ -28,6 +28,8 @@ The primary-parent map below is the maintained navigation structure. Each publis
 | System overview | Home |
 | Hub | System overview |
 | Planning and execution | Hub |
+| Planning | Planning and execution |
+| Execution | Planning and execution |
 | Spokes | System overview |
 | Request lifecycle | System overview |
 | Page template | Home |
@@ -65,7 +67,7 @@ Before publishing, check Markdown, page links, evidence references, and diagram 
 
 ## Continuing in a new session
 
-Read the live wiki to establish what exists; Git history holds prior revisions. Use the owner's latest request to choose the next edit. Review the overview’s three routes before adding detail. Planning and execution opens up the hub's coordination responsibilities; Request lifecycle follows the handoffs across its boundary. Keep those questions distinct when reviewing whether both pages remain useful. Do not pre-create a full subsystem tree. Publish navigation links only for pages that exist.
+Read the live wiki to establish what exists; Git history holds prior revisions. Use the owner's latest request to choose the next edit. Review the overview’s three routes before adding detail. Planning and execution explains the handoff between its two child pages: Planning owns evidence gathering and revision; Execution owns tool selection, permissions, and progress through steps. Their detailed maps use matching handoff labels and links to connect the phases. Request lifecycle follows the handoffs across the hub's boundary. Keep those questions distinct when reviewing whether both overview pages remain useful. Do not pre-create a full subsystem tree. Publish navigation links only for pages that exist.
 
 The owner's original planner questions concerned when more information is requested, how reads and actions differ, where permissions apply, what permits revision, and what stops the loop. Preserve these questions as motivation when developing those explanations; recheck implementation rather than inheriting earlier answers as facts.
 

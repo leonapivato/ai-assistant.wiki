@@ -6,7 +6,7 @@ The planner proposes work from the request, available context, and capabilities 
 
 ## The map
 
-[Open a larger diagram view (Mermaid Live)](https://mermaid.live/view#pako:eJy1lt9v4zYMx_8VQn1NFlybtDdjuKFY2m3o4Zb2Dl23-B5oiY6F2JImyUmDtv_7IPlXknUv3c1vpkV-yK9Iwk-Ma0EsYXmpt7xA6-HLPFUAAL8uU3ZHf9XkPKASwLXy9OhT9hXG4w9w35xydbayaApYfFymbFGiUlKtUva1-Rye-xgIBaDYkPXSkQCOBjNZSr8DhRW5HzI7-ZBbXYEvCLzWJVhaSeftrgMuhoiLDkUWjNVGO3KAYEpUMVBIVxsvtcIQBwXYppAu1u1Tm1JrJ_Fjyl4GwG049fwHuWe4HKx9rVehpJ_RF2SBNlKQ4nRQcngun1L2pbYKDNlK-qbEmIwju5FcqlWADqS7Zco-x0805BXTb3xrJcgCGlNKjllJwAvia_cP8F0s8WaZshsi0yfYKxNz0LXnujrMmpQYXm5ilHkUaiOd1Cp0gJBBVdfHKmUoDRx66XJ5LOO8Ky4BVDrKZdoOAYPOPXddNBz-pCGvbTxqW-4zXC9Tdi3DZQZ3yLUFX0gHvrbNhf9JVoO2UGlL4DyZQ1Uu29AJrKMij9L5mEOJIfrxvX_SvbGX5DrK8bBM2U9aeanq0KVw9Ui8DopEXHOSl5Kv4R5SVnhvXDKZrKQv6uw7rqtJSVqhkRv0eoJyjM5J51H5yVau5aTt6bFUpvYuZZCyX_R2GBZJLtweL-KUmOZ0yva5i7dyxytSZLEppgVjO11YQkahXbopO2TevoUZxm_cT0JE_l6gBzwYWKgIlYv7p9BbkB6ka-eHxGEWl98sC1I9ME4fVLiDjP6Fe_eNuEHwcK1FnXUkd7wHDsk3_4PuYctbmdWejmDzNzdWN8cDq92Iry-FQ-z1W7B7Y7knbD5sEOmgQCXK47t8-O-03wypiKPODBWaDuP8riRYQC7LMjkRGWFOI-etXlNycjo7P6NsxHWpbXLy7uJ0Npvuuz10bjzndNG7vTvHsyn2btPZ2ak4oH1s_JRWA-t8ejF9n7Wv460UvkhOzWNnEOgKtBZ3yQxm-8Gu7l8J9v0Uz7L3r_qyEavIVigFS56YL6gKfxuCcqxLz15GDGuvP-8UZ4m3NY1YbQR6mktcWawa48vfiqPr5g)
+[Open a larger diagram view (Mermaid Live)](https://mermaid.live/view#pako:eJy1lk1v4zYQhv_KgDn0YtfYxE62QrFFUMdtkcWuk12kaa09jMSRRUQiVXJkx0jy3wtSX7a7vaRb3URx3mfm5QyhJ5EaSSISWWG2aY6W4fM81gAAv61icUt_1eQYUEtIjWZ65Fh8gfH4Hdw1u1ydrC1WOSzfr2KxLFBrpdex-NJ89s9dEEIJKDdkWTmSkGKFiSoU70BjSe7HxE7eZdaUwDkBG1OApbVybHcdcDkoLjsUWaisqYwjBwhVgToI-XRNxcpo9DoowTaFdFo3T21K7TrJn2LxMgBu_K7nP8g9w-Ww2td65Uv6BTknC7RRknRKByX75_IpFp9rq6EiWypuSgzJOLIblSq99tCBdLuKxafwiYBz5brkvnNNDQ9Ky0bloybAjMkCauOz-Af8NpR5vYrFNVHVJ9m7EwRNzakpyR1Ek5bDy3WQmQe3Nsopo30bSOWtdb1YoXx94JCVy9Sxl_OuwgiQoTSOwWgC2wo-d5007P1gIKttcHfYtVjFYqH8gfpjhszYxiSubXPof5I1YCyUxhI4puqwrstWOoKH4Mijcqz0Oqg9w-L47D-YfrF3ZBHcuF_F4mejWenadypcPVJae0MCrtmZFip9gDuIRc5cuWgyWSvO6-T71JSTgozGSm2QzQTVGJ1TjlHzZKse1KTt67HSVc0uFhCLX812GBhFoR3SPExK1eyOxT53-VrueE2aLDbFtGBsJwwLSCi0Sztph8yb1zD9CI77aQjI33NkwIOhhZJQu3AH5WYLikG5doZIHmZx-c2yIN0DfS4OStxBQv_Cvf1GXG-4P9a8TjqSG-6oJpND8vX_4Lu_6a1KaqYj2PzVjdXN8cBqb8XuBms6OQwkuiPs4jXYvbHcMzYbbhDlIEcti-OzvP_vtI8V6YCjbhlKrDqM411BsIRMFUV0IhPCjEaOrXmg6OR0dn5GySg1hbHRyZuL09lsuh9234WlWUoXfdibczybYh82nZ2dygPa-yZOGz2wzqcX07dJ-zreKsl5dFo9dgsSXY7W4i6awWxf7OruK2I_TPEsefvVWDESJdkSlRTRk-CcSv_HISnDumDxMhJYs_m006mI2NY0EnUlkWmucG2xbBZf_gavBOy7)
 
 ```mermaid
 flowchart TD
@@ -16,11 +16,11 @@ flowchart TD
         P["Planner proposes a plan<br/>and optional read request"] --> Q{"Read requested?"}
         Q -->|Yes| A
         subgraph EV["Gather evidence"]
-            A{"Turn permits<br/>read servicing?"} -->|Yes| R["Service requested reads<br/>under applicable checks"]
-            R --> K["Keep evidence<br/>and read outcome"]
+            A{"Turn permits<br/>read servicing?"} -->|Yes| R["Service this request's read kinds<br/>One after another"]
+            R --> K["Keep evidence<br/>and read outcomes"]
         end
         K --> D{"Revision conditions<br/>and limits satisfied?"}
-        D -->|Yes: another planning pass| V
+        D -->|Yes: at most one revision| V
         D -->|No further revision| F["Final plan for this turn<br/>Zero or more steps"]
         A -->|No: keep existing plan| F
         Q -->|No| F
@@ -42,7 +42,7 @@ flowchart TD
     style EV fill:none,stroke:#94a3b8,stroke-dasharray:5 5
 ```
 
-Read downward. The return arrow makes another planning pass with the accumulated evidence and refreshed capability names. The dotted boxes group work inside the hub. Select a node to open its explanation.
+The read-servicing box handles several requested kinds without calling the planner between them. The return arrow makes at most one revision with accumulated evidence and refreshed capability names. That revised plan may request another servicing, after which no further planning pass is allowed. Select a node to open its explanation.
 
 ## Reading the map
 
@@ -52,9 +52,9 @@ Read downward. The return arrow makes another planning pass with the accumulated
 
 This decision checks whether the plan carries a usable read request. A proposal can contain both steps and reads; requesting evidence does not discard the steps. If there is no read request, the current plan goes straight to the handoff.
 
-**Service the requested evidence.** The turn must permit read servicing, and each requested source has its own checks. The hub keeps the resulting evidence and read outcome. [Read servicing](https://github.com/leonapivato/ai-assistant/wiki/Read-servicing) explains refusals, failures, and what can be added to the context.
+**Service the requested evidence.** Each plan can carry one read request, containing at most one ask of each kind. The turn must permit servicing; the hub then considers the requested kinds in a fixed order, applying their checks and shared record allowance. [Read servicing](https://github.com/leonapivato/ai-assistant/wiki/Read-servicing) opens up that inner loop, including refusals and failures.
 
-**Decide whether to revise.** This decision happens **after servicing**. New evidence can support another planning pass when the operation and its limits allow one; the governing rule permits at most one revision per turn. [Plan revision](https://github.com/leonapivato/ai-assistant/wiki/Plan-revision) explains the conditions and stopping paths.
+**Decide whether to revise.** This decision happens **after servicing returns**, not between read kinds. If the conditions allow it, the planner produces one revised plan, which can request another set of reads. Those reads can inform the reply but cannot trigger a third planning pass. [Plan revision](https://github.com/leonapivato/ai-assistant/wiki/Plan-revision) explains the conditions and stopping paths.
 
 A clarification answered by the user becomes context for a later conversational turn. That exchange belongs to [Request lifecycle](https://github.com/leonapivato/ai-assistant/wiki/Request-lifecycle); it is separate from the read-servicing loop shown here.
 
@@ -99,5 +99,6 @@ Implementation and governing clauses inspected at [4e150836](https://github.com/
 - **Servicing and revision:** [ADR-0228](https://github.com/leonapivato/ai-assistant/blob/4e150836f0a3b95352d36ce98bd41b123aecfef9/docs/adr/0228-a-serviced-read-may-revise-the-plan-once-and-the-turn-stops-looking-at-a-bound-or-a-deadline.md) §§2–5 and [ADR-0240](https://github.com/leonapivato/ai-assistant/blob/4e150836f0a3b95352d36ce98bd41b123aecfef9/docs/adr/0240-the-planner-asks-by-window-and-label-and-an-empty-structured-read-sends-it-back-to-plan.md) §§5–7, with [ADR-0242](https://github.com/leonapivato/ai-assistant/blob/4e150836f0a3b95352d36ce98bd41b123aecfef9/docs/adr/0242-the-act-that-trusts-a-destination-has-its-own-surface-and-a-search-that-did-not-happen-is-explained-in-the-reply.md)'s reporting amendment. The map separates the turn's audience gate from checks within servicing. Its revision branch groups conjunctive conditions; it does not prescribe their diagnostic order. Detailed evidence is retained on Read servicing and Plan revision.
 - **Handoff:** [ADR-0170](https://github.com/leonapivato/ai-assistant/blob/4e150836f0a3b95352d36ce98bd41b123aecfef9/docs/adr/0170-a-reply-is-not-a-tool-the-turn-composes-its-answer-and-the-outcome-carries-it.md) §§5–6, [ADR-0176](https://github.com/leonapivato/ai-assistant/blob/4e150836f0a3b95352d36ce98bd41b123aecfef9/docs/adr/0176-a-planner-may-decline-to-name-a-capability-and-the-decline-is-asserted-rather-than-empty.md) §6, and [ADR-0145](https://github.com/leonapivato/ai-assistant/blob/4e150836f0a3b95352d36ce98bd41b123aecfef9/docs/adr/0145-arguments-are-checked-before-anyone-is-asked-and-one-dialect-is-read.md) §§1, 4, checked against [engine](https://github.com/leonapivato/ai-assistant/blob/4e150836f0a3b95352d36ce98bd41b123aecfef9/src/ai_assistant/orchestration/engine.py) and [step runner](https://github.com/leonapivato/ai-assistant/blob/4e150836f0a3b95352d36ce98bd41b123aecfef9/src/ai_assistant/orchestration/runner.py). Zero steps starts no execution. Missing required arguments prevent a call. The campsite capability and contract are illustrative.
 - **Scope:** The map follows the path where plan generation succeeds; generation errors are shown on its child page. Replanning after an execution result remains a separate design question in [#2202](https://github.com/leonapivato/ai-assistant/issues/2202).
+- **Two levels of repetition:** [ADR-0226](https://github.com/leonapivato/ai-assistant/blob/4e150836f0a3b95352d36ce98bd41b123aecfef9/docs/adr/0226-the-planner-names-one-more-read-beside-its-plan-and-the-loop-services-it-into-the-supply.md) §1, [ADR-0240](https://github.com/leonapivato/ai-assistant/blob/4e150836f0a3b95352d36ce98bd41b123aecfef9/docs/adr/0240-the-planner-asks-by-window-and-label-and-an-empty-structured-read-sends-it-back-to-plan.md) §5, and [ADR-0228](https://github.com/leonapivato/ai-assistant/blob/4e150836f0a3b95352d36ce98bd41b123aecfef9/docs/adr/0228-a-serviced-read-may-revise-the-plan-once-and-the-turn-stops-looking-at-a-bound-or-a-deadline.md) §§3, 7, checked against [ReadRequest](https://github.com/leonapivato/ai-assistant/blob/4e150836f0a3b95352d36ce98bd41b123aecfef9/src/ai_assistant/core/types.py), [service_read_request](https://github.com/leonapivato/ai-assistant/blob/4e150836f0a3b95352d36ce98bd41b123aecfef9/src/ai_assistant/orchestration/reads.py), and [LearningLoop.respond](https://github.com/leonapivato/ai-assistant/blob/4e150836f0a3b95352d36ce98bd41b123aecfef9/src/ai_assistant/orchestration/loop.py). One request admits at most one ask per kind. Servicing handles requested kinds sequentially without a planner call between them. A revision can request a second servicing with a fresh ten-record allowance; no third planning call follows.
 
 </details>

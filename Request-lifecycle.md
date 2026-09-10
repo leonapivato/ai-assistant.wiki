@@ -6,7 +6,7 @@ A request starts at a client spoke, is coordinated by the hub, and ends with an 
 
 ## The map
 
-[Open a larger diagram view (Mermaid Live)](https://mermaid.live/view#pako:eJxtUr1uAjEMfhUr8_ECNyCh63AdOrSoEkMXk5g24i5OHQeEEO_epFfUwtVTFPv7s3w2lh2Z1iT6zBQsPXh8FxzfApSKKOqtjxgUOsAE3eCpvFPkPc1H-jrS5-28s6mdNWexBCyAVj0HsBhx6wevpwnRLZbLvoXXRAJS_SSdGhwVnlgIfNixjPiNrjyQ66wj61P98gkCkSM3wWr1i0LatfBc2a6wGIUPONyKzB2UmCH95KTgfr2sIJKMXpXcnxD_yy-XmxbWlmOZneltFpPg412uaT-c1fJ4b6CfIC9kWRzoBxXagQ51zTeAa_JVSEeSpubJgzaVXwhT4T-y7CEpx-LNNGYsmdA7055NYR3rVTjaYQGZS2MwK69PwZpWJVNjcnSo13OZPi9ff_LDVg)
+[Open a larger diagram view (Mermaid Live)](https://mermaid.live/view#pako:eJxtkr1uAjEMx1_Fyny8wA0nITpchw4tqsTAYhIDEbk4dRwQQrx7FR1HocJTFP9t__xxMZYdmdZk-ikULb153AkOa1lHAICEot76hFFhAZhhETxFhZz4QK9EfRX1ZfPKt6q-JRexBCyAVj1HsJhw44PX8xSzmHVd38J3JgGpXFknV2BOMM8QiRw5OO19IDixHMBiBMtRfSw0aqtxUvjwOfu4A0eKPuRaumb1Qg4wJeEjhr-Iav1s1nWLFj5r6cpYaW_KO9FTxDNyThzzAwVF94w0h0QyeFVyD_2Dnxr7j9N1qxaWlhO51_VXsxHgPW5ZBrxDjyPmopaHV0D1cRttP2b4IsviQPcEQoGOdXFT_F05jmce84mkqQ2XoM04WMwcx41k5ZTImcYMJAN6Z9qL0T0N9d4cbbEENdfGYFFenqM1rUqhxpTkUKdDHD-vv7gT3Ac)
 
 ```mermaid
 sequenceDiagram
@@ -14,19 +14,23 @@ sequenceDiagram
     participant H as Hub
     participant X as Source or action capability
     C->>H: User request
-    opt More information or a user decision is needed
-        H-->>C: Question or approval request
-        C->>H: User response
-    end
-    opt A permitted capability is needed
-        H->>X: Scoped request
-        X-->>H: Information or action outcome
+    loop As needed while work can continue
+        opt Missing details or required approval
+            H-->>C: Question or approval request
+            C->>H: User response
+        end
+        opt A permitted capability is needed
+            H->>X: Scoped request
+            X-->>H: Information or action outcome
+        end
     end
     H->>H: Record the relevant outcome
     H-->>C: Answer, result, or reason work stopped
 ```
 
-Read downward for an illustrative pass. The optional exchanges can happen at different points or more than once as the work becomes clearer. This is a map of handoffs, not a fixed ordering of permission checks. Every capability use must satisfy its applicable access, disclosure, and action rules before it happens.
+Read downward. The loop shows that resolving one request may take several questions, several capability calls, or a mixture of both. `opt` means an exchange is optional: a pass may use either exchange or both. A capability result may prompt a question or another scoped request on the next pass. A request that needs neither can proceed directly to an answer.
+
+The diagram shows handoffs, not a fixed ordering of permission checks. Every capability use must satisfy its applicable access, disclosure, and action rules before it happens.
 
 ## How it works
 
@@ -34,15 +38,19 @@ Read downward for an illustrative pass. The optional exchanges can happen at dif
 
 **The hub resolves what it needs.** Missing information may come from the user or a permitted source. A permission decision may allow an operation, require approval, or refuse it. Asking what the user means and asking whether an operation is authorized are different exchanges, even when both appear in the same interface.
 
+The hub's planner coordinates this repeated work: it uses each response or outcome to decide what is needed next and when to stop. This page shows the resulting exchanges across the hub's boundary; how the planner selects and revises its steps is a deeper question inside the hub. Repetition does not mean retrying indefinitely: work may pause for the user or stop without completing the requested action.
+
 **A capability returns evidence of what happened.** It may provide information, complete an action, or report a failure. A capability can be accessed through the hub's integrations or through an appropriate spoke; it is not necessarily another device. The hub uses the outcome to determine what to tell the user and which records to retain.
 
 **The request reaches an honest stopping point.** That may be a completed answer, confirmed action, a request waiting for the user, or an explanation that work could not finish. Sending a command alone does not establish success, and an uncertain outcome should remain visible rather than being reported as complete.
 
 ## Example
 
-From your phone, you ask the assistant to lower the living-room temperature. If the desired setting is unclear, the hub asks through the client. If the change needs approval, the client presents that choice.
+From your phone, you ask: “There's a great meteor shower tonight. Find somewhere nearby with clear skies and help me plan an outing.” The hub gathers forecast and viewing-location information through permitted capabilities. If it does not know how far you want to travel, it asks through the client. Your answer may lead to more searches before it presents a suitable plan; the forecast supports a recommendation, not a guarantee of clear skies.
 
-Once the change is sufficiently specified and authorized, the hub coordinates the thermostat action. Its reported outcome determines the response: confirmation of the change, a failure, or an explanation that the result is uncertain. The client displays that account; the hub retains the relevant record.
+You then ask it to reserve a campsite at the chosen location. The hub resolves any missing booking details and obtains approval if required before making the reservation. Checking availability may reveal that the site is full, prompting another choice and another scoped request. Planning the outing alone does not authorize a booking.
+
+The final account separates the plan from the reservation's outcome. A confirmed booking can be reported as booked; a rejected booking leaves you with a plan but no reservation. If the booking request was sent but its outcome cannot be confirmed, the hub reports that uncertainty. The client displays that account, and the hub retains the relevant record.
 
 ## Related pages
 

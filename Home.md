@@ -9,9 +9,8 @@ It is intended for readers exploring the architecture and contributors reviewing
 | Page | What you’ll understand |
 | --- | --- |
 | [System overview](https://github.com/leonapivato/ai-assistant/wiki/System-overview) | The hub-and-spokes architecture and the experiences it enables. |
-| [Hub](https://github.com/leonapivato/ai-assistant/wiki/Hub) | What the hub owns and how its internal responsibilities fit together. |
 
-Each page answers one focused question and links to deeper explanations where needed. Navigation includes published pages only. For installation and operating instructions, use the [user guides](https://github.com/leonapivato/ai-assistant/tree/main/docs/guide).
+The overview offers three routes: the hub’s responsibilities, the spokes at its edges, and a request’s journey across them. Each page answers one focused question and links to deeper explanations where needed. Navigation includes published pages only. For installation and operating instructions, use the [user guides](https://github.com/leonapivato/ai-assistant/tree/main/docs/guide).
 
 ## Reviewing the design
 

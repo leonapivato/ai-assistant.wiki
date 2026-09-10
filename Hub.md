@@ -38,11 +38,7 @@ The boxes inside the hub group the hub's responsibilities. Arrows show requests,
 
 **Durable records and live work are different.** Retaining a conversation or a plan does not guarantee that every interrupted operation can resume after a restart. Each operation needs rules for what can safely resume and how to handle an uncertain outcome.
 
-## How it stays running
-
-At startup, the hub takes exclusive ownership of its data directory, constructs its components, and performs startup maintenance and recovery before accepting requests. It then serves spokes and runs its configured background jobs even when no interface is open.
-
-On shutdown, it stops accepting new requests, stops the background scheduler, and drains or cancels outstanding work before closing its stores. A process supervisor can keep the service available by restarting it; clients report an unavailable hub rather than starting one themselves.
+The hub's lifetime spans interactions: it prepares its state before accepting requests, keeps configured background work running between them, and closes work and stores in an orderly shutdown. Its availability is managed independently of any client session.
 
 ## Example
 
@@ -50,11 +46,12 @@ You connect a calendar source and later close the browser. While the hub remains
 
 When you return through a client, a request can use that updated context. The browser did not have to stay open to perform the update or preserve its result.
 
-## Explore this part of the system
+## Related pages
 
 | Page | What you’ll understand |
 | --- | --- |
-| [System overview](https://github.com/leonapivato/ai-assistant/wiki/System-overview) | How the hub fits into the wider system and relates to its spokes. |
+| [Spokes](https://github.com/leonapivato/ai-assistant/wiki/Spokes) | What belongs at the edge and how it connects to the hub. |
+| [Request lifecycle](https://github.com/leonapivato/ai-assistant/wiki/Request-lifecycle) | How the hub cooperates with other parts to handle a request. |
 
 <details>
 <summary>Sources and verification</summary>

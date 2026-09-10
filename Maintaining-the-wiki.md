@@ -14,7 +14,29 @@ Build a small, coherent handbook that helps readers understand and review the sy
 4. The owner gives ideas and corrections in ordinary language; the assistant edits the diagrams. Do not require the owner to use an editor or manipulate diagram source.
 5. Incorporate feedback into the maintained page. Clearly separate explanatory corrections from proposals to change the system. Refine the page before expanding into other subjects.
 
-Avoid accumulating noise: no conversation transcripts, speculative page lists, milestone tables, or repeated workflow instructions in concept pages. Link deeper explanations instead of duplicating them. The template owns presentation conventions, including breadcrumbs, descriptive navigation, readable diagrams, larger-view links, and collapsed evidence. When publishing a new concept page, add it to its parent’s exploration section. Link related concepts in the prose where useful; each topic has a primary home rather than being repeated across pages.
+Avoid accumulating noise: no conversation transcripts, speculative page lists, milestone tables, or repeated workflow instructions in concept pages. Link deeper explanations instead of duplicating them. The template owns presentation conventions, including breadcrumbs, descriptive navigation, readable diagrams, larger-view links, and collapsed evidence. When publishing a new concept page, register its primary parent and add it to that parent’s **Explore deeper** section (or Home’s reading entry points). Link related concepts in the prose where useful; each topic has a primary home rather than being repeated across pages.
+
+## Page structure and navigation
+
+Use a small reading hierarchy, not an exhaustive component taxonomy. System overview offers three complementary routes: Hub explains central ownership, Spokes explains the edge, and Request lifecycle follows work across both. A walkthrough's parent identifies where readers find it, not a component that contains it.
+
+The primary-parent map below is the maintained navigation structure. Each published page except Home has exactly one parent. Cross-links do not change that parent.
+
+| Page | Primary parent |
+| --- | --- |
+| Home | — |
+| System overview | Home |
+| Hub | System overview |
+| Spokes | System overview |
+| Request lifecycle | System overview |
+| Page template | Home |
+| Maintaining the wiki | Home |
+
+Breadcrumbs follow the parent chain. **Explore deeper** lists direct children. **Related pages** connects other branches. Home keeps maintenance guidance separate from the system's reading entry points. Do not create empty pages to fill out the hierarchy.
+
+Before publishing, check that every page is registered, each parent exists, every parent chain reaches Home without a cycle, breadcrumbs match the chain, and child links match the map. Check that cross-links resolve, but allow them in either direction. GitHub does not enforce this structure.
+
+Review the structure with two reading tasks: can a reader locate who owns a responsibility, and can they follow a request across the relevant parts? Use the home-device example to check both. Keep the Hub page focused on how its responsibilities fit together; create a deeper page only when it answers a distinct question. Review these routes with the owner before expanding the subsystem tree.
 
 ## Authority and design changes
 
@@ -40,7 +62,7 @@ Before publishing, check Markdown, page links, evidence references, and diagram 
 
 ## Continuing in a new session
 
-Read the live wiki to establish what exists; Git history holds prior revisions. Use the owner's latest request to choose the next edit. The intended progression is system overview, hub, request lifecycle, planner loop, memory and learning, then background work. Planner detail can split into gathering information, permissions and actions, and revision and stopping when needed. Publish navigation links only for pages that exist.
+Read the live wiki to establish what exists; Git history holds prior revisions. Use the owner's latest request to choose the next edit. Review the overview’s three routes before adding detail. The planner loop remains a candidate for the next focused explanation; place it where its question belongs and link to it from the request walkthrough. Do not pre-create a full subsystem tree. Publish navigation links only for pages that exist.
 
 The owner's original planner questions concerned when more information is requested, how reads and actions differ, where permissions apply, what permits revision, and what stops the loop. Preserve these questions as motivation when developing those explanations; recheck implementation rather than inheriting earlier answers as facts.
 

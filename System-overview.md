@@ -47,11 +47,13 @@ You also give the assistant permission to dim the living-room lights and adjust 
 
 The web, phone, and home device are different ways to reach the same assistant. Conversations, preferences, and permission decisions stay together as devices are added or changed.
 
-## Explore this part of the system
+## Explore deeper
 
 | Page | What you’ll understand |
 | --- | --- |
-| [Hub](https://github.com/leonapivato/ai-assistant/wiki/Hub) | What the hub owns and how its internal responsibilities fit together. |
+| [Hub](https://github.com/leonapivato/ai-assistant/wiki/Hub) | What the central assistant owns and coordinates. |
+| [Spokes](https://github.com/leonapivato/ai-assistant/wiki/Spokes) | How people and devices interact with the assistant. |
+| [Request lifecycle](https://github.com/leonapivato/ai-assistant/wiki/Request-lifecycle) | How these parts cooperate to handle a request. |
 
 <details>
 <summary>Sources and verification</summary>

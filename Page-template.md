@@ -5,9 +5,10 @@ Use this template for concept pages. Home is the entry point and can use its own
 ## Writing conventions
 
 - GitHub supplies the page title. Do not repeat it as a `#` heading in the body; place a compact breadcrumb first, then the introduction, and use `##` for sections.
-- Begin with a breadcrumb of linked ancestors and the current page in bold, such as Home → System overview → **Hub**. Home is the root and needs no breadcrumb.
-- Close the explanation with **Explore this part of the system**, before the collapsed sources. Use a compact table of published child or related pages, each with a short description of what the reader will learn. Prefer deeper pages; a leaf can link back to its broader context. Omit an empty section.
+- Begin with a breadcrumb of linked ancestors and the current page in bold, such as Home → System overview → **Hub**. Follow the primary-parent map in the maintainer guide. Home is the root and needs no breadcrumb.
+- Use **Explore deeper** for direct children and **Related pages** for useful links across branches, before the collapsed sources. Give each destination a short description of what the reader will learn. Breadcrumbs provide the route to ancestors; do not list ancestors as children. Omit empty navigation sections.
 - Link related concepts naturally within the explanation, including across branches. Give each topic one primary home and link to its details. Replace the generic “Back to Home” footer with these navigation elements.
+- Organize around a reader’s question. Component pages explain ownership and relationships; walkthroughs explain cooperation across components. Split out a topic when its explanation needs a different level of detail or its own question, rather than building an exhaustive subsystem catalogue.
 - Start with the question the page answers and a short explanation. Define unfamiliar terms where they first appear.
 - Keep one main diagram at one level of detail. Use short labels, wrap longer labels, and explain the arrows.
 - Keep the explanation and examples at the diagram's level of abstraction. Attribute behavior to the components shown at that level: a hub overview says what the hub does; its internal planner belongs on a page that opens up the hub. Examples may name concrete instances of the roles shown without tracing their internal mechanisms. Put deeper explanations on focused pages and supporting implementation notes in the collapsed footer.
@@ -51,13 +52,21 @@ Responsibilities table instead. Keep names consistent with the diagram.]
 explanation easier to understand. Name concrete instances of the roles shown;
 keep their internal mechanisms out of the walkthrough.]
 
-## Explore this part of the system
+## Explore deeper
 
 | Page | What you’ll understand |
 | --- | --- |
-| [Published child or related page](PAGE_URL) | [The question this page helps answer.] |
+| [Published direct child](PAGE_URL) | [The question this page helps answer.] |
 
-[Include published destinations only. Omit this section if there are none.]
+[Include published direct children only. Omit this section if there are none.]
+
+## Related pages
+
+| Page | What you’ll understand |
+| --- | --- |
+| [Published related page](RELATED_PAGE_URL) | [Why this connection helps the reader.] |
+
+[Use cross-links, not ancestors or duplicates of the children above. Omit if empty.]
 
 <details>
 <summary>Sources and verification</summary>

@@ -74,7 +74,7 @@ The client shows the recorded execution account alongside any composed explanati
 
 ## Example
 
-The [planning example](https://github.com/leonapivato/ai-assistant/wiki/Planning#example) hands over a proposal to reserve a campsite and add the confirmed booking to your calendar.
+The [planning example](https://github.com/leonapivato/ai-assistant/wiki/Planning#example) shows how a stored campsite identifier reaches a proposed booking. If the user also asks to add the confirmed booking to their calendar, the plan includes dependent work.
 
 Execution considers the booking step, selects a suitable tool, and obtains any required approval. After the call, the hub assesses the recorded result:
 

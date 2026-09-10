@@ -6,7 +6,7 @@ The planner proposes work from the request, available context, and capabilities 
 
 ## The map
 
-[Open a larger diagram view (Mermaid Live)](https://mermaid.live/view#pako:eJy1lk1v4zYQhv_KgDn0YtfYxE62QrFFUMdtkcWuk12kaa09jMSRRUQiVXJkx0jy3wtSX7a7vaRb3URx3mfm5QyhJ5EaSSISWWG2aY6W4fM81gAAv61icUt_1eQYUEtIjWZ65Fh8gfH4Hdw1u1ydrC1WOSzfr2KxLFBrpdex-NJ89s9dEEIJKDdkWTmSkGKFiSoU70BjSe7HxE7eZdaUwDkBG1OApbVybHcdcDkoLjsUWaisqYwjBwhVgToI-XRNxcpo9DoowTaFdFo3T21K7TrJn2LxMgBu_K7nP8g9w-Ww2td65Uv6BTknC7RRknRKByX75_IpFp9rq6EiWypuSgzJOLIblSq99tCBdLuKxafwiYBz5brkvnNNDQ9Ky0bloybAjMkCauOz-Af8NpR5vYrFNVHVJ9m7EwRNzakpyR1Ek5bDy3WQmQe3Nsopo30bSOWtdb1YoXx94JCVy9Sxl_OuwgiQoTSOwWgC2wo-d5007P1gIKttcHfYtVjFYqH8gfpjhszYxiSubXPof5I1YCyUxhI4puqwrstWOoKH4Mijcqz0Oqg9w-L47D-YfrF3ZBHcuF_F4mejWenadypcPVJae0MCrtmZFip9gDuIRc5cuWgyWSvO6-T71JSTgozGSm2QzQTVGJ1TjlHzZKse1KTt67HSVc0uFhCLX812GBhFoR3SPExK1eyOxT53-VrueE2aLDbFtGBsJwwLSCi0Sztph8yb1zD9CI77aQjI33NkwIOhhZJQu3AH5WYLikG5doZIHmZx-c2yIN0DfS4OStxBQv_Cvf1GXG-4P9a8TjqSG-6oJpND8vX_4Lu_6a1KaqYj2PzVjdXN8cBqb8XuBms6OQwkuiPs4jXYvbHcMzYbbhDlIEcti-OzvP_vtI8V6YCjbhlKrDqM411BsIRMFUV0IhPCjEaOrXmg6OR0dn5GySg1hbHRyZuL09lsuh9234WlWUoXfdibczybYh82nZ2dygPa-yZOGz2wzqcX07dJ-zreKsl5dFo9dgsSXY7W4i6awWxf7OruK2I_TPEsefvVWDESJdkSlRTRk-CcSv_HISnDumDxMhJYs_m006mI2NY0EnUlkWmucG2xbBZf_gavBOy7)
+[Open a larger diagram view (Mermaid Live)](https://mermaid.live/view#pako:eJytlk1v4zYQhv_KgDn0YtfYxE62QrGFUcdtkcWuk12kaa09jKSRRVgiVXLkDyT57wWpL9tNL8bqJmr4PjPDdwg9i1gnJAKR5nobZ2gYvs5CBQDwxzIUD_RPRZYBVQKxVkw7DsU3GA4_wGMdZatoZbDMYPFxGYpFjkpJtQrFt_qzex69ECaAyYYMS0sJxFhiJHPJe1BYkP05MqMPqdEFcEbAWudgaCUtm30LXPSKixZFBkqjS23JAkKZo_JCLl1dstQKnQ4mYOpCWq375yalZp2SX0Lx2gPuXdTLX2RfYNqvdrXeupJ-Q87IAG1kQiqmo5LdM30OxdfKKCjJFJLrEn0ylsxGxlKtHLQnPSxD8cV_IuBM2ja5H2xdw1qqpFb5rAgwZTKASrss_gN_8GXeLUNxR1R2SXbd8YK64lgXZI92k0r6lzsvM_Pd2kgrtXI2SKRrre3EcunqA4ssbSpPezlrKwwAGQptGbQiMI3gS-ukPvaThrQyvrt91HwZirl0B-qOGVJt6iZxZepD_5uMBm2g0IbAMpXHdU0b6QDWviM7aVmqlVd7gfnp2X_S3WLXkbnvxtMyFL9qxVJVzqlwu6O4cg3xuDoyzmW8hkcIRcZc2mA0WknOqujHWBejnLTCUm6Q9QjlEK2VllHxaCvXctT4eihVWbENBYTid73tB0aSt0Oc-Ukp6-hQHHIX53KHK1JksC6mAWMzYZhDRN4uzaQdM-_PYboRHHajCaGYUSqVd5e_cmiHRZmTBZ0CngzyIXx6NrwbRY__M6ManOmtx1kocA8RNSNLyTH34TtxXZ_daWZV1JJsfzXVmRyT775bxchta90Fb2RUMZ3AZmf7qR3fntVchu3FVRvYzyHaE-z8HOw0du4Z1gb9X0d5QylAH_yGm5_OQR9cBBCKzyUpf6jULkOBZYuxvM8JFpDKPA8ukogwpYFlo9cUXFxOrq8oGsQ61ya4eHdzOZmMD7c9tdviNKabbtu7a7waY7dtPLm6TI5oH-t9SquedT2-Gb-PmtfhViacBZflrl1I0GZoDO6DCUwOxW4f3xD7aYxX0fs394qBKMgUKBMRPAvOqHB_HQmlWOUsXgcCK9Zf9ioWAZuKBqIqE2SaSVwZLOrF138B-yzumg)
 
 ```mermaid
 flowchart TD
@@ -29,12 +29,12 @@ flowchart TD
 
     click V "https://github.com/leonapivato/ai-assistant/wiki/Planner-inputs" "How capabilities reach the planner"
     click P "https://github.com/leonapivato/ai-assistant/wiki/Plan-generation" "How a proposal becomes a plan"
-    click Q "https://github.com/leonapivato/ai-assistant/wiki/Read-servicing" "What a read request means and how it is serviced"
+    click Q "https://github.com/leonapivato/ai-assistant/wiki/Read-request" "Definition and examples of a read request"
     click A "https://github.com/leonapivato/ai-assistant/wiki/Read-servicing" "When and how reads may be serviced"
     click R "https://github.com/leonapivato/ai-assistant/wiki/Read-servicing" "How the hub services requested reads"
     click K "https://github.com/leonapivato/ai-assistant/wiki/Read-servicing" "What a read contributes"
     click D "https://github.com/leonapivato/ai-assistant/wiki/Plan-revision" "What permits another planning pass"
-    click F "https://github.com/leonapivato/ai-assistant/wiki/Execution" "How the final plan is handled"
+    click F "https://github.com/leonapivato/ai-assistant/wiki/Action-plan" "Definition and example of an action plan"
     click X "https://github.com/leonapivato/ai-assistant/wiki/Execution" "Open the execution map"
     style P fill:#dbeafe,stroke:#2563eb,color:#172554
     style X fill:#dcfce7,stroke:#16a34a,color:#14532d
@@ -50,7 +50,7 @@ The read-servicing box handles several requested kinds without calling the plann
 
 ### Read requested?
 
-This decision checks whether the plan carries a usable read request. A proposal can contain both steps and reads; requesting evidence does not discard the steps. If there is no read request, the current plan goes straight to the handoff.
+This decision checks whether the plan carries a usable [read request](https://github.com/leonapivato/ai-assistant/wiki/Read-request). That definition shows what a request contains and how it differs from an action step. A proposal can contain both steps and reads; requesting evidence does not discard the steps. If there is no read request, the current plan goes straight to the handoff.
 
 **Service the requested evidence.** Each plan can carry one read request, containing at most one ask of each kind. The turn must permit servicing; the hub then considers the requested kinds in a fixed order, applying their checks and shared record allowance. [Read servicing](https://github.com/leonapivato/ai-assistant/wiki/Read-servicing) opens up that inner loop, including refusals and failures.
 
@@ -60,7 +60,7 @@ A clarification answered by the user becomes context for a later conversational 
 
 ## What passes to Execution?
 
-The final plan is the proposal being used for this turn. It may be the first plan or its revision, and it can still be incomplete. Evidence gathered after the last planning call remains available for the reply, even though the plan has not incorporated it.
+The final [action plan](https://github.com/leonapivato/ai-assistant/wiki/Action-plan) is the proposal being used for this turn. It may be the first plan or its revision, and it can still be incomplete. Evidence gathered after the last planning call remains available for the reply, even though the plan has not incorporated it.
 
 **Continue to [Execution → the map](https://github.com/leonapivato/ai-assistant/wiki/Execution#the-map).** Execution handles the proposed steps through tool selection, argument validation, and permission checks. A plan with no steps proceeds to a reply without starting an execution. The handoff does not establish approval or success.
 

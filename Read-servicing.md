@@ -2,13 +2,13 @@
 
 **When may the hub service a planner's read request, and what comes back?**
 
-A read request asks the hub to obtain evidence for planning or answering. Each plan can carry one request, with **at most one ask of each read kind**. Orchestration services those kinds one after another, under their source and authorization rules, without calling the planner between them.
+A [read request](https://github.com/leonapivato/ai-assistant/wiki/Read-request) asks the hub to obtain evidence for planning or answering. Each plan can carry one request, with **at most one ask of each read kind**. Orchestration services those kinds one after another, under their source and authorization rules, without calling the planner between them. The definition shows the request's fields and examples; this page follows what happens to it.
 
 **“Read requested?” checks whether the plan carries a usable read request.** If it does, the hub proceeds to the servicing checks below. If it does not, the current plan goes to the handoff. A proposal can contain both steps and a read request; the request alone grants no permission to read.
 
 ## The map
 
-[Open a larger diagram view (Mermaid Live)](https://mermaid.live/view#pako:eJydVE1v40YM_SvE5NCLPzaJnRTaYosg6W6LbJJFkkVRWD3QM7RFeDSjneHYG8T574VGtuVtb9VJIvjIx_dIvSrtDalCLazf6AqDwPNN6QAA_piV6pHQQKBviaL8Mg_jD-gM6BQCOQFasyGnqVR_w3D4Aa5eS_WcgoOGQs0SMyC0FSKFNWt2y19L9dZVv2oh23u_hfvcR_tgQCqUPhk2GMGQtuzI5GK3RA00Fh20PI76dzXvM42Ps1JdeyfsEsGGpQKp6EC6RR8AHYm_KG7hoYvENF8GbCp4mpXqwVHPpgAUqH0UOH0HjjYQMud4KNY-D3mWLBcZWLEzcQDswAdDIY9wOoLPXqOFBVvKkbMR_ElziIRBVzlyPoJrFhT2Dirf5NhkBE8SkpYUqLUEO0WmbdgHMsOODnxLFF72jtz1zO5eS3XlvFQU9obuGLae9Dpcz0r1lGemrJuj75LTcrurprEvwBIh-hQ0ga5Ir2K2w3Jr-g9yXGcWn3qDA8VkZQBxxQ34lskiRbRdba1TnSwKgSGTGssaJc_6X50_dduz5_YenM_OOgqg0drt8eiZxfZ3dMbS0S7CAtmmQFv42s4svnkPhqPGvIgc-8yf4rHh_SYSBssUDouYZdj5sCv-A-u73c4XRyS0rxtLQlu4nZUql2177Useji7fkU-ifU29FuRM93KblX6cleq3NdrUipjvJNCaI_t-5b92iaXrPrVlvYKPUKpKpInFeLxkqdJ8pH09tuQdNrxG8WPkIcbIUdDJeMMrHn9p9Wa3LBWU6vlfJwaBamQXYcEObamOuz3-327Dfhoo1Q1pNgSbivJS4265G4wROAJa6zdk9q2jvFiC2_bsbHFi5oQLGkQJfkXFydn04pzmA-2tD8XJ6eXZdDo5hj3uYXqh6fIAO73A8wkeYJPp-Zk5hj11MOdd3-picjn5eb77HG7YSFWcNd_3AYOxwhDwpZjCVA1UTaFGNqp4VVJR3f6pDS0wWVFvA4VJ_NOL06qQkGigUmNQ6IZxGbDugm__AOSN99o)
+[Open a larger diagram view (Mermaid Live)](https://mermaid.live/view#pako:eJydVU1v20YQ_SuD9aEXfcSyZBdMkcKwmzRwbAeWg6IQexjtDsWBlrvMfkgWLP_3gktJZNpbdBIHM_PevDdDvgppFYlMFNpuZYkuwPNtbgAAPi9y8USowNH3SD78tnTjD2gUyOgcmQC0YUVGUi7-geHwA1y_5uI5OgM1uYqDTwWu6eDJbViyWf2ei7e2-3VTsn-we3hIONI6BaHE0CXDFj0okpoNqdTsjqiGWqOBhkcPv-35kGh8XOTixprAJhJsOZQQSjqRbqpPBS2Jv8nv4bGN-LhcOaxLmC9y8WioY5MBBqisD3D-DgxtwSXO_tSs-T2mWZJcpGDNRvkBsAHrFLk0wvkIvliJGgrWlCKTEfxFS_CETpYpcjGCGw4Y2BoobZ1i0xHMg4syREeNJdgqMmvC1pEatnTgeyS3Ozpy3zG7f83FtbGhJHc09MCw8aTT4WaRi3mamZJuhl5CSktw13Wtd8DBg7fRSQJZklz7ZIfmxvQf5LhJLD51BjvyUYcB-DXXYBsmRfSo295SxipqDASKVKw1Swxp1v_r_KndniO392BsctaQA4la7_ujJxb7P9EoTb1dhAJZR0d7-NbMHGz9HhR7iWkR2XeZv_i-4d0mEjrN5E6LmGQ4-HBo_gPr-8POZz0S0la1pkB7uFvkIrVtsI4tT0eX7sjGIG1FnRZkVPvnLin9tMjFHxvUsREx3YmjDXu23cp_axNz0z5KzXINHyEXZQi1z8bjFYcyLkfSVmNN1mDNGwx2jDxE79kHNGG85TWPvzZ6s1nlAnLx_J8TA0cVsvFQsEGdiz7a559Ba95Ew8PiJsRbKthwupH0MnjBRkgPtgBs1Tpl98GffnbUYSdlQpesCLYlpYvCw2XV6D2wB9TabkkdoX3YaYK75uZ1dqaWhAUNfHB2TdnZZHZ5QcuBtNq67Oz8ajKbTftlT8cyWUi6OpWdX-LFFE9l09nFRPXL5m2ZsaaDupxeTX9dHh6HW1ahzCb1yzGg0JfoHO6yGczEQFTkKmQlslcRSqqaz4SiAqMO4m0gMAY73xkpsuAiDUSsFQa6ZVw5rNrg27-6nCRg)
 
 ```mermaid
 flowchart TD
@@ -28,6 +28,7 @@ flowchart TD
     U --> R
 
     click F "https://github.com/leonapivato/ai-assistant/wiki/Planning" "The current plan remains final"
+    click I "https://github.com/leonapivato/ai-assistant/wiki/Read-request" "Definition and examples of a read request"
     click R "https://github.com/leonapivato/ai-assistant/wiki/Plan-revision" "Decide whether another pass is allowed"
     style K fill:#dbeafe,stroke:#2563eb,color:#172554
     style R fill:#dcfce7,stroke:#16a34a,color:#14532d
@@ -69,6 +70,12 @@ A permitted revision can issue another request, including a new ask of a previou
 In a variation of the [campsite example](https://github.com/leonapivato/ai-assistant/wiki/Planning#example), suppose the planner is shown a trip-notes file and requests both that file and a stored-record query for last summer's reservation. The hub handles the file first, skips the three unrequested kinds, then handles the query. The planner is not called between the two reads.
 
 If the file is refused, the query can still return the campsite identifier `PR-07`. If the query instead suffers a handled servicing failure, any new record from the file is discarded too. Successful evidence can support a revision; it confirms neither current availability nor a new reservation.
+
+## Explore deeper
+
+| Page | What you’ll understand |
+| --- | --- |
+| [Read request](https://github.com/leonapivato/ai-assistant/wiki/Read-request) | Definition and examples of the asks that enter this process. |
 
 ## Related pages
 

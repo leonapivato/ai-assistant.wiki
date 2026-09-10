@@ -40,7 +40,8 @@ When a requested act has no advertised capability, the planner should propose no
 | Page | What you’ll understand |
 | --- | --- |
 | [Plan generation](https://github.com/leonapivato/ai-assistant/wiki/Plan-generation) | How a capability name appears in a complete proposal and plan. |
-| [Execution](https://github.com/leonapivato/ai-assistant/wiki/Execution) | How a proposed capability becomes a selected, checked, and permitted call. |
+| [Tool selection](https://github.com/leonapivato/ai-assistant/wiki/Tool-selection) | How a proposed capability is matched to tools and one candidate is selected. |
+| [Execution](https://github.com/leonapivato/ai-assistant/wiki/Execution) | How the selected call is authorized, performed, and reported. |
 | [Read servicing](https://github.com/leonapivato/ai-assistant/wiki/Read-servicing) | How the planner asks for evidence alongside its proposed work. |
 
 <details>

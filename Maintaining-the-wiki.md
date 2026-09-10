@@ -31,9 +31,12 @@ The primary-parent map below is the maintained navigation structure. Each publis
 | Planner inputs | Planning |
 | Advertised capability names | Planner inputs |
 | Plan generation | Planning |
+| Action plan | Plan generation |
 | Read servicing | Planning |
+| Read request | Read servicing |
 | Plan revision | Planning |
 | Execution | Hub |
+| Tool selection | Execution |
 | Spokes | System overview |
 | Request lifecycle | System overview |
 | Page template | Home |

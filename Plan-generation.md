@@ -2,11 +2,11 @@
 
 **How does the planner use the supplied information to produce a structured proposal?**
 
-The hub's planner adapter prepares the model's inputs and converts its response into an `ActionPlan`. The model proposes steps, reasons, and optional reads; code supplies the plan's identity and checks its structure.
+The hub's planner adapter prepares the model's inputs and converts its response into an [action plan](https://github.com/leonapivato/ai-assistant/wiki/Action-plan). The model proposes steps, reasons, and optional reads; code supplies the plan's identity and checks its structure.
 
 ## The map
 
-[Open a larger diagram view (Mermaid Live)](https://mermaid.live/view#pako:eJydk09P3DAQxb_KyFyzjfizIEUVFRQoHCgrWqFWaw4Te7JrrWOn9mQB7fLdKzslbNVbb5HH7_3mzcQbobwmUYnG-ie1xMDw_UI6AICbuRRfPNoClHdMz1wArY0mp-hjHcpTdBpQrymwiaRBYYe1sYYNRSkeYTI5hdlcirMYqa0tgXGRQ6_YeBdHA14SBPrVU2QpHgfwLGtvs3aVb7Rek82axgdA6ILvfEQ7Sm6z5HwuxeUzB1QMgWLnXSRIlLo3Vg9MWKM1Gpk0nOVeZhbd6HOefR42UqTjrONPUrwO1YdU3f6kuIW7uRT3xH1w0Fl0Yx7fJU-0EAj1P8kGg69-C_ebpO_QBEBmajvOFoFaNM64xTv0_h16lUaih6EZl4OMOccO_uQz3kFDpGtUq5F_NUx21zg1c5nDdD4wpNiJfxmCD3-PdzsLPu0_AKXiFn7MpZgF3-ECmdJOdqqj9C4jr9_HxX6E5EvDNWWNWsENSLFk7mJVlgvDy77-oHxbWvIOO7NG9iWaCcZoIqPj8smsTJndKEyM63qOUoAUN_kzodJyYEGOQh6JFLu46__G5eZBis_esXE9wZPhZd7L8GuSzuQ3XOQXS3AHjbG22tM1YUNF5OBXVO0dTI8PqS6Utz5Ue_snB9Pp0a7s-k2mGkUno2z_GA-PcJQdTQ8PtChES6FFo0W1EbykNj1tTQ32lsVrIbBn_-3FKVFx6KkQfZeewoXBRcB2OHz9DS6gXmk)
+[Open a larger diagram view (Mermaid Live)](https://mermaid.live/view#pako:eJydVF1PGzEQ_Csr83ppxEdAiioqKFB4oIlCRVvFPOyd9xIrPtu19wIo4b9X9rVHUPvE28nrmdmZXd9GVE6RGIvauMdqiYHh24W0AAA3cym-ODQFVM4yPXEBtNaKbEUfyzA8RasA1ZoC60gKKvRYaqNZU5TiAQaDU5jOpTiLkZrSEGgbObQVa2djT8BLgkC_WoosxUMnPM3Y24xd5RuNU2QypnYBEHxw3kU0PeQ2Q87nUlw-ccCKIVD0zkaCpFK22qhOE9ZotEImBWe5l6lB2_OcZ577jRTpOOP4kxQvXfU-Vbc_KW5hMpdiRtwGC96g7f04nzjRQCBU_zjrCL66Lcw2Ce9RB0BmajxnikANaqvt4lV09ip6lSJRXWjaZiO9z76DP_60s1ATqRKrVa9_1SW7S5yaucxmvAsMyXbSvwzBhbfxbqfBpfkHoFTcwo-5FNPgPC6QKc1kp9pDJ1ny-jUudr1IvtRdq4yuVnADUiyZfRwPhwvNy7b8ULlmaMhZ9HqN7IaoBxijjoyWh496pYeZjcJAW99ylAKkuMmfSSoNBxZkKeRIpNiVO3-PXLc1A5_XBqS4oFpbnc4KqDUZFYu8c_SEjTcErga0gBkFHWq3h8l7epgRqkG_XCDF9yVyXov_7l9-wKhtfCt9_e608-xAis_OsrYtwaPmZdbvXiapN04jPxuCCdTamPGeKglrKiIHt6Lx3sHo-JDKonLGhfHe_snBaHS0C7v-C6vqik562P4xHh5hDzsaHR4oUYiGQoNaifFG8JKa9GdTVGNrWLwUAlt2d8-2EmMOLRWi9elPcKFxEbDpDl9-AwNHuPE)
 
 ```mermaid
 flowchart TD
@@ -23,6 +23,8 @@ flowchart TD
     O --> H["Return to Planning"]
 
     click I "https://github.com/leonapivato/ai-assistant/wiki/Planner-inputs" "Inputs to plan generation"
+    click B "https://github.com/leonapivato/ai-assistant/wiki/Action-plan" "Definition, fields, and example of an action plan"
+    click O "https://github.com/leonapivato/ai-assistant/wiki/Read-request" "What the optional read request contains"
     click H "https://github.com/leonapivato/ai-assistant/wiki/Planning" "Continue with the proposed plan"
     style O fill:#dbeafe,stroke:#2563eb,color:#172554
     style H fill:#dcfce7,stroke:#16a34a,color:#14532d
@@ -38,7 +40,7 @@ The small loop repairs an unusable response within one planner call. It gathers 
 
 A step names an intent, an abstract capability, and parameters. A proposal of no steps must explicitly assert `no_capability_needed: true` and give a nonblank reason. That can mean the request needs no tool work or that no advertised capability can perform it; the reason must distinguish those cases.
 
-Code parses the response, assigns step and plan identifiers, and validates the resulting structure. A malformed optional read is dropped and logged; usable asks can still survive. It does not force an otherwise valid plan into repair.
+Code parses the response, assigns step and plan identifiers, and validates the resulting structure. The [read request definition](https://github.com/leonapivato/ai-assistant/wiki/Read-request) shows how model fields become typed asks. A malformed optional read is dropped and logged; usable asks can still survive. It does not force an otherwise valid plan into repair.
 
 **Structural validity does not establish executability.** An unsupported capability can survive parsing, and a parameters object can omit an argument that a selected tool requires. [Execution](https://github.com/leonapivato/ai-assistant/wiki/Execution) resolves capabilities, validates tool arguments, and checks permission.
 
@@ -124,6 +126,12 @@ This artifact proposes a reservation. It contains no selected tool, permission d
 
 Adding the confirmed booking to the calendar extends the example into [dependent work](https://github.com/leonapivato/ai-assistant/wiki/Execution#example). Its output-reference contract remains an open design detail, so the JSON above does not invent a way to encode that dependency.
 
+
+## Explore deeper
+
+| Page | What you’ll understand |
+| --- | --- |
+| [Action plan](https://github.com/leonapivato/ai-assistant/wiki/Action-plan) | Definition, fields, and example of the proposal returned by this process. |
 
 ## Related pages
 

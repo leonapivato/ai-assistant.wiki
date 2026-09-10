@@ -46,6 +46,12 @@ You connect a calendar source and later close the browser. While the hub remains
 
 When you return through a client, a request can use that updated context. The browser did not have to stay open to perform the update or preserve its result.
 
+## Explore deeper
+
+| Page | What you’ll understand |
+| --- | --- |
+| [Planning and execution](https://github.com/leonapivato/ai-assistant/wiki/Planning-and-execution) | How proposals, permission decisions, execution, and reporting fit together inside the hub. |
+
 ## Related pages
 
 | Page | What you’ll understand |

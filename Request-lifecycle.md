@@ -38,7 +38,7 @@ The diagram shows handoffs, not a fixed ordering of permission checks. Every cap
 
 **The hub resolves what it needs.** Missing information may come from the user or a permitted source. A permission decision may allow an operation, require approval, or refuse it. Asking what the user means and asking whether an operation is authorized are different exchanges, even when both appear in the same interface.
 
-Inside the hub, the planner proposes a plan and may request more information. The hub's orchestration coordinates that work and enforces permission decisions and stopping limits; the planner does not authorize or execute its own proposals. How plans are revised and actions are driven belongs in a closer look inside the hub. Repetition here does not mean retrying indefinitely: work may pause for the user or stop without completing the requested action.
+Inside the hub, the planner proposes a plan and may request more information. The hub's orchestration coordinates that work and enforces permission decisions and stopping limits; the planner does not authorize or execute its own proposals. [Planning and execution](https://github.com/leonapivato/ai-assistant/wiki/Planning-and-execution) explains that division of responsibility and the different reasons work may repeat or stop.
 
 **A capability returns evidence of what happened.** It may provide information, complete an action, or report a failure. A capability can be accessed through the hub's integrations or through an appropriate spoke; it is not necessarily another device. The hub uses the outcome to determine what to tell the user and which records to retain.
 
@@ -59,6 +59,7 @@ The final account separates the plan from the reservation's outcome. A confirmed
 | Page | What you’ll understand |
 | --- | --- |
 | [Hub](https://github.com/leonapivato/ai-assistant/wiki/Hub) | Who coordinates the work and keeps its state. |
+| [Planning and execution](https://github.com/leonapivato/ai-assistant/wiki/Planning-and-execution) | How the hub turns proposals into permitted work and reports what happened. |
 | [Spokes](https://github.com/leonapivato/ai-assistant/wiki/Spokes) | How interfaces and devices carry requests, observations, and outcomes. |
 
 <details>

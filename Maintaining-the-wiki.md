@@ -28,6 +28,7 @@ The primary-parent map below is the maintained navigation structure. Each publis
 | System overview | Home |
 | Hub | System overview |
 | Planning | Hub |
+| Planner inputs | Planning |
 | Plan generation | Planning |
 | Read servicing | Planning |
 | Plan revision | Planning |
@@ -65,11 +66,11 @@ Wiki changes stay in this repository; do not automatically copy pages into the a
 
 For every revision, verify the changed explanation against the relevant ADRs, their amendments and supersessions, and the code. Record the inspected application revision in the page's sources; distinguish intended behavior from implementation evidence and make conflicts explicit. After publishing, verify that the live wiki contains the checked revision.
 
-Before publishing, check Markdown, page links, evidence references, and diagram syntax. Check visual rendering when a renderer is available, and distinguish that from checking Markdown output alone. Regenerate any larger-view link from the exact Mermaid source whenever the diagram changes.
+Before publishing, check Markdown, page links, evidence references, and diagram syntax. Check visual rendering when a renderer is available, and distinguish that from checking Markdown output alone. Click modified diagram links and confirm that the expected explanation is visible; a changed URL alone does not verify the landing. Regenerate any larger-view link from the exact Mermaid source whenever the diagram changes.
 
 ## Continuing in a new session
 
-Read the live wiki to establish what exists; Git history holds prior revisions. Use the owner's latest request to choose the next edit. Review the overview’s three routes before adding detail. Planning and Execution are direct children of Hub. Planning gives the map of capability awareness, evidence gathering, and revision, with Plan generation, Read servicing, and Plan revision as direct children. Execution owns handling the final plan, including the zero-step reply, tool selection, permissions, progress through steps, and reporting. Their detailed maps use matching handoff labels and links to connect the phases. Request lifecycle follows the handoffs across the hub's boundary. Keep those questions distinct when reviewing the value of Request lifecycle. Do not pre-create a full subsystem tree. Publish navigation links only for pages that exist.
+Read the live wiki to establish what exists; Git history holds prior revisions. Use the owner's latest request to choose the next edit. Review the overview’s three routes before adding detail. Planning and Execution are direct children of Hub. Planning gives the map of capability awareness, evidence gathering, and revision, with Planner inputs, Plan generation, Read servicing, and Plan revision as direct children. Execution owns handling the final plan, including the zero-step reply, tool selection, permissions, progress through steps, and reporting. Their detailed maps use matching handoff labels and links to connect the phases. Request lifecycle follows the handoffs across the hub's boundary. Keep those questions distinct when reviewing the value of Request lifecycle. Do not pre-create a full subsystem tree. Publish navigation links only for pages that exist.
 
 The owner's original planner questions concerned when more information is requested, how reads and actions differ, where permissions apply, what permits revision, and what stops the loop. Preserve these questions as motivation when developing those explanations; recheck implementation rather than inheriting earlier answers as facts.
 

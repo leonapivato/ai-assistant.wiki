@@ -6,7 +6,7 @@ The hub's planner adapter prepares the model's inputs and converts its response 
 
 ## The map
 
-[Open a larger diagram view (Mermaid Live)](https://mermaid.live/view#pako:eJydVN1P2zAQ_1dO7muzio-CVE1MMGDwwKhgQpsaNF3sa2PVsT370oJa_vfJDks77W2vvvt93V2yEdIpEhMxN24tawwM3y5LCwBwOyvFF4dmCNJZphceAq20IivpYxVGZ2gVoFpRYB1JgUSPlTaaNcVSPENRnMF0VorzGKmpDIG2kUMrWTsbewKuCQL9ailyKZ474WnG3mXsMnc0TpHJmLkLgOCD8y6i6SF3GXIxK8XVCweUDIGidzYSJJWq1UZ1mrBCoxUyKTjPXqYGbc9zkXmeNqVIzxnHn0rx1lWfUnX7g-IW7meleCBugwVv0PZ5nE-caCAQqn-SdQRf3RYeNgnvUQdAZmo8Z4pADWqr7WIn-rATvU4jUd3QtM1B-py9g_d82lmYE6kK5bLXv-4mu0-czFzlMN4FhhQ76V-F4MLf491Og0v7D0CpuIXvs1JMg_O4QKa0k71qD73Pkje7cbHrRXJT1yaNlku4hVLUzD5ORqOF5rqtPkjXjAw5i16vkN0IdYEx6shoebTWSz1KbMWCLIWcetBGCkU-WcvFukYuuKYibclSKAJJ0qt0olCKW-tbjslSKsOOpBTwk53f93bzv95S0kE6h-L9HEhl8c_OsrYtwVpznXfanTWp7KYUnXrkV0NwD3NtzGSgKsI5DSMHt6TJ4HB8ckTVUDrjwmRwcHo4Hh_vw27-wORc0mkPOzjBo2PsYcfjo0MlhqKh0KBWYrIRXFOTfguK5tgaFm9DgS27x1crxYRDS0PR-vQZXWpcBGy6x7ff8n91Ng)
+[Open a larger diagram view (Mermaid Live)](https://mermaid.live/view#pako:eJydk09P3DAQxb_KyFyzjfizIEUVFRQoHCgrWqFWaw4Te7JrrWOn9mQB7fLdKzslbNVbb5HH7_3mzcQbobwmUYnG-ie1xMDw_UI6AICbuRRfPNoClHdMz1wArY0mp-hjHcpTdBpQrymwiaRBYYe1sYYNRSkeYTI5hdlcirMYqa0tgXGRQ6_YeBdHA14SBPrVU2QpHgfwLGtvs3aVb7Rek82axgdA6ILvfEQ7Sm6z5HwuxeUzB1QMgWLnXSRIlLo3Vg9MWKM1Gpk0nOVeZhbd6HOefR42UqTjrONPUrwO1YdU3f6kuIW7uRT3xH1w0Fl0Yx7fJU-0EAj1P8kGg69-C_ebpO_QBEBmajvOFoFaNM64xTv0_h16lUaih6EZl4OMOccO_uQz3kFDpGtUq5F_NUx21zg1c5nDdD4wpNiJfxmCD3-PdzsLPu0_AKXiFn7MpZgF3-ECmdJOdqqj9C4jr9_HxX6E5EvDNWWNWsENSLFk7mJVlgvDy77-oHxbWvIOO7NG9iWaCcZoIqPj8smsTJndKEyM63qOUoAUN_kzodJyYEGOQh6JFLu46__G5eZBis_esXE9wZPhZd7L8GuSzuQ3XOQXS3AHjbG22tM1YUNF5OBXVO0dTI8PqS6Utz5Ue_snB9Pp0a7s-k2mGkUno2z_GA-PcJQdTQ8PtChES6FFo0W1EbykNj1tTQ32lsVrIbBn_-3FKVFx6KkQfZeewoXBRcB2OHz9DS6gXmk)
 
 ```mermaid
 flowchart TD
@@ -22,8 +22,8 @@ flowchart TD
     M -->|Provider error| X["Propagate provider error"]
     O --> H["Return to Planning"]
 
-    click I "https://github.com/leonapivato/ai-assistant/wiki/Plan-generation#user-content-what-the-planner-receives" "Inputs to plan generation" _top
-    click H "https://github.com/leonapivato/ai-assistant/wiki/Planning#read-requested" "Continue with the proposed plan"
+    click I "https://github.com/leonapivato/ai-assistant/wiki/Planner-inputs" "Inputs to plan generation"
+    click H "https://github.com/leonapivato/ai-assistant/wiki/Planning" "Continue with the proposed plan"
     style O fill:#dbeafe,stroke:#2563eb,color:#172554
     style H fill:#dcfce7,stroke:#16a34a,color:#14532d
 ```
@@ -32,14 +32,7 @@ The small loop repairs an unusable response within one planner call. It gathers 
 
 ## What the planner receives
 
-| Input | What it contributes |
-| --- | --- |
-| Goal and current context | The request, its goal details, and situational information such as time. |
-| Supplied evidence | Conversation and retrieved records; on revision, the accumulated read evidence. |
-| Advertised capabilities | Names from the registry that Execution also uses. |
-| Shown files and empty-read facts | File labels the model may name, and qualifying structured reads that returned nothing. |
-
-The adapter assembles instructions describing the output format and supported read requests, alongside the supplied information. **Capability names are the only tool information in that input:** they do not include tool definitions, argument schemas, risk, or cost. The model's general knowledge cannot create a capability the assistant lacks.
+[Planner inputs](https://github.com/leonapivato/ai-assistant/wiki/Planner-inputs) explains the goal, context, evidence, capability names, and read-related information supplied to each call. The adapter combines them with instructions describing the output format and supported read requests.
 
 ## What makes a usable proposal?
 
@@ -136,6 +129,7 @@ Adding the confirmed booking to the calendar extends the example into [dependent
 
 | Page | What you’ll understand |
 | --- | --- |
+| [Planner inputs](https://github.com/leonapivato/ai-assistant/wiki/Planner-inputs) | What information is supplied to each planning call. |
 | [Read servicing](https://github.com/leonapivato/ai-assistant/wiki/Read-servicing) | How the optional read request supplies evidence. |
 | [Plan revision](https://github.com/leonapivato/ai-assistant/wiki/Plan-revision) | How a second proposal replaces the first. |
 | [Execution](https://github.com/leonapivato/ai-assistant/wiki/Execution) | How proposed steps reach selection and permission checks. |

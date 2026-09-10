@@ -6,7 +6,7 @@ Orchestration makes this decision after read servicing. It uses the read outcome
 
 ## The map
 
-[Open a larger diagram view (Mermaid Live)](https://mermaid.live/view#pako:eJydk91qGzEQhV9lkG-9XfLjBJaSUuJCSyCYtAQXKxdjadY7WCttpVm7Icm7h5WTJWnvcivmnPOdkfSgTLCkKlW7sDcNRoFfc-0BAH6stLrsYyQv0Dn0n9exvEBvIVHcsSFbREILoRcTWtLqDoriAuYPWn11DiLtOHHwYIK3LBx8ygYJhVPNZL9o9XQImg_Cx9-UHuF2pdUN1ZFSA2h3FIUTWTDY4ZodC1MaMQw6B9JQhvMUATfIXqu7g-ttxlmstLqmfZ6BSJ1DQymrzL_Vroi6g18kS4ZSChEc--1ouciWN5lR-uhBAiyGcPabbLFnabJFbk8Wuhi6kNCNFoeu1-ERrlZajZH_wQwF0Zi-7R0KWaAdW_KGRqOrzLIc7ih4Yd_TQPPtL5l-WHaeO0wax2YLt6BVI9Klqiw3LE2__mRCWzoKHjveoYQSucCUOAl6Kfe85XIoV2zIU8TBdCINFS12WoFW38Me0AdpKI41gRO8jJPV6m3-zUfzh-VOhpdWRPrTU8rOoNVlQ2b7ftnDHdchAkJ-mS_z7zmWH-EY1_p-A-ito4xQs0eXAV7Tktw7ggXU7Fw1sWvCmqZJYthSNTmenZ3QemqCC7GaHJ0fz2anb2XLV5mpDZ2PsqMzPDnFUXY6Ozm2aqpaii2yVdWDkoba4TdbqrF3op6mCnsJP--9UZXEnqaq7ywKzRk3EdvD4dMzkiNhmw)
+[Open a larger diagram view (Mermaid Live)](https://mermaid.live/view#pako:eJydk0FrGzEQhf_KoFztLontBJaSUuJCSyCYtAQXbw5jadY7WCttpZHdkOS_l9U2S9LechXz3vfeSHpU2htSpaqtP-oGg8CPZeUAAL5tKnWVQiAn0Fl0H7ehuERnIFI4sCYzDYQGfBLtW6rUPUynl7B8rNRnayHQgSN7B9o7w8LexWwQUTjWTOZTpZ4H0LIXPv2k-AR3m0rdUh0oNoDmQEE4kgGNHW7ZsjDFMYZGa0EayuEcBcAdsqvU_eB6l-OsNpW6oWOegUCdRU0xq_S_1a6JusEvkCFNMfoAlt1-tFxly9ucUVJwIB5WPZzdLlscWZpskduTgS74zke0o8XQ9cY_wfWmUiPyvzB9QdQ6tcmikAE6sCGnaTS6zlnW_R15J-wS9Wm-_Cad-mXnuWFSW9Z7uINKNSJdLItix9Kk7Qft28KSd9jxAcUXyFOMkaOgk-LIey76ctMdOQo4mEKlvvojoPPSUBjrAUf4O0amUq-5t-_l9kvNwKuG9P7tVvvLrH0AhPwEA_1KFOUteP0e8Kv99VXRGUsZXbNDm8EvlCgPlmAFNVtbnpgtYU2TKMHvqTw5W5zPaDvR3vpQnpxenC0W89ey9YtM15ouRtnpOc7mOMrmi9mZURPVUmiRjSoflTTU9t_VUI3JinqeKEzivz84rUoJiSYqdQaFloy7gO1w-PwHPwpWPw)
 
 ```mermaid
 flowchart TD
@@ -17,9 +17,9 @@ flowchart TD
     D -->|No| K["Keep the current plan<br/>and accumulated evidence"]
     K --> X["Continue to Execution"]
 
-    click V "https://github.com/leonapivato/ai-assistant/wiki/Plan-generation#the-map" "How another proposal is generated"
-    click R "https://github.com/leonapivato/ai-assistant/wiki/Planning#read-requested" "Check the revised plan for a read request"
-    click X "https://github.com/leonapivato/ai-assistant/wiki/Execution#the-map" "Handle the final plan"
+    click V "https://github.com/leonapivato/ai-assistant/wiki/Plan-generation" "How another proposal is generated"
+    click R "https://github.com/leonapivato/ai-assistant/wiki/Planning" "Check the revised plan for a read request"
+    click X "https://github.com/leonapivato/ai-assistant/wiki/Execution" "Handle the final plan"
     style P fill:#dbeafe,stroke:#2563eb,color:#172554
     style X fill:#dcfce7,stroke:#16a34a,color:#14532d
 ```

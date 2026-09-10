@@ -8,7 +8,7 @@ A read request asks the hub to obtain evidence for planning or answering. Orches
 
 ## The map
 
-[Open a larger diagram view (Mermaid Live)](https://mermaid.live/view#pako:eJydlE9r20AQxb_KsD70YtXkjxMwJSXETSiGUBznUKwexrtja_BqV90dWQ12vnvRqpbdHnsSEvve_N68RXulvSE1UWvrG11gEFhMcwcA8HWZqzmhgUA_a4ryaRVGd-gM6DoEcgK0Y0NOU65-QJbdwf0-V4s6OKgolCwxCULrECnsWLPbfM7Ve-d-30oOz_4Az2mO9sGAFCinw9BgBEPasiOTzGZEFVQWHbQcZ_M7z-eE8bjM1YN3wq4maFgKkIJ66FbdCzqI7xQP8JAoorc7AoclGYi-DppiHxuryr4BoS6gDfUhgi5Ib2Pv9pDGPy1z9YRSUEiQhkxdWdYoBCGl7BxbMHYJLRYYyIDlkqU3e0pm032uXvp9aF9WloTMaY3TU4LZMldpQY6afjc9ferB16J9SSfkTv6IbOtA4ANUGITRnko4wOvR1wfesEP7t3lfHZ01t-4c-zmzlGa-zNWXHdq6XUaqMdCOI_tTI6_dwdx1r9qy3sIj5KoQqeJkNNqwFPXqo_blyJJ3WPEOxY-QM4yRo6CTUcNbHn2z6By7zaApULIKY6SYic_oF-la0kzI1eKfqwGBSmQXYd0mzdU5xvx_MbJjzIEUlJVYpdFT0mwImoL-XBafni0pcAS01jdkjghR3izBDNZs7WRgVoRrGkYJfkuTweX45opWQ-2tD5PBxe3leHx9LpsfZXqt6baXXdzg1TX2suvx1aVRQ1VSKJGNmuyVFFS2fwdDa6ytqPehwlr8y5vTaiKhpqGqK4NCU8ZNwLL7-P4bcrd4Vw)
+[Open a larger diagram view (Mermaid Live)](https://mermaid.live/view#pako:eJydU1tr2zAU_isH9WEvyUIv6cCMjtKsZQTKSNuHEe3hRDqOD5ElT5eYkvS_D8urne1xT8ZG310-COU0iUKUxrWqQh_heSEtAMC3tRQrQg2efiUK8fPGz27QalDJe7IRaM-arCIpfsJ0egO3Bymek7fQkK85hgzwHUMgv2fFdvtFiree_baDHB_dER6zjnJeQ6wwjoehxQCalGFLOpMtiRpoDFrofJzo95yP2cb9Woo7ZyPbRNByrCBWNJju0AOgN_GDwhHusovgzJ7AYk0agkteURhiY9OYVyBUFXShPgRQFaldGNjusvzDWooHjBX5bFKTTo1hhZHA55Q9Y2eMbbYWKvSkwXDNcSB7yGSLgxRPQx_K1Y2hSHqscTEmWK6lyAVZaoduBvd5B5eicjWNlnv4PbJJnsB5aNBHRjOOcISXd17necsWzd_kw3R0slzZMw46y5xmtZbi6x5N6srIM3rac2A3LvLSH5S2f1WG1Q7uQYoqxiYUs9mWY5U2H5WrZ4acxYb3GN0MeYohcIho46zlHc--G7SW7VYKkOL5nxsAnmpkG6DsAklxqrb6X7XpmAakWJBiTdBW9OcuuPxsMATgAGiMa0m_S4f4agiWULIxxZneEJY0CdG7HRVnF_PrS9pMlDPOF2fnny7m86tT2OodpkpFnwbY-TVeXuEAu5pfXmgxETX5GlmL4iBiRXX382sqMZko3iYCU3RPr1aJIvpEE5EajZEWjFuPdf_x7TcLQGvk)
 
 ```mermaid
 flowchart TD
@@ -23,8 +23,8 @@ flowchart TD
     K --> R["Evaluate plan revision"]
     U --> R
 
-    click F "https://github.com/leonapivato/ai-assistant/wiki/Planning#what-passes-to-execution" "The current plan remains final"
-    click R "https://github.com/leonapivato/ai-assistant/wiki/Plan-revision#the-map" "Decide whether another pass is allowed"
+    click F "https://github.com/leonapivato/ai-assistant/wiki/Planning" "The current plan remains final"
+    click R "https://github.com/leonapivato/ai-assistant/wiki/Plan-revision" "Decide whether another pass is allowed"
     style K fill:#dbeafe,stroke:#2563eb,color:#172554
     style R fill:#dcfce7,stroke:#16a34a,color:#14532d
 ```

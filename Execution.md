@@ -6,7 +6,7 @@ This page follows the **final plan for this turn from [Planning](https://github.
 
 ## The map
 
-[Open a larger diagram view (Mermaid Live)](https://mermaid.live/view#pako:eJydVVFv2zgM_iuE-posa9euW3DYIdiytRjWDM3dukO8B0amYyGyJEhUs6Dpfz9IcnpJ-3Z-siny-8iPpPwgpK1JjEWj7Ua26Bn--lQZAIDrRSU-K4ManEYDjfXArQrA0Zs_ln704bO3HXzXaIwyq0r8guHwA1w9VCLZQFrDqEyAwOTCn5V4LLBXyW33D4Ud3BxabmzxBLZAv0lGph3MikeIy5VH18L056IS03yqrKnEr3KenpuHSky1WqmlpowEnjpUKbdE_h_rfFGJb8iyBYkOl0or3gKaGtCvYkeGQ65uTpokgzUESwoMbK0-IpxnyOJGNUjUegdfFpWYOKe34Mh3KgRlDfioqYDekrS-zmyesIYlyjXUJFV4Xs78SZSoGFNNKQFITVBUl5QkmlrVyKmqSSIOgUIA5-3Kpxc0dWbdtMQtedhYv05BuTfKRDpi_JIZJ1rbDdU7mC4q8VGj6mBJjfWUC8xwRX-CsC_9hTQF6paaGBLU5AVJWAM65-096h3cLSrxHWOgPGN7e6b6SuTK1OWOJt1SGkdkdxny70Ae0IQN-R38SLm3JNe90sHqe8qA3BL43ITUMmsa5Tt8MUs_DqXoMUrMDqbP3foyU2skGmM5EcaOjuqe5uW4XVSiH4EQpaQQBtCg0tGX7KyHaCT5tDhgI0vbHffoNsMc4E5KpsbmBmeROtymEZCUsu1XjExdXm76sdrBLKnuKZBJCaeJ3Y8Lmm2_gWl4UUobDT-lURg_2s5pYkpVB7bOJbJ-W-9g-Crr4qxnwA0qVmZ10PBZZYqn1Equ4Roq0TK7MB6NVorbuHwlbTfSZA06dY9sR6iGGIIKjIZHG7VWo_29c8ItDTt0lYBKzBwZSC12_Snkk0Oy2f8he7pxMltWK_Nd2U2mk1oVGSWpewpQpixEzXvywFtNcA2N0np8UstG0uUgsLdrGp-cvsU35ziQVls_Pjk9v3hzVh-Gzfqw5rS5aN4_hb09vzx_t9yHvW5OL8_wMGz6s8QZa-h5UPkcblTN7fjM_d4bagwteo_b8QVciIHoyHeoajF-ENxSl_4UNTUYNYvHgcDIdr41UozZRxqI6NJt9EnhymNXjI__AhLsHNo)
+[Open a larger diagram view (Mermaid Live)](https://mermaid.live/view#pako:eJydVcFuGzcQ_ZUBfZWi2rHjVAhSCIkSG0WtQGriFNocRtxZLSEuyZJDK4Llfy9Irh3JvlWn1ezMe2_eDLn3QtqaxFg02m5li57h74-VAQC4XlbikzKowWk00FgP3KoAHL15t_Kj95-87eCLRmOUWVfiBwyH7-HqvhIpBtIaRmUCBCYX_qjEQ4G9Smn7fyjs4eYwcmNLJrAF-kkyMu1hVjJCXK09uham35eVmOa3yppK_Cjv0-_mvhJTrdZqpSkjgacOVdKWyH-xLpaV-AtZtiDR4UppxTtAUwP6dezIcMjdLUiTZLCGYEWBga3VR4SLDFnSqAaJWu_h87ISE-f0Dhz5ToWgrAEfNRXQOUnr68zmCWtYodxATVKF5-0snkyJijH1lARAGoKiukiSaGpVI6euJok4BAoBnLdrnx7Q1Jl12xK35GFr_SYV5dkoE-mI8XNmnGhtt1TvYbqsxAeNqoMVNdZTbjDDFf8JwmPrL6wpUHNqYkhQkxckYQPonLd3qPdwu6zEF4yB8o49xjPVn0SubF2eaPItyTgiu82QXwN5QBO25PfwLWlvSW56p4PVd5QBuSXweQhpZNY0ynf4Ype-HVrRY5SaPUyfp_VtptFINMZyIowdHfU9zYdjvqxEvwIhSkkhDKBBpaMv6qyHaCT5dHDARpa2O57RPMMc4E6KUmPzgLNJHe7SCkhKavsjRqYuDzf9Wu1hllz3FMgkwWljH9cFza4_gWl5UUobDT_JKIwfbOc0MaWuA1vnEll_Wm9h-Cr74qxnwC0qVmZ9MPBZZUqm1Epu4Boq0TK7MB6N1orbuHolbTfSZA06dYdsR6iGGIIKjIZHW7VRo1_3DlRi5shAGq3ro9Chq8Qhyez_kMzp30iBh1o1JHdSU2a7slsoe5Rc84SypZAjUitKVvW3Fu80wTU0SuvxSS0bSZeDwN5uaHxy-gZfn-NAWm39-OT0_OL1WX1YNuvLmtPmovn9qezN-eX529Vj2W_N6eUZHpZNv5c6Yw09Lyp_h1tVczs-cz8fAzWGFr3H3fgCLsRAdOQ7VLUY3wtuqUtfh5oajJrFw0BgZLvYGSnG7CMNRHTpBvqocO2xK8GH_wBfIhhy)
 
 ```mermaid
 flowchart TD
@@ -31,8 +31,8 @@ flowchart TD
     A -->|Complete or stopped| O
     W -.->|Report awaiting approval| O
 
-    click I "https://github.com/leonapivato/ai-assistant/wiki/Planning#the-map" "Open the planning map"
-    click O "https://github.com/leonapivato/ai-assistant/wiki/Execution#the-reply" "How the client receives the result"
+    click I "https://github.com/leonapivato/ai-assistant/wiki/Planning" "Open the planning map"
+    click O "https://github.com/leonapivato/ai-assistant/wiki/Request-lifecycle" "How the reply reaches the client"
     style I fill:#dcfce7,stroke:#16a34a,color:#14532d
     style O fill:#f1f5f9,stroke:#64748b,color:#0f172a
     style EX fill:none,stroke:#64748b,stroke-width:2px,stroke-dasharray:5 5

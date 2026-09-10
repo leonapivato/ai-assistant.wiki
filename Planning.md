@@ -6,7 +6,7 @@ The planner proposes work from the request, available context, and capabilities 
 
 ## The map
 
-[Open a larger diagram view (Mermaid Live)](https://mermaid.live/view#pako:eJytVl1v2zYU_SsXzKs1o4mddMLQIZiTbUjROmmRZrP6cEVdWYQlkiMpO0aS_z6Q-orc7CWL30TxnnPuuR_yA-MqIxazvFQ7XqBx8HWRSACAP1cJu6F_arIOUGbAlXR07xL2HaLoA9w2t2ydrg3qApYfVwlbliilkOuEfW9e-99tAMIMMNuSccJSBhw1pqIUbg8SK7K_pGb6ITeqAlcQOKVKMLQW1pl9R7gcEJcdFRnQRmllyQKCLlEGIC9XaSeURI-DGZgmkQ7r-qGV1J5T9mvCngaCa3_r8S-yj3A-nPa5XviUfkdXkAHaiowkp1HK_nf-kLCvtZGgyVTCNSkGMZbMVnAh1550YLpZJexLeEWDriC_ia1lRgZQ61JwTEsCXhDf2B-Ib0KKV6uEXRHpXmDvTNCgasdVNVZNMhsergLKIhi1FVYo6TsgE95V22OVwqcGFp2wuTi0cdElFwNKFezSbYeARmsfuy4aLn9SkNcmXDUt7yNcrhJ2KXwxfTjkyoArhAVXm6bgf5NRoAxUyhBYR3rsynkLHcMmOHIvrAsaSvToh3X_pPrD3pLLYMfdKmG_KemErH2XwsU98do7Euiam7wUfAO3kLDCOW3j6XQtXFGnP3FVTUtSErXYolNTFBFaK6xD6aY7sRFT39PRmiQZ9KBHuwJd5AqKdNPskSFOYks2YZCwP9RumCNB1heWF2GA2vsJey5p-RaSvJoKdS8A2wHEElLyHdUN4pj7-jXcfkKjflgC5bcCHeBopqEilDasqELtQDgQth0xysYqzv-_ipEB3wqSPXEYVKhwDyn9B__NG_P7AvhyF3XaMdrD1TFWcPUGCkJXhlJHKfLND3XxHwoj0trRAfni1Q3YrYID99F1y_Xl_TKmv3wtveyz9qBkI6ciGia_k5KHDdV042hFjWXcvUZGv2hGDnzWJEMD9GogvGo_zW5fEiwhF2UZH2UpYU4T64zaUHx0PD89oXTCValMfPTu7Hg-nz0Pu-vCeM7prA97d4onM-zDZvOT42zE9rGJk0oOXKezs9n7tH2MdiJzRXys77uDDG2BxuA-nsP8OdjF7QtgP8_wJH3_YiybsIpMhSJj8QNzBVX-n01GOdalY08ThrVTX_aSs9iZmias1hk6WghcG6yaw6d_AVTpE9M)
+[Open a larger diagram view (Mermaid Live)](https://mermaid.live/view#pako:eJy1lt9v4zYMx_8VQn1NFlybtDdjuKFY2m3o4Zb2Dl23-B5oiY6F2JImyUmDtv_7IPlXknUv3c1vpkV-yK9Iwk-Ma0EsYXmpt7xA6-HLPFUAAL8uU3ZHf9XkPKASwLXy9OhT9hXG4w9w35xydbayaApYfFymbFGiUlKtUva1-Rye-xgIBaDYkPXSkQCOBjNZSr8DhRW5HzI7-ZBbXYEvCLzWJVhaSeftrgMuhoiLDkUWjNVGO3KAYEpUMVBIVxsvtcIQBwXYppAu1u1Tm1JrJ_Fjyl4GwG049fwHuWe4HKx9rVehpJ_RF2SBNlKQ4nRQcngun1L2pbYKDNlK-qbEmIwju5FcqlWADqS7Zco-x0805BXTb3xrJcgCGlNKjllJwAvia_cP8F0s8WaZshsi0yfYKxNz0LXnujrMmpQYXm5ilHkUaiOd1Cp0gJBBVdfHKmUoDRx66XJ5LOO8Ky4BVDrKZdoOAYPOPXddNBz-pCGvbTxqW-4zXC9Tdi3DZQZ3yLUFX0gHvrbNhf9JVoO2UGlL4DyZQ1Uu29AJrKMij9L5mEOJIfrxvX_SvbGX5DrK8bBM2U9aeanq0KVw9Ui8DopEXHOSl5Kv4R5SVnhvXDKZrKQv6uw7rqtJSVqhkRv0eoJyjM5J51H5yVau5aTt6bFUpvYuZZCyX_R2GBZJLtweL-KUmOZ0yva5i7dyxytSZLEppgVjO11YQkahXbopO2TevoUZxm_cT0JE_l6gBzwYWKgIlYv7p9BbkB6ka-eHxGEWl98sC1I9ME4fVLiDjP6Fe_eNuEHwcK1FnXUkd7wHDsk3_4PuYctbmdWejmDzNzdWN8cDq92Iry-FQ-z1W7B7Y7knbD5sEOmgQCXK47t8-O-03wypiKPODBWaDuP8riRYQC7LMjkRGWFOI-etXlNycjo7P6NsxHWpbXLy7uJ0Npvuuz10bjzndNG7vTvHsyn2btPZ2ak4oH1s_JRWA-t8ejF9n7Wv460UvkhOzWNnEOgKtBZ3yQxm-8Gu7l8J9v0Uz7L3r_qyEavIVigFS56YL6gKfxuCcqxLz15GDGuvP-8UZ4m3NY1YbQR6mktcWawa48vfiqPr5g)
 
 ```mermaid
 flowchart TD
@@ -27,15 +27,15 @@ flowchart TD
     end
     F --> X["Continue to Execution"]
 
-    click V "https://github.com/leonapivato/ai-assistant/wiki/Plan-generation#what-the-planner-receives" "How capabilities reach the planner"
-    click P "https://github.com/leonapivato/ai-assistant/wiki/Plan-generation#the-map" "How a proposal becomes a plan"
+    click V "https://github.com/leonapivato/ai-assistant/wiki/Planner-inputs" "How capabilities reach the planner"
+    click P "https://github.com/leonapivato/ai-assistant/wiki/Plan-generation" "How a proposal becomes a plan"
     click Q "https://github.com/leonapivato/ai-assistant/wiki/Read-servicing" "What a read request means and how it is serviced"
-    click A "https://github.com/leonapivato/ai-assistant/wiki/Read-servicing#the-map" "When and how reads may be serviced"
-    click R "https://github.com/leonapivato/ai-assistant/wiki/Read-servicing#the-map" "How the hub services requested reads"
-    click K "https://github.com/leonapivato/ai-assistant/wiki/Read-servicing#what-comes-back" "What a read contributes"
-    click D "https://github.com/leonapivato/ai-assistant/wiki/Plan-revision#the-map" "What permits another planning pass"
-    click F "https://github.com/leonapivato/ai-assistant/wiki/Planning#what-passes-to-execution" "What final means for this turn"
-    click X "https://github.com/leonapivato/ai-assistant/wiki/Execution#the-map" "Open the execution map"
+    click A "https://github.com/leonapivato/ai-assistant/wiki/Read-servicing" "When and how reads may be serviced"
+    click R "https://github.com/leonapivato/ai-assistant/wiki/Read-servicing" "How the hub services requested reads"
+    click K "https://github.com/leonapivato/ai-assistant/wiki/Read-servicing" "What a read contributes"
+    click D "https://github.com/leonapivato/ai-assistant/wiki/Plan-revision" "What permits another planning pass"
+    click F "https://github.com/leonapivato/ai-assistant/wiki/Execution" "How the final plan is handled"
+    click X "https://github.com/leonapivato/ai-assistant/wiki/Execution" "Open the execution map"
     style P fill:#dbeafe,stroke:#2563eb,color:#172554
     style X fill:#dcfce7,stroke:#16a34a,color:#14532d
     style PL fill:none,stroke:#64748b,stroke-width:2px,stroke-dasharray:5 5
@@ -78,6 +78,7 @@ The [worked artifacts](https://github.com/leonapivato/ai-assistant/wiki/Plan-gen
 
 | Page | What you’ll understand |
 | --- | --- |
+| [Planner inputs](https://github.com/leonapivato/ai-assistant/wiki/Planner-inputs) | What information is supplied to each planning call. |
 | [Plan generation](https://github.com/leonapivato/ai-assistant/wiki/Plan-generation) | How inputs become a structured proposal, with worked JSON artifacts. |
 | [Read servicing](https://github.com/leonapivato/ai-assistant/wiki/Read-servicing) | Which reads may run and what evidence and outcomes return. |
 | [Plan revision](https://github.com/leonapivato/ai-assistant/wiki/Plan-revision) | When evidence triggers another pass, and what stops revision. |

@@ -2,20 +2,21 @@
 
 **When does a web search run on its own, when does it ask the owner first, and what bounds it?**
 
-A web search sends one query string to the search provider the owner configured, and nothing else leaves the machine. [Read servicing](https://github.com/leonapivato/ai-assistant/wiki/Read-servicing) shows where the search sits among the other read kinds; this page opens that one box. The hub answers three questions in order: **may this provider be told what the assistant knows**, **may this query be sent without asking**, and **what bounds the sending**. Each question is one gate, and each gate has its own page below.
+A web search sends one query string to the search provider the owner configured; nothing else leaves the machine for the search itself. Composing the query is a model call, so the supply it is composed from reaches the configured model provider, as every turn's context does. [Read servicing](https://github.com/leonapivato/ai-assistant/wiki/Read-servicing) shows where the search sits among the other read kinds; this page opens that one box. The hub answers three questions in order: **may this provider be told what the assistant knows**, **may this query be sent without asking**, and **what bounds the sending**. Each question is one gate, and each gate has its own page below.
 
 ## The map
 
-[Open a larger diagram view (Mermaid Live)](https://mermaid.live/view#pako:eNqtVMFu2zAM_RXBvWxAsrRJ12zZ0CJYkUuBLm0KrEO9gyLRsWBZ9CS5ntH230fJiZMedimWU0zp8fGRj3pKBEpIZizJNDYi59azu8vUMPrdPKTJUnNjwDLuCscypD-sgTVzwK3I0-QXGw7P2fIpTVYxwiqLj0qC_bq2o3OBJlOb2oK8SJOXLukyIJ6v8ZndU_pr9JTLPioB8kvE-ByYhUq3zPHWsSZvieUQ-hPcM7si7DcsK3TAAuJ3DbZlmcUyJmly7mPc19awwmDjuuwOhAXvmIFHEgXGg-3TX0UtC9KyRK0EpdOI1jGhSdpFhFeWCmUShOYkahBjVrmCNcrnyhClBZejlq7Xu9gXvXoIbTKS1YY6FOuTwKVWBmImTkch6KpwSYCik01f3qJv3DzMhdsiXoY_XPhOf5fE0Yjo03mFJkbeoQGGlJNVxEozIemOh-P3ffJ5TP69iaM2rqEbrI01__vcYNeAoF1a3rgBI38oTyVVygbwfQdexcbeUtW34GpN7V-DwDLMWaCVrpuM52UFMnYyCFO291JfpfOtBkqXKa1nR1JkAqYD5y0WMDs6OeOTUz4QqNHS1-nHyVgewuZbWAbZROxh8vN0eny2g00_TT4eZ4ew-x4GYxjvYWJ8Nt7DshN5smUT5J2CzJQmufeVm41GG5JUrz-Q5JEGNLxSj9zjiKshd06RcONHjSrU6CZMcSiir1UYUJpQmh_BzHxr8ZK31D22rpX20e9pcki7eAttt7rDNZIvXaS8I2Nt3e8Du-CG2kF9CO_Aa8b5WxiDe0EOiaGoq55x51oWFkGRTbD2wSfuNePq_2i83K7e4PW-DciVrkJDD8vu8iH57ZvI66rSigRD8LMRsJ0r2LAD3UpskHq724jAmQxYUoItuZL0PD8ltBNlfKglZJwgyQtd4LXHVWsExb2tSUtSV5J7uFR8Y3m5Db_8BY6WA_s)
+[Open a larger diagram view (Mermaid Live)](https://mermaid.live/view#pako:eNqtVMFuGjEQ_ZXR5tJKUBJIQkurVKgol0gpCZGaKtuDsWfBWq-9tb1sVyH_3rF3IXDoJSonduw3b97MGz8n3AhMJpBkytR8zayHh1mqgX53T2kyV0xrtMBc7iAz9AdqXIJDZvk6TX5Bv38F8-c0WcQIlNZspED7ZWkHV9zoTK4qi-Jrmry0SecBsb01W3ik9LfGUy67kRzF54jxawSLpWrAscZBvW6I5RD6E90Wbgj7zRSlcQgB8btC20BmTRGT1GvmY9xXVkOuTe3a7A65Re9A44ZEofZo9-lvopZr0jI3SvIGbKWkXu0rv470U0V92sLiKUjWAipNaiOXQCYIgJGI0VEIujJc4ihDqrYGRvqyyjEVLlgESY2Vmql9IS3RDHVDTTridvkWpmEqzOYxPf5h3Lfq29yOBkSfzkujY-Sd0QiGqoCS6qSJkHDHwvH7PeE0Zv9ex0FrV9MNaEKbF_8-16bXtlr6tbCsdj0gd0hPJZXSBnBX-iK29Z6qvkdXKWr-ErkpwpS5scK1c_GsKFFAyBaESbt30r5K5xuFlC6TSk1OBM84jnvOW5Pj5OTsko3OWY8bZSx9nV-MhuIQNu1gGWYj_goTn8bj08sdbPxxdHGaHcIe9zAc4vAVxoeXw1dYdibOOjZOzsnJSmmy9r50k8FgRZKq5QeSPFBoNCvlhnkzYLLPnJMkXPtBLXM5uAtT7PPoahkGlCaU5kewMusMXrCGugfLSiof3Z4mh7TXb6FtF7e_NORkFykfyFj0Ghiasg_snGlqB_UhvALHjNO3MAb3ougTQ16Ve8adayGsjiSbmMoHn7hjxsX_0TjrlrV3vKE9cqUrjaZnZXf5kPz-TeRVWSpJgjH4WXPs5hp233YrsTLU291GBM6kB0mBtmBS0OP8nNBOFPGZFpgxgiQvdIFV3iwazSnubUVakqoUzONMspVlRRd--QshWwE5)
 
 ```mermaid
 flowchart TD
     Q["Planner asks for a web search"] --> P{"Search provider<br/>configured?"}
     P -->|No| X["Not serviced;<br/>the reply says why"]
     P -->|Yes| K["Compose the query from<br/>what the turn knows;<br/>secrets never enter"]
-    K --> F{"Policy floors clear?<br/>price declared,<br/>risk within thresholds"}
-    F -->|Yes| S["Send under the deadline<br/>and the spend ceiling"]
-    F -->|No| A["Park the exact query<br/>as a question<br/>(one open per conversation)"]
+    K --> F{"Policy ruling"}
+    F -->|Allow| S["Send under the deadline<br/>and the spend ceiling;<br/>a refusal there is final"]
+    F -->|Deny| X
+    F -->|Ask| A["Park the exact query<br/>as a question<br/>(one open per conversation)"]
     A -->|Owner answers yes| S
     A -->|Owner answers no,<br/>withdraws, or it expires| X
     S --> R["Results become records<br/>stamped with their provider"]
@@ -29,7 +30,7 @@ flowchart TD
     click R "https://github.com/leonapivato/ai-assistant/wiki/Supplied-evidence" "Where results go as records"
 ```
 
-Every diamond is checked at the moment the request is built. Yellow is the one place the owner is asked, and asking never blocks the turn: the reply arrives, says a lookup is waiting, and the question stays open until answered, withdrawn, or expired. Green is the only path on which anything leaves the machine, and what leaves is the query string.
+Every diamond is checked at the moment the request is built. A deny takes its own exit and offers no question. Yellow is the one place the owner is asked, and asking never blocks the turn: the reply arrives, says a lookup is waiting, and the question stays open until answered, withdrawn, or expired. Green is the only path on which anything leaves the machine, and what leaves is the query string.
 
 ## How it works
 
@@ -37,13 +38,13 @@ Every diamond is checked at the moment the request is built. Yellow is the one p
 
 **The query is composed from what the turn knows.** The model may draw on the owner's notes, earlier turns of the conversation and the records retrieval selected, because the owner has accepted the provider as an audience for them. Placement, which names the people a record may reach, does not narrow a query; only the owner's secrets are always withheld. [Query composition](https://github.com/leonapivato/ai-assistant/wiki/Query-composition) explains what enters and what never does.
 
-**Outside content does not make a search to the configured provider ask.** Every outbound call records whether it was planned over content fetched from outside: a page, a result an earlier search returned. Elsewhere in the system that fact means no standing permission covers the call and the owner is asked. For a search to the configured provider it does not, because the query goes only to a provider the owner chose, and the only harm outside content can do there is to shape a query string the provider was going to see anyway. The same holds for the companion check that a query was composed over stored records at all. Outside content still cannot change the destination. The lineage rule keeps its full force for every other outbound call, an email today and a fetched page later. [Outside-content lineage](https://github.com/leonapivato/ai-assistant/wiki/Outside-content-lineage) states the rule and where it binds.
+**Outside content does not make a search to the configured provider ask.** Every outbound call records whether it was planned over content fetched from outside: a page, a result an earlier search returned. Elsewhere in the system that fact means no standing permission covers the call and the owner is asked. For a search to the configured provider it does not. What that accepts should be stated plainly: outside content may steer which of the owner's eligible notes end up in a query, including a note that would otherwise never have been sent, and that query goes to the configured provider without a question. Configuring the provider is the act that authorizes this, and the fixed destination limits where it can go, not what it can contain. The same holds for the companion check that a query was composed over stored records at all. Outside content still cannot change the destination. The lineage rule keeps its full force for every other outbound call, an email today and a fetched page later. [Outside-content lineage](https://github.com/leonapivato/ai-assistant/wiki/Outside-content-lineage) states the rule and where it binds.
 
-**The permission policy rules every search and records the ruling.** With the provider chosen and lineage not binding, what can still make a search ask are the policy's own floors: a provider whose per-call price the deployment never declared, or an operator who raised the risk threshold above what a search declares. A search that clears them is ruled allow, recorded, and sent. [Permission and approval](https://github.com/leonapivato/ai-assistant/wiki/Permission-and-approval) explains rulings in general; [Search bounds](https://github.com/leonapivato/ai-assistant/wiki/Search-bounds) lists the floors and limits that apply to a search.
+**The permission policy rules every search and records the ruling.** With the provider chosen and lineage not binding, what can still make a search ask are the policy's own floors: a provider whose per-call price the deployment never declared, or an operator who lowered the confirmation threshold to include low-risk calls. A threshold lowered to deny at that level denies outright, with no question offered. A search that clears the floors is ruled allow, recorded, and sent. [Permission and approval](https://github.com/leonapivato/ai-assistant/wiki/Permission-and-approval) explains rulings in general; [Search bounds](https://github.com/leonapivato/ai-assistant/wiki/Search-bounds) lists the floors and limits that apply to a search.
 
 **A search that must ask is parked as a question.** The exact query, byte for byte, the provider, and the sentence that saying yes sends this one lookup. The turn answers without it. A conversation holds one open question at a time; it can be answered or withdrawn from the terminal or the browser, and it expires on its own. Answering yes runs that exact read once. [Parked lookup](https://github.com/leonapivato/ai-assistant/wiki/Parked-lookup) defines the question and its outcomes.
 
-**Sending is bounded, not counted.** The provider must answer within the deadline, the call must fit the spend ceiling where the owner set one, and the response is capped in size. A turn can start at most two searches, because a search starts only from a planner pass and a turn has at most two; every turn starts from the owner's message. There is no per-conversation count of searches. [Search bounds](https://github.com/leonapivato/ai-assistant/wiki/Search-bounds) lists them.
+**Sending is bounded, not counted.** The provider must answer within the deadline, the call must fit the spend ceiling where the owner set one, and a response over the size bound is refused. These refusals happen after the ruling and are final; none offers a question. A turn can start at most two searches, because a search starts only from a planner pass and a turn has at most two; every turn starts from the owner's message. There is no per-conversation count of searches. That rests on the two-pass limit; if planner passes, batching or unattended work ever expand, a count is owed again. [Search bounds](https://github.com/leonapivato/ai-assistant/wiki/Search-bounds) lists them.
 
 **Results become records, stamped with their provider.** They join the evidence for the reply and for later turns, and they carry where they came from, so a later reader can see that a fact arrived from outside.
 
@@ -55,7 +56,7 @@ Two turns later he asks for more. The next query is planned over the results the
 
 If Leonardo's deployment had never declared the provider's per-call price, the same search would be parked instead: *"Search 'gravel route Leonberg ferry times' at your search provider? Saying yes sends this one lookup."* He answers yes from the terminal or the browser, or ignores it and it expires.
 
-Across the hall, his roommate uses the same house assistant. The roommate's question is answered from the roommate's own conversation; Leonardo's note about the route is placed for Leonardo and is not part of anyone else's turn.
+When the same answer is spoken aloud to the room, the note placed for Leonardo alone stays out of what is said: placement binds the reply's audience, not the query.
 
 ## What this page does not cover
 

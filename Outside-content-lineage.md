@@ -2,7 +2,7 @@
 
 **What does "planned over outside content" record, and where does it make a call ask?**
 
-Every outbound call records whether the turn that planned it had read content from outside: a result an earlier search returned, a page a citation hop followed, a message a reader brought in. Such content could have steered the call, so the general rule is that no standing permission covers a call planned over it: the owner is asked, once, about that call. The one exception is a web search to the configured provider, where the rule does not bind, because the only thing outside content can steer there is a query string sent to a provider the owner already chose. Outside content can never change a call's destination.
+Every outbound call records whether the turn that planned it had read content from outside: a result an earlier search returned, a page a citation hop followed, a message a reader brought in. Such content could have steered the call, so the general rule is that no standing permission covers a call planned over it: the owner is asked, once, about that call. The one exception is a web search to the configured provider, where the rule does not bind. That is an accepted disclosure, not a harmless one: outside content may steer which of the owner's eligible notes appear in the next query, and the query goes without a question. Configuring the provider is the act that accepts it. Outside content can never change a call's destination.
 
 ## Example
 

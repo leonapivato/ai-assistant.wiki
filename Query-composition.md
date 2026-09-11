@@ -11,7 +11,7 @@ Leonardo asks: "find more about that, taking my preferences into account." The s
 ## How to interpret it
 
 - **Placement does not narrow a query.** A record placed for the owner alone, whether by a derivation, a proposal from the model, or the owner's own guard, is still part of the supply. Placement names the *people* a record may reach, and the provider is not a person the owner shares the house with. Placement keeps its full force on replies and deliveries: the same guarded record stays out of an answer spoken to a wider room.
-- **Retrieved records are labelled.** The supply carries each record's provenance, including whether it arrived from outside, so the model composes over facts it can tell apart from the owner's own words.
+- **The composer sees content, not provenance.** The supply is rendered to the model as the owner's words plus each record's text; where a record came from is not in the prompt. The model cannot tell a fact that arrived from outside from one the owner wrote. Giving the composer provenance would be a change of its own.
 - **The composer may decline.** The model can answer that no search is needed, or exceed the query length bound; either is a refusal reported in the reply, not a search.
 - **The query is what the owner would be shown.** Where a search must ask, the parked question carries this exact string, never a summary.
 

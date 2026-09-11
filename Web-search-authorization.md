@@ -1,125 +1,74 @@
 [Home](https://github.com/leonapivato/ai-assistant/wiki) → [System overview](https://github.com/leonapivato/ai-assistant/wiki/System-overview) → [Hub](https://github.com/leonapivato/ai-assistant/wiki/Hub) → [Planning](https://github.com/leonapivato/ai-assistant/wiki/Planning) → [Read servicing](https://github.com/leonapivato/ai-assistant/wiki/Read-servicing) → **Web search authorization**
 
-**When does a web search run automatically, when does it ask, and what can stop it?**
+**When does a web search run on its own, when does it ask the owner first, and what bounds it?**
 
-This page explains the current implementation of web-search authorization. [Read servicing](https://github.com/leonapivato/ai-assistant/wiki/Read-servicing) shows where search fits among the other reads. Three different controls matter: **destination trust** determines the information available to compose a query; **permission policy** decides whether that particular request may run; and **configuration** bounds attempts, time and spending. Choosing a provider and granting it standing permission are separate acts.
+A web search sends one query string to the search provider the owner configured, and nothing else leaves the machine. [Read servicing](https://github.com/leonapivato/ai-assistant/wiki/Read-servicing) shows where the search sits among the other read kinds; this page opens that one box. The hub answers three questions in order: **may this provider be told what the assistant knows**, **may this query be sent without asking**, and **what bounds the sending**. Each question is one gate, and each gate has its own page below.
 
 ## The map
 
-[Open a larger diagram view (Mermaid Live)](https://mermaid.live/view#pako:eJxtVF1P2zAU_StX4WEvQYOWj62bQGV9Q0IdLZSJ7sG1bxqriZ3ZDiGi_Pdd2zSJpvWhbWyfc8-59zhvCdcCk0mSFbrhOTMOlrO1Avr8fF4n84IphQaY3VnINP0Bi8zwfJ38huPjK7h5Wyc_tHpBY5mTWgEriIgpjt835vMVE6V0FhitO4dl5a7XyXukv_H4_Z3ewxMVutMfxPSjHLEPD_1COwFboRKgFR6o9rCk4jO0TqpYm-ea0KHwpgWXI-iG1Pc1l13Nh2evu6wIAJnRJZ2WFlxt1CcbCGpLthtthKWaRdspWh4U7eH2X44eE82TXizkVm4KBIPcb3Q8D6F9j0RxU8tCgD-8kfTlZRv8U5Ov7vBtPBwfHsPDjLzP0ZTSWm-90oXk7STULaRCtsUUrNMGxXEs7dWlYX9rmHIpcG1dKGuk3XUtmgV_M1QtDWa4NPWD3cPCm86R74DVLtdGujaQhPF8i77jfA4DrZWgtghkwgvrPEVWyk4mTbmHuQ8S5STMgQ8SFSiDEwqfLyLVFkJ7aLMf7byP03AhDGpFmhe5bgBfGXcebKJo0YcnSvcBoB3bUHVochkGxwQ0jGLcSV8dqIFuhKKSUxI_DSiomLW08cIKKQLxdSBeIAKvjaFwQyHpUsTEbpCa2nmY_ushLjx6rlDnP8st2mAlBiBeP7K8GJ6cxz2DWe21tb4nT0MrK-lyYVjj_eBrJQ12BxYhbffUwXu0deFsGnlYkYKTJeraBYOElMqhMXUVnGWIhyxXg-tjXUs9XUAmi2JyJHjG8TK1zugdTo5OL9j4jKVcF9rQ09n5eCSGsNUHLMNszHuY-Hp5eXJxgF1-GZ-fZEPYUwfDEY56GB9djHpYdipORZImJV0qJkUyeUtIfunfjQIzRtaT9zSh0OtFq3gycabGNKkrmjLOJKNLVcbF97__OcSb)
+[Open a larger diagram view (Mermaid Live)](https://mermaid.live/view#pako:eNp1U8Fu2zAM_RXCvWxAijVJ22zZ0CJY0UuBLmt26NDsoEh0LEQWPUquZyT999Fy5_Qyn6xHvkc-Utpnmgxmc8hyR40uFEf4cbP2IN_3p3W2dMp7ZFBhFyAn-YEGNxBQsS7W2S84Pb2C5X6drRICFdOzNchfNvzhSpPP7bZmNNfr7KUXXXaMwz0d4FHk7ymKFj9bjeZz4sQCgbFyLQTVBmiKVqq8pf7EcIA74X6lsqKA0DF-18gt5ExlEmkKFRMea_aw89SEXj2gZowBPD6LKfQReZC_S15uxcuSnNUi54g4gHZi7TrRK5ZGwaB2SkyNEsY27KCxsbBeSjKGgpwJg9_bY9Orp25M3kDtZUKpP4PKOOsxKSkJdWCouiSNViLbob3bYXCLbi-KdykZ_ygde_-9SJAVyTFESz4h78gjkGhCJVVlJ2I9qC78fhBfJPFvTVq1D41kQJt6_n_cUz-Azrth1YQRyP2wUVqqLHfkx568SoN9kK4fMNROxr9BTWW3Z01sQr-ZqMoKTZpkZ8zycJeGLkNsHYpcbp2bnxida5yNQmTa4fxkfKmm52qkyRHL6fxiOjFvaYtXWo75VB9p5tNsdnb5jzb7OL04y9_SHgcaTnBypOnJ5eRIy8dmLNWyEWQlcqmskSe1z8RHmR6XwVyJ8-xFElQdadV6LXjkGgWpK6Mi3li1ZVW-wi9_AWpCMrI)
 
 ```mermaid
 flowchart TD
-    Q["Planner asks for a search"] --> B{"Conversation allowance<br/>admits an attempt?"}
-    B -->|No| X["No search sent"]
-    B -->|Yes: spend one attempt| T{"Destination chosen<br/>by the owner?"}
-    T -->|No| U["Compose from this turn's<br/>user words only"]
-    T -->|Yes| K["Compose from user words<br/>and eligible records"]
-    U --> V["Build and bind the request"]
-    K --> V
-    V --> D{"Permission policy:<br/>lineage, stored-record use,<br/>grant, cost and risk"}
-    D -->|Deny| X
-    D -->|Allow| S["Check authority and spend;<br/>attempt search under deadline"]
-    D -->|Confirm| P{"Can this conversation<br/>store a pending question?"}
-    P -->|No| X
-    P -->|Yes| W["Show exact query and destination;<br/>turn answers while read waits"]
-    W -->|Yes or no| A{"Answer passes validation?<br/>See current limitation below"}
-    A -->|No| X
-    A -->|Valid no| X
-    A -->|Valid yes and policy allows| S
-    A -->|Policy refuses yes| X
-    W -->|Withdraw or expire| X
-    S --> R["Results, refusal, timeout<br/>or interruption feed the reply"]
+    Q["Planner asks for a web search"] --> P{"Search provider<br/>configured?"}
+    P -->|No| X["Not serviced;<br/>the reply says why"]
+    P -->|Yes| K["Compose the query from<br/>what the turn knows;<br/>secrets never enter"]
+    K --> F{"Policy floors clear?<br/>price declared,<br/>risk within thresholds"}
+    F -->|Yes| S["Send under the deadline<br/>and the spend ceiling"]
+    F -->|No| A["Park the exact query<br/>as a question<br/>(one open per conversation)"]
+    A -->|Owner answers yes| S
+    A -->|Owner answers no,<br/>withdraws, or it expires| X
+    S --> R["Results become records<br/>stamped with their provider"]
     style S fill:#dcfce7,stroke:#16a34a,color:#14532d
-    style W fill:#fef3c7,stroke:#d97706,color:#78350f
+    style A fill:#fef3c7,stroke:#d97706,color:#78350f
     style X fill:#fee2e2,stroke:#dc2626,color:#7f1d1d
 ```
 
-The map follows the main authorization flow once the operation is eligible for read servicing. An output channel with an unbounded audience, such as a loudspeaker, does not service these read requests. Missing configuration, failed query composition, invalid request binding or a failed audit write can also stop the flow. The green box is an **attempt to send the search**, not a promise of results. Query composition may itself call a configured model provider before any search-provider request is authorized.
+Every diamond is checked at the moment the request is built. Yellow is the one place the owner is asked, and asking never blocks the turn: the reply arrives, says a lookup is waiting, and the question stays open until answered, withdrawn, or expired. Green is the only path on which anything leaves the machine, and what leaves is the query string.
 
-## What information can enter the query?
+## How it works
 
-The conversation allowance is checked and incremented **before** query composition. A refused, failed or parked attempt still consumes one; approval of that saved attempt does not consume a second. A new conversation has a new allowance.
+**The configured provider is the chosen provider.** Setting up the search provider, its origin, its connection and its credential, is the owner's act of choosing it. Nothing else in the corpus is "chosen" by configuration; a site a search returns is not, and the separate choosing act remains for that case. [Search provider](https://github.com/leonapivato/ai-assistant/wiki/Search-provider) defines the term and what configuring it accepts.
 
-A destination is **chosen** only through a recorded owner act. Configuring an account, granting permission to send, or approving one query does not make it chosen.
+**The query is composed from what the turn knows.** Against the configured provider the model may draw on the owner's notes, earlier turns of the conversation and the records retrieval selected, because the owner has accepted that provider as an audience for them. Placement, which names the people a record may reach, does not narrow a query; only the owner's secrets are always withheld. Against a destination that is not chosen, the query is composed from the owner's words in this turn alone. [Query composition](https://github.com/leonapivato/ai-assistant/wiki/Query-composition) explains both cases.
 
-| Destination trust | What the query composer receives |
-| --- | --- |
-| Not chosen | The user's words in this turn, without memory records. |
-| Chosen | Those words plus eligible records: records selected by retrieval and the conversation-history selection, and results that this turn's searches obtained at chosen destinations. |
+**Outside content does not make a search to the configured provider ask.** Every outbound call records whether it was planned over content fetched from outside: a page, a result an earlier search returned. Elsewhere in the system that fact means no standing permission covers the call and the owner is asked. For a search to the configured provider it does not, because the query goes only to a provider the owner chose, and the only harm outside content can do there is to shape a query string the provider was going to see anyway. The same holds for the companion check that a query was composed over stored records at all. Outside content still cannot change the destination. The lineage rule keeps its full force for any destination that is not chosen, which is where fetched pages will sit. [Outside-content lineage](https://github.com/leonapivato/ai-assistant/wiki/Outside-content-lineage) states the rule and where it binds.
 
-“Eligible records” does not mean everything the assistant can access. A freshly fetched page or file is not directly added to this query supply merely because it was read during the turn. It can nevertheless affect the lineage check below, which examines a broader set of records available to the turn.
+**The permission policy rules every search and records the ruling.** With the provider chosen and lineage not binding, what can still make a search ask are the policy's own floors: a provider whose per-call price the deployment never declared, or an operator who raised the risk threshold above what a search declares. A search that clears them is ruled allow, recorded, and sent. [Permission and approval](https://github.com/leonapivato/ai-assistant/wiki/Permission-and-approval) explains rulings in general; [Search bounds](https://github.com/leonapivato/ai-assistant/wiki/Search-bounds) lists the floors and limits that apply to a search.
 
-For a chosen destination, a record's [placement](https://github.com/leonapivato/ai-assistant/wiki/Permission-and-approval)—including an owner-only restriction—does not remove it from the eligible query supply. The system's **Tier 0 secret values** are kept out of this supply; this is not a content scan that recognizes everything a person might call secret. Personal notes are eligible material. The search integration separately uses its credential to authenticate to the provider; that credential is not query text.
+**A search that must ask is parked as a question.** The exact query, byte for byte, the provider, and the sentence that saying yes sends this one lookup. The turn answers without it. A conversation holds one open question at a time; it can be answered or withdrawn from the terminal or the browser, and it expires on its own. Answering yes runs that exact read once. [Parked lookup](https://github.com/leonapivato/ai-assistant/wiki/Parked-lookup) defines the question and its outcomes.
 
-## When can a search run without asking?
+**Sending is bounded, not counted.** The provider must answer within the deadline, the call must fit the spend ceiling where the owner set one, and the response is capped in size. A turn can start at most two searches, because a search starts only from a planner pass and a turn has at most two; every turn starts from the owner's message. There is no per-conversation count of searches. [Search bounds](https://github.com/leonapivato/ai-assistant/wiki/Search-bounds) lists them.
 
-A **standing recipient grant** is recorded permission covering this kind of call to its destination set during a time window. For a web search to use that grant automatically, all the following must hold:
-
-| Check | What the implementation requires |
-| --- | --- |
-| Recipient permission | A current grant covers the request's destinations and call. |
-| Outside-content lineage | The turn was not planned over recorded outside content, **or** the closed-loop exception holds. |
-| Stored-record use | The query composer received no records, **or** the closed-loop exception holds. Internally this is the separate `coverage` check. |
-| Other policy grounds | Off-device disclosure is the only remaining policy ground requiring confirmation. Unknown cost, or a risk or reversibility threshold, can still require a question. An outright denial remains a denial. |
-
-**Lineage** records whether outside material could have influenced the request. It is computed from recorded provenance across the turn's supplied records, not by inspecting the final query for copied text. A query can therefore require approval even when its words contain no visible quotation from outside material.
-
-### What “closed loop” means in this implementation
-
-The exception requires an admitted attempt, a destination still recorded as chosen when the request is built, an intact conversation flag, and a passing check on every record then in view. That record check accepts:
-
-- A record with no recorded outside-content ancestry.
-- A result minted by this turn's own search at a chosen destination.
-- A selected episode of this same conversation, whose earlier outside-content history is accounted for by the conversation flag.
-
-Other records carrying outside-content ancestry fail the check. **This includes externally derived records retrieved from another conversation**, even if their original source was a chosen search. A failure lowers the conversation flag; it cannot become true again within that conversation. Thus a new conversation can lose the exception on its first turn through retrieval alone. [Tracked behavior: #2212](https://github.com/leonapivato/ai-assistant/issues/2212).
-
-This is a check on recorded origin and conversation history. It does not establish that the search provider has already seen the information in the next query, that all earlier results came from this particular provider, or that a result's instructions are trustworthy.
-
-## What happens when the policy asks?
-
-A `CONFIRM` ruling causes the hub to try to save the exact query as a **parked read**: a durable question that the terminal or browser can present. The current limit is **one open parked read per conversation**. If another question is already open, or saving fails, the new read is not sent and no second question is created.
-
-The turn itself continues and answers with the information it has. Other reads retain their existing sequential servicing order; waiting for an answer introduces no parallel-read scheduler. A saved question can be offered again after a hub restart.
-
-Answering a question first checks its expiry, whether it has already been settled, the conversation and search availability, the recorded decision, and whether the saved request still binds to the same operation and account. Only an answer that passes those checks can settle it:
-
-- **Yes:** the policy resolves the confirmation. If it allows the call, the hub dispatches the saved query without composing a replacement. Spend, authority and transport checks still apply. The results feed a new reply for the saved goal; the original reply remains in the conversation.
-- **No:** the hub records a denial and sends nothing.
-- **Withdraw or expire:** the pending read sends nothing. Withdrawal cancels the question without recording a permission denial.
-
-Repeating an answer does not repeat the search. Approval alone neither chooses the provider nor establishes standing permission; remembering recipients is a separate optional act. A pending question survives a restart, but a crash after its answer has consumed it does not automatically retry the search.
-
-**Current approval limitation:** a parked request recorded with `closed_loop=True` fails the binding check when answered: the resume path reconstructs that flag as false. It reports `operation_changed`, sends nothing and leaves the question open. This affects **both yes and no**, since binding is checked before either answer is applied; withdrawal remains available. It is tracked in [#2232](https://github.com/leonapivato/ai-assistant/issues/2232). The map's answer-validation branch includes this failure.
-
-## What bounds the send?
-
-The attempt uses the configured deadline and must pass the spend check where a ceiling is configured. These apply to automatic and approved searches alike. Timing out or cancelling after dispatch does not establish that nothing reached the provider. None of these outcomes refunds the conversation attempt.
-
-Successful search results become temporary evidence records carrying provenance. The reply can use them, and the conversation records their outside-content ancestry. A result cannot itself change the configured destination or increase the allowance; those bounds do not judge whether a proposed query is useful.
+**Results become records, stamped with their provider.** They join the evidence for the reply and for later turns, and they carry where they came from, so a later reader can see that a fact arrived from outside.
 
 ## Example
 
-Leonardo has chosen a provider and granted standing permission. In a conversation whose closed-loop checks pass, he asks for more information about a bike route mentioned in a retrieved personal note. The allowance first admits the attempt. The note can inform the query. With a known cost and no other policy ground requiring confirmation, the grant permits the search.
+Leonardo configured his search provider when he set up the hub. He asks about a bike route he mentioned last week and wants his preferences taken into account. The planner asks for a search; the provider is configured, so the query is composed over his note about the route and his stored preference for gravel: *gravel route Leonberg ferry times*. No floor fires. The search runs, the results become records, and the reply cites them.
 
-In another conversation, retrieval brings in an externally derived record from an older conversation. The record can inform a query to the chosen provider, but it also makes the closed-loop check fail. The grant cannot bypass that lineage requirement. If there is room for a pending question, the exact query is shown for approval. With the saved operation unchanged and all answer and send checks passing, yes dispatches it once and produces a follow-up reply.
+Two turns later he asks for more. The next query is planned over the results the first one returned. That is outside content, and it does not matter here: the query goes to the same provider, so it runs without a question, and the reply follows.
 
-If Leonardo has not chosen the provider, the composer receives only his words in this turn. Whether that narrower query runs automatically still depends on the grant, lineage and other policy checks; absence of destination trust is not itself a rule that every search must ask.
+If Leonardo's deployment had never declared the provider's per-call price, the same search would be parked instead: *"Search 'gravel route Leonberg ferry times' at your search provider? Saying yes sends this one lookup."* He answers yes from the terminal or the browser, or ignores it and it expires.
 
-## Related decision work
+Across the hall, his roommate uses the same house assistant. The roommate's question is answered from the roommate's own conversation; Leonardo's note about the route is placed for Leonardo and is not part of anyone else's turn.
 
-[#2248](https://github.com/leonapivato/ai-assistant/issues/2248) collects proposed changes to these rules. This page describes the implementation above; those proposals are not part of its flow.
+## What this page does not cover
+
+Fetching a page a search returned. No such read exists yet, and when it does, a fetched site is not a chosen destination: the choosing act, the lineage rule and a bound on chained fetches all apply there as ratified. None of the loosenings on this page carry over to it.
 
 ## Explore deeper
 
-| Page | What you’ll understand |
+| Page | What you'll understand |
 | --- | --- |
-| [Web search gates](https://github.com/leonapivato/ai-assistant/wiki/Web-search-gates) | Each gate’s conditions and outcomes, with current design problems and proposed changes distinguished. |
+| [Search provider](https://github.com/leonapivato/ai-assistant/wiki/Search-provider) | What configuring the provider accepts, and how it differs from a chosen destination in general. |
+| [Query composition](https://github.com/leonapivato/ai-assistant/wiki/Query-composition) | What a query may be built from, and what is always kept out. |
+| [Outside-content lineage](https://github.com/leonapivato/ai-assistant/wiki/Outside-content-lineage) | What "planned over outside content" records, and where it makes a call ask. |
+| [Parked lookup](https://github.com/leonapivato/ai-assistant/wiki/Parked-lookup) | The question a search that must ask becomes, and its outcomes. |
+| [Search bounds](https://github.com/leonapivato/ai-assistant/wiki/Search-bounds) | The floors and limits on sending a search. |
 
 ## Related pages
 
-| Page | What you’ll understand |
+| Page | What you'll understand |
 | --- | --- |
 | [Permission and approval](https://github.com/leonapivato/ai-assistant/wiki/Permission-and-approval) | How a ruling is recorded and answered for actions in general. |
 | [Confirmation](https://github.com/leonapivato/ai-assistant/wiki/Confirmation) | What the owner is shown before answering. |
@@ -128,15 +77,13 @@ If Leonardo has not chosen the provider, the composer receives only his words in
 <details>
 <summary>Sources and verification</summary>
 
-Implementation checked directly against source and existing tests at [7fbc7eac](https://github.com/leonapivato/ai-assistant/commit/7fbc7eac), on 2026-09-11. Verified against the remote main revision, the executable servicing, policy and resume branches, and their existing tests. This revision describes current behavior at the owner’s request, including the known contradiction between the closed-loop flag and resume. It does not propose a policy change. This is a source review, not a new live acceptance test.
+This page describes the intended design after the owner's security-pass rulings of 2026-09-11, recorded on [#2248](https://github.com/leonapivato/ai-assistant/issues/2248) and not yet ratified as ADRs. Where the ratified corpus differs, the difference is stated here rather than hidden:
 
-- **Destination trust and what the query may contain:** [ADR-0238](https://github.com/leonapivato/ai-assistant/blob/7fbc7eac/docs/adr/0238-a-destination-the-user-chose-may-be-told-what-the-turn-knows-and-the-searching-that-follows-runs-under-a-per-conversation-budget.md) §1–§3, [ADR-0242](https://github.com/leonapivato/ai-assistant/blob/7fbc7eac/docs/adr/0242-the-act-that-trusts-a-destination-has-its-own-surface-and-a-search-that-did-not-happen-is-explained-in-the-reply.md) §1 (the choosing act), [ADR-0246](https://github.com/leonapivato/ai-assistant/blob/7fbc7eac/docs/adr/0246-reach-does-not-bind-at-all-on-a-search-bound-to-a-destination-the-user-chose-and-the-supply-type-refuses-no-placement.md) §1–§2 (placement does not narrow the query; Tier 0 is excluded from query material). Checked against `SearchFooting.trusted` and `_search_supply` in `src/ai_assistant/orchestration/reads.py`.
-- **Allowance:** ADR-0238 §8–§9; `SearchFooting.admit`.
-- **Lineage and the closed loop:** [ADR-0181](https://github.com/leonapivato/ai-assistant/blob/7fbc7eac/docs/adr/0181-an-egress-call-records-whether-it-was-planned-over-external-content.md) §5; ADR-0238 §5 (four conditions), §8 (the one-way mark), §15 (the negative arm). Checked against `ThresholdActionPolicy.decide` in `src/ai_assistant/permissions/policy.py`.
-- **Grants and the question:** [ADR-0193](https://github.com/leonapivato/ai-assistant/blob/7fbc7eac/docs/adr/0193-a-standing-recipient-grant-is-a-user-act-on-a-canonical-destination-set-and-never-covers-a-call-planned-over-external-content.md), [ADR-0235](https://github.com/leonapivato/ai-assistant/blob/7fbc7eac/docs/adr/0235-the-establishing-act-rides-an-answer-to-a-confirmation-live-or-recorded-and-a-refused-search-reaches-the-user-as-history-and-not-as-work.md), [ADR-0244](https://github.com/leonapivato/ai-assistant/blob/7fbc7eac/docs/adr/0244-a-confirm-on-a-search-parks-as-a-durable-question-and-the-answer-runs-that-exact-read-once.md) §1, §6–§7, §9–§11, §13. Checked against `SearchServicer.service` and `_park`.
-- **Deadline and spend:** [ADR-0241](https://github.com/leonapivato/ai-assistant/blob/7fbc7eac/docs/adr/0241-the-search-seam-is-handed-the-deadline-it-runs-under-and-an-expiry-is-an-outcome-of-its-own.md) §1; ADR-0194 §3–§4; `WebSearchEgress.search` in `src/ai_assistant/tools/web_search.py`.
-- **Unresolved:** the closed loop's third condition on a store with prior outside content, [#2212](https://github.com/leonapivato/ai-assistant/issues/2212) and [#2248](https://github.com/leonapivato/ai-assistant/issues/2248); a parked question whose request was closed-loop, [#2232](https://github.com/leonapivato/ai-assistant/issues/2232). These issues track the work; no rule is amended by this explanation.
+- **Chosen by configuration.** [ADR-0238](https://github.com/leonapivato/ai-assistant/blob/7fbc7eac/docs/adr/0238-a-destination-the-user-chose-may-be-told-what-the-turn-knows-and-the-searching-that-follows-runs-under-a-per-conversation-budget.md) §1 rules today that only a recorded user act chooses a destination and configuration never does; [ADR-0193](https://github.com/leonapivato/ai-assistant/blob/7fbc7eac/docs/adr/0193-a-standing-recipient-grant-is-a-user-act-on-a-canonical-destination-set-and-never-covers-a-call-planned-over-external-content.md) §3 requires a separate standing grant. The ruling folds both into configuration for the search provider only.
+- **Lineage on a search to the configured provider.** [ADR-0181](https://github.com/leonapivato/ai-assistant/blob/7fbc7eac/docs/adr/0181-an-egress-call-records-whether-it-was-planned-over-external-content.md) §5 and ADR-0238 §5 (the four closed-loop conditions) and §8 (the one-way clean flag) bind today; the ruling retires them for search and keeps them for every other destination. [#2212](https://github.com/leonapivato/ai-assistant/issues/2212) is decided by this.
+- **No per-conversation search count.** ADR-0238 §8's `search_calls_per_conversation` exists today with a default of eight; the ruling removes it in favour of [ADR-0228](https://github.com/leonapivato/ai-assistant/blob/7fbc7eac/docs/adr/0228-a-serviced-read-may-revise-the-plan-once-and-the-turn-stops-looking-at-a-bound-or-a-deadline.md) §4's planner-pass limit and [ADR-0194](https://github.com/leonapivato/ai-assistant/blob/7fbc7eac/docs/adr/0194-a-ceiling-on-what-the-world-may-cost-is-decided-before-the-act-and-an-unknown-price-is-never-zero.md)'s optional spend ceiling.
+- **Unchanged and ratified:** query composition and placement, [ADR-0246](https://github.com/leonapivato/ai-assistant/blob/7fbc7eac/docs/adr/0246-reach-does-not-bind-at-all-on-a-search-bound-to-a-destination-the-user-chose-and-the-supply-type-refuses-no-placement.md) §1–§2; the park, [ADR-0244](https://github.com/leonapivato/ai-assistant/blob/7fbc7eac/docs/adr/0244-a-confirm-on-a-search-parks-as-a-durable-question-and-the-answer-runs-that-exact-read-once.md); the deadline, [ADR-0241](https://github.com/leonapivato/ai-assistant/blob/7fbc7eac/docs/adr/0241-the-search-seam-is-handed-the-deadline-it-runs-under-and-an-expiry-is-an-outcome-of-its-own.md) §1; the policy floors, ADR-0021 §5 and ADR-0016 §4; Tier 0, ADR-0199 §3 and ADR-0004.
 
-- **Executable paths and test evidence:** [query supply, allowance and parking](https://github.com/leonapivato/ai-assistant/blob/7fbc7eac/src/ai_assistant/orchestration/reads.py), [lineage and coverage](https://github.com/leonapivato/ai-assistant/blob/7fbc7eac/src/ai_assistant/orchestration/origin.py), [permission policy](https://github.com/leonapivato/ai-assistant/blob/7fbc7eac/src/ai_assistant/permissions/policy.py), [answer validation and cancellation](https://github.com/leonapivato/ai-assistant/blob/7fbc7eac/src/ai_assistant/orchestration/parked_reads.py), [binding reconstruction](https://github.com/leonapivato/ai-assistant/blob/7fbc7eac/src/ai_assistant/tools/egress_binder.py), [closed-loop tests](https://github.com/leonapivato/ai-assistant/blob/7fbc7eac/tests/orchestration/test_closed_loop.py), [parked-read tests](https://github.com/leonapivato/ai-assistant/blob/7fbc7eac/tests/orchestration/test_engine_parked_reads.py).
+Implementation inspected at [7fbc7eac](https://github.com/leonapivato/ai-assistant/commit/7fbc7eac) on 2026-09-11: the query is one GET to the configured origin carrying the query and a result count (`WebSearchEgress` in `src/ai_assistant/tools/web_search.py`); the gates run in `SearchServicer.service` in `src/ai_assistant/orchestration/reads.py` and `ThresholdActionPolicy.decide` in `src/ai_assistant/permissions/policy.py`. The wiki explains the sources and the rulings; it amends neither.
 
 </details>

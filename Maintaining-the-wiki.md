@@ -39,7 +39,11 @@ The primary-parent map below is the maintained navigation structure. Each publis
 | Read servicing | Planning |
 | Read request | Read servicing |
 | Web search authorization | Read servicing |
-| Web search gates | Web search authorization |
+| Search provider | Web search authorization |
+| Query composition | Web search authorization |
+| Outside-content lineage | Web search authorization |
+| Parked lookup | Web search authorization |
+| Search bounds | Web search authorization |
 | Plan revision | Planning |
 | Execution | Hub |
 | Tool selection | Execution |

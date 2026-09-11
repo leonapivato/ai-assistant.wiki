@@ -46,7 +46,7 @@ Within a permitted turn, the hub considers requested kinds in the following orde
 | Read kind | What the hub resolves or checks |
 | --- | --- |
 | Local file | Resolve a label from the shown file listing and fetch under the configured source's restrictions. |
-| Web search | Compose the search from the turn's own words and require recorded authorization, destination checks, and the conversation's search allowance. |
+| Web search | Compose the query from what the turn knows and send it to the configured provider under the permission policy's floors and the sending limits; see [Web search authorization](https://github.com/leonapivato/ai-assistant/wiki/Web-search-authorization). |
 | Citation hop | Resolve labels against records shown to this planner call, then follow their supporting records. |
 | Structured read | Search records by the supported window and label filters, subject to its servicing conditions. |
 | Stored-record query | Search the owner's records using the proposed query. |

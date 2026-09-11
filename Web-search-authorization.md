@@ -6,7 +6,7 @@ A web search sends one query string to the search provider the owner configured,
 
 ## The map
 
-[Open a larger diagram view (Mermaid Live)](https://mermaid.live/view#pako:eNp1U8Fu2zAM_RXCvWxAijVJ22zZ0CJY0UuBLmt26NDsoEh0LEQWPUquZyT999Fy5_Qyn6xHvkc-Utpnmgxmc8hyR40uFEf4cbP2IN_3p3W2dMp7ZFBhFyAn-YEGNxBQsS7W2S84Pb2C5X6drRICFdOzNchfNvzhSpPP7bZmNNfr7KUXXXaMwz0d4FHk7ymKFj9bjeZz4sQCgbFyLQTVBmiKVqq8pf7EcIA74X6lsqKA0DF-18gt5ExlEmkKFRMea_aw89SEXj2gZowBPD6LKfQReZC_S15uxcuSnNUi54g4gHZi7TrRK5ZGwaB2SkyNEsY27KCxsbBeSjKGgpwJg9_bY9Orp25M3kDtZUKpP4PKOOsxKSkJdWCouiSNViLbob3bYXCLbi-KdykZ_ygde_-9SJAVyTFESz4h78gjkGhCJVVlJ2I9qC78fhBfJPFvTVq1D41kQJt6_n_cUz-Azrth1YQRyP2wUVqqLHfkx568SoN9kK4fMNROxr9BTWW3Z01sQr-ZqMoKTZpkZ8zycJeGLkNsHYpcbp2bnxida5yNQmTa4fxkfKmm52qkyRHL6fxiOjFvaYtXWo75VB9p5tNsdnb5jzb7OL04y9_SHgcaTnBypOnJ5eRIy8dmLNWyEWQlcqmskSe1z8RHmR6XwVyJ8-xFElQdadV6LXjkGgWpK6Mi3li1ZVW-wi9_AWpCMrI)
+[Open a larger diagram view (Mermaid Live)](https://mermaid.live/view#pako:eNqtVVFv2jAQ_itW-rJJMFroysamVmgVL5U6WiqtU9mDsS_EiuPLbIcsavvfd3Yg0El76cYTOfu77767-5LHRKCEZMKSVGMtMm49u7tcGka_m4dlMtfcGLCMu9yxFOkPq2HFHHArsmXyg_X752z-uEwWMcJKixslwX5e2cG5QJOqdWVBXiyT5zbpPCCervGJ3VP6a_SUy26UAPkpYnwGzEKpG-Z441idNcRyCP0O7oldEfYLFiU6YAHxswLbsNRiEZPUGfcx7itrWG6wdm12B8KCd8zAhkSB8WC79FdRy4y0zFErQek0onVMaJJ2EeGlpUKZBKE5ierFmFUuZ7XymTJEacFlqKXr9M72RS8eQpuMZJWhDsX6JHCplYGYidNRCLoyXBKg6GTdlTfrGjcNc-E2j5fhFxe-1d8mcTQienReoYmRN2iAIeVkJbHSTEi64-H4bZd8GpN_reOojavpBmtizX8_N9g2IGiXlteux2g_lKeSSmUD-L4FL2Jjb6nqW3CVpvavQGAR5izQStdOxvOiBBk7GYQp2-1SV6XzjQZKlyqtJ0dSpALGPect5jA5Ojnjo1PeE6jR0tPp-9FQHsKmW1gK6UjsYfLjeHx8toONP4zeH6eHsPsOBkMY7mFieDbcw9ITebJlE7Q7Oe3qMsm8L91kMFiTpGr1jiQPNKDhpdpwjwOu-tw5RcKNH9QqV4PWQ_29bkryLazyzki0D3HouxuMCwGlp2075L56DfdN2KC-iJ5SYTn27Hxrr4I3NDm2qpT20WsvaWf_IHmF5AkXKe9I39Z5PmrnhkZBMwjvoJeM09cwBueA7BNDXpUd484xLJhQ0Ypi5cOO_tHaxf_ReLm1fe-l13vkCFeioZfa7vIh-e2ryKuy1IoEQ9gYI2A7V7DBf60d10i93bkxcCY9lhRgC64kfRoeE9q5In4kJKScIMkzXeCVx0VjBMW9rUhLUpWSe7hUfG15sQ0__was-zC9)
 
 ```mermaid
 flowchart TD
@@ -22,6 +22,12 @@ flowchart TD
     style S fill:#dcfce7,stroke:#16a34a,color:#14532d
     style A fill:#fef3c7,stroke:#d97706,color:#78350f
     style X fill:#fee2e2,stroke:#dc2626,color:#7f1d1d
+    click P "https://github.com/leonapivato/ai-assistant/wiki/Search-provider" "What configuring the provider accepts"
+    click K "https://github.com/leonapivato/ai-assistant/wiki/Query-composition" "What a query may be built from"
+    click F "https://github.com/leonapivato/ai-assistant/wiki/Search-bounds" "The floors that can still ask"
+    click A "https://github.com/leonapivato/ai-assistant/wiki/Parked-lookup" "The question and its outcomes"
+    click S "https://github.com/leonapivato/ai-assistant/wiki/Search-bounds" "Deadline, spend ceiling, response bounds"
+    click R "https://github.com/leonapivato/ai-assistant/wiki/Supplied-evidence" "Where results go as records"
 ```
 
 Every diamond is checked at the moment the request is built. Yellow is the one place the owner is asked, and asking never blocks the turn: the reply arrives, says a lookup is waiting, and the question stays open until answered, withdrawn, or expired. Green is the only path on which anything leaves the machine, and what leaves is the query string.

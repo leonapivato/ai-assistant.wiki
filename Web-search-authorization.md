@@ -111,6 +111,12 @@ If Leonardo has not chosen the provider, the composer receives only his words in
 
 [#2248](https://github.com/leonapivato/ai-assistant/issues/2248) collects proposed changes to these rules. This page describes the implementation above; those proposals are not part of its flow.
 
+## Explore deeper
+
+| Page | What you’ll understand |
+| --- | --- |
+| [Web search gates](https://github.com/leonapivato/ai-assistant/wiki/Web-search-gates) | Each gate’s conditions and outcomes, with current design problems and proposed changes distinguished. |
+
 ## Related pages
 
 | Page | What you’ll understand |

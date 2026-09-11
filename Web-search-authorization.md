@@ -6,7 +6,7 @@ A web search sends one query string to the search provider the owner configured,
 
 ## The map
 
-[Open a larger diagram view (Mermaid Live)](https://mermaid.live/view#pako:eNqtVVFv2jAQ_itW-rJJMFroysamVmgVL5U6WiqtU9mDsS_EiuPLbIcsavvfd3Yg0El76cYTOfu77767-5LHRKCEZMKSVGMtMm49u7tcGka_m4dlMtfcGLCMu9yxFOkPq2HFHHArsmXyg_X752z-uEwWMcJKixslwX5e2cG5QJOqdWVBXiyT5zbpPCCervGJ3VP6a_SUy26UAPkpYnwGzEKpG-Z441idNcRyCP0O7oldEfYLFiU6YAHxswLbsNRiEZPUGfcx7itrWG6wdm12B8KCd8zAhkSB8WC79FdRy4y0zFErQek0onVMaJJ2EeGlpUKZBKE5ierFmFUuZ7XymTJEacFlqKXr9M72RS8eQpuMZJWhDsX6JHCplYGYidNRCLoyXBKg6GTdlTfrGjcNc-E2j5fhFxe-1d8mcTQienReoYmRN2iAIeVkJbHSTEi64-H4bZd8GpN_reOojavpBmtizX8_N9g2IGiXlteux2g_lKeSSmUD-L4FL2Jjb6nqW3CVpvavQGAR5izQStdOxvOiBBk7GYQp2-1SV6XzjQZKlyqtJ0dSpALGPect5jA5Ojnjo1PeE6jR0tPp-9FQHsKmW1gK6UjsYfLjeHx8toONP4zeH6eHsPsOBkMY7mFieDbcw9ITebJlE7Q7Oe3qMsm8L91kMFiTpGr1jiQPNKDhpdpwjwOu-tw5RcKNH9QqV4PWQ_29bkryLazyzki0D3HouxuMCwGlp2075L56DfdN2KC-iJ5SYTn27Hxrr4I3NDm2qpT20WsvaWf_IHmF5AkXKe9I39Z5PmrnhkZBMwjvoJeM09cwBueA7BNDXpUd484xLJhQ0Ypi5cOO_tHaxf_ReLm1fe-l13vkCFeioZfa7vIh-e2ryKuy1IoEQ9gYI2A7V7DBf60d10i93bkxcCY9lhRgC64kfRoeE9q5In4kJKScIMkzXeCVx0VjBMW9rUhLUpWSe7hUfG15sQ0__was-zC9)
+[Open a larger diagram view (Mermaid Live)](https://mermaid.live/view#pako:eNqtVMFu2zAM_RXBvWxAsrRJ12zZ0CJYkUuBLm0KrEO9gyLRsWBZ9CS5ntH230fJiZMedimWU0zp8fGRj3pKBEpIZizJNDYi59azu8vUMPrdPKTJUnNjwDLuCscypD-sgTVzwK3I0-QXGw7P2fIpTVYxwiqLj0qC_bq2o3OBJlOb2oK8SJOXLukyIJ6v8ZndU_pr9JTLPioB8kvE-ByYhUq3zPHWsSZvieUQ-hPcM7si7DcsK3TAAuJ3DbZlmcUyJmly7mPc19awwmDjuuwOhAXvmIFHEgXGg-3TX0UtC9KyRK0EpdOI1jGhSdpFhFeWCmUShOYkahBjVrmCNcrnyhClBZejlq7Xu9gXvXoIbTKS1YY6FOuTwKVWBmImTkch6KpwSYCik01f3qJv3DzMhdsiXoY_XPhOf5fE0Yjo03mFJkbeoQGGlJNVxEozIemOh-P3ffJ5TP69iaM2rqEbrI01__vcYNeAoF1a3rgBI38oTyVVygbwfQdexcbeUtW34GpN7V-DwDLMWaCVrpuM52UFMnYyCFO291JfpfOtBkqXKa1nR1JkAqYD5y0WMDs6OeOTUz4QqNHS1-nHyVgewuZbWAbZROxh8vN0eny2g00_TT4eZ4ew-x4GYxjvYWJ8Nt7DshN5smUT5J2CzJQmufeVm41GG5JUrz-Q5JEGNLxSj9zjiKshd06RcONHjSrU6CZMcSiir1UYUJpQmh_BzHxr8ZK31D22rpX20e9pcki7eAttt7rDNZIvXaS8I2Nt3e8Du-CG2kF9CO_Aa8b5WxiDe0EOiaGoq55x51oWFkGRTbD2wSfuNePq_2i83K7e4PW-DciVrkJDD8vu8iH57ZvI66rSigRD8LMRsJ0r2LAD3UpskHq724jAmQxYUoItuZL0PD8ltBNlfKglZJwgyQtd4LXHVWsExb2tSUtSV5J7uFR8Y3m5Db_8BY6WA_s)
 
 ```mermaid
 flowchart TD
@@ -22,7 +22,6 @@ flowchart TD
     style S fill:#dcfce7,stroke:#16a34a,color:#14532d
     style A fill:#fef3c7,stroke:#d97706,color:#78350f
     style X fill:#fee2e2,stroke:#dc2626,color:#7f1d1d
-    click P "https://github.com/leonapivato/ai-assistant/wiki/Search-provider" "What configuring the provider accepts"
     click K "https://github.com/leonapivato/ai-assistant/wiki/Query-composition" "What a query may be built from"
     click F "https://github.com/leonapivato/ai-assistant/wiki/Search-bounds" "The floors that can still ask"
     click A "https://github.com/leonapivato/ai-assistant/wiki/Parked-lookup" "The question and its outcomes"
@@ -34,11 +33,11 @@ Every diamond is checked at the moment the request is built. Yellow is the one p
 
 ## How it works
 
-**The configured provider is the chosen provider.** Setting up the search provider, its origin, its connection and its credential, is the owner's act of choosing it. Nothing else in the corpus is "chosen" by configuration; a site a search returns is not, and the separate choosing act remains for that case. [Search provider](https://github.com/leonapivato/ai-assistant/wiki/Search-provider) defines the term and what configuring it accepts.
+**The configured provider is the only destination a search has.** Setting up the search provider, its origin, its connection and its credential, is the owner's act of choosing it: from then on it is an audience the owner accepts for what the assistant knows, and a party the assistant may call without asking each time. Removing the configuration revokes both. With no provider configured there is no search to authorize; the reply says the lookup is unavailable. Nothing else is chosen by configuration: a site a search returns is not a destination at all until fetching exists, and the general choosing act is kept for that case.
 
-**The query is composed from what the turn knows.** Against the configured provider the model may draw on the owner's notes, earlier turns of the conversation and the records retrieval selected, because the owner has accepted that provider as an audience for them. Placement, which names the people a record may reach, does not narrow a query; only the owner's secrets are always withheld. Against a destination that is not chosen, the query is composed from the owner's words in this turn alone. [Query composition](https://github.com/leonapivato/ai-assistant/wiki/Query-composition) explains both cases.
+**The query is composed from what the turn knows.** The model may draw on the owner's notes, earlier turns of the conversation and the records retrieval selected, because the owner has accepted the provider as an audience for them. Placement, which names the people a record may reach, does not narrow a query; only the owner's secrets are always withheld. [Query composition](https://github.com/leonapivato/ai-assistant/wiki/Query-composition) explains what enters and what never does.
 
-**Outside content does not make a search to the configured provider ask.** Every outbound call records whether it was planned over content fetched from outside: a page, a result an earlier search returned. Elsewhere in the system that fact means no standing permission covers the call and the owner is asked. For a search to the configured provider it does not, because the query goes only to a provider the owner chose, and the only harm outside content can do there is to shape a query string the provider was going to see anyway. The same holds for the companion check that a query was composed over stored records at all. Outside content still cannot change the destination. The lineage rule keeps its full force for any destination that is not chosen, which is where fetched pages will sit. [Outside-content lineage](https://github.com/leonapivato/ai-assistant/wiki/Outside-content-lineage) states the rule and where it binds.
+**Outside content does not make a search to the configured provider ask.** Every outbound call records whether it was planned over content fetched from outside: a page, a result an earlier search returned. Elsewhere in the system that fact means no standing permission covers the call and the owner is asked. For a search to the configured provider it does not, because the query goes only to a provider the owner chose, and the only harm outside content can do there is to shape a query string the provider was going to see anyway. The same holds for the companion check that a query was composed over stored records at all. Outside content still cannot change the destination. The lineage rule keeps its full force for every other outbound call, an email today and a fetched page later. [Outside-content lineage](https://github.com/leonapivato/ai-assistant/wiki/Outside-content-lineage) states the rule and where it binds.
 
 **The permission policy rules every search and records the ruling.** With the provider chosen and lineage not binding, what can still make a search ask are the policy's own floors: a provider whose per-call price the deployment never declared, or an operator who raised the risk threshold above what a search declares. A search that clears them is ruled allow, recorded, and sent. [Permission and approval](https://github.com/leonapivato/ai-assistant/wiki/Permission-and-approval) explains rulings in general; [Search bounds](https://github.com/leonapivato/ai-assistant/wiki/Search-bounds) lists the floors and limits that apply to a search.
 
@@ -60,13 +59,12 @@ Across the hall, his roommate uses the same house assistant. The roommate's ques
 
 ## What this page does not cover
 
-Fetching a page a search returned. No such read exists yet, and when it does, a fetched site is not a chosen destination: the choosing act, the lineage rule and a bound on chained fetches all apply there as ratified. None of the loosenings on this page carry over to it.
+Fetching a page a search returned. No such read exists yet, and when it does, a fetched site is a destination nobody configured: the general choosing act, the lineage rule and a bound on chained fetches all apply there as ratified. None of the loosenings on this page carry over to it.
 
 ## Explore deeper
 
 | Page | What you'll understand |
 | --- | --- |
-| [Search provider](https://github.com/leonapivato/ai-assistant/wiki/Search-provider) | What configuring the provider accepts, and how it differs from a chosen destination in general. |
 | [Query composition](https://github.com/leonapivato/ai-assistant/wiki/Query-composition) | What a query may be built from, and what is always kept out. |
 | [Outside-content lineage](https://github.com/leonapivato/ai-assistant/wiki/Outside-content-lineage) | What "planned over outside content" records, and where it makes a call ask. |
 | [Parked lookup](https://github.com/leonapivato/ai-assistant/wiki/Parked-lookup) | The question a search that must ask becomes, and its outcomes. |

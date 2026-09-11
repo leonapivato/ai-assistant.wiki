@@ -11,9 +11,9 @@ Leonardo's first search returns three results. His next question is planned over
 ## How to interpret it
 
 - **The fact is recorded, not judged.** The record says the turn had outside content in view, not that the content was hostile. It travels with the call into the audit trail and with the results into memory, where a belief derived over outside content cannot be committed without the owner's confirmation.
-- **Where it binds.** Any call to a destination that is not chosen: an email, a fetched page when fetching exists, a search to a provider the owner never configured. There the owner's yes is required and no grant substitutes.
+- **Where it binds.** Every other outbound call: an email today, a fetched page when fetching exists. There the owner's yes is required and no grant substitutes.
 - **A second check rides with it.** Beside lineage, the policy also records whether the query was composed over stored records at all, called coverage; a query built over the owner's notes could not use a standing grant unless the closed loop held, even with no outside content in view. For a search to the configured provider both checks are retired together; retiring one alone would change nothing.
-- **Where it does not.** A search to the configured provider. The earlier design let such a search skip the question only in a "closed loop", a conversation that had only ever carried content from that same provider, tracked by a one-way flag that any other outside content shut for good. That condition is retired for search and kept for other destinations.
+- **Where it does not.** A search to the configured provider. The earlier design let such a search skip the question only in a "closed loop", a conversation that had only ever carried content from that same provider, tracked by a one-way flag that any other outside content shut for good. That condition is retired for search and kept for other outbound calls.
 - **What it never covers.** Changing where a call goes. The destination is fixed before the ruling and cannot move after it.
 
 ## Related pages

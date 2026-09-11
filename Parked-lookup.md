@@ -13,7 +13,7 @@ A parked lookup is a search whose ruling needs the owner's answer, held as a dur
 - **One open question per conversation.** A second search that would also ask while one is open writes no question; the reply says one is already waiting. This keeps questions from piling up and keeps two turns, or two hubs over one store, from parking against the same conversation.
 - **The turn is never blocked.** Parking is not the same as the turn waiting: the answer arrives, and the lookup is offered beside it.
 - **Yes sends exactly the parked bytes.** If the request the answer would run no longer matches what was approved, because the provider changed or the ruling no longer holds, the answer is refused with the reason rather than run.
-- **What still asks, after the rulings.** A search to a provider whose per-call price the deployment never declared, a search that trips a raised risk threshold, and any search to a destination that is not the configured provider. On an ordinary deployment a search to the configured provider does not park.
+- **What still asks, after the rulings.** A search to a provider whose per-call price the deployment never declared, a search that trips a raised risk threshold. On an ordinary deployment a search does not park.
 - **Withdrawing records no answer.** It closes the question without a ruling; a withdrawal after the read was already dispatched cancels the read and reports what happened.
 
 ## Related pages

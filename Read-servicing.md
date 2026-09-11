@@ -53,7 +53,7 @@ Within a permitted turn, the hub considers requested kinds in the following orde
 
 All kinds share an allowance of **ten new records per servicing**, counted after deduplication against existing evidence and records admitted earlier in this servicing. Earlier kinds can leave less room for later ones; each kind also keeps its own limits. A read that could not run is distinct from one that ran and found nothing.
 
-The web-search servicer does not pause to ask the user for permission. A search without the required recorded authorization does not run. Reading from an external service can disclose information; the request alone authorizes no disclosure.
+A web search runs without a question only under recorded authorization. Where the ruling needs the owner's answer, the exact query is parked as a question that outlives the turn; the turn's reply says a lookup is waiting, and answering yes later runs that one read once. Reading from an external service can disclose information; the request alone authorizes no disclosure. [Web search authorization](https://github.com/leonapivato/ai-assistant/wiki/Web-search-authorization) opens that box.
 
 ## What comes back?
 
@@ -76,6 +76,7 @@ If the file is refused, the query can still return the campsite identifier `PR-0
 | Page | What you’ll understand |
 | --- | --- |
 | [Read request](https://github.com/leonapivato/ai-assistant/wiki/Read-request) | Definition and examples of the asks that enter this process. |
+| [Web search authorization](https://github.com/leonapivato/ai-assistant/wiki/Web-search-authorization) | When a web search runs on its own, when it asks the owner first, and what bounds it. |
 
 ## Related pages
 

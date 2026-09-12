@@ -6,11 +6,11 @@ The planner proposes work from the request, available context, and capabilities 
 
 ## The map
 
-[Open a larger diagram view (Mermaid Live)](https://mermaid.live/view#pako:eJytlk1v4zYQhv_KgDn0YtfYxE62QrGFUcdtkcWuk12kaa09jKSRRVgiVXLkDyT57wWpL9tNL8bqJmr4PjPDdwg9i1gnJAKR5nobZ2gYvs5CBQDwxzIUD_RPRZYBVQKxVkw7DsU3GA4_wGMdZatoZbDMYPFxGYpFjkpJtQrFt_qzex69ECaAyYYMS0sJxFhiJHPJe1BYkP05MqMPqdEFcEbAWudgaCUtm30LXPSKixZFBkqjS23JAkKZo_JCLl1dstQKnQ4mYOpCWq375yalZp2SX0Lx2gPuXdTLX2RfYNqvdrXeupJ-Q87IAG1kQiqmo5LdM30OxdfKKCjJFJLrEn0ylsxGxlKtHLQnPSxD8cV_IuBM2ja5H2xdw1qqpFb5rAgwZTKASrss_gN_8GXeLUNxR1R2SXbd8YK64lgXZI92k0r6lzsvM_Pd2kgrtXI2SKRrre3EcunqA4ssbSpPezlrKwwAGQptGbQiMI3gS-ukPvaThrQyvrt91HwZirl0B-qOGVJt6iZxZepD_5uMBm2g0IbAMpXHdU0b6QDWviM7aVmqlVd7gfnp2X_S3WLXkbnvxtMyFL9qxVJVzqlwu6O4cg3xuDoyzmW8hkcIRcZc2mA0WknOqujHWBejnLTCUm6Q9QjlEK2VllHxaCvXctT4eihVWbENBYTid73tB0aSt0Oc-Ukp6-hQHHIX53KHK1JksC6mAWMzYZhDRN4uzaQdM-_PYboRHHajCaGYUSqVd5e_cmiHRZmTBZ0CngzyIXx6NrwbRY__M6ManOmtx1kocA8RNSNLyTH34TtxXZ_daWZV1JJsfzXVmRyT775bxchta90Fb2RUMZ3AZmf7qR3fntVchu3FVRvYzyHaE-z8HOw0du4Z1gb9X0d5QylAH_yGm5_OQR9cBBCKzyUpf6jULkOBZYuxvM8JFpDKPA8ukogwpYFlo9cUXFxOrq8oGsQ61ya4eHdzOZmMD7c9tdviNKabbtu7a7waY7dtPLm6TI5oH-t9SquedT2-Gb-PmtfhViacBZflrl1I0GZoDO6DCUwOxW4f3xD7aYxX0fs394qBKMgUKBMRPAvOqHB_HQmlWOUsXgcCK9Zf9ioWAZuKBqIqE2SaSVwZLOrF138B-yzumg)
+[Open a larger diagram view (Mermaid Live)](https://mermaid.live/view#pako:eJytVk1v2zgQ_SsD5tCLtUYTO2mFRRfGOu4GKVonLdLsWj2MpJFFWCK5JOUPJPnvC1Jftpu9GPVNFGfemzdvxnpiiUyJhSwr5CbJUVv4No0EAMDNImI3gluOBagChSANXKjKmt9jPfzwUWIxgEQKS1s7AFrzlERC_h2KFEwuNwIyXpCJ2A8Igg_wUCc2VbzUqHKYf1pEbO5Sc7GM2I_6tfs9LCJ2T5gCpmvSlhtKIUGFMS-43YHAkmoWmZYl2JzASlmApiU3Vu9awHmfcd5CkQalpZKGDKAvrKMsleVSoMuDKWj6tyJj21x3Tw2l5pzSPyL20gPcuVvPf5N5hkl_2tV67Ur6iDYn3Wl1ULL7TZ4i9q3SAhTpkjdCezKG9JonXCwdaI90v4jYV_-KwObctOTemLqGFRdpneWLIMDMkgYU0rH4Cfzel3m7iNgtkfq5oT6hrGwiS9_SPppE2j_c-jRTr9aaGy6FM0nKnbSmS1ZwVx8YtNxk_FjLaVthCGihlMaCFAS6SfjcOqm_-1lCVmmvbn9rtojYjIvGv5BJXYtkK103_R_SEqSGUmoCY0kd1jVpUoew8opsubFcLH22Z5gd9_6z7A47RWZejcdFxP6UwnJROafC9ZaSygni4eqbScGTFdxAxHJrlQmHwyW3eRX_lshyWJAUqPgarRwiD9AYbiwKO9zwFR82vg7q6YwYROx7jtbPRV7FYCqlCk7GQbuzZpoH4DqxcTeTHMWSDEjRyRexfV4Pp_CadMMb9MMb-OFtSPIkB6lIoxOjHmvPsB3knnpMmWsSYZLX_F0jEiyKQ57zU_ULliQaHp7bX3Lj1oPfFFhATN72zcY4xLw7BdOtkqBbMRCxKWVc-CnxbaEtlqpwLckAjxbSPvjkZPBupTS9oBo4lxsPZ6DEHcTUrB5KD3HvfxGu07nzaY1k-hVbMzlEvv1lFaNtpXV_Y5rHlaUjsOnJfurnqMVqlnq7gHsbKzRHsLOTxi1x7glqg_6vo7yhBKC__IqbH0-B3ltoELEvioRvKrXHUKJqYYzdFQRz92lQhGdpTJjRwFgtVxSenY8vLygeJLKQOjx7e3U-Ho_2wx7bsCRL6KoLe3uJFyPswkbji_P0AO1THSek6LEuR1ejd3HzGGx4avPwXG3bgxRNjlrjLhzDeD_Z9cMryd6P8CJ-92osG7CSdIk8ZeETszmV7oMrpQyrwrKXAcPKyq87kbDQ6ooGrFIpWppyXGos68OX_wBRKUmo)
 
 ```mermaid
 flowchart TD
-    I["Request and context"] --> V
+    I["Initial planner inputs<br/>Goal, context, evidence<br/>and shown files"] --> V
     subgraph PL["Planning"]
         V["Read advertised capability names<br/>from the tool registry"] --> P
         P["Planner proposes a plan<br/>and optional read request"] --> Q{"Read requested?"}
@@ -27,7 +27,8 @@ flowchart TD
     end
     F --> X["Continue to Execution"]
 
-    click V "https://github.com/leonapivato/ai-assistant/wiki/Planner-inputs" "How capabilities reach the planner"
+    click I "https://github.com/leonapivato/ai-assistant/wiki/Planner-inputs" "What the hub supplies to the planner, and what changes on revision"
+    click V "https://github.com/leonapivato/ai-assistant/wiki/Advertised-capability-names" "Which operation names the registry supplies before each planning call"
     click P "https://github.com/leonapivato/ai-assistant/wiki/Plan-generation" "How a proposal becomes a plan"
     click Q "https://github.com/leonapivato/ai-assistant/wiki/Read-request" "Definition and examples of a read request"
     click A "https://github.com/leonapivato/ai-assistant/wiki/Read-servicing" "When and how reads may be serviced"
@@ -45,6 +46,8 @@ flowchart TD
 The read-servicing box handles several requested kinds without calling the planner between them. The return arrow makes at most one revision with accumulated evidence and refreshed capability names. That revised plan may request another servicing, after which no further planning pass is allowed. Select a node to open its explanation.
 
 ## Reading the map
+
+**Start with the inputs.** Select the first box to open [Planner inputs](https://github.com/leonapivato/ai-assistant/wiki/Planner-inputs): the exact inputs, where they come from, and what changes on a revision. Before the first planning call, the hub forms the goal from the user's message, assembles current context, gathers conversation and relevant stored records, and obtains the shown-file listing. Empty-read facts start empty. The next box supplies capability names immediately before calling the planner.
 
 **Supply capabilities, then generate a proposal.** The hub gives the planner the capability names from the same registry Execution uses. A proposal names capabilities and parameters; it can also request evidence. [Plan generation](https://github.com/leonapivato/ai-assistant/wiki/Plan-generation) explains the inputs, model response, and conversion into a plan.
 
@@ -94,6 +97,8 @@ The [worked artifacts](https://github.com/leonapivato/ai-assistant/wiki/Plan-gen
 <summary>Sources and verification</summary>
 
 Implementation and governing clauses inspected at [4e150836](https://github.com/leonapivato/ai-assistant/commit/4e150836f0a3b95352d36ce98bd41b123aecfef9), on 2026-09-10. This is a source review, not an end-to-end workflow test.
+
+Input labels and their linked explanation rechecked at [7fbc7eac](https://github.com/leonapivato/ai-assistant/commit/7fbc7eacb74b564c7ca1d91a90787da79916824d), on 2026-09-11, against [LearningLoop._turn and _planned](https://github.com/leonapivato/ai-assistant/blob/7fbc7eacb74b564c7ca1d91a90787da79916824d/src/ai_assistant/orchestration/loop.py), under ADR-0228 §1, ADR-0230 §3, and ADR-0240 §7. The revision arrow returns to the capability read; it does not repeat initial context assembly, retrieval, or file listing. The six planner arguments are detailed on Planner inputs.
 
 - **Proposal:** [ADR-0211](https://github.com/leonapivato/ai-assistant/blob/4e150836f0a3b95352d36ce98bd41b123aecfef9/docs/adr/0211-the-planner-is-told-which-capabilities-exist-and-an-act-nothing-advertises-is-declined.md) §§1, 3–7 and [ADR-0226](https://github.com/leonapivato/ai-assistant/blob/4e150836f0a3b95352d36ce98bd41b123aecfef9/docs/adr/0226-the-planner-names-one-more-read-beside-its-plan-and-the-loop-services-it-into-the-supply.md) §§4–5, checked against [planner conversion](https://github.com/leonapivato/ai-assistant/blob/4e150836f0a3b95352d36ce98bd41b123aecfef9/src/ai_assistant/planning/planner.py) and [LearningLoop.respond and _planned](https://github.com/leonapivato/ai-assistant/blob/4e150836f0a3b95352d36ce98bd41b123aecfef9/src/ai_assistant/orchestration/loop.py). Capability names inform proposals; they grant no permission.
 - **Servicing and revision:** [ADR-0228](https://github.com/leonapivato/ai-assistant/blob/4e150836f0a3b95352d36ce98bd41b123aecfef9/docs/adr/0228-a-serviced-read-may-revise-the-plan-once-and-the-turn-stops-looking-at-a-bound-or-a-deadline.md) §§2–5 and [ADR-0240](https://github.com/leonapivato/ai-assistant/blob/4e150836f0a3b95352d36ce98bd41b123aecfef9/docs/adr/0240-the-planner-asks-by-window-and-label-and-an-empty-structured-read-sends-it-back-to-plan.md) §§5–7, with [ADR-0242](https://github.com/leonapivato/ai-assistant/blob/4e150836f0a3b95352d36ce98bd41b123aecfef9/docs/adr/0242-the-act-that-trusts-a-destination-has-its-own-surface-and-a-search-that-did-not-happen-is-explained-in-the-reply.md)'s reporting amendment. The map separates the turn's audience gate from checks within servicing. Its revision branch groups conjunctive conditions; it does not prescribe their diagnostic order. Detailed evidence is retained on Read servicing and Plan revision.

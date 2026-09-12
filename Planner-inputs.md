@@ -2,20 +2,20 @@
 
 **What information does each planning call receive?**
 
-Orchestration supplies the goal and the information available to this turn. The planner adapter combines those inputs with instructions describing the proposal format and supported read requests.
+The hub supplies **six inputs** to each planner call. They describe the user's objective, the situation, the evidence already gathered, and the operations and files the planner can name. The planner adapter turns those inputs into messages for the model, adding instructions about the proposal format and supported read requests.
 
 ## The map
 
-[Open a larger diagram view (Mermaid Live)](https://mermaid.live/view#pako:eJy1VMtu2zAQ_JUFfTVrNK1bQIcAReKkhx6MBkiBmDmsyJXFhiJVcmnHCPLvhSQ_UyAHAz0JkIaa4czsvggdDIlCVC6sdY2R4cdP5QEAbhdK3AZ0SjyClJcwXygxd-hhSZ4isg1eiccBe7VQ4irHSJ5BB8_0zPtjA2K2UOIut62zZIBW1pDX9AZzv1Dim1lRZJvIgMYWS-ssb8BjQ-kN-qb7Yx3WHirr_vn6sFBi1rS8gUhooELNx5ABpJ3VT3ALStTMbSomk6XlOpcfdGgmjoLH1q6QwwStxJRsYvQ8WdsnO-mckeiN1MO15f7aoMSvGhm4Jgjlb9JsVwToDSTLufcN3c6l_hltmZmUOBZ19X9E6dOQwFDS0Zadfcfss3PYd_HKQ7zHXqRd-jr4FcXUO9H7EkmHaBI0hP5Ux_05Og4VkocKyW2FQIlrqqy3e3Z6xqZ1lCBUgO-171jYzVkGdW2V27a-LyTtiw3UFeQt_8M5_P08yG4e5HYedvkg_MnobLWxfgnUj03imDXnSGaYICbnUh9k69B7iqeC5ucI6taJPF4noMT3sO5YEoH1beYEJenQECC0MbQhdQtpIE68cQTzziVXjExJWNE4cQxPVIwupl8-UTnWwYVYjD5-vZhOP4uxaCg2aI0oXgTX1HSbz1CF2bF4HQvMHO42XouCY6axyK1BpmuLy4jN8PL1L1lB0I8)
+[Open a larger diagram view (Mermaid Live)](https://mermaid.live/view#pako:eJy1VV1v00AQ_Cur62tMRKEgRagSSj94QBBRVERjHtZ362Tp-c69WycNVf87unPaNCkIKRJPtmzvzNzuzPpOaW9IjVRt_VLPMQh8_FI6AIDzaanOPdp3VRgef_ddgEA3HUUBdAZmHi0YEmQbS_UDiuIYJtNSTSw6RyEXTYJvfSRAaC26XOZbYe_QQiA0qbDnGk9LNe5CICegvRO6lYzwlRvKdZGlwyel7GYb2h7jdFqqi65tLZMBWrAhpymjjL1bUIi5PqMFksC0oHSnfTC7UJfTUr03CwrCkQxobLFiy7IChw3FDPq5pZARI7ADmROI90ncjKOE1Q7iWRI390sHNds1wqeENYDIvyhmWY03XLPudQo3tKvralqq06aVVZF6ADVq6aFOMVimAFFCp6UL-WRo-pcyR0lH7oIjA87_4dA9vLasr-EcSjUXaeNoOJyxzLvqhfbN0JJ32PICxQ-RC4yRo6CT4ZKveZiMUqAzhe6nWKynWCoo1bckIHXIVz9JCy-ez3T9eb4GrjqhUj0VNf4_ovS258BQ1IGr1Pin7Kf7sD94sXjw4nYv4oNV9XN35vFAQ-i2dVzuo2Nj5GJj5CIbOSs6oZodP7LTLTatpQi-Bvx7BraFne3VoJSHIufhX0LiY3SAkkF2-a_24d8kqchJ2swH4aZDy_WK3QwofbabLBCyNuZBtv3G2xY02UdQ2p3FjNx6sWQ9H_wysUQCdm0nESrSvsk7NW9XtA_EUVaWYJK6ZEcHpiKsaRAl-GsaHRwevXlF1UB768Po4OXbw6Oj12qgGgoNslGjOyVzatKPwFCNnRV1P1DYib9YOa1GEjoaqK41KHTCOAvY9A_vfwPiZTTf)
 
 ```mermaid
 flowchart LR
-    G["Goal"] --> P["Plan generation"]
-    C["Current context"] --> P
-    E["Supplied evidence"] --> P
-    V["Advertised capability names"] --> P
-    F["Shown files"] --> P
-    Z["Empty read facts"] --> P
+    G["Goal<br/>Your request and goal details"] --> P["Planner<br/>Propose a plan and optional reads"]
+    C["Current context<br/>Time and situational readings"] --> P
+    E["Supplied evidence<br/>Conversation and retrieved records"] --> P
+    V["Advertised capability names<br/>Operations in the tool registry"] --> P
+    F["Shown files<br/>Names, sizes and modification times"] --> P
+    Z["Empty-read facts<br/>Earlier structured reads<br/>that returned no records"] --> P
 
     click G "https://github.com/leonapivato/ai-assistant/wiki/Goal-and-current-context" "What the objective and situational context contribute"
     click C "https://github.com/leonapivato/ai-assistant/wiki/Goal-and-current-context" "What current context describes"
@@ -27,21 +27,46 @@ flowchart LR
     style P fill:#dbeafe,stroke:#2563eb,color:#172554
 ```
 
-The arrows show the information supplied to one planning call. They do not prescribe an order of retrieval. Continue to [Plan generation](https://github.com/leonapivato/ai-assistant/wiki/Plan-generation) to see how it becomes a proposal.
+Each arrow is one input supplied to the planner. This is an input map, not a sequence of retrieval steps. Empty inputs still have a place in this contract: for example, every first planning call receives an empty collection of empty-read facts. Select an input for its definition and examples, or select the planner to continue to [Plan generation](https://github.com/leonapivato/ai-assistant/wiki/Plan-generation).
 
 ## What the inputs contribute
 
-| Input | What it contributes |
-| --- | --- |
-| [Goal and current context](https://github.com/leonapivato/ai-assistant/wiki/Goal-and-current-context) | The objective, its goal details, and situational information such as time. |
-| [Supplied evidence](https://github.com/leonapivato/ai-assistant/wiki/Supplied-evidence) | Conversation and retrieved records; on revision, the accumulated read evidence. |
-| [Advertised capability names](https://github.com/leonapivato/ai-assistant/wiki/Advertised-capability-names) | Names of operations represented in the registry that Execution also uses. |
-| [Shown files](https://github.com/leonapivato/ai-assistant/wiki/Shown-files) | Listed file entries the planner may name in a read request, before receiving their contents. |
-| [Empty read facts](https://github.com/leonapivato/ai-assistant/wiki/Empty-read-facts) | The earlier structured asks whose qualifying reads returned no records. |
+| Input | Where it comes from | What the planner receives |
+| --- | --- | --- |
+| [Goal](https://github.com/leonapivato/ai-assistant/wiki/Goal-and-current-context) | The hub forms the conversational goal from the user's message, trimming surrounding whitespace without rewriting it. | The objective. The model is shown its statement, status, provenance source, and deadline if present. |
+| [Current context](https://github.com/leonapivato/ai-assistant/wiki/Goal-and-current-context) | Context assembly for this turn. | The reference time, time-of-day category, whether it is a weekend and within working hours, and available source readings such as calendar or email context. |
+| [Supplied evidence](https://github.com/leonapivato/ai-assistant/wiki/Supplied-evidence) | Recent conversation, relevance retrieval, and the supplement of relevant past episodes; later, successful read servicing. | The selected records, retaining their source and standing. This is a supplied selection, not the whole memory store. |
+| [Advertised capability names](https://github.com/leonapivato/ai-assistant/wiki/Advertised-capability-names) | The tool registry, read immediately before each planning call. | Operation names such as `send_email`. This input contains no concrete tool definitions, argument schemas, or permission decisions. |
+| [Shown files](https://github.com/leonapivato/ai-assistant/wiki/Shown-files) | The configured file source's listing, obtained once for the turn. | File names, sizes, and modification times, rendered with labels such as `F2`. File contents require a successful read. |
+| [Empty-read facts](https://github.com/leonapivato/ai-assistant/wiki/Empty-read-facts) | A qualifying structured read completed earlier in this turn. | The original ask whose read returned no records, carried back unchanged. This input is empty on the first planning call. |
 
-**The capability input tells the planner which operations it may propose.** It contains names only; Execution still selects a tool, validates arguments, and determines permission. Select **Advertised capability names** in the map for its definition and examples.
+**Some information is gathered before the planner is called.** The hub reads recent conversation and retrieves relevant stored records to build the initial supply. A later [read request](https://github.com/leonapivato/ai-assistant/wiki/Read-request) asks for additional evidence after the planner has seen those inputs. Any audience filtering required for the operation applies before information is supplied to the planner.
 
-**A revision receives updated evidence.** Orchestration supplies the accumulated records and refreshes capability names before another planner call. The shown-file listing stays the same across the turn. Empty read facts describe qualifying earlier asks, and are absent on the first planning call. Each input in the map opens a definition and example.
+## What changes on a revision?
+
+When [Plan revision](https://github.com/leonapivato/ai-assistant/wiki/Plan-revision) permits a second call:
+
+- The **goal, current context, and shown-file listing stay the same**. The initial conversation and memory retrieval are not repeated.
+- **Supplied evidence grows** with the records admitted by successful read servicing, with duplicates removed.
+- **Capability names are refreshed** from the registry immediately before the new call.
+- **Empty-read facts may now be present** if a qualifying structured read returned no records.
+
+The previous plan itself is not supplied as an input. Each planning call starts a fresh model conversation built from these six inputs. The model receives no planning-call counter or remaining planning-time budget; orchestration enforces those limits.
+
+## What the model is shown
+
+The planner adapter builds two messages before asking the model for a proposal:
+
+- **System instructions:** the proposal format, the advertised capability names, and guidance on the supported read requests. The available file listing and record labels determine which corresponding read options are described.
+- **Request and evidence:** the goal, current context, supplied records, shown-file listing, and any empty-read facts.
+
+These messages are assembled inside the planner adapter. The instructions are not a seventh input supplied by the hub. [Plan generation](https://github.com/leonapivato/ai-assistant/wiki/Plan-generation) shows how the model's response becomes a plan.
+
+## Example
+
+For “Reserve our usual campsite for next weekend,” the goal carries that request. The context provides the reference time. Recent conversation may supply the party size, while retrieved records may identify the usual campsite. The capability list tells the planner whether it can propose a booking. A shown trip-notes file contributes its listing until read, and empty-read facts are initially absent.
+
+If the planner requests a permitted read and a revision is allowed, the second call receives the returned evidence and any qualifying empty-read fact. It uses the same goal and context, with refreshed capability names, to produce another proposal. This example illustrates the inputs; it does not assert that a booking integration is configured or that a reservation succeeds.
 
 ## Explore deeper
 
@@ -64,10 +89,11 @@ The arrows show the information supplied to one planning call. They do not presc
 <details>
 <summary>Sources and verification</summary>
 
-Implementation and governing clauses inspected at [4e150836](https://github.com/leonapivato/ai-assistant/commit/4e150836f0a3b95352d36ce98bd41b123aecfef9), on 2026-09-10. This is a source review, not an end-to-end workflow test.
+Implementation and governing clauses inspected at [7fbc7eac](https://github.com/leonapivato/ai-assistant/commit/7fbc7eacb74b564c7ca1d91a90787da79916824d), on 2026-09-11. This is a source review, not an end-to-end workflow test.
 
-- **Inputs:** [ADR-0211](https://github.com/leonapivato/ai-assistant/blob/4e150836f0a3b95352d36ce98bd41b123aecfef9/docs/adr/0211-the-planner-is-told-which-capabilities-exist-and-an-act-nothing-advertises-is-declined.md) §§1, 3–7 supplies names before each planner call. [ADR-0230](https://github.com/leonapivato/ai-assistant/blob/4e150836f0a3b95352d36ce98bd41b123aecfef9/docs/adr/0230-the-planner-names-a-file-it-was-shown-and-the-loop-fetches-it-into-the-supply.md) §3 supplies the same shown-file listing across the turn; [ADR-0240](https://github.com/leonapivato/ai-assistant/blob/4e150836f0a3b95352d36ce98bd41b123aecfef9/docs/adr/0240-the-planner-asks-by-window-and-label-and-an-empty-structured-read-sends-it-back-to-plan.md) §7 supplies empty structured-read facts on revision. Checked against [LearningLoop._planned](https://github.com/leonapivato/ai-assistant/blob/4e150836f0a3b95352d36ce98bd41b123aecfef9/src/ai_assistant/orchestration/loop.py) and the planner's prompt construction. No post-parse capability-membership filter or tool-argument schema is implied.
-- **Assembly and rendering:** [LearningLoop.respond and _planned](https://github.com/leonapivato/ai-assistant/blob/4e150836f0a3b95352d36ce98bd41b123aecfef9/src/ai_assistant/orchestration/loop.py) supplies goal, context, memories, capabilities, files, and empty_reads. [ModelBackedPlanner.plan](https://github.com/leonapivato/ai-assistant/blob/4e150836f0a3b95352d36ce98bd41b123aecfef9/src/ai_assistant/planning/planner.py) builds the system and user messages. The diagram groups these inputs for explanation; it does not add a new planning-input type.
-- **Revision evidence:** [ADR-0228](https://github.com/leonapivato/ai-assistant/blob/4e150836f0a3b95352d36ce98bd41b123aecfef9/docs/adr/0228-a-serviced-read-may-revise-the-plan-once-and-the-turn-stops-looking-at-a-bound-or-a-deadline.md) §§1, 7–8 and ADR-0240 §§6–7 govern accumulated evidence and the empty structured-read fact. The file listing's stability is ADR-0230 §3; capability refresh is ADR-0211 §3 applied to each planning call.
+- **Inputs:** [ADR-0211](https://github.com/leonapivato/ai-assistant/blob/7fbc7eacb74b564c7ca1d91a90787da79916824d/docs/adr/0211-the-planner-is-told-which-capabilities-exist-and-an-act-nothing-advertises-is-declined.md) §§1, 3–7 supplies names before each planner call. [ADR-0230](https://github.com/leonapivato/ai-assistant/blob/7fbc7eacb74b564c7ca1d91a90787da79916824d/docs/adr/0230-the-planner-names-a-file-it-was-shown-and-the-loop-fetches-it-into-the-supply.md) §3 supplies the same shown-file listing across the turn; [ADR-0240](https://github.com/leonapivato/ai-assistant/blob/7fbc7eacb74b564c7ca1d91a90787da79916824d/docs/adr/0240-the-planner-asks-by-window-and-label-and-an-empty-structured-read-sends-it-back-to-plan.md) §7 supplies empty structured-read facts on revision. Checked against [LearningLoop._planned](https://github.com/leonapivato/ai-assistant/blob/7fbc7eacb74b564c7ca1d91a90787da79916824d/src/ai_assistant/orchestration/loop.py) and the planner's prompt construction. No post-parse capability-membership filter or tool-argument schema is implied.
+- **Initial assembly:** [LearningLoop._turn](https://github.com/leonapivato/ai-assistant/blob/7fbc7eacb74b564c7ca1d91a90787da79916824d/src/ai_assistant/orchestration/loop.py) forms the goal from the utterance, assembles context, and combines recent conversation, retrieved beliefs, and the episodic supplement before the first planner call. ADR-0228 §1 fixes one initial assembly per turn. The details of current context and record rendering remain on their linked definitions.
+- **Assembly and rendering:** [LearningLoop.respond and _planned](https://github.com/leonapivato/ai-assistant/blob/7fbc7eacb74b564c7ca1d91a90787da79916824d/src/ai_assistant/orchestration/loop.py) supplies goal, context, memories, capabilities, files, and empty_reads. [ModelBackedPlanner.plan](https://github.com/leonapivato/ai-assistant/blob/7fbc7eacb74b564c7ca1d91a90787da79916824d/src/ai_assistant/planning/planner.py) builds the system and user messages. The six arrows correspond to the six arguments of Planner.plan: goal, context, memories, capabilities, files, and empty_reads. ModelBackedPlanner.plan constructs a fresh system/user message pair on each call; _render_request shows the goal, temporal and source context, records, file listing, and empty-read facts. The system message adds the response contract and read guidance. These instructions are adapter-owned, not another Planner.plan argument. The previous plan and orchestration audit are not passed to the planner.
+- **Revision evidence:** [ADR-0228](https://github.com/leonapivato/ai-assistant/blob/7fbc7eacb74b564c7ca1d91a90787da79916824d/docs/adr/0228-a-serviced-read-may-revise-the-plan-once-and-the-turn-stops-looking-at-a-bound-or-a-deadline.md) §§1, 7–8 and ADR-0240 §§6–7 govern accumulated evidence and the empty structured-read fact. The file listing's stability is ADR-0230 §3; capability refresh is ADR-0211 §3 applied to each planning call.
 
 </details>

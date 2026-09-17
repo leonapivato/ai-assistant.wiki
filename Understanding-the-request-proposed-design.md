@@ -12,15 +12,14 @@ Phase 1 is turn-centred: use the message, conversation and relevant memory to un
 flowchart TD
     A["Receive the user message"] --> B["Assemble request context<br/>Message, conversation, relevant memory,<br/>current context and optional saved discussion"]
     B -->|Request context| C["Understand the request - one model call<br/>Resolve intent and references<br/>Assess ambiguity and misunderstandings"]
-    C -->|Request understanding| E{"Does this request need<br/>clarification to be understood?"}
-    E -->|Yes| F["Save the affected understanding<br/>Ask a focused question"]
+    C -->|Needs clarification| F["Save the affected understanding<br/>Ask a focused question"]
     F --> G["Retain unresolved work<br/>until a later turn"]
     G -.->|User sends another message| A
-    E -->|No| H["Retain understood requests,<br/>relationships and unresolved concerns"]
+    C -->|Ready for investigation| H["Retain understood requests,<br/>relationships and unresolved concerns"]
     H --> I["Phase 2: Investigate what is needed<br/>to fulfil this request"]
 ```
 
-The combined understanding node makes one model call for both interpretation and assessment of ambiguity or possible misunderstandings. Its output is **request understanding**. The following decision node is code routing that validated output, not another model call to repeat the judgment. Other boxes describe responsibilities without prescribing model-call counts. Every message starts a new turn, but a reply linked to a saved clarification updates the retained understanding rather than starting the original request from scratch. An unrelated message gets its own interpretation without discarding the earlier work.
+The combined understanding node makes one model call for both interpretation and assessment of ambiguity or possible misunderstandings. Both outgoing paths carry its output, **request understanding**; their labels show the model's clarification recommendation, which code follows after validating the output. There is no separate assessment at a routing node. **Ready for investigation** means the request is understood sufficiently to investigate, not that every fact is known or an action is authorized. Other boxes describe responsibilities without prescribing model-call counts. Every message starts a new turn, but a reply linked to a saved clarification updates the retained understanding rather than starting the original request from scratch. An unrelated message gets its own interpretation without discarding the earlier work.
 
 One turn can contain several requests. The clarification decision applies to the affected request and anything that depends on it, not automatically to the entire message. Other independent requests can proceed through the handoff in the same turn. The waiting branch retains data; it does not leave an active turn running while the user is absent.
 
@@ -101,7 +100,7 @@ Phase 1 supplies those relationships; later planning determines sequential or pa
 
 ## Assess ambiguity and possible misunderstandings
 
-Within the same model call, assess whether available context leaves a material ambiguity, missing user decision or possible misunderstanding that requires clarification to understand this turn's request. This is not a second pass or a demand to settle every detail of a larger goal before proceeding. The model returns its assessment for the next decision node to route.
+Within the same model call, assess whether available context leaves a material ambiguity, missing user decision or possible misunderstanding that requires clarification to understand this turn's request. This is not a second pass or a demand to settle every detail of a larger goal before proceeding. The model returns its assessment as part of request understanding, determining which outgoing path applies to each request.
 
 Consider conflicting interpretations, relevant preferences, apparent contradictions and possible accidental repeats. An unusual request is not automatically a mistake, a remembered preference does not automatically override an explicit current choice, and an inference is not automatically unresolved.
 
@@ -129,7 +128,7 @@ This judgment and request resolution belong to the combined model node; the sepa
 | Concerns and information gaps | Ambiguity, missing user decisions, possible misunderstandings and facts still needing investigation; why a concern matters and which request it affects. |
 | Clarification recommendation | For each request, whether clarification is needed to understand it; if so, the decision needing an answer and a proposed focused question. If not, no clarification question is required. |
 
-The next node checks the validated clarification recommendation and routes the affected request. **Yes:** retain the request understanding and relevant context, save the unresolved point and present the focused question. **No:** retain the request understanding and pass it to investigation with its supporting context and remaining research needs. Preserve dependencies so an independent ready request can proceed while another waits.
+The model node's outgoing paths follow the validated clarification recommendation. **Needs clarification:** retain the request understanding and relevant context, save the unresolved point and present the focused question. **Ready for investigation:** retain the request understanding and pass it to investigation with its supporting context and remaining research needs. Both paths carry the same kind of output; a separate model call does not choose between them. Preserve dependencies so an independent ready request can proceed while another waits.
 
 Code validates the output's structure and references before routing; a missing or malformed recommendation is not silently treated as “no clarification needed.” Exact failure handling remains an implementation contract. This validation checks that the result is usable, not that the model's semantic judgment is correct. The original request context remains available alongside the understanding rather than being replaced by an untraceable model summary.
 

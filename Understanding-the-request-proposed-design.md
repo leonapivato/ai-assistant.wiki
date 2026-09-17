@@ -11,17 +11,19 @@ Phase 1 is turn-centred: use the message, conversation and relevant memory to un
 ```mermaid
 flowchart TD
     A["Receive the user message"] --> B["Gather immediate context<br/>Conversation, relevant memory,<br/>and any saved unresolved discussion"]
-    B --> C["Interpret this turn's objective<br/>Expected result, scope<br/>and known constraints"]
+    B --> C["Interpret this turn's objective<br/>Requested outcomes, scope,<br/>constraints and relationships"]
     C --> D["Assess missing decisions,<br/>ambiguity and possible misunderstandings"]
-    D --> E{"Need clarification to understand<br/>this turn's request?"}
-    E -->|Yes| F["Save the working understanding<br/>Ask a focused question"]
-    F --> G["Turn ends<br/>Unresolved work remains available"]
+    D --> E{"Does this request need<br/>clarification to be understood?"}
+    E -->|Yes| F["Save the affected understanding<br/>Ask a focused question"]
+    F --> G["Retain unresolved work<br/>until a later turn"]
     G -.->|User sends another message| A
-    E -->|No| H["Retain the understood turn objective<br/>and any unresolved concerns"]
+    E -->|No| H["Retain understood requests,<br/>relationships and unresolved concerns"]
     H --> I["Phase 2: Investigate what is needed<br/>to fulfil this request"]
 ```
 
 The boxes describe responsibilities, not separate model calls. Every message starts a new turn, but a reply linked to a saved clarification updates the retained understanding rather than starting the original request from scratch. An unrelated message gets its own interpretation without discarding the earlier work.
+
+One turn can contain several requests. The clarification decision applies to the affected request and anything that depends on it, not automatically to the entire message. Other independent requests can proceed through the handoff in the same turn. The waiting branch retains data; it does not leave an active turn running while the user is absent.
 
 The investigation box marks the handoff, not a requirement to perform a lookup for every request. Later findings can reopen an affected part of understanding without erasing settled context or repeating the entire process.
 
@@ -75,6 +77,21 @@ The ongoing goal may ultimately be a reservation. That does not make the current
 
 There is **no mandatory goal-selection stage and no mandatory second resolution pass through detailed goal context**. Recognize a relationship to ongoing work where available context establishes it. If which trip the user means is materially unclear, clarify the reference. If the request is clear and what is missing is detail needed to answer it, carry that research need into investigation.
 
+### Several requests or parts of one request?
+
+As part of interpreting this turn's objective, identify distinct requested outcomes and whether they are independent, dependent or parts of one outcome. This is a model judgment about meaning, not a rule that splits at every “and” or turns each mentioned action into a separate request. No separate workflow stage is required.
+
+| Message | Relationship to preserve |
+| --- | --- |
+| “What's the weather tomorrow, and summarize this email.” | Two independent requests, sharing the original turn and context. |
+| “Check the weather and, if it's dry, book the campsite.” | One conditional request; checking the weather does not detach the booking from its condition. |
+| “Compare Riverside and Hilltop, then book whichever is quieter.” | One request with dependent actions; the comparison determines the booking target. |
+| “Find a train and a hotel, keeping the total under $200.” | Distinct outcomes with a shared budget; neither receives an independent $200 allowance. |
+
+Separate understandings are not literally separate turns. Preserve the original message, shared context, applicable constraints, conditions and any user-requested ordering. Keep a request together when splitting it would change its meaning. Do not turn one intended action into several merely because fulfilling it will require several steps.
+
+Phase 1 supplies those relationships; later planning determines sequential or parallel handling within them. Clarification about one independent request need not block another: the assistant can answer a clear weather question while asking which campsite the user means. A request that depends on the unresolved part must retain that dependency.
+
 ## Assess ambiguity and possible misunderstandings
 
 The decision node asks whether available context leaves a material ambiguity, missing user decision or possible misunderstanding that requires clarification to understand this turn's request. It is not a demand to settle every detail of a larger goal before proceeding.
@@ -97,7 +114,7 @@ Whether this judgment uses a separate model call, its prompt and its output form
 
 When clarification is needed, save the working understanding before presenting the focused question. Retain the original request and relevant follow-ups, settled references and requirements with their sources, open concerns, the question being asked and the decision that needs its answer. Include an ongoing-goal reference when established, but do not invent a goal just to have somewhere to save a question.
 
-The saved point is **durable data about unfinished understanding**, not a suspended model call. The current turn asks and ends. A later turn reconstructs the relevant context from those records, including after a process restart.
+The saved point is **durable data about unfinished understanding**, not a suspended model call. The current turn returns its question, alongside the handling of any other independent requests, and ends. A later turn reconstructs the relevant context from those records, including after a process restart.
 
 For example, a booking request may already establish the campsite, arrival date and spending limit while leaving the length of stay open. Save those findings and ask “How many nights?” A reply of “Two nights” updates that requirement and returns to the ambiguity check; it does not require finding the campsite again.
 
@@ -105,9 +122,14 @@ For example, a booking request may already establish the campsite, arrival date 
 
 An explicit question reference can identify an answer directly. Otherwise use the message and relevant conversation to establish what it continues. Do not assume every later message answers the last question, or apply an ambiguous reply to whichever goal was most recent.
 
+**A clarification reply updates both the saved understanding and what the user wants to happen next.** Interpret the whole new message, including changes of scope, added requests and instructions to pause or stop; do not merely extract an answer into a missing field. Resuming understanding does not mean resuming the old action unchanged.
+
+For example, “Two nights—but just show me the prices first” settles the duration while changing this turn's objective to a price comparison. Keep the booking pending and do not resume it automatically. The new instruction governs what happens next; retained context supplies continuity, not permission to ignore that change.
+
 | Next message or change | Continuation |
 | --- | --- |
 | A clear answer to the saved question | Apply the answer to the affected part and reassess remaining concerns. |
+| “Two nights—but just show me the prices first” | Record the duration and the revised turn objective; investigate prices without automatically proceeding to book. |
 | A partial answer, such as “a few” nights | Retain what it establishes, ask a useful follow-up if needed and end the turn again. |
 | “I don't know—which duration would you recommend?” | Understand the new turn objective as helping the user decide; keep the original choice unresolved. |
 | An unrelated request | Handle it normally; do not discard or silently resolve the earlier discussion. |
@@ -126,7 +148,7 @@ A late reply may require reassessing context that changed; retaining progress do
 
 ## Hand off to investigation
 
-Phase 1 hands off the understood **turn objective**, relevant scope and constraints, supporting context and any unresolved concerns. It has established what result is wanted, not necessarily all the facts needed to deliver it.
+Phase 1 hands off the understood **turn objective**: its requested outcomes, relevant scope and constraints, relationships between requests, supporting context and any unresolved concerns. Include changes made by the latest message and distinguish requests ready for investigation from those awaiting clarification. It has established what result is wanted, not necessarily all the facts needed to deliver it.
 
 | Question | Responsibility |
 | --- | --- |
@@ -162,6 +184,10 @@ Continuing an unfinished booking, changing an existing booking and requesting an
 | Available context suggests the requested booking already succeeded | Record the possible accidental repeat and clarify additional intent when needed. |
 | A clear answer arrives after unrelated turns or a restart | Resume the retained understanding, reconcile relevant changes and update only affected parts. |
 | Investigation discovers conflicting trip dates | Reopen the relevant ambiguity, not the entire original understanding process. |
+| One message asks an independent weather question and an ambiguous booking question | Preserve both requests; allow the weather response while clarifying the booking. |
+| A booking is conditional on a weather check | Preserve one conditional request rather than separate an unconditional booking from its prerequisite. |
+| Several requested outcomes share a total spending limit | Retain the shared limit and its scope, not a fresh allowance per outcome. |
+| A duration answer also asks to see prices before booking | Resolve the duration and change the turn objective; do not automatically resume the saved booking request. |
 
 These are proposed review cases, not reports of passing tests.
 
@@ -186,6 +212,8 @@ These contracts need decisions and validation before the proposal is represented
 <summary>Design sources and implementation boundary</summary>
 
 Prepared during the owner's Phase 1 review on 2026-09-17, following the six-phase work described in [#2255](https://github.com/leonapivato/ai-assistant/issues/2255). The owner requested separate current-implementation and proposed-design pages. The current direction makes Phase 1 about the expected result of this turn, using conversation and relevant memory. Detailed research into an overarching goal moves to investigation. Mandatory goal selection and the earlier proposal's second goal-context resolution pass are removed. Clarification continuation, retained concerns and continuity across conversations remain part of the proposal.
+
+The owner also agreed that interpretation identifies separate requests without breaking shared conditions or dependencies, with scheduling left to later planning. A clarification reply can revise the current turn's objective as well as resolve an earlier question. These are responsibilities within the existing interpretation and clarification flow, not additional phases or a claim that model judgment is mechanically proven.
 
 The implementation baseline inspected is [ec0a23d4](https://github.com/leonapivato/ai-assistant/commit/ec0a23d4e46b0578032460441dc09b2a1d0acab9). The engine's [association path](https://github.com/leonapivato/ai-assistant/blob/ec0a23d4e46b0578032460441dc09b2a1d0acab9/src/ai_assistant/orchestration/engine.py#L10001) and the code and tests cited on the implementation page establish the existing goal-first behavior, not this proposal. No application code or ADR is changed by this page, and no passing test or live demonstration of the proposed workflow is claimed.
 

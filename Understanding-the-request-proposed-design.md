@@ -10,7 +10,10 @@ Understanding first resolves the message using conversation context and relevant
 
 ```mermaid
 flowchart TD
-    M["Message, conversation context<br/>and any explicit reference"] --> I["Resolve the message<br/>Use relevant memory where needed"]
+    M["New turn: message, conversation<br/>and any explicit reference"] --> B{"Reply linked to<br/>a saved clarification?"}
+    B -->|No| I["Resolve the message<br/>Use relevant memory where needed"]
+    B -->|Yes| S["Load saved interpretation<br/>question and resume point"]
+    S --> C["Interpret the answer against saved state<br/>Update only what it settles or changes"]
     I --> G["Find and compare candidate goals<br/>Prefer this conversation, allow others"]
     G --> T{"Which work does it concern?"}
     T -->|Existing goal| L["Link to goal and load<br/>its requirements and progress"]
@@ -22,13 +25,14 @@ flowchart TD
     A -->|Yes| Q
     A -->|No| H["Retain the understood request<br/>Continue to feasibility investigation"]
     Q --> W["Wait with the interpretation<br/>and supporting context retained"]
-    W --> C["Apply the answer to the saved question<br/>Resume at the affected point"]
+    W -.->|Another user message starts a new turn| M
     C -->|Requirement answered| A
     C -->|Choice between retained goals answered| T
     C -->|Different task now intended| G
+    C -->|Still unresolved| Q
 ```
 
-The diagram shows responsibilities and the information they depend on. It does not prescribe a separate model or model call per box. The second resolution pass is conditional on an existing goal supplying context. The clarification return arrows resume the relevant decision; they do not restart the entire flow or require repeating completed searches.
+The diagram shows responsibilities and the information they depend on. It does not prescribe a separate model or model call per box. Every incoming message enters at the top, but the entry can route an answer to saved work instead of repeating initial resolution. The second resolution pass is conditional on an existing goal supplying context. The clarification return arrows resume the relevant decision; they do not require repeating completed searches.
 
 A valid explicit goal reference identifies the target directly and skips candidate searching. Its content can inform resolution without an artificial delay until a later box. An answer explicitly tied to a saved clarification uses the continuation described below. These shortcuts preserve the same responsibilities without requiring redundant work.
 
@@ -123,11 +127,34 @@ Ask after making useful use of the available conversation, memory and goal conte
 
 Retain the work needed to resume: the original request and follow-ups, the current working interpretation, resolved references and their grounds, relevant retrieved evidence, the selected goal and its revision when known, the exact unresolved question, and the point to resume. If goal choice is still unresolved, retain the candidate references and distinguishing context without attaching the message to an arbitrary goal. These are semantic requirements for the existing task/turn persistence design to accommodate, not a new store prescribed by this page.
 
+The saved point is **data describing unfinished work**, not a suspended model call or a line of code waiting to continue. The current turn saves that state, returns its question and finishes. The next turn reconstructs only the context needed to continue from those records. The state needs to survive a process restart; preserving an in-memory object until the next message is insufficient.
+
+An illustrative saved state for a campsite request could contain:
+
+| Retained item | Example |
+| --- | --- |
+| Goal and version used | The selected campsite-booking goal and the revision read during resolution. |
+| Settled understanding | The chosen campsite, arrival date and applicable spending limit. |
+| Supporting context | The records and conversation references that established those details. |
+| Unresolved requirement | Length of stay. |
+| Question asked | “How many nights would you like to stay?” |
+| Resume point | Apply the stay-length answer, then check whether requirements are sufficiently resolved. |
+
+These are illustrative contents, not proposed field names or a finalized schema. Persistence must retain the unresolved state before presenting it as something the user can return to. The exact storage ownership, update rules and behavior if saving fails remain part of the implementation contract to design.
+
+### Every turn starts at the entry, not from scratch
+
+There is an entry decision before the full resolution path: does this message answer a retained clarification? An explicit question reference makes that connection directly. Otherwise, consider the message, the relevant recent exchange and outstanding questions to establish whether it is an answer. This can require a small interpretation step; it does not inherently require rerunning memory retrieval and goal selection for the original request.
+
+If the answer is linked, load its saved state and current goal version, then resume the recorded decision. If it is a different request, follow ordinary resolution and leave the earlier work waiting. If it could answer several questions, clarify the connection rather than updating whichever task was most recent. Starting a fresh turn is therefore compatible with continuing a partially resolved request.
+
 ### How the answer is used
 
 Bind the answer to its outstanding question, directly through a reference where available or through enough conversational interpretation to establish which question it answers. Do not treat every later message as an answer: a topic change leaves the paused work available to return to.
 
 Interpret the answer against the saved question and working understanding, apply it to the affected requirement or goal choice, then check whether anything material remains unresolved. This is a focused continuation, not a fresh semantic search over the entire original request and not another full goal-selection cycle.
+
+Receiving an answer is not the same as resolving the question. Preserve what the answer establishes, even if it leaves some of the requirement open, and keep the unresolved part explicit.
 
 | Answer or intervening change | Resume behavior |
 | --- | --- |
@@ -136,6 +163,14 @@ Interpret the answer against the saved question and working understanding, apply
 | “Actually, a different trip” | Reopen the affected interpretation and linkage; keep unrelated findings that still apply. |
 | A goal changed while the question was waiting | Read the current goal and reconcile the changed parts before applying the answer. |
 | A retained finding became stale or the answer changed its applicability | Mark or reassess the affected finding and dependent decisions; retain unaffected work. |
+
+### If the answer does not clarify
+
+Yes: if a material user decision is still missing, the affected work remains waiting. Update the retained state with any partial information, ask a more useful follow-up or explain what decision is needed, then end the turn again. Do not erase the settled interpretation or mark a requirement resolved just because a reply arrived.
+
+For example, after “How many nights?”, “A few” still may not establish a booking duration. The assistant can ask, “Would you like two nights or three, or a different length?” The campsite and spending limit stay resolved. “Two nights” on the next turn fills that remaining requirement and proceeds to the readiness check without retrieving the campsite again.
+
+If the user says “I don't know,” offer help deciding where useful rather than repeat the same wording. If they move to another topic, leave this work paused. Each further question is another user interaction; the assistant does not loop internally waiting for clarification or retry the question automatically. Silence and an unhelpful answer do not supply the missing choice. Any expiration or retention behavior must preserve an honest account of what was and was not resolved.
 
 Preserving progress does not require freezing the world at the question's timestamp. Goal versions, evidence applicability and authority must be checked where their contracts require it. An ordinary clarification should incur only the work needed to apply its answer; materially changed input can legitimately reopen an earlier decision. Exact checkpoint fields, retention, version handling and question routing remain to be specified.
 
@@ -181,6 +216,9 @@ Retrieving an older goal must bring enough of its state to distinguish unfinishe
 | A self-contained new request has no existing goal | Skip the goal-context resolution pass; still check for material missing decisions. |
 | An ordinary clarification answers a single missing requirement | Preserve resolved references and completed lookups; no full restart of resolution or goal search. |
 | The clarification changes which task the user means | Revisit the affected goal linkage rather than applying the answer to the wrong goal. |
+| “A few,” answering how many nights to book | Preserve the partial answer, ask for the material missing detail and wait again with the settled context intact. |
+| A process restart occurs while waiting for the answer | Reconstruct the continuation from retained records, without relying on a still-running model call. |
+| A reply could answer two outstanding questions | Resolve which question it concerns before applying it to either saved interpretation. |
 
 These are proposed review cases, not reports of passing tests.
 
@@ -209,6 +247,8 @@ These choices need concrete contracts and validation before the proposal is repr
 Prepared during the owner's Phase 1 review on 2026-09-17. The owner adopted retrieval of goals across conversations with preference for this conversation. The subsequent discussion proposed using conversation and evidence to interpret the incoming message before selecting a goal. The owner requested a separate page containing this proposed design, with the original page reserved for the current implementation.
 
 The next refinement requested the mechanics of initial resolution and goal linkage, a further resolution pass only when an existing goal supplies new context, and clarification that resumes retained work instead of restarting resolution. The selective semantic/structured retrieval and saved-continuation behavior above are the working design proposed in response. They are not ratified schemas or an implemented search pipeline. The new-goal branch deliberately skips the second pass, while a changed answer can reopen only the affected earlier decisions.
+
+The clarification refinement distinguishes a new turn's entry from a full restart of resolution. It proposes durable saved interpretation state, entry routing for answers and a return to waiting when an answer leaves a material gap. These behaviors require contract and implementation work; the existing question store and turn entry do not by themselves demonstrate this continuation model.
 
 The six-phase requirements and campsite walkthrough originate in [#2255](https://github.com/leonapivato/ai-assistant/issues/2255). Its later owner rulings inform the distinction between continuing an unfinished task, requesting a change to a completed booking and abandoning work.
 

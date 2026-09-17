@@ -24,6 +24,8 @@ Pages explain the intended design without maintaining per-feature implementation
 
 For the Phase 1 review, two companion pages explicitly separate [Understanding the request — current implementation](https://github.com/leonapivato/ai-assistant/wiki/Understanding-the-request) from [Understanding the request — proposed design](https://github.com/leonapivato/ai-assistant/wiki/Understanding-the-request-proposed-design). This lets readers compare the existing behavior with the changes under discussion.
 
+The Phase 2 review starts with [Investigating the request — current implementation](https://github.com/leonapivato/ai-assistant/wiki/Investigating-the-request), keeping the implemented baseline distinct from the proposed turn-centred direction.
+
 ## Sources and authority
 
 | Source | What it establishes |

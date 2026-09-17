@@ -8,6 +8,8 @@ A **goal** describes the outcome being sought. An **attempt** records a particul
 
 Phase 1 has two separate explanations for review: [Understanding the request](https://github.com/leonapivato/ai-assistant/wiki/Understanding-the-request) describes the current implementation; [Understanding the request — proposed design](https://github.com/leonapivato/ai-assistant/wiki/Understanding-the-request-proposed-design) develops a turn-centred flow using conversation and relevant memory, with deeper goal research in investigation.
 
+The Phase 2 baseline is [Investigating the request](https://github.com/leonapivato/ai-assistant/wiki/Investigating-the-request): the current planner-and-read loop, its evidence records, stopping rules and implementation boundaries. Its relationship to the proposed Phase 1 is under review.
+
 ## The map
 
 ```mermaid
@@ -21,6 +23,7 @@ flowchart TD
     G --- P
     G --- V
     click U "https://github.com/leonapivato/ai-assistant/wiki/Understanding-the-request" "Read the current Phase 1 implementation and its link to the proposed design"
+    click I "https://github.com/leonapivato/ai-assistant/wiki/Investigating-the-request" "Read the current Phase 2 investigation implementation"
 ```
 
 The arrows show the main order of responsibilities. They do not require six model calls or six user interactions. A simple question can pass through responsibilities that require no additional work.
@@ -32,7 +35,7 @@ Later discoveries can require a new interpretation, further investigation, or an
 | Phase | Question it answers | Handoff |
 | --- | --- | --- |
 | [Understand](https://github.com/leonapivato/ai-assistant/wiki/Understanding-the-request) | What does the user want, and what would count as done? | Outcome, constraints, conditions and success criteria; clarification where material ambiguity remains. |
-| Investigate | Can those requirements be met? | Findings with sources and applicability, viable options, and unresolved facts or blockers. |
+| [Investigate](https://github.com/leonapivato/ai-assistant/wiki/Investigating-the-request) | Can those requirements be met? | Findings with sources and applicability, viable options, and unresolved facts or blockers. |
 | Plan | Which actions should achieve the outcome? | Concrete parameters or result references, dependencies, conditions, permitted branches and verification criteria. |
 | Validate and authorize | Is the plan valid, and does permission cover its actions? | A validated proposal with authorization coverage and any remaining execution conditions, or a reason to pause or revise. |
 | Execute | Which steps are eligible now, and what happens when they run? | Recorded attempts, returned results, completed effects and uncertain outcomes. |
@@ -56,6 +59,7 @@ Corrections and clarification can arrive on subsequent turns. Live steering duri
 | --- | --- |
 | [Understanding the request](https://github.com/leonapivato/ai-assistant/wiki/Understanding-the-request) | Current implementation: association inputs, goal selection, interpretation and clarification. |
 | [Understanding the request — proposed design](https://github.com/leonapivato/ai-assistant/wiki/Understanding-the-request-proposed-design) | Proposed flow: establish this turn's objective, retain concerns and clarify when needed; an ongoing goal is optional context. |
+| [Investigating the request](https://github.com/leonapivato/ai-assistant/wiki/Investigating-the-request) | Current implementation: read selection, repeated rounds, evidence retention, stopping rules and gaps against the ADRs. |
 
 ## Related pages
 

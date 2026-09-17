@@ -6,6 +6,8 @@ Orchestration makes this decision after read servicing. It uses the read outcome
 
 ## The map
 
+For current iteration and stopping behavior, use [Investigating the request](https://github.com/leonapivato/ai-assistant/wiki/Investigating-the-request). This page's at-most-one-revision description reflects the earlier design; ADR-0251 replaced it with bounded rounds and attempt-level effort accounting.
+
 [Open a larger diagram view (Mermaid Live)](https://mermaid.live/view#pako:eJydk0FrGzEQhf_KoFztLontBJaSUuJCSyCYtAQXbw5jadY7WCttpZHdkOS_l9U2S9LechXz3vfeSHpU2htSpaqtP-oGg8CPZeUAAL5tKnWVQiAn0Fl0H7ehuERnIFI4sCYzDYQGfBLtW6rUPUynl7B8rNRnayHQgSN7B9o7w8LexWwQUTjWTOZTpZ4H0LIXPv2k-AR3m0rdUh0oNoDmQEE4kgGNHW7ZsjDFMYZGa0EayuEcBcAdsqvU_eB6l-OsNpW6oWOegUCdRU0xq_S_1a6JusEvkCFNMfoAlt1-tFxly9ucUVJwIB5WPZzdLlscWZpskduTgS74zke0o8XQ9cY_wfWmUiPyvzB9QdQ6tcmikAE6sCGnaTS6zlnW_R15J-wS9Wm-_Cad-mXnuWFSW9Z7uINKNSJdLItix9Kk7Qft28KSd9jxAcUXyFOMkaOgk-LIey76ctMdOQo4mEKlvvojoPPSUBjrAUf4O0amUq-5t-_l9kvNwKuG9P7tVvvLrH0AhPwEA_1KFOUteP0e8Kv99VXRGUsZXbNDm8EvlCgPlmAFNVtbnpgtYU2TKMHvqTw5W5zPaDvR3vpQnpxenC0W89ey9YtM15ouRtnpOc7mOMrmi9mZURPVUmiRjSoflTTU9t_VUI3JinqeKEzivz84rUoJiSYqdQaFloy7gO1w-PwHPwpWPw)
 
 ```mermaid

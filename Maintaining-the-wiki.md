@@ -54,6 +54,7 @@ The primary-parent map below is the maintained navigation structure. Each publis
 | Task lifecycle | Request lifecycle |
 | Understanding the request | Task lifecycle |
 | Understanding the request proposed design | Task lifecycle |
+| Investigating the request | Task lifecycle |
 | Page template | Home |
 | Maintaining the wiki | Home |
 
@@ -74,6 +75,8 @@ ADRs must remain self-contained and must not depend on mutable wiki content. If 
 Describe intended behavior under Home's future-vision framing. Do not maintain implementation-status legends or per-feature availability notes in concept pages. Keep unresolved design choices and conflicts with governing ADRs explicit. Track substantive proposals and unresolved decisions in focused issues labeled `design-review`; link required implementation work and ADRs. Owner agreement on a diagram does not itself amend an ADR or demonstrate that a feature shipped.
 
 **Owner-requested exception for the Phase 1 review, 2026-09-17:** [Understanding the request](https://github.com/leonapivato/ai-assistant/wiki/Understanding-the-request) documents the current implementation at its cited revision. [Understanding the request — proposed design](https://github.com/leonapivato/ai-assistant/wiki/Understanding-the-request-proposed-design) contains the new proposed design and open choices. Keep their maps and explanations separate, give both Task lifecycle as their primary parent, and link the pages to each other. Proposed behavior and implementation test results must not be presented as evidence for one another. This explicit page split takes precedence over the general future-vision framing for this pair.
+
+**Owner-requested extension for the Phase 2 review, 2026-09-17:** [Investigating the request](https://github.com/leonapivato/ai-assistant/wiki/Investigating-the-request) documents the current implementation, including differences from the governing ADRs. Its primary parent is Task lifecycle. Keep this baseline separate from proposed changes discussed under the turn-centred framing; do not present the Phase 1 proposal as already implemented in investigation.
 
 ## Publishing
 

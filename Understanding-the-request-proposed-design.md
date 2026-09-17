@@ -4,60 +4,97 @@
 
 This page describes the proposed Phase 1 design. It is the place to develop and review the changes together. For the implemented behavior, read [Understanding the request](https://github.com/leonapivato/ai-assistant/wiki/Understanding-the-request).
 
-Understanding starts with the incoming message in its conversational context. Relevant evidence and retained goals help establish what the user means. Once the assistant has enough information to identify an existing goal or a new request, it forms the complete understanding of that work: the outcome, requirements and success criteria. Material ambiguity leads to clarification.
+Understanding first resolves the message using conversation context and relevant memory. It then finds whether that request belongs to an existing goal or starts new work. An existing goal contributes additional context for a second resolution pass; a new goal contributes none and skips that pass. Once the available context has been used, material ambiguity or a missing user decision leads to clarification. The answer resumes the retained work at the point that needed it.
 
 ## The map
 
 ```mermaid
 flowchart TD
-    M["Message, conversation context<br/>and any explicit reference"] --> I["Interpret what the message refers to"]
-    I --> R["Retrieve relevant evidence and goals<br/>Prefer this conversation, allow others"]
-    R -.->|Findings clarify meaning| I
-    R --> T{"Enough understanding<br/>to identify the task?"}
-    T -->|Existing goal| G["Load retained requirements<br/>and progress"]
-    T -->|New request| N["Form a new goal"]
-    T -->|Unresolved ambiguity| Q["Ask which task or meaning"]
-    Q -.->|Later answer with context| I
-    G --> U["Form or revise the complete understanding"]
-    N --> U
-    U --> A{"Material ambiguity remains<br/>about the requirements?"}
-    A -->|Yes| C["Clarify before affected action"]
-    C -.->|Later answer with context| I
-    A -->|No| H["Retain the understanding<br/>Continue to feasibility investigation"]
+    M["Message, conversation context<br/>and any explicit reference"] --> I["Resolve the message<br/>Use relevant memory where needed"]
+    I --> G["Find and compare candidate goals<br/>Prefer this conversation, allow others"]
+    G --> T{"Which work does it concern?"}
+    T -->|Existing goal| L["Link to goal and load<br/>its requirements and progress"]
+    L --> R["Resolve again with goal context<br/>Keep the first pass's findings"]
+    T -->|New work| N["Form new goal from first resolution<br/>No goal-context pass"]
+    R --> A{"Material ambiguity or<br/>missing user decision?"}
+    N --> A
+    T -->|Still cannot identify task| Q["Save the unresolved point<br/>Ask a focused clarification"]
+    A -->|Yes| Q
+    A -->|No| H["Retain the understood request<br/>Continue to feasibility investigation"]
+    Q --> W["Wait with the interpretation<br/>and supporting context retained"]
+    W --> C["Apply the answer to the saved question<br/>Resume at the affected point"]
+    C -->|Requirement answered| A
+    C -->|Choice between retained goals answered| T
+    C -->|Different task now intended| G
 ```
 
-The diagram shows responsibilities and the information they depend on. It does not prescribe separate models, services or a model call per box. Retrieval is used where needed. The return arrow allows a finding to clarify meaning; it is not an unbounded search loop. Bounds and stopping behavior still need a concrete contract.
+The diagram shows responsibilities and the information they depend on. It does not prescribe a separate model or model call per box. The second resolution pass is conditional on an existing goal supplying context. The clarification return arrows resume the relevant decision; they do not restart the entire flow or require repeating completed searches.
 
-A valid explicit reference can establish the target directly. It does not require searching for a goal already identified, and the associated question or goal provides context for interpreting the message. Without such a reference, interpretation in context precedes the selection decision.
+A valid explicit goal reference identifies the target directly and skips candidate searching. Its content can inform resolution without an artificial delay until a later box. An answer explicitly tied to a saved clarification uses the continuation described below. These shortcuts preserve the same responsibilities without requiring redundant work.
 
 ## Conversation as immediate context
 
 A conversation carries the immediate context of an ongoing exchange with the assistant. In this sense it can serve as short-term conversational memory. This proposal does not add a separate short-term memory subsystem.
 
-The recent discussion helps explain expressions such as “the second option,” “that booking” or “make it Sunday.” The assistant needs that context when identifying the task, not only after it has chosen a goal. Which history is supplied, how much is retained in the active input, and what starts or ends a conversation remain design questions. A time-based conversation lifecycle has not been selected.
+The recent discussion helps explain expressions such as “the second option,” “that booking” or “make it Sunday.” The assistant needs that context when identifying the task, not only after it has chosen a goal. The working proposal supplies a bounded recent exchange, including the assistant's questions and presented options, with access to relevant earlier records when the recent exchange is insufficient. The exact window and what starts or ends a conversation remain design questions. A time-based conversation lifecycle has not been selected.
 
 Goals describe retained work that can outlive an exchange. Starting a new conversation changes the immediate context; it does not by itself establish that the user is starting new work.
 
-## Identify the task through interpretation
+## First resolution: conversation and memory
 
-There are two connected judgments:
+The first pass should produce a working interpretation of the message before selecting a goal. Its inputs and retrieval routes have different jobs:
 
-1. **Understand the incoming message enough to identify the work.** Resolve references using the conversation and useful evidence. Retrieve candidate goals when the message may concern existing work.
-2. **Establish what that work now means.** Combine the interpreted message with the selected goal's existing requirements and progress, or form a new goal when the request is new.
+| Input or operation | What it contributes | Example |
+| --- | --- | --- |
+| Original message | The user's actual words, kept alongside any interpretation. | “The usual campsite, but the weekend after.” |
+| Recent conversation | Immediate references, questions, options and corrections. | Which weekend the assistant just proposed. |
+| Current time and local timezone/date | A basis for relative time expressions. | Interpreting “tomorrow” in the user's time context. |
+| Already supplied relevant memory | Preferences and history available without another lookup. | A previously retrieved camping preference. |
+| Targeted memory search | Additional records needed to understand a reference or requirement. | Which campsite earlier trips describe as usual. |
 
-The first judgment need not resolve every booking detail. It needs enough meaning to select the right task without silently changing another one. The second can expose further questions about dates, constraints or success criteria. Finding a goal can also clarify the first judgment, so interpretation and retrieval can inform each other.
+**Use semantic search when the missing context is best expressed by meaning.** The interpreter forms a query from the message and what the conversation has already resolved. It should search for the camping history that “usual” refers to, rather than submit an isolated “the other one” and expect the memory store to infer the preceding exchange.
 
-For example, “let's go with the second option” first needs the preceding exchange to establish what the options were. Those options may identify a campsite task. Only then can the assistant update that task with the selected option and determine which requirements remain unsettled.
+Use direct record lookup when a reference is known, and structured filters when supported dates, people or topics help narrow the search. A mention of when a trip happened must not automatically become a filter for when it was discussed. Semantic similarity retrieves possible evidence; the interpreter still checks whether each record applies and what it supports. The exact search implementation and query format remain contract choices.
 
-## Find goals across conversations
+Retrieval is selective. “The second option” can be resolved entirely from the preceding exchange if both options are present. A simple self-contained question needs no compulsory memory search. A relevant fact already supplied need not be fetched again. An incomplete or failed lookup stays an information gap; it must not become an invented preference or a claim that no history exists.
 
-**Give preference to goals associated with the current conversation, while allowing relevant goals from other conversations to be retrieved.** Conversation membership helps interpret an underspecified continuation, but does not exclude a clearly relevant goal elsewhere.
+The output is a working interpretation: the request's apparent purpose, resolved references, requirements already expressed, their supporting sources, and what remains unresolved. It need not invent answers to unknowns. Some may be resolved by the goal's context in the next stages, so do not ask the user merely because this first pass has not yet settled everything.
 
-The assistant should be able to recognize “continue the campsite booking we discussed yesterday” in a new conversation without requiring the user to select a goal identifier. An empty set of goals in the new conversation is therefore not enough to classify the message as a new request.
+This is resolution of meaning. Looking up whether the campsite is currently available or whether its forecast is dry remains feasibility investigation after the request is understood. Earlier reads still follow their applicable permissions.
 
-If several goals remain plausible after useful context and retrieval, ask which one. A clearly unrelated request can create a new goal. Goals retrieved from elsewhere remain stored records that code can resolve; broader retrieval does not require accepting invented identifiers from a model.
+## Link the resolved message to a goal
 
-The exact retrieval method and the strength of the conversation preference are not fixed here. The proposal does not choose between a single ranked list and a later expansion of an initial list, and does not carry forward the implementation's fixed eight-candidate cap as a new requirement. Whether the model still returns separate Continue and Associate answers is also an implementation-contract question.
+The linkage step uses the original message, its working interpretation and the evidence that resolved its references. It should not discard that work and ask an association model to start again from the raw message alone.
+
+The proposed mechanics are:
+
+1. **Resolve an explicit goal or question reference when supplied.** Load the stored target rather than searching for a record already identified.
+2. **Retrieve plausible goals using the resolved request.** Include goals associated with this conversation and allow relevant goals from other conversations. The working proposal combines semantic matching of the requested work with known identifiers and applicable structured details. An index may help find candidates, but each candidate must resolve to an authoritative stored goal.
+3. **Compare the request with the candidates.** Give the interpreter or association stage each candidate's outcome, distinguishing requirements, status and a compact account of progress. Judge whether the message continues that work, revises it, asks about its result, requests an additional action, or starts something unrelated.
+4. **Select an existing goal, form a new one, or retain an unresolved choice.** Code verifies the selected reference. The semantic relationship is a model judgment; a search score alone does not decide it.
+
+**Give preference to goals associated with the current conversation.** That preference should help with a vague continuation, without excluding a goal elsewhere that the message clearly identifies. “Continue yesterday's campsite booking” must remain resolvable in a new conversation. Conversely, two requests about camping are not necessarily the same task: “book another pitch” differs from “finish that booking.” Closed goals may help interpret references to completed results without turning every new request about those results into reopening the old task.
+
+No suitable local goal is not proof that the task is new. A failed or truncated wider lookup is also not proof. When the user clearly refers to prior work that cannot be identified, preserve that uncertainty and explain what is needed. Inspect distinguishing candidate context where useful before asking the user to choose between plausible goals.
+
+The link identifies the task being interpreted; it does not authorize an action or immediately rewrite that goal's requirements. If fuller goal context shows the match was mistaken, revisit the affected linkage before committing the interpretation. The exact ranking, search trigger, candidate allowance and whether separate Continue and Associate answers remain useful are still design choices. The existing eight-candidate limit is not implicitly carried forward.
+
+## Second resolution: add the existing goal's context
+
+For an existing goal, bring its context into the working interpretation:
+
+| Goal context | What the second pass resolves |
+| --- | --- |
+| Current outcome, constraints, conditions and success criteria | How the new message changes or preserves what was already requested. |
+| Relevant prior decisions and unresolved questions | Whether the apparent missing detail was already settled or deliberately left open. |
+| Evidence and its applicability | What can be reused, what the new message changes, and what later needs rechecking. |
+| Completed, pending and uncertain actions | Whether the user is continuing work, modifying a real result, or asking for an additional action. |
+
+Reuse the first pass's findings. For example, it may already have resolved “Sunday” to a date; the goal can now establish that this means changing the checkout date while retaining the spending limit, or expose a conflict with a booking already made. Retrieve more memory only if the newly supplied goal context exposes a specific unresolved reference. Do not repeat the same search simply because this is another pass.
+
+**A new goal skips this second resolution pass.** Its initial context is the understanding just formed; recording that as a goal adds no independent information. It goes directly to the check for remaining ambiguity or missing user decisions. This does not skip the need for adequate requirements, and does not prevent a clarification if the first resolution still leaves a material gap.
+
+After the second pass, an existing goal has a proposed updated interpretation. After the first pass and linkage, a new goal has a proposed initial interpretation. Both reach the same clarification check.
 
 ## Record the meaning
 
@@ -72,13 +109,35 @@ Retain where requirements came from: the user's words, relevant evidence or pref
 
 The original message remains distinct from the understood objective. When only a date changes, carry forward the unaffected requirements and their grounds. The completed interpretation belongs with the goal so later planning and verification can use it. A prose reply that mentions a preference is not a substitute for recording a requirement that subsequent decisions must honor.
 
-## Clarify material ambiguity
+## Clarify and continue from the unresolved point
 
 Use relevant context and available evidence before asking the user to supply something the assistant can already establish. Ask when unresolved meaning would materially change the selected task, the requested outcome, the acceptable actions or the completion criteria.
 
 An inference is not automatically a reason to ask. “Next weekend” may have a sufficiently clear interpretation in context. Conversely, finding two plausible campsite bookings is a reason to ask even if one belongs to this conversation.
 
-There are two places a question may arise: before a goal has been identified, and after the goal is known but a requirement is unclear. The representation and resumption of questions raised before goal selection still need to be specified. The diagram does not assume such a question can already be stored against a selected goal.
+Clarification also covers a **missing decision**, not only two meanings of the same words. The user may not yet have decided which nights to stay or what booking terms are acceptable. Ask when that missing choice materially affects the requested work. An unknown forecast is a world fact for investigation, not a user decision to demand at this point.
+
+Ask after making useful use of the available conversation, memory and goal context. If the task itself still cannot be identified, clarification necessarily precedes linking it; the assistant should not guess a goal just to have somewhere to store a question.
+
+### What survives the pause
+
+Retain the work needed to resume: the original request and follow-ups, the current working interpretation, resolved references and their grounds, relevant retrieved evidence, the selected goal and its revision when known, the exact unresolved question, and the point to resume. If goal choice is still unresolved, retain the candidate references and distinguishing context without attaching the message to an arbitrary goal. These are semantic requirements for the existing task/turn persistence design to accommodate, not a new store prescribed by this page.
+
+### How the answer is used
+
+Bind the answer to its outstanding question, directly through a reference where available or through enough conversational interpretation to establish which question it answers. Do not treat every later message as an answer: a topic change leaves the paused work available to return to.
+
+Interpret the answer against the saved question and working understanding, apply it to the affected requirement or goal choice, then check whether anything material remains unresolved. This is a focused continuation, not a fresh semantic search over the entire original request and not another full goal-selection cycle.
+
+| Answer or intervening change | Resume behavior |
+| --- | --- |
+| “Two nights,” answering the length-of-stay question | Update the stay requirement, retain the campsite and other settled requirements, then check for remaining gaps. |
+| “The Riverside booking,” answering which task | Resolve the retained candidate choice, then load that goal's context and perform its second resolution pass. |
+| “Actually, a different trip” | Reopen the affected interpretation and linkage; keep unrelated findings that still apply. |
+| A goal changed while the question was waiting | Read the current goal and reconcile the changed parts before applying the answer. |
+| A retained finding became stale or the answer changed its applicability | Mark or reassess the affected finding and dependent decisions; retain unaffected work. |
+
+Preserving progress does not require freezing the world at the question's timestamp. Goal versions, evidence applicability and authority must be checked where their contracts require it. An ordinary clarification should incur only the work needed to apply its answer; materially changed input can legitimately reopen an earlier decision. Exact checkpoint fields, retention, version handling and question routing remain to be specified.
 
 Recognizing a goal and settling its meaning do not grant permission, refresh old evidence or prove an action prerequisite. Those checks remain responsibilities of the later phases and of any reads performed during understanding.
 
@@ -115,20 +174,25 @@ Retrieving an older goal must bring enough of its state to distinguish unfinishe
 | Current conversation has a dinner task; the message clearly refers to an earlier booking | Allow the booking to be selected despite the local preference. |
 | Two booking goals remain plausible | Ask which one without modifying either. |
 | “Explain eclipses” while other goals exist | Recognize new work without forcing it into an existing goal. |
-| An explicit answer to a stored goal question | Resolve the reference and interpret the answer using the question and task context. |
+| An explicit answer to a stored goal question | Apply it to the saved working interpretation and resume at the unresolved point. |
 | “Make it Sunday” changes only the stay dates | Keep unaffected constraints and account for any already completed reservation. |
+| Relevant campsite history is absent from the recent exchange | Form a contextual memory query, inspect the returned evidence, and preserve its source in the interpretation. |
+| An existing goal supplies a previously agreed spending limit | The second resolution pass incorporates that requirement without repeating the first pass's memory reads. |
+| A self-contained new request has no existing goal | Skip the goal-context resolution pass; still check for material missing decisions. |
+| An ordinary clarification answers a single missing requirement | Preserve resolved references and completed lookups; no full restart of resolution or goal search. |
+| The clarification changes which task the user means | Revisit the affected goal linkage rather than applying the answer to the wrong goal. |
 
 These are proposed review cases, not reports of passing tests.
 
 ## Decisions still open
 
-The direction establishes interpretation before natural-language goal selection, retrieval across conversations, and a preference for the current conversation. It does not yet specify:
+The working proposal now specifies the responsibilities of conversation context, selective memory retrieval, goal matching, the additional pass for an existing goal and clarification continuation. The concrete contracts still need to decide:
 
-- Which conversation context and goal details reach the interpretation stage.
-- How candidate retrieval is triggered, ranked, bounded and expanded.
-- What ends an unproductive interpretation/retrieval cycle.
-- How questions raised before goal selection are retained and answered.
-- How these responsibilities fit into existing model calls and attempt records.
+- Exact context windows, projections and source references supplied to each pass.
+- Search/index mechanisms, structured-filter semantics, ranking and retrieval triggers for memory and goals.
+- Effort bounds and what ends an unproductive interpretation/retrieval cycle.
+- Persistent clarification state, questions raised before goal selection, answer routing and version checks when work resumes.
+- How these responsibilities fit into existing model calls, stores and attempt records; no mandatory call is added merely because a new goal was recorded.
 - Whether conversation activity is delimited by user action, time or another rule.
 
 These choices need concrete contracts and validation before the proposal is represented as implemented behavior.
@@ -143,6 +207,8 @@ These choices need concrete contracts and validation before the proposal is repr
 <summary>Design sources and implementation boundary</summary>
 
 Prepared during the owner's Phase 1 review on 2026-09-17. The owner adopted retrieval of goals across conversations with preference for this conversation. The subsequent discussion proposed using conversation and evidence to interpret the incoming message before selecting a goal. The owner requested a separate page containing this proposed design, with the original page reserved for the current implementation.
+
+The next refinement requested the mechanics of initial resolution and goal linkage, a further resolution pass only when an existing goal supplies new context, and clarification that resumes retained work instead of restarting resolution. The selective semantic/structured retrieval and saved-continuation behavior above are the working design proposed in response. They are not ratified schemas or an implemented search pipeline. The new-goal branch deliberately skips the second pass, while a changed answer can reopen only the affected earlier decisions.
 
 The six-phase requirements and campsite walkthrough originate in [#2255](https://github.com/leonapivato/ai-assistant/issues/2255). Its later owner rulings inform the distinction between continuing an unfinished task, requesting a change to a completed booking and abandoning work.
 

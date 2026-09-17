@@ -22,6 +22,8 @@ The diagrams provide a shared basis for design review. Questions, corrections, a
 
 Pages explain the intended design without maintaining per-feature implementation status. Substantive design changes and unresolved choices belong in linked issues and, where required, architectural decisions.
 
+For the Phase 1 review, two companion pages explicitly separate [Understanding the request — current implementation](https://github.com/leonapivato/ai-assistant/wiki/Understanding-the-request) from [Understanding the request — proposed design](https://github.com/leonapivato/ai-assistant/wiki/Understanding-the-request-proposed-design). This lets readers compare the existing behavior with the changes under discussion.
+
 ## Sources and authority
 
 | Source | What it establishes |

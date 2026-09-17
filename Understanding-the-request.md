@@ -1,51 +1,35 @@
 [Home](https://github.com/leonapivato/ai-assistant/wiki) → [System overview](https://github.com/leonapivato/ai-assistant/wiki/System-overview) → [Request lifecycle](https://github.com/leonapivato/ai-assistant/wiki/Request-lifecycle) → [Task lifecycle](https://github.com/leonapivato/ai-assistant/wiki/Task-lifecycle) → **Understanding the request**
 
-**What must the assistant understand before it can pursue the right outcome?**
+**How does the current implementation select a goal and record its understanding of the request?**
 
-Understanding establishes what the user wants, the requirements that govern it, and what would count as success. It uses the user's words, relevant conversation, remembered preferences and necessary lookups. The result is a retained **interpretation** of a goal that can be revised as the conversation develops.
+This page describes the implementation at the revision recorded in Sources and verification. The proposed changes have their own page: [Understanding the request — proposed design](https://github.com/leonapivato/ai-assistant/wiki/Understanding-the-request-proposed-design).
 
-Two questions are distinct: which task a message belongs to, and what that task now means. “Actually, make it Sunday” needs both answers.
+The engine first selects or opens a goal. It then supplies that goal, conversation context and evidence to the planner, which can propose a revised **interpretation**: the outcome, constraints, conditions and success criteria. The initial goal-selection model receives a smaller input without conversation history or retrieved evidence.
 
 ## The map
 
 ```mermaid
 flowchart TD
-    M["User message"] --> L["Resolve an explicit reference<br/>or retrieve relevant goals"]
-    L --> T{"Which task?"}
-    T -->|Established task| G["Load retained understanding"]
-    T -->|New request| N["Open a goal"]
-    T -->|Unclear association| Q["Ask which task"]
-    G --> U["Interpret with conversation<br/>and relevant evidence"]
-    N --> U
-    U --> R["Record outcome, requirements<br/>and their grounds"]
-    R --> A{"Reported ambiguity<br/>is material?"}
-    A -->|Yes| C["Ask one durable question<br/>Pause before executing steps"]
-    C -.->|Answer in a later turn| G
-    A -->|No| H["Continue with this understanding<br/>Investigate unknown world facts"]
+    M["Message and optional reference"] --> L["Load up to eight goals<br/>associated with this conversation"]
+    L --> R{"Reference resolves<br/>to a stored goal?"}
+    R -->|Yes| G["Select existing goal"]
+    R -->|No reference or unresolved| C{"Any candidate goals?"}
+    C -->|No| N["Open new goal"]
+    C -->|Yes| A["Association model<br/>Message, goal summaries and focus"]
+    A --> T{"Association result"}
+    T -->|Associate or Continue with focus| G
+    T -->|Fresh or Continue without focus| N
+    T -->|Undecided or unusable selection| Q["Ask which task<br/>No planner call"]
+    G --> P["Planner receives selected goal<br/>conversation context and evidence"]
+    N --> P
+    P --> U["Interpretation updates and questions<br/>processed with the proposed plan"]
 ```
 
-This is a map of responsibilities, not separate model calls or a literal phase clock. Interpretation and a proposed plan can come from the same call. A read can resolve meaning during the investigation loop; the updated interpretation then accompanies subsequent planning.
-
-Goal retrieval gives preference to the current conversation while allowing a relevant goal from another conversation to be found. This follows the adopted direction described below; the earlier implementation's narrower candidate rules are retained in the expandable explanation.
+The diagram follows the ordinary path where goal association is enabled. The database read happens even when a reference will resolve, because it also establishes the conversation's focus. Selection precedes the planner's richer interpretation. Interpretation and a proposed plan come from the same planner call; a subsequent read can lead to another interpretation revision during investigation. Revising that interpretation does not rewind the attempt's stored phase.
 
 ## Identify the task
 
-A conversation carries the immediate context of an ongoing exchange with the assistant. It can serve the role of short-term conversational memory without adding a separate memory mechanism. What starts or ends that immediate context, including whether elapsed time matters, remains a separate design question.
-
-Goals represent retained work that can span conversations. **Prefer goals associated with the current conversation, while allowing relevant goals from other conversations to be retrieved.** A new conversation must not, by itself, force a new goal or require the user to find an identifier before existing work can be recognized.
-
-An explicit goal or question reference still identifies its stored target directly. For natural-language requests, use the current conversation as a preference when finding the relevant goal, not an exclusive boundary. If the message clearly points to a goal elsewhere, that goal must remain eligible. If several goals remain plausible, ask which one; an unrelated request can still create a new goal.
-
-For example, in a new conversation, “continue the campsite booking we discussed yesterday” should be able to retrieve that earlier goal. In a conversation already arranging a campsite booking, a vague “change the dates” favors that local work. If two bookings remain plausible, ask rather than treating conversation membership as proof of intent. Recognizing a goal does not renew its authorization or establish that its old evidence remains usable.
-
-The retrieval trigger, ranking, candidate allowance and the information shown to the association model still need a concrete contract. A preference for this conversation does not decide whether retrieval uses one ranked list or a later expansion. In particular, the earlier eight-candidate limit is not implicitly selected for the wider retrieval design.
-
-<details>
-<summary>Earlier implementation: reference lookup, conversation candidates and the association model</summary>
-
-The following explains the implementation inspected at ec0a23d4. Its exclusion of automatic cross-conversation goal retrieval differs from the adopted direction above and requires a contract and implementation update. It remains here to make the existing behavior and the required change understandable.
-
-For a conversation where goal association is enabled, that implementation applies these rules in order:
+For a conversation where goal association is enabled, the implementation applies these decision rules in order:
 
 1. **Resolve a structured reference.** If the incoming turn carries a reference to a stored goal or clarification question, that record identifies the task without asking a model. This means a reference carried by the interface, not merely words such as “that campsite.” If the reference cannot be resolved, that is reported and the ordinary association rules below apply.
 2. **Check for candidates.** With no candidate goals, open a new goal without an association call.
@@ -122,9 +106,9 @@ If association remains unclear, it asks which task the user means before plannin
 
 This association path is scoped by the interaction's audience. Operations treated as having an unbounded audience open their own goal without reading the candidate set or calling the associator.
 
-</details>
-
 ## Record the meaning
+
+After goal selection, the planner receives the goal's current interpretation along with the turn's context and evidence. It may return a proposed understanding alongside its plan, or return no change. These fields are available to record meaning; their existence does not ensure that the model extracts every requirement correctly.
 
 | Part of the interpretation | Meaning | Campsite example |
 | --- | --- | --- |
@@ -143,13 +127,15 @@ The original message remains distinct from the evolving interpretation. The goal
 
 The model raises a question when the available context has not resolved meaning. Code then checks the question's subject. Ambiguity about the outcome, a success criterion or a condition is material. A constraint is also material when the same proposal includes a capability declared to have side effects. An inferred value does not automatically require a question.
 
-At most one qualifying question from a call is taken. It is stored against the goal, the attempt waits for clarification, and no step of that turn's plan executes. Answering the question returns to the same goal. A late answer calls for a brief restatement and renewed consideration of evidence and authority; question expiry alone does not mean the user abandoned the request.
+At most one qualifying question from a call is taken. If persistence accepts it, it is stored against the goal and the attempt waits for clarification. A turn raising that ambiguity executes no step even if the question write is refused. An answer carrying the question's reference returns to the same goal; a plain message follows ordinary association. Question expiry alone does not abandon the goal.
 
 The absence of a question means the model reported no qualifying ambiguity. It does not establish authorization or satisfy a booking prerequisite. Those checks belong to later responsibilities.
 
 ## The campsite boundary
 
-For “Reserve our usual campsite for next weekend, but only if it will be dry,” the key distinction is meaning versus the state of the world:
+For “Reserve our usual campsite for next weekend, but only if it will be dry,” the initial association call cannot retrieve the campsite history or inspect the previous exchange. With no candidates and no reference, it opens a goal from the request. With candidates, it chooses using the message and the summaries alone. The selected goal then reaches the planner, where context and evidence can support interpretation.
+
+The conceptual distinction still helps read what the planner is doing:
 
 | Question | Responsibility |
 | --- | --- |
@@ -159,22 +145,26 @@ For “Reserve our usual campsite for next weekend, but only if it will be dry,�
 | Does the forecast meet that condition? | Investigate feasibility. |
 | Is an acceptable reservation available? | Investigate feasibility. |
 
-If history clearly identifies one campsite, it can establish the reference. If two remain plausible, ask which one. Neither a numerical weather threshold nor a spending limit should be presented as user-stated unless the user actually supplied it. These examples select no real campsite, dates or amounts.
-
-The handoff is: “I know which reservation you want and the conditions under which you want it. I still need to establish whether those conditions can be met.”
+These responsibilities are not isolated behind a dedicated understanding pass. The planner can request reads and revise its understanding in the investigation loop. Whether it recognizes ambiguity, records a remembered preference, or captures the dry-weather condition is a model decision; the presence of interpretation fields is not evidence that every such decision was made correctly. No real campsite, dates or amounts are selected by this example.
 
 ## Revise without losing the task
 
-If investigation finds the campsite closed, selecting a replacement may reopen the meaning of the request. The revised understanding keeps unaffected requirements and retained findings. Whether an earlier forecast applies to a replacement campsite is a separate evidence question; keeping it does not make it usable automatically.
+The selected goal's interpretation can acquire another revision. A planner-retained element is copied with its grounds intact; omitted elements disappear from the current revision. The model must therefore retain a budget when changing only the dates. A plan is stamped with the interpretation revision produced by its own call, and a later planning call receives the updated brief.
 
-Before completion, a date correction may revise the existing task. After a confirmed reservation completes it, a date change is a new request concerning the completed booking. Likewise, “stop working on this” and “cancel the booking” mean different things: the latter requests another action. Ask when that distinction is unclear, particularly if an earlier booking may already exist.
+This revision mechanism does not repeat completed actions or establish that old evidence is still applicable. Those duties belong to evidence handling and execution. Goal selection remains a separate decision made before the update: a valid association can select a closed goal and the engine reopens it. The association label checks do not determine whether the user actually intended to reopen work or request a new action concerning a completed result.
+
+## Related pages
+
+| Page | What you’ll understand |
+| --- | --- |
+| [Understanding the request — proposed design](https://github.com/leonapivato/ai-assistant/wiki/Understanding-the-request-proposed-design) | Interpretation before goal selection, conversation context, and retrieval across conversations. |
 
 <details>
 <summary>Sources and verification</summary>
 
 Application revision inspected: [ec0a23d4](https://github.com/leonapivato/ai-assistant/commit/ec0a23d4e46b0578032460441dc09b2a1d0acab9), 2026-09-17. This review checks the implementation mechanisms and existing controlled tests. It does not establish the current live model's reliability on every understanding scenario.
 
-**Adopted direction, 2026-09-17:** during the Phase 1 wiki review, the owner agreed that a conversation carries immediate conversational context and that goals must be retrievable from other conversations, with preference for goals in the current one. This changes the intended behavior previously limited by ADR-0250 §§2–4 and §13. The map and main explanation now reflect that direction. The expandable implementation explanation describes the earlier contract; no application change or passing acceptance test for the broader retrieval is claimed. The six-phase implementation handoff remains [#2255](https://github.com/leonapivato/ai-assistant/issues/2255). Candidate retrieval and association need an explicit contract update before this direction can be counted as implemented. Conversation timing, a separate short-term memory subsystem and changes to authorization are not decided here.
+The owner requested separate implementation and proposal pages on 2026-09-17. This page's map and explanation describe the inspected code. The proposed changes and outstanding design decisions live on the companion page; they do not change the implementation evidence below. This documentation split did not change application code or rerun the earlier test suite.
 
 | Requirement checked | Implementation evidence |
 | --- | --- |

@@ -53,6 +53,7 @@ The primary-parent map below is the maintained navigation structure. Each publis
 | Request lifecycle | System overview |
 | Task lifecycle | Request lifecycle |
 | Understanding the request | Task lifecycle |
+| Understanding the request proposed design | Task lifecycle |
 | Page template | Home |
 | Maintaining the wiki | Home |
 
@@ -71,6 +72,8 @@ The wiki is the canonical home for these explanations and editable diagrams. ADR
 ADRs must remain self-contained and must not depend on mutable wiki content. If a diagram is necessary to an ADR's decision, include it in that ADR under its normal review process.
 
 Describe intended behavior under Home's future-vision framing. Do not maintain implementation-status legends or per-feature availability notes in concept pages. Keep unresolved design choices and conflicts with governing ADRs explicit. Track substantive proposals and unresolved decisions in focused issues labeled `design-review`; link required implementation work and ADRs. Owner agreement on a diagram does not itself amend an ADR or demonstrate that a feature shipped.
+
+**Owner-requested exception for the Phase 1 review, 2026-09-17:** [Understanding the request](https://github.com/leonapivato/ai-assistant/wiki/Understanding-the-request) documents the current implementation at its cited revision. [Understanding the request — proposed design](https://github.com/leonapivato/ai-assistant/wiki/Understanding-the-request-proposed-design) contains the new proposed design and open choices. Keep their maps and explanations separate, give both Task lifecycle as their primary parent, and link the pages to each other. Proposed behavior and implementation test results must not be presented as evidence for one another. This explicit page split takes precedence over the general future-vision framing for this pair.
 
 ## Publishing
 

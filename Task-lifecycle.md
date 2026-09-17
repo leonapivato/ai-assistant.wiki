@@ -6,6 +6,8 @@ A task has six responsibilities: understand the request, investigate whether it 
 
 A **goal** describes the outcome being sought. An **attempt** records a particular effort toward it, including its phase, progress and reason for stopping. A **turn** is one interaction with the user. An attempt can pause across turns, and a goal can have several attempts. Ending a turn or attempt does not by itself establish that the goal was achieved.
 
+A **conversation** carries the immediate context of an ongoing exchange. A goal can span conversations: understanding gives preference to goals in the current conversation while allowing relevant goals elsewhere to be retrieved. Starting a new conversation does not itself mean starting new work. [Understanding the request](https://github.com/leonapivato/ai-assistant/wiki/Understanding-the-request) explains this direction and its relationship to the earlier association contract.
+
 ## The map
 
 ```mermaid
@@ -65,6 +67,8 @@ Corrections and clarification can arrive on subsequent turns. Live steering duri
 <summary>Sources and verification</summary>
 
 Prepared on 2026-09-17 against application revision [ec0a23d4](https://github.com/leonapivato/ai-assistant/commit/ec0a23d4e46b0578032460441dc09b2a1d0acab9), matching main when inspected. This overview explains the adopted design; it is not acceptance evidence for all six phases.
+
+The conversation/context distinction and preference for local goals while retrieving across conversations were adopted in the owner's Phase 1 review on 2026-09-17. This is a direction requiring an update to ADR-0250's candidate boundary, not a claim about the inspected implementation. The source note on Understanding the request records the scope and outstanding contract work.
 
 - [#2255](https://github.com/leonapivato/ai-assistant/issues/2255) supplies the walkthrough and handoffs. Its later owner rulings cover between-turn sequencing, permission for timeout reconciliation, authorization ending with the request, simulated booking for the demonstration, and deferred stronger verification.
 - [ADR-0249 §6](https://github.com/leonapivato/ai-assistant/blob/ec0a23d4e46b0578032460441dc09b2a1d0acab9/docs/adr/0249-the-goal-carries-its-interpretation-the-attempt-carries-the-phase-and-the-planner-returns-its-understanding.md) gives phases their forward-only stored meaning. The responsibility-level return arrows in #2255 are not a literal state-transition specification.

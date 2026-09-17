@@ -10,7 +10,8 @@ Two questions are distinct: which task a message belongs to, and what that task 
 
 ```mermaid
 flowchart TD
-    M["User message"] --> T{"Which task?"}
+    M["User message"] --> L["Resolve an explicit reference<br/>or retrieve relevant goals"]
+    L --> T{"Which task?"}
     T -->|Established task| G["Load retained understanding"]
     T -->|New request| N["Open a goal"]
     T -->|Unclear association| Q["Ask which task"]
@@ -25,9 +26,26 @@ flowchart TD
 
 This is a map of responsibilities, not separate model calls or a literal phase clock. Interpretation and a proposed plan can come from the same call. A read can resolve meaning during the investigation loop; the updated interpretation then accompanies subsequent planning.
 
+Goal retrieval gives preference to the current conversation while allowing a relevant goal from another conversation to be found. This follows the adopted direction described below; the earlier implementation's narrower candidate rules are retained in the expandable explanation.
+
 ## Identify the task
 
-For a conversation where goal association is enabled, the system applies these rules in order:
+A conversation carries the immediate context of an ongoing exchange with the assistant. It can serve the role of short-term conversational memory without adding a separate memory mechanism. What starts or ends that immediate context, including whether elapsed time matters, remains a separate design question.
+
+Goals represent retained work that can span conversations. **Prefer goals associated with the current conversation, while allowing relevant goals from other conversations to be retrieved.** A new conversation must not, by itself, force a new goal or require the user to find an identifier before existing work can be recognized.
+
+An explicit goal or question reference still identifies its stored target directly. For natural-language requests, use the current conversation as a preference when finding the relevant goal, not an exclusive boundary. If the message clearly points to a goal elsewhere, that goal must remain eligible. If several goals remain plausible, ask which one; an unrelated request can still create a new goal.
+
+For example, in a new conversation, “continue the campsite booking we discussed yesterday” should be able to retrieve that earlier goal. In a conversation already arranging a campsite booking, a vague “change the dates” favors that local work. If two bookings remain plausible, ask rather than treating conversation membership as proof of intent. Recognizing a goal does not renew its authorization or establish that its old evidence remains usable.
+
+The retrieval trigger, ranking, candidate allowance and the information shown to the association model still need a concrete contract. A preference for this conversation does not decide whether retrieval uses one ranked list or a later expansion. In particular, the earlier eight-candidate limit is not implicitly selected for the wider retrieval design.
+
+<details>
+<summary>Earlier implementation: reference lookup, conversation candidates and the association model</summary>
+
+The following explains the implementation inspected at ec0a23d4. Its exclusion of automatic cross-conversation goal retrieval differs from the adopted direction above and requires a contract and implementation update. It remains here to make the existing behavior and the required change understandable.
+
+For a conversation where goal association is enabled, that implementation applies these rules in order:
 
 1. **Resolve a structured reference.** If the incoming turn carries a reference to a stored goal or clarification question, that record identifies the task without asking a model. This means a reference carried by the interface, not merely words such as “that campsite.” If the reference cannot be resolved, that is reported and the ordinary association rules below apply.
 2. **Check for candidates.** With no candidate goals, open a new goal without an association call.
@@ -104,6 +122,8 @@ If association remains unclear, it asks which task the user means before plannin
 
 This association path is scoped by the interaction's audience. Operations treated as having an unbounded audience open their own goal without reading the candidate set or calling the associator.
 
+</details>
+
 ## Record the meaning
 
 | Part of the interpretation | Meaning | Campsite example |
@@ -153,6 +173,8 @@ Before completion, a date correction may revise the existing task. After a confi
 <summary>Sources and verification</summary>
 
 Application revision inspected: [ec0a23d4](https://github.com/leonapivato/ai-assistant/commit/ec0a23d4e46b0578032460441dc09b2a1d0acab9), 2026-09-17. This review checks the implementation mechanisms and existing controlled tests. It does not establish the current live model's reliability on every understanding scenario.
+
+**Adopted direction, 2026-09-17:** during the Phase 1 wiki review, the owner agreed that a conversation carries immediate conversational context and that goals must be retrievable from other conversations, with preference for goals in the current one. This changes the intended behavior previously limited by ADR-0250 §§2–4 and §13. The map and main explanation now reflect that direction. The expandable implementation explanation describes the earlier contract; no application change or passing acceptance test for the broader retrieval is claimed. The six-phase implementation handoff remains [#2255](https://github.com/leonapivato/ai-assistant/issues/2255). Candidate retrieval and association need an explicit contract update before this direction can be counted as implemented. Conversation timing, a separate short-term memory subsystem and changes to authorization are not decided here.
 
 | Requirement checked | Implementation evidence |
 | --- | --- |

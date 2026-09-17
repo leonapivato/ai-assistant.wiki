@@ -22,9 +22,9 @@ The diagrams provide a shared basis for design review. Questions, corrections, a
 
 Pages explain the intended design without maintaining per-feature implementation status. Substantive design changes and unresolved choices belong in linked issues and, where required, architectural decisions.
 
-For the Phase 1 review, two companion pages explicitly separate [Understanding the request — current implementation](https://github.com/leonapivato/ai-assistant/wiki/Understanding-the-request) from [Understanding the request — proposed design](https://github.com/leonapivato/ai-assistant/wiki/Understanding-the-request-proposed-design). This lets readers compare the existing behavior with the changes under discussion.
+For the Phase 1 review, two companion pages explicitly separate [Understanding the request — current implementation](https://github.com/leonapivato/ai-assistant/wiki/Understanding-the-request) from [Understanding an activation — proposed design](https://github.com/leonapivato/ai-assistant/wiki/Understanding-an-activation-proposed-design). This lets readers compare the existing behavior with the changes under discussion.
 
-The Phase 2 review starts with [Investigating the request — current implementation](https://github.com/leonapivato/ai-assistant/wiki/Investigating-the-request), keeping the implemented baseline distinct from the proposed turn-centred direction.
+The Phase 2 review starts with [Investigating the request — current implementation](https://github.com/leonapivato/ai-assistant/wiki/Investigating-the-request), keeping the implemented baseline distinct from the proposed activation-based direction.
 
 ## Sources and authority
 

@@ -2,7 +2,7 @@
 
 **How does the current implementation gather information, reconsider its plan and decide when to stop looking?**
 
-This page documents the current Phase 2 implementation at the revision in Sources and verification. It is the baseline for reviewing investigation alongside the [proposed turn-centred Phase 1](https://github.com/leonapivato/ai-assistant/wiki/Understanding-the-request-proposed-design), not an implementation of that proposal.
+This page documents the current Phase 2 implementation at the revision in Sources and verification. It is the baseline for reviewing investigation alongside the [proposed activation-based Phase 1](https://github.com/leonapivato/ai-assistant/wiki/Understanding-an-activation-proposed-design), not an implementation of that proposal.
 
 Investigation currently lives inside a **planner-and-read loop**. The planner receives an already selected goal and the available context. It proposes a plan, optionally asks for information, and can reconsider both its understanding and its plan after those reads. Code services the reads and limits further rounds. There is no separate investigator that first produces a complete feasibility report for an otherwise uninvolved planner.
 
@@ -130,7 +130,7 @@ For the campsite scenario, the same mechanism can request relevant memory and th
 | Page | What you'll understand |
 | --- | --- |
 | [Understanding the request](https://github.com/leonapivato/ai-assistant/wiki/Understanding-the-request) | Current goal association and interpretation before and during this loop. |
-| [Understanding the request — proposed design](https://github.com/leonapivato/ai-assistant/wiki/Understanding-the-request-proposed-design) | The turn-focused handoff under discussion, including deeper goal research. |
+| [Understanding an activation — proposed design](https://github.com/leonapivato/ai-assistant/wiki/Understanding-an-activation-proposed-design) | The activation-based handoff under discussion, including proactive inputs. |
 | [Planning](https://github.com/leonapivato/ai-assistant/wiki/Planning) | The broader planner map; its older two-call investigation description is superseded by this page's inspected baseline. |
 
 <details>

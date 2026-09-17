@@ -2,7 +2,7 @@
 
 **How does the current implementation select a goal and record its understanding of the request?**
 
-This page describes the implementation at the revision recorded in Sources and verification. The proposed changes have their own page: [Understanding the request — proposed design](https://github.com/leonapivato/ai-assistant/wiki/Understanding-the-request-proposed-design).
+This page describes the implementation at the revision recorded in Sources and verification. The proposed changes have their own page: [Understanding an activation — proposed design](https://github.com/leonapivato/ai-assistant/wiki/Understanding-an-activation-proposed-design).
 
 The engine first selects or opens a goal. It then supplies that goal, conversation context and evidence to the planner, which can propose a revised **interpretation**: the outcome, constraints, conditions and success criteria. The initial goal-selection model receives a smaller input without conversation history or retrieved evidence.
 
@@ -157,7 +157,7 @@ This revision mechanism does not repeat completed actions or establish that old 
 
 | Page | What you’ll understand |
 | --- | --- |
-| [Understanding the request — proposed design](https://github.com/leonapivato/ai-assistant/wiki/Understanding-the-request-proposed-design) | Interpretation before goal selection, conversation context, and retrieval across conversations. |
+| [Understanding an activation — proposed design](https://github.com/leonapivato/ai-assistant/wiki/Understanding-an-activation-proposed-design) | A fresh Phase 1 centered on activations, including proactive inputs. |
 
 <details>
 <summary>Sources and verification</summary>

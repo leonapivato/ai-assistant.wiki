@@ -6,7 +6,7 @@ A task has six responsibilities: understand the request, investigate whether it 
 
 A **goal** describes the outcome being sought. An **attempt** records a particular effort toward it, including its phase, progress and reason for stopping. A **turn** is one interaction with the user. An attempt can pause across turns, and a goal can have several attempts. Ending a turn or attempt does not by itself establish that the goal was achieved.
 
-Phase 1 has two separate explanations for review: [Understanding the request](https://github.com/leonapivato/ai-assistant/wiki/Understanding-the-request) describes the current implementation; [Understanding the request — proposed design](https://github.com/leonapivato/ai-assistant/wiki/Understanding-the-request-proposed-design) develops a turn-centred flow using conversation and relevant memory, with deeper goal research in investigation.
+Phase 1 has two separate explanations for review: [Understanding the request](https://github.com/leonapivato/ai-assistant/wiki/Understanding-the-request) describes the current implementation; [Understanding an activation — proposed design](https://github.com/leonapivato/ai-assistant/wiki/Understanding-an-activation-proposed-design) starts from user messages, observed changes, scheduled checks and internal results, and establishes whether useful work should follow.
 
 The Phase 2 baseline is [Investigating the request](https://github.com/leonapivato/ai-assistant/wiki/Investigating-the-request): the current planner-and-read loop, its evidence records, stopping rules and implementation boundaries. Its relationship to the proposed Phase 1 is under review.
 
@@ -58,7 +58,7 @@ Corrections and clarification can arrive on subsequent turns. Live steering duri
 | Page | What you’ll understand |
 | --- | --- |
 | [Understanding the request](https://github.com/leonapivato/ai-assistant/wiki/Understanding-the-request) | Current implementation: association inputs, goal selection, interpretation and clarification. |
-| [Understanding the request — proposed design](https://github.com/leonapivato/ai-assistant/wiki/Understanding-the-request-proposed-design) | Proposed flow: establish this turn's objective, retain concerns and clarify when needed; an ongoing goal is optional context. |
+| [Understanding an activation — proposed design](https://github.com/leonapivato/ai-assistant/wiki/Understanding-an-activation-proposed-design) | Proposed flow: understand why the assistant was activated, connect relevant context and decide what work should follow. |
 | [Investigating the request](https://github.com/leonapivato/ai-assistant/wiki/Investigating-the-request) | Current implementation: read selection, repeated rounds, evidence retention, stopping rules and gaps against the ADRs. |
 
 ## Related pages
@@ -73,7 +73,7 @@ Corrections and clarification can arrive on subsequent turns. Live steering duri
 
 Prepared on 2026-09-17 against application revision [ec0a23d4](https://github.com/leonapivato/ai-assistant/commit/ec0a23d4e46b0578032460441dc09b2a1d0acab9), matching main when inspected. This overview explains the adopted design; it is not acceptance evidence for all six phases.
 
-The owner's Phase 1 review on 2026-09-17 distinguishes the current turn's objective from an optional ongoing goal. The proposed direction uses conversation and relevant memory to understand this turn and places deeper goal research in investigation, without mandatory goal selection or a second goal-context resolution pass. These changes require explicit updates to existing contracts. The owner requested separate implementation and proposal pages; the proposed-design page records the direction and outstanding decisions, while the original page retains the implementation evidence.
+The owner's Phase 1 reset on 2026-09-17 centers the proposal on activations and proactive inputs. The companion proposal explains that direction; this lifecycle map and the implementation pages retain their existing baseline. Integrating the new entry point with later phases requires explicit contract decisions.
 
 - [#2255](https://github.com/leonapivato/ai-assistant/issues/2255) supplies the walkthrough and handoffs. Its later owner rulings cover between-turn sequencing, permission for timeout reconciliation, authorization ending with the request, simulated booking for the demonstration, and deferred stronger verification.
 - [ADR-0249 §6](https://github.com/leonapivato/ai-assistant/blob/ec0a23d4e46b0578032460441dc09b2a1d0acab9/docs/adr/0249-the-goal-carries-its-interpretation-the-attempt-carries-the-phase-and-the-planner-returns-its-understanding.md) gives phases their forward-only stored meaning. The responsibility-level return arrows in #2255 are not a literal state-transition specification.

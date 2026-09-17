@@ -4,14 +4,14 @@
 
 This page describes the proposed Phase 1 design. For the implemented behavior, read [Understanding the request](https://github.com/leonapivato/ai-assistant/wiki/Understanding-the-request).
 
-Phase 1 is turn-centred: use the message, conversation and relevant memory to understand the result the user wants from this exchange. An ongoing goal can provide context, but selecting or creating one is not a prerequisite for every request. Deeper research needed to fulfil the request—including reading a detailed goal record—belongs in investigation. If the expected result remains materially unclear, retain the working understanding and ask a focused clarification.
+Phase 1 is turn-centred: use the message, conversation and relevant memory to understand the result the user wants from this exchange. Requests can contain sub-requests recursively; a broader, longer-lived request can be called a goal without requiring a separate kind of entity. Relevant parent context helps interpret the message, but selecting a parent or creating a hierarchy is not a prerequisite. Deeper research needed to fulfil the request—including reading detailed retained request context—belongs in investigation. If the expected result remains materially unclear, retain the working understanding and ask a focused clarification.
 
 ## The map
 
 ```mermaid
 flowchart TD
     A["Receive the user message"] --> B["Assemble request context<br/>Message, conversation, relevant memory,<br/>current context and optional saved discussion"]
-    B -->|Request context| C["Understand the request - one model call<br/>Resolve intent and references<br/>Assess ambiguity and misunderstandings"]
+    B -->|Request context| C["Understand the request - one model call<br/>Resolve intent, references and request relationships<br/>Assess ambiguity and misunderstandings"]
     C -->|Needs clarification| F["Save the affected understanding<br/>Ask a focused question"]
     F --> G["Retain unresolved work<br/>until a later turn"]
     G -.->|User sends another message| A
@@ -25,23 +25,42 @@ One turn can contain several requests. The clarification decision applies to the
 
 The investigation box marks the handoff, not a requirement to perform a lookup for every request. Later findings can reopen an affected part of understanding without erasing settled context or repeating the entire process.
 
-## The turn objective and the ongoing goal
+## Requests, sub-requests and the current turn
 
-The **turn objective** is what the user wants the assistant to accomplish in this exchange: explain something, offer an opinion, compare options, record a decision or carry out an action. It is the intended result, not a guarantee that the result can be delivered; clarification, feasibility or permission may still limit what happens.
+A **request** describes an outcome the user wants. It can remain open across turns and conversations, retaining context, constraints, decisions and unresolved questions. A **sub-request** is a request whose result helps fulfil another request, its parent. The same relationship can recur at further levels.
 
-An **ongoing goal** is a longer-lived outcome with accumulated context, alternatives, preferences, decisions and unresolved questions. It can span turns and conversations. It helps interpret a related request, but must not silently expand that request.
+A **goal** is a broader or longer-lived request, not a separate conceptual type. A top-level request has no parent; that position alone does not make it long-running. “What's the weather?” can be a complete standalone request. “Book dinner” can have sub-requests without an invented “organize my life” goal above it.
 
-| User message | Turn objective | Relationship to an ongoing goal |
-| --- | --- | --- |
-| “What's the weather outside?” | Report relevant current weather, using the intended location. | Can be standalone; no larger project is required. |
-| “Would Riverside work for our trip?” | Assess suitability and give an opinion, not book. | Relevant trip context informs the assessment. |
-| “Would taking Monday off help?” | Explore the effect on the options, without assuming time off is decided. | Develop the trip's possibilities. |
-| “Let's do Saturday to Monday.” | Record the chosen dates and address relevant implications. | Refine an ongoing trip. |
-| “Book Riverside for those dates.” | Carry out the requested booking, subject to later checks. | Request an action toward the trip's outcome. |
+The **turn objective** is what the user wants accomplished in the current exchange. A new message may supply an answer, create a sub-request, revise an existing request or start independent work. Interpret it afresh in the relevant context; the existing hierarchy must not force every message into the parent's unfinished objective.
 
-Satisfying a turn's request and achieving the larger goal are different conclusions. A useful recommendation can satisfy the current request while the trip remains unbooked. A missing booking decision need not block a turn asking for help making that decision.
+Each request can have its own understanding, expected outcome, constraints, findings and unresolved decisions. This is a conceptual model, not a required recursive database schema or an instruction to create a record for every tool step. An execution attempt tracks an effort to carry out work; its identity and lifetime are separate implementation questions.
 
-A standalone request can still need several steps, clarification or durable state. It does not need an invented ongoing goal. If the discussion develops into longer-lived work, relevant context can be carried forward; this page does not prescribe a new storage type for that transition.
+### Dinner example: a sub-request helps resolve a parent decision
+
+The user asks “Book dinner.” The assistant asks which date. The user replies “Which dates are cheapest?”
+
+```text
+Request: Book dinner
+  Unresolved decision: choose a date
+  Sub-request: compare prices across possible dates
+    Unresolved decision, if needed: acceptable date range
+```
+
+The date question is **an unresolved decision**, not automatically a request of its own. The price comparison is a sub-request because the user asks the assistant to do work that helps make that decision. That sub-request can itself need clarification or further sub-requests; the structure is recursive, not a special two-level arrangement.
+
+| Later message | Relationship and current objective |
+| --- | --- |
+| “Saturday.” | Supply the booking request's missing date decision; reassess remaining requirements. |
+| “Which dates are cheapest?” | Create a comparison sub-request; keep the parent's date decision open. |
+| “Any evening next week.” | In answer to the comparison's range question, constrain that sub-request without choosing a booking date. |
+| “Actually, just recommend a restaurant; don't book.” | Revise the requested scope; do not treat this as merely another missing-field answer. |
+| An unrelated email-summary request | Handle independent work without silently resolving or abandoning the dinner request. |
+
+If the comparison establishes that Tuesday and Wednesday are cheapest, it completes that sub-request and contributes findings to the parent. It does **not** choose a date, authorize a booking or complete the parent. The assistant may ask which date the user prefers.
+
+If the user already instructed “choose the cheapest date,” the result may support continuation under that instruction, subject to unresolved ties, evidence, scope and authorization checks. Completing a child alone supplies no new authority and implies no unattended scheduling.
+
+A request's completion is assessed against its own expected outcome. Answering “Would Riverside suit us?” can complete an assessment sub-request while a trip or booking request remains open.
 
 ## Assemble request context
 
@@ -49,7 +68,7 @@ The output of this node is the **request context**: the assembled inputs needed 
 
 A conversation carries the immediate context of an exchange. It can serve as short-term conversational memory in that sense; this proposal adds no separate short-term memory subsystem and selects no time-based conversation lifecycle.
 
-Use the user's actual message alongside recent discussion, relevant memory and any saved understanding the message continues. General knowledge of an overarching goal can be present in memory; Phase 1 need not load the goal's full history before it can understand a related question.
+Use the user's actual message alongside recent discussion, relevant memory and any saved understanding the message continues. General knowledge of broader requests can be present in memory; Phase 1 need not load a parent's full history or every descendant before it can understand a related question.
 
 | Component | Where it comes from | What it contributes |
 | --- | --- | --- |
@@ -57,9 +76,9 @@ Use the user's actual message alongside recent discussion, relevant memory and a
 | Recent conversation | The conversation's retained recent messages, including the assistant's questions and options. | Context for “the second option,” “Saturday” or “that booking.” |
 | Relevant beliefs and past episodes | Selective retrieval from the memory store. | Established preferences, earlier discussion and general knowledge of ongoing work. |
 | Current-context snapshot | Context assembly from the clock and applicable permitted context sources, separate from semantic memory retrieval. | Situational facts, particularly the reference date and applicable timezone. Which additional facets should be included automatically remains a separate policy choice. |
-| Relevant saved unresolved discussion, if any | Saved request state, loaded when an explicit reference or contextual connection identifies potentially continued work. Exact lookup and routing remain to be specified. | The earlier request, settled understanding, open concerns and the question awaiting an answer. This should not depend on the saved question ranking among ordinary memory-search results. |
+| Relevant saved unresolved discussion, if any | Saved request state, loaded when an explicit reference or contextual connection identifies potentially continued work. Exact lookup and routing remain to be specified. | The earlier request, settled understanding, open concerns, the question awaiting an answer and relevant parent/sub-request references when established. This should not depend on the saved question ranking among ordinary memory-search results. |
 
-**When there is no relevant saved unresolved discussion, that component is empty.** Do not invent a pending question, create a goal or create a clarification record just to fill it. The model still receives the rest of the request context. Unrelated pending work is not automatically attached, and a failed lookup must not be treated as proof that no pending work exists.
+**When there is no relevant saved unresolved discussion, that component is empty.** Do not invent a pending question or parent request, or create a clarification record just to fill it. The model still receives the rest of the request context. Unrelated pending work is not automatically attached, and a failed lookup must not be treated as proof that no pending work exists.
 
 Recent conversation and retrieved beliefs/episodes form the memory supply discussed here. Current context and saved discussion are separate contributions alongside that supply, not extra records competing for its retrieval allowance. For example, when a saved discussion already establishes Riverside and two people but asks “How many nights?”, a new message of “Two” is supplied alongside that checkpoint so the model can interpret it in context.
 
@@ -79,9 +98,15 @@ For “Would Riverside work for our trip?”, an illustrative understanding is:
 
 > Assess Riverside for the camping trip discussed earlier. Give a recommendation, not a booking. Known preference: somewhere quiet. Detailed suitability still needs investigation.
 
-The ongoing goal may ultimately be a reservation. That does not make the current request permission to book. Likewise, “Would Monday work better?” is exploration, while “Let's choose Monday” records a decision.
+A parent request may ultimately ask for a reservation. That does not make the current request permission to book. Likewise, “Would Monday work better?” is exploration, while “Let's choose Monday” records a decision.
 
-There is **no mandatory goal-selection stage and no mandatory second resolution pass through detailed goal context**. Recognize a relationship to ongoing work where available context establishes it. If which trip the user means is materially unclear, clarify the reference. If the request is clear and what is missing is detail needed to answer it, carry that research need into investigation.
+There is **no mandatory goal-selection or parent-selection stage and no mandatory second resolution pass through detailed parent context**. The same understanding call resolves the current objective and its relationship to ongoing work where available context establishes it. If which trip the user means is materially unclear, clarify the reference. If the request is clear and what is missing is detail needed to answer it, carry that research need into investigation.
+
+### Relate the message to retained requests
+
+Alongside the current objective, request understanding identifies whether the message answers an unresolved question, continues or revises a retained request, asks for a supporting sub-request, or starts independent work. These are descriptions of meaning, not a fixed exclusive enum: “Saturday—but compare prices first” both supplies a detail and asks for supporting work.
+
+Keep parent links grounded in the message and supplied context. If a material relationship remains ambiguous, ask; do not automatically attach new work to the most recent or top-level request.
 
 ### Several requests or parts of one request?
 
@@ -94,7 +119,7 @@ As part of interpreting this turn's objective, identify distinct requested outco
 | “Compare Riverside and Hilltop, then book whichever is quieter.” | One request with dependent actions; the comparison determines the booking target. |
 | “Find a train and a hotel, keeping the total under $200.” | Distinct outcomes with a shared budget; neither receives an independent $200 allowance. |
 
-Separate understandings are not literally separate turns. Preserve the original message, shared context, applicable constraints, conditions and any user-requested ordering. Keep a request together when splitting it would change its meaning. Do not turn one intended action into several merely because fulfilling it will require several steps.
+Separate understandings are not literally separate turns. Preserve the original message, shared context, applicable constraints, conditions and any user-requested ordering. Keep a request together when splitting it would change its meaning. Do not turn one intended action into several merely because fulfilling it will require several steps. A sub-request expresses a distinct supporting outcome, not every internal read or action. When a parent/sub-request representation is useful, it must preserve the same shared conditions and dependencies, not make the children independent.
 
 Phase 1 supplies those relationships; later planning determines sequential or parallel handling within them. Clarification about one independent request need not block another: the assistant can answer a clear weather question while asking which campsite the user means. A request that depends on the unresolved part must retain that dependency.
 
@@ -124,7 +149,7 @@ This judgment and request resolution belong to the combined model node; the sepa
 | --- | --- |
 | Requested outcomes and scope | What the user expects this turn, constraints and conditions, and relevant boundaries such as “compare, do not book.” |
 | Resolved references and grounding | What “our trip” or “the second option” refers to; which statements came from the user, supplied context or inference, with references back to that context. |
-| Relationships between requests | Independent outcomes, dependencies, shared constraints and any requested ordering. |
+| Relationships and updates to requests | Whether the message answers a question, continues or revises retained work, creates a supporting sub-request with a grounded parent reference, or starts independent work; dependencies, shared constraints and requested ordering. One message can do several of these. |
 | Concerns and information gaps | Ambiguity, missing user decisions, possible misunderstandings and facts still needing investigation; why a concern matters and which request it affects. |
 | Clarification recommendation | For each request, whether clarification is needed to understand it; if so, the decision needing an answer and a proposed focused question. If not, no clarification question is required. |
 
@@ -136,26 +161,26 @@ For example, “Would Riverside work for our trip?” can return: assess suitabi
 
 ## Clarify without restarting the request
 
-When clarification is needed, save the working understanding before presenting the focused question. Retain the original request and relevant follow-ups, settled references and requirements with their sources, open concerns, the question being asked and the decision that needs its answer. Include an ongoing-goal reference when established, but do not invent a goal just to have somewhere to save a question.
+When clarification is needed, save the working understanding before presenting the focused question. Retain the original request and relevant follow-ups, settled references and requirements with their sources, open concerns, the question being asked and the decision that needs its answer. Retain relevant parent/sub-request references when established. Bind the open decision to the request it concerns; a standalone request can save a question without inventing a parent.
 
-The saved point is **durable data about unfinished understanding**, not a suspended model call. The current turn returns its question, alongside the handling of any other independent requests, and ends. A later turn reconstructs the relevant context from those records, including after a process restart.
+The saved point is **durable data about unfinished understanding**, not a suspended model call. The current turn returns its question, alongside the handling of any other independent requests, and ends. A later turn reconstructs the relevant context from those records, including after a process restart. If a child request asks its own clarification, retain the child's question and the parent's still-open decision separately; answering one is not automatically answering the other.
 
 For example, a booking request may already establish the campsite, arrival date and spending limit while leaving the length of stay open. Save those findings and ask “How many nights?” A reply of “Two nights” updates that requirement and returns to the ambiguity check; it does not require finding the campsite again.
 
 ### Interpret the next message in context
 
-An explicit question reference can identify an answer directly. Otherwise use the message and relevant conversation to establish what it continues. Do not assume every later message answers the last question, or apply an ambiguous reply to whichever goal was most recent.
+An explicit question reference can identify an answer directly. Otherwise use the message and relevant conversation to establish what it continues. Do not assume every later message answers the last question, or apply an ambiguous reply to whichever request was most recent.
 
 **A clarification reply updates both the saved understanding and what the user wants to happen next.** Interpret the whole new message, including changes of scope, added requests and instructions to pause or stop; do not merely extract an answer into a missing field. Resuming understanding does not mean resuming the old action unchanged.
 
-For example, “Two nights—but just show me the prices first” settles the duration while changing this turn's objective to a price comparison. Keep the booking pending and do not resume it automatically. The new instruction governs what happens next; retained context supplies continuity, not permission to ignore that change.
+For example, “Two nights—but just show me the prices first” settles the duration while changing this turn's objective to a price comparison. Treat the requested comparison as a supporting sub-request when that relationship is established. Keep the booking pending and do not resume it automatically. The new instruction governs what happens next; retained context supplies continuity, not permission to ignore that change.
 
 | Next message or change | Continuation |
 | --- | --- |
 | A clear answer to the saved question | Apply the answer to the affected part and reassess remaining concerns. |
-| “Two nights—but just show me the prices first” | Record the duration and the revised turn objective; investigate prices without automatically proceeding to book. |
+| “Two nights—but just show me the prices first” | Record the duration and the price-comparison sub-request; investigate prices without automatically proceeding to book. |
 | A partial answer, such as “a few” nights | Retain what it establishes, ask a useful follow-up if needed and end the turn again. |
-| “I don't know—which duration would you recommend?” | Understand the new turn objective as helping the user decide; keep the original choice unresolved. |
+| “I don't know—which duration would you recommend?” | Understand a recommendation sub-request that helps the user decide; keep the parent's duration choice unresolved. |
 | An unrelated request | Handle it normally; do not discard or silently resolve the earlier discussion. |
 | “Actually, I mean a different trip” | Revisit the affected reference and interpretation, retaining findings that still apply. |
 | An answer that could address two saved questions | Clarify the connection before updating either understanding. |
@@ -178,33 +203,36 @@ Phase 1 hands off the understood **turn objective**: its requested outcomes, rel
 | --- | --- |
 | Is the user asking for an opinion about Riverside or asking to book it? | Understand the current request. |
 | What does “our trip” refer to in this exchange? | Understand using conversation, relevant memory and clarification if necessary. |
-| What detailed requirements and prior decisions apply to that trip? | Investigate the retained goal record where needed; reuse context already available. |
+| What detailed requirements and prior decisions apply to that trip? | Investigate the relevant retained request context where needed; reuse context already available. |
 | Does Riverside suit those requirements? | Investigate relevant campsite information. |
 | What is the weather at the intended location? | Investigate the forecast or current conditions needed to answer the weather request. |
 
-The boundary is the purpose of the work: **establishing what was asked versus gathering what is needed to fulfil it**. General goal context may already resolve the message through memory. Detailed goal research is one investigation source alongside webpages and calendars, not a compulsory Phase 1 pass.
+The boundary is the purpose of the work: **establishing what was asked versus gathering what is needed to fulfil it**. General parent-request context may already resolve the message through memory. Detailed research into retained requests is one investigation source alongside webpages and calendars, not a compulsory Phase 1 pass.
 
 If investigation reveals that the understood request rests on a mistaken reference or conflicting decisions, reopen the affected understanding and clarify where needed. Do not push through an ambiguity merely because Phase 1 previously handed off, and do not redo unaffected work. The later phases' execution, authorization and verification designs are outside this page's scope.
 
-## Develop an ongoing goal across exchanges
+## Develop requests across exchanges and propagate results
 
-Understanding an ongoing goal is not a form completed in one turn. The user can explore options, ask for opinions, change preferences and make decisions across conversations. A new message need not answer a formal saved question to contribute to that work.
+A broader request is not a form completed in one turn. The user can explore options, ask for opinions, change preferences and make decisions across conversations. A new message need not answer a formal saved question to contribute to that work. Supporting requests can themselves have sub-requests; none must be forced into a separate “goal” type.
 
-Retain relevant contributions with the ongoing goal while preserving their standing: a suggestion is not a decision, an option is not a requirement, a hypothetical date is not an agreed date, and a suspected misunderstanding is not a confirmed user mistake. Keep current understanding coherent with later corrections and preserve relevant reasons for changes, subject to retention rules. Do not automatically turn a task-specific concern into long-term memory about the user.
+Retain relevant contributions and completed child results with their request relationships and sources. Preserve their standing: a suggestion is not a decision, an option is not a requirement, a hypothetical date is not an agreed date, and a suspected misunderstanding is not a confirmed user mistake. Later corrections update applicable understanding without silently rewriting the historical basis of an earlier response, subject to retention rules. Do not automatically promote task-specific concerns into long-term memory about the user.
 
-Appending context is how progress can be retained, not the entire purpose of every turn. The requested result might be advice, a comparison, a decision update or an action. Some standalone answers contribute to no ongoing goal at all.
+Child completion makes its findings available for the parent's next relevant evaluation; it does not itself mark the parent complete or settle its remaining user decisions. Reuse results only where still applicable. An established parent instruction may already state how a result should be used, but the child does not mint that instruction or widen its authority. Shared constraints and budgets keep their original scope rather than becoming a fresh allowance for each child.
 
-Continuing an unfinished booking, changing an existing booking and requesting an additional booking are different intentions. Preserve that distinction for later phases; a new intended action need not imply a new overall goal. Retained context about completed or uncertain actions must not become permission to replay them.
+Appending context is how progress is retained, not the sole purpose of the turn. The requested result might be advice, a comparison, a decision update or an action. A standalone answer need not contribute to any parent.
+
+Continuing an unfinished booking, modifying an existing booking and requesting an additional booking are different intentions. Preserve that distinction for later phases. Request nesting must not erase stable intended-action identity, completed or uncertain effects, or execution's duplicate-effect safeguards. Exact storage, invalidation and attempt ownership remain contracts to design, not consequences implied by drawing a hierarchy.
 
 ## Examples for reviewing the proposal
 
 | Situation | Intended behavior |
 | --- | --- |
-| “What's the weather outside?” with a known intended location | Establish a standalone weather request; no ongoing-goal search or creation is required. |
+| “What's the weather outside?” with a known intended location | Establish a standalone weather request; no parent search or creation is required. |
 | “The second option,” immediately after comparing two campsites | Resolve the reference from the exchange without a compulsory memory search. |
 | New conversation: “What do you think of Riverside for our trip?” | Use relevant memory to understand the trip reference; retrieve deeper trip details during investigation if needed. |
-| A clear opinion request concerning a booking goal | Give an assessment; do not expand the turn objective into booking. |
-| The user asks for help deciding while a booking question is unanswered | Address the advice request while keeping the booking decision open. |
+| A clear assessment sub-request concerning a booking | Complete the assessment against its own outcome; do not expand it into booking. |
+| The user asks which dinner dates are cheapest while the booking date is unanswered | Complete a comparison sub-request and make its findings available to the parent; leave date selection open unless an existing instruction settles it. |
+| The comparison itself needs an acceptable date range | Save clarification on that sub-request while retaining the parent's unresolved booking-date decision. |
 | Available context suggests the requested booking already succeeded | Record the possible accidental repeat and clarify additional intent when needed. |
 | A clear answer arrives after unrelated turns or a restart | Resume the retained understanding, reconcile relevant changes and update only affected parts. |
 | Investigation discovers conflicting trip dates | Reopen the relevant ambiguity, not the entire original understanding process. |
@@ -217,8 +245,9 @@ These are proposed review cases, not reports of passing tests.
 
 ## Decisions still open
 
-- How turn objectives, standalone requests, ongoing-goal context and saved clarifications map onto durable records and existing attempt contracts.
-- How relevant goal knowledge is represented in memory, refreshed and traced to its sources, without treating an old summary as authoritative current state.
+- How recursive requests, parent references, current-turn objectives and saved clarifications map onto durable records and existing attempt contracts; this proposal requires no separate ongoing-goal type.
+- How relevant retained-request knowledge is represented in memory, refreshed and traced to its sources, without loading the whole hierarchy or treating an old summary as authoritative current state.
+- How child findings are linked, checked for continued applicability and made available to parents; how revisions affect dependent work while preserving shared constraints, authority and intended-action identity.
 - Context windows, retrieval triggers, effort bounds and the implementation of the clarification judgment.
 - Answer routing, recoverable updates and handling of concurrent changes to shared context.
 - Expiry, deletion and retention of unresolved discussions and resolved concerns, including late replies after content removal.
@@ -228,6 +257,8 @@ These contracts need decisions and validation before the proposal is represented
 
 ## Related pages
 
+The proposal and its implementation considerations are tracked in [#2517](https://github.com/leonapivato/ai-assistant/issues/2517). Updating this explanation does not amend an ADR or assign a milestone.
+
 | Page | What you’ll understand |
 | --- | --- |
 | [Understanding the request](https://github.com/leonapivato/ai-assistant/wiki/Understanding-the-request) | The current implementation, kept separate from this turn-centred proposal. |
@@ -235,7 +266,7 @@ These contracts need decisions and validation before the proposal is represented
 <details>
 <summary>Design sources and implementation boundary</summary>
 
-Prepared during the owner's Phase 1 review on 2026-09-17, following the six-phase work described in [#2255](https://github.com/leonapivato/ai-assistant/issues/2255). The owner requested separate current-implementation and proposed-design pages. The current direction makes Phase 1 about the expected result of this turn, using conversation and relevant memory. Detailed research into an overarching goal moves to investigation. Mandatory goal selection and the earlier proposal's second goal-context resolution pass are removed. Clarification continuation, retained concerns and continuity across conversations remain part of the proposal.
+Prepared during the owner's Phase 1 review on 2026-09-17, following the six-phase work described in [#2255](https://github.com/leonapivato/ai-assistant/issues/2255). The owner requested separate current-implementation and proposed-design pages. The current direction makes Phase 1 about the expected result of this turn, using conversation and relevant memory. The owner refined this direction to recursive requests and sub-requests: a goal is a broader request, not a mandatory separate conceptual type. Detailed research into retained parent context stays in investigation. Mandatory goal selection and the earlier proposal's second goal-context resolution pass are removed. Clarification continuation, retained concerns and continuity across conversations remain part of the proposal.
 
 The owner also agreed that interpretation identifies separate requests without breaking shared conditions or dependencies, with scheduling left to later planning. A clarification reply can revise the current turn's objective as well as resolve an earlier question. These are responsibilities within the existing interpretation and clarification flow, not additional phases or a claim that model judgment is mechanically proven.
 
@@ -245,7 +276,7 @@ The request-context handoff builds on existing mechanisms rather than requiring 
 
 The proposal requires explicit changes to existing contracts, not merely a different diagram:
 
-- [ADR-0249](https://github.com/leonapivato/ai-assistant/blob/ec0a23d4e46b0578032460441dc09b2a1d0acab9/docs/adr/0249-the-goal-carries-its-interpretation-the-attempt-carries-the-phase-and-the-planner-returns-its-understanding.md) §§1 and 7–9 locate interpretation on the goal and supply an already selected goal to the planner. Separating a turn objective from an optional ongoing goal needs its own contract mapping.
+- [ADR-0249](https://github.com/leonapivato/ai-assistant/blob/ec0a23d4e46b0578032460441dc09b2a1d0acab9/docs/adr/0249-the-goal-carries-its-interpretation-the-attempt-carries-the-phase-and-the-planner-returns-its-understanding.md) §§1 and 7–9 locate interpretation on the goal and supply an already selected goal to the planner. Mapping recursive requests, their current-turn objectives and their attempts onto these goal-owned records needs an explicit contract change; the proposal does not require a second ongoing-goal type.
 - [ADR-0250](https://github.com/leonapivato/ai-assistant/blob/ec0a23d4e46b0578032460441dc09b2a1d0acab9/docs/adr/0250-a-turn-finds-its-goal-before-it-plans-and-a-material-ambiguity-becomes-one-durable-question-bound-to-that-goal.md) §§2–4 and 13 define goal-first association and restricted automatic cross-conversation selection. Section 6 ties clarification partly to a proposed plan's side-effecting capabilities; the turn-centred judgment above is not a claim that this existing test already implements the proposal.
 - ADR-0250 §§8 and 11–12 specify goal-bound questions, one open question per goal, default 72-hour expiry, removal of question content on settlement and answer-write ordering that accepts a lost-answer crash window. Richer saved understanding, standalone clarification and recoverable answer application must explicitly reconcile or amend those rules rather than preserve hidden copies or silently override retention.
 - ADR-0250 §15 restricts disclosure of stored goal content on channels with unbounded audiences. Broader contextual understanding does not itself widen disclosure permission.

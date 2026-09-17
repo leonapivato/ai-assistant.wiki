@@ -10,8 +10,8 @@ Phase 1 is turn-centred: use the message, conversation and relevant memory to un
 
 ```mermaid
 flowchart TD
-    A["Receive the user message"] --> B["Gather immediate context<br/>Conversation, relevant memory,<br/>and any saved unresolved discussion"]
-    B --> C["Interpret this turn's objective<br/>Requested outcomes, scope,<br/>constraints and relationships"]
+    A["Receive the user message"] --> B["Assemble request context<br/>Message, conversation, relevant memory,<br/>current context and optional saved discussion"]
+    B -->|Request context| C["Model interprets this turn's objective<br/>Requested outcomes, scope,<br/>constraints and relationships"]
     C --> D["Assess missing decisions,<br/>ambiguity and possible misunderstandings"]
     D --> E{"Does this request need<br/>clarification to be understood?"}
     E -->|Yes| F["Save the affected understanding<br/>Ask a focused question"]
@@ -45,19 +45,25 @@ Satisfying a turn's request and achieving the larger goal are different conclusi
 
 A standalone request can still need several steps, clarification or durable state. It does not need an invented ongoing goal. If the discussion develops into longer-lived work, relevant context can be carried forward; this page does not prescribe a new storage type for that transition.
 
-## Gather conversation and memory context
+## Assemble request context
+
+The output of this node is the **request context**: the assembled inputs needed to interpret the latest message. This names the information handed onward, not a new memory store, an already understood request or a required new code type. Keep its components distinguishable rather than flattening their sources and authority into one undifferentiated summary.
 
 A conversation carries the immediate context of an exchange. It can serve as short-term conversational memory in that sense; this proposal adds no separate short-term memory subsystem and selects no time-based conversation lifecycle.
 
 Use the user's actual message alongside recent discussion, relevant memory and any saved understanding the message continues. General knowledge of an overarching goal can be present in memory; Phase 1 need not load the goal's full history before it can understand a related question.
 
-| Context | What it helps establish |
-| --- | --- |
-| Recent messages, including the assistant's questions and options | What “the second option,” “Saturday” or “that booking” refers to. |
-| Relevant memory | Established preferences, prior discussions and general knowledge of ongoing work. |
-| Current date and applicable timezone | The meaning of relative dates such as “tomorrow.” |
-| Saved unresolved discussion | What a clarification answer addresses, what was already established and what remains open. |
-| Explicit references, when supplied | Which retained question or work the message names, without guessing from recency. |
+| Component | Where it comes from | What it contributes |
+| --- | --- | --- |
+| Latest message and any explicit references | The incoming user turn. | The user's actual words and any supplied reference to retained work or a question. |
+| Recent conversation | The conversation's retained recent messages, including the assistant's questions and options. | Context for “the second option,” “Saturday” or “that booking.” |
+| Relevant beliefs and past episodes | Selective retrieval from the memory store. | Established preferences, earlier discussion and general knowledge of ongoing work. |
+| Current-context snapshot | Context assembly from the clock and applicable permitted context sources, separate from semantic memory retrieval. | Situational facts, particularly the reference date and applicable timezone. Which additional facets should be included automatically remains a separate policy choice. |
+| Relevant saved unresolved discussion, if any | Saved request state, loaded when an explicit reference or contextual connection identifies potentially continued work. Exact lookup and routing remain to be specified. | The earlier request, settled understanding, open concerns and the question awaiting an answer. This should not depend on the saved question ranking among ordinary memory-search results. |
+
+**When there is no relevant saved unresolved discussion, that component is empty.** Do not invent a pending question, create a goal or create a clarification record just to fill it. The model still receives the rest of the request context. Unrelated pending work is not automatically attached, and a failed lookup must not be treated as proof that no pending work exists.
+
+Recent conversation and retrieved beliefs/episodes form the memory supply discussed here. Current context and saved discussion are separate contributions alongside that supply, not extra records competing for its retrieval allowance. For example, when a saved discussion already establishes Riverside and two people but asks “How many nights?”, a new message of “Two” is supplied alongside that checkpoint so the model can interpret it in context.
 
 Use targeted memory retrieval when the recent exchange is insufficient to understand a reference. A semantic query should include what the conversation has already established, not just an isolated phrase such as “the other one.” Known references and applicable structured filters can narrow retrieval. Search results are possible context, not proof that an interpretation is correct. A failed or incomplete lookup remains an information gap.
 
@@ -66,6 +72,8 @@ Current-conversation context is the natural starting point for a vague continuat
 Retrieval is selective: a self-contained request need not trigger a memory search, and already available context need not be fetched again. Exact context windows, search mechanisms and prompt structure are implementation choices to specify separately. Reads and disclosure remain subject to applicable privacy and permission rules; even a clarification question can reveal private history.
 
 ## Interpret what is expected this turn
+
+The **request context is supplied to a model**, together with the system instructions for interpreting the turn. The model produces the working understanding described below; gathering context alone does not establish the user's intent. The request context is the input, and the interpreted turn objective is the result. This does not fix the model provider, exact prompt, schema or whether the following ambiguity assessment shares the same call.
 
 Keep the original message distinct from the assistant's interpretation. Establish the expected result, its scope, known constraints and conditions, and the references necessary to understand it. Distinguish what the user stated from remembered context and assistant inference.
 
@@ -216,6 +224,8 @@ Prepared during the owner's Phase 1 review on 2026-09-17, following the six-phas
 The owner also agreed that interpretation identifies separate requests without breaking shared conditions or dependencies, with scheduling left to later planning. A clarification reply can revise the current turn's objective as well as resolve an earlier question. These are responsibilities within the existing interpretation and clarification flow, not additional phases or a claim that model judgment is mechanically proven.
 
 The implementation baseline inspected is [ec0a23d4](https://github.com/leonapivato/ai-assistant/commit/ec0a23d4e46b0578032460441dc09b2a1d0acab9). The engine's [association path](https://github.com/leonapivato/ai-assistant/blob/ec0a23d4e46b0578032460441dc09b2a1d0acab9/src/ai_assistant/orchestration/engine.py#L10001) and the code and tests cited on the implementation page establish the existing goal-first behavior, not this proposal. No application code or ADR is changed by this page, and no passing test or live demonstration of the proposed workflow is claimed.
+
+The request-context handoff builds on existing mechanisms rather than requiring general retrieval from scratch. At this baseline, [application wiring](https://github.com/leonapivato/ai-assistant/blob/ec0a23d4e46b0578032460441dc09b2a1d0acab9/src/ai_assistant/app/composition.py#L1987) supplies separate limits of up to 30 beliefs and 30 recalled episodes, alongside recent conversation; those figures describe today's configuration, not mandatory proposed-design limits. [The loop](https://github.com/leonapivato/ai-assistant/blob/ec0a23d4e46b0578032460441dc09b2a1d0acab9/src/ai_assistant/orchestration/loop.py#L2420) separately assembles current context and retrieves using the already selected goal's statement. [CurrentContext](https://github.com/leonapivato/ai-assistant/blob/ec0a23d4e46b0578032460441dc09b2a1d0acab9/src/ai_assistant/core/types.py#L5062) carries temporal fields and optional calendar/email facets. [The engine](https://github.com/leonapivato/ai-assistant/blob/ec0a23d4e46b0578032460441dc09b2a1d0acab9/src/ai_assistant/orchestration/engine.py#L10300) loads a selected goal's open question, whose text enters the goal brief; that narrower implemented mechanism is not the richer saved discussion proposed above. Naming the assembled input “request context” changes no existing contract by itself.
 
 The proposal requires explicit changes to existing contracts, not merely a different diagram:
 

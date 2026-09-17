@@ -41,6 +41,16 @@ Candidates are goals opened in this conversation or most recently engaged in it,
 
 This call receives **no conversation transcript, retrieved memories, detailed constraints, plan or execution history**. Those are separate inputs to later work. It judges association from the message and compact goal summaries. It cannot recover conversational detail that those summaries do not carry.
 
+### Why the candidate set is limited
+
+There are three separate decisions here. **Selection from supplied records** makes a model's choice resolvable: code supplies the candidates, the model returns a temporary label, and code checks that label against the same list. This prevents an invented identifier from selecting a goal. That property does not require the list to be limited to eight or to this conversation; a broader retrieval mechanism could still supply a checked list.
+
+**Conversation-based membership** is the scope chosen for this implementation. ADR-0250 §13 implements the owner ruling that explicit cross-conversation resumption is supported while automatic cross-conversation association is deferred. Finding an older task from another conversation would require an additional candidate-search and selection design. The restriction is a delivery boundary, not a claim that such retrieval is technically impossible or inherently inappropriate.
+
+**The eight-candidate cap** keeps the association input bounded. ADR-0250 §2 justifies eight by an assumption about how many live objectives someone would juggle in one conversation; that section supplies no measurement establishing eight as the right cutoff. The actual list also includes closed goals, so it can exceed eight even when fewer than eight tasks remain open. Selection is by engagement recency, not relevance to the new message.
+
+The tradeoff is that a relevant goal may be omitted. The model is told how many candidates were omitted, and the response must disclose omission when the turn opens a new goal or asks which goal was meant. This makes the limit visible but does not recover the missing task. Explicitly selecting a retained goal remains the route around it. Evaluating whether these limits fit the intended experience is distinct from checking that the implementation follows them.
+
 ### The four answers
 
 | Model answer | Meaning | What code does |

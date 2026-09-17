@@ -11,9 +11,8 @@ Phase 1 is turn-centred: use the message, conversation and relevant memory to un
 ```mermaid
 flowchart TD
     A["Receive the user message"] --> B["Assemble request context<br/>Message, conversation, relevant memory,<br/>current context and optional saved discussion"]
-    B -->|Request context| C["Model interprets this turn's objective<br/>Requested outcomes, scope,<br/>constraints and relationships"]
-    C --> D["Assess missing decisions,<br/>ambiguity and possible misunderstandings"]
-    D --> E{"Does this request need<br/>clarification to be understood?"}
+    B -->|Request context| C["Understand the request - one model call<br/>Resolve intent and references<br/>Assess ambiguity and misunderstandings"]
+    C -->|Request understanding| E{"Does this request need<br/>clarification to be understood?"}
     E -->|Yes| F["Save the affected understanding<br/>Ask a focused question"]
     F --> G["Retain unresolved work<br/>until a later turn"]
     G -.->|User sends another message| A
@@ -21,7 +20,7 @@ flowchart TD
     H --> I["Phase 2: Investigate what is needed<br/>to fulfil this request"]
 ```
 
-The boxes describe responsibilities, not separate model calls. Every message starts a new turn, but a reply linked to a saved clarification updates the retained understanding rather than starting the original request from scratch. An unrelated message gets its own interpretation without discarding the earlier work.
+The combined understanding node makes one model call for both interpretation and assessment of ambiguity or possible misunderstandings. Its output is **request understanding**. The following decision node is code routing that validated output, not another model call to repeat the judgment. Other boxes describe responsibilities without prescribing model-call counts. Every message starts a new turn, but a reply linked to a saved clarification updates the retained understanding rather than starting the original request from scratch. An unrelated message gets its own interpretation without discarding the earlier work.
 
 One turn can contain several requests. The clarification decision applies to the affected request and anything that depends on it, not automatically to the entire message. Other independent requests can proceed through the handoff in the same turn. The waiting branch retains data; it does not leave an active turn running while the user is absent.
 
@@ -73,7 +72,7 @@ Retrieval is selective: a self-contained request need not trigger a memory searc
 
 ## Interpret what is expected this turn
 
-The **request context is supplied to a model**, together with the system instructions for interpreting the turn. The model produces the working understanding described below; gathering context alone does not establish the user's intent. The request context is the input, and the interpreted turn objective is the result. This does not fix the model provider, exact prompt, schema or whether the following ambiguity assessment shares the same call.
+The **request context is supplied to a model**, together with the system instructions for interpreting the turn and assessing ambiguity and possible misunderstandings. One call performs both responsibilities and returns **request understanding**, the working interpretation and assessment described below. Gathering context alone does not establish the user's intent. The model provider, exact prompt and output schema remain implementation choices; interpretation and ambiguity assessment share this call.
 
 Keep the original message distinct from the assistant's interpretation. Establish the expected result, its scope, known constraints and conditions, and the references necessary to understand it. Distinguish what the user stated from remembered context and assistant inference.
 
@@ -102,7 +101,7 @@ Phase 1 supplies those relationships; later planning determines sequential or pa
 
 ## Assess ambiguity and possible misunderstandings
 
-The decision node asks whether available context leaves a material ambiguity, missing user decision or possible misunderstanding that requires clarification to understand this turn's request. It is not a demand to settle every detail of a larger goal before proceeding.
+Within the same model call, assess whether available context leaves a material ambiguity, missing user decision or possible misunderstanding that requires clarification to understand this turn's request. This is not a second pass or a demand to settle every detail of a larger goal before proceeding. The model returns its assessment for the next decision node to route.
 
 Consider conflicting interpretations, relevant preferences, apparent contradictions and possible accidental repeats. An unusual request is not automatically a mistake, a remembered preference does not automatically override an explicit current choice, and an inference is not automatically unresolved.
 
@@ -116,7 +115,25 @@ Consider conflicting interpretations, relevant preferences, apparent contradicti
 
 Save a possible misunderstanding as a **concern, not a fact about the user**: what might be wrong, the supporting context, why it matters, what would settle it and whether it remains open. Distinguish a concern resolved by context from one still unresolved but not preventing useful investigation. Retain multiple concerns even when asking about only one; resolve dependencies before asking questions whose meaning depends on an earlier answer.
 
-Whether this judgment uses a separate model call, its prompt and its output format are implementation details, not extra workflow stages. Semantic judgment remains fallible. Absence of a concern does not authorize an action, prove a prerequisite or replace later duplicate-action protection.
+This judgment and request resolution belong to the combined model node; the separate prose sections explain its two responsibilities. Semantic judgment remains fallible. Absence of a concern does not authorize an action, prove a prerequisite or replace later duplicate-action protection.
+
+## Output: request understanding
+
+**Request understanding** is the structured result of that one model call. It can contain a partial interpretation where clarification is needed; its name does not claim that every uncertainty has been resolved. It is not an answer, an action plan or authorization to act.
+
+| Part of the output | What it carries onward |
+| --- | --- |
+| Requested outcomes and scope | What the user expects this turn, constraints and conditions, and relevant boundaries such as “compare, do not book.” |
+| Resolved references and grounding | What “our trip” or “the second option” refers to; which statements came from the user, supplied context or inference, with references back to that context. |
+| Relationships between requests | Independent outcomes, dependencies, shared constraints and any requested ordering. |
+| Concerns and information gaps | Ambiguity, missing user decisions, possible misunderstandings and facts still needing investigation; why a concern matters and which request it affects. |
+| Clarification recommendation | For each request, whether clarification is needed to understand it; if so, the decision needing an answer and a proposed focused question. If not, no clarification question is required. |
+
+The next node checks the validated clarification recommendation and routes the affected request. **Yes:** retain the request understanding and relevant context, save the unresolved point and present the focused question. **No:** retain the request understanding and pass it to investigation with its supporting context and remaining research needs. Preserve dependencies so an independent ready request can proceed while another waits.
+
+Code validates the output's structure and references before routing; a missing or malformed recommendation is not silently treated as “no clarification needed.” Exact failure handling remains an implementation contract. This validation checks that the result is usable, not that the model's semantic judgment is correct. The original request context remains available alongside the understanding rather than being replaced by an untraceable model summary.
+
+For example, “Would Riverside work for our trip?” can return: assess suitability, do not book; trip reference resolved from the supplied context; quiet-campsite preference grounded in memory; facilities still need investigation; no clarification needed. If two trips remain equally plausible and the choice materially changes the assessment, it instead carries that concern and a focused question about which trip the user means.
 
 ## Clarify without restarting the request
 

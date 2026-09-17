@@ -68,6 +68,28 @@ The candidate check is a database lookup for goals whose opening conversation or
 
 The third step is a model call, not another deterministic meaning check. Code builds the compact input described above, calls the associator, parses its verdict and resolves the returned labels against the same candidate list. Continue takes the first open goal in the ordered list; Associate selects the returned candidate; Fresh opens a goal; Undecided constructs a question from the candidate descriptions. In the implementation the candidate database read precedes the reference lookup so the engine can also classify a reference as continuing, resuming or reopening work; a resolved reference still takes priority and skips the model call.
 
+### When the reference path is used
+
+In the browser's goal listing, **Answer this** attaches that clarification's identifier to the next message; **Take this up here** attaches that goal's identifier. The browser sends the selected reference alongside the message text. The CLI equivalents are `assistant ask "<answer>" --answering <question-id>` and `assistant ask "<request>" --goal <goal-id>`. A plain message without a selected reference uses ordinary association, even if its text is “yes,” “go on,” or a specific campsite name.
+
+The conversation identifier is a different field: it tells the system which conversation's candidates to load. It does not identify a goal. The browser supplies its current conversation; CLI users continue one with `--conversation <conversation-id>` (omitting it starts a new conversation).
+
+### Trace the examples
+
+Assume the same conversation already holds two open goals: arranging a birthday dinner and booking a campsite. The dinner was engaged most recently. Consider each row independently, starting from that state, with no reference selected:
+
+| Message | Reference check | Candidate lookup | Possible model answer and result |
+| --- | --- | --- | --- |
+| “Change the campsite dates” | No reference. | Returns dinner and campsite. | Associate with campsite → use booking goal. |
+| “Go on” | No reference. | Returns dinner and campsite. | Continue → code selects focused dinner goal. |
+| “Change the dinner menu” | No reference. | Returns dinner and campsite. | Associate with dinner → use dinner goal. |
+| “Explain eclipses” | No reference. | Returns dinner and campsite. | Fresh → open a new goal. |
+| “Make it Sunday” | No reference. | Returns dinner and campsite. | Undecided if both fit → ask which task. |
+
+The candidate lookup returns the same goals for every row: it filters by the conversation fields, **not by the message's subject**. The model makes the semantic choice afterward. Existing candidates therefore do not force a message to continue an existing goal. The examples describe plausible answers, not guaranteed model output.
+
+If the user instead selects **Answer this** on the campsite's clarification and submits “Sunday,” the reference lookup finds the question, obtains its campsite goal, and skips the association model. The later understanding work still needs to interpret “Sunday” as an answer to that question. In a new conversation with no candidates and no selected reference, the empty-candidate branch opens a goal directly.
+
 If association remains unclear, it asks which task the user means before planning. It does not revise either candidate. That question is distinct from a clarification attached to a known goal. Resuming a retained goal from another conversation requires an explicit reference; relevant memory can still be retrieved across conversations without automatically associating the two tasks.
 
 This association path is scoped by the interaction's audience. Operations treated as having an unbounded audience open their own goal without reading the candidate set or calling the associator.
@@ -129,6 +151,7 @@ Application revision inspected: [ec0a23d4](https://github.com/leonapivato/ai-ass
 | Association, questions, unrelated turns, restart and late answers | [Goal association tests](https://github.com/leonapivato/ai-assistant/blob/ec0a23d4e46b0578032460441dc09b2a1d0acab9/tests/orchestration/test_engine_goal_association.py). |
 | Association inputs, prompt and four verdicts | [Model prompt](https://github.com/leonapivato/ai-assistant/blob/ec0a23d4e46b0578032460441dc09b2a1d0acab9/src/ai_assistant/planning/associator.py#L117), [candidate projection and resolution](https://github.com/leonapivato/ai-assistant/blob/ec0a23d4e46b0578032460441dc09b2a1d0acab9/src/ai_assistant/orchestration/goals.py#L149), and [engine association](https://github.com/leonapivato/ai-assistant/blob/ec0a23d4e46b0578032460441dc09b2a1d0acab9/src/ai_assistant/orchestration/engine.py#L9996), under ADR-0250 §§2–4 and §15. |
 | Structured references and candidate database query | [Reference type](https://github.com/leonapivato/ai-assistant/blob/ec0a23d4e46b0578032460441dc09b2a1d0acab9/src/ai_assistant/core/types.py#L26430), [reference lookup](https://github.com/leonapivato/ai-assistant/blob/ec0a23d4e46b0578032460441dc09b2a1d0acab9/src/ai_assistant/orchestration/engine.py#L10085), and [SQLite candidate lookup](https://github.com/leonapivato/ai-assistant/blob/ec0a23d4e46b0578032460441dc09b2a1d0acab9/src/ai_assistant/planning/sqlite_store.py#L2358). |
+| Which user actions attach references | [Browser goal controls](https://github.com/leonapivato/ai-assistant/blob/ec0a23d4e46b0578032460441dc09b2a1d0acab9/src/ai_assistant/interfaces/gateway/assets/app.js#L10656), [browser message submission](https://github.com/leonapivato/ai-assistant/blob/ec0a23d4e46b0578032460441dc09b2a1d0acab9/src/ai_assistant/interfaces/gateway/assets/app.js#L6006), and [CLI flags](https://github.com/leonapivato/ai-assistant/blob/ec0a23d4e46b0578032460441dc09b2a1d0acab9/src/ai_assistant/interfaces/cli.py#L1456). |
 | Materiality comes from subject kind and capability declarations | [Question selection](https://github.com/leonapivato/ai-assistant/blob/ec0a23d4e46b0578032460441dc09b2a1d0acab9/src/ai_assistant/orchestration/goals.py#L812) and [registry check](https://github.com/leonapivato/ai-assistant/blob/ec0a23d4e46b0578032460441dc09b2a1d0acab9/src/ai_assistant/orchestration/loop.py#L3730). |
 | Revision and resumption announcements | [Announcement tests](https://github.com/leonapivato/ai-assistant/blob/ec0a23d4e46b0578032460441dc09b2a1d0acab9/tests/orchestration/test_engine_goal_announcement.py). |
 

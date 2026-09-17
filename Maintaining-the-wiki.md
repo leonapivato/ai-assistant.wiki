@@ -51,6 +51,8 @@ The primary-parent map below is the maintained navigation structure. Each publis
 | Confirmation | Permission and approval |
 | Spokes | System overview |
 | Request lifecycle | System overview |
+| Task lifecycle | Request lifecycle |
+| Understanding the request | Task lifecycle |
 | Page template | Home |
 | Maintaining the wiki | Home |
 

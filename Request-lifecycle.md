@@ -54,6 +54,12 @@ You then ask it to reserve a campsite at the chosen location. The hub resolves a
 
 The final account separates the plan from the reservation's outcome. A confirmed booking can be reported as booked; a rejected booking leaves you with a plan but no reservation. If the booking request was sent but its outcome cannot be confirmed, the hub reports that uncertainty. The client displays that account, and the hub retains the relevant record.
 
+## Explore deeper
+
+| Page | What you’ll understand |
+| --- | --- |
+| [Task lifecycle](https://github.com/leonapivato/ai-assistant/wiki/Task-lifecycle) | The six responsibilities that carry a retained goal from understanding through verification. |
+
 ## Related pages
 
 | Page | What you’ll understand |

@@ -27,9 +27,36 @@ This is a map of responsibilities, not separate model calls or a literal phase c
 
 ## Identify the task
 
-An explicit reference to an existing goal or its clarification question identifies the task directly. Otherwise, the assistant considers a bounded set of candidate goals associated with the conversation and judges whether the message continues one, explicitly names one, or starts something new. With no candidates it opens a goal without an association call.
+For a conversation where goal association is enabled, the system applies these rules in order:
+
+1. **Resolve a structured reference.** If the incoming turn carries a reference to a stored goal or clarification question, that record identifies the task without asking a model. This means a reference carried by the interface, not merely words such as “that campsite.” If the reference cannot be resolved, that is reported and the ordinary association rules below apply.
+2. **Check for candidates.** With no candidate goals, open a new goal without an association call.
+3. **Ask the goal-association model once.** With candidates and no resolved reference, a separate model call judges what the latest message is about. It does this even when there is only one candidate: a conversation about a booking can still receive an unrelated question.
+
+### What that model sees
+
+The input consists of the latest user message, up to eight candidate goals' current outcome statements and statuses, a label identifying the focused goal when one exists, and the number of candidates omitted by the limit. Temporary labels such as `G1` and `G2` identify the candidates for this call.
+
+Candidates are goals opened in this conversation or most recently engaged in it, including closed goals. They are ordered by most recent engagement, with goal identifier as a deterministic tie-break. The **focused goal** is the most recently engaged open goal among those candidates. Open includes a blocked goal; a completed or abandoned goal is not the focus.
+
+This call receives **no conversation transcript, retrieved memories, detailed constraints, plan or execution history**. Those are separate inputs to later work. It judges association from the message and compact goal summaries. It cannot recover conversational detail that those summaries do not carry.
+
+### The four answers
+
+| Model answer | Meaning | What code does |
+| --- | --- | --- |
+| `associates`, with one goal label | The message adds to, changes, narrows, asks about or carries forward that particular goal. | Resolve the label and associate the turn with that goal. |
+| `fresh` | The message is about something new. | Open a new goal. |
+| `continues` | The message has no subject of its own and carries on the previous work. | Use the focused open goal; if there is none, open a new goal. |
+| `undecided` | The model cannot determine which task the message concerns. | Ask the user which task they mean. |
+
+For example, with “reserve a campsite” and “prepare a birthday dinner” as candidate goals, “change the campsite dates” can identify the booking goal; “explain eclipses” can start a new one. “Go on” can continue the focused goal. “Make it Sunday” could require clarification if either task is a plausible target. These illustrate the choices; they are not keyword rules that guarantee those outcomes.
+
+The model is instructed that mentioning the same subject does not necessarily mean continuing the same task, and that uncertainty is an acceptable answer. There is no numerical confidence threshold: deciding whether meaning is sufficiently clear is the model's judgment. Code enforces the returned answer's structure and resolves its labels. An unreadable answer or an unusable selection leads to asking the user, with no second model call to repair the answer. A valid but mistaken selection is still possible; these checks do not prove the semantic choice correct.
 
 If association remains unclear, it asks which task the user means before planning. It does not revise either candidate. That question is distinct from a clarification attached to a known goal. Resuming a retained goal from another conversation requires an explicit reference; relevant memory can still be retrieved across conversations without automatically associating the two tasks.
+
+This association path is scoped by the interaction's audience. Operations treated as having an unbounded audience open their own goal without reading the candidate set or calling the associator.
 
 ## Record the meaning
 
@@ -86,6 +113,7 @@ Application revision inspected: [ec0a23d4](https://github.com/leonapivato/ai-ass
 | Retained interpretation, grounds and element retention | [Interpretation resolution](https://github.com/leonapivato/ai-assistant/blob/ec0a23d4e46b0578032460441dc09b2a1d0acab9/src/ai_assistant/orchestration/interpretation.py#L627), governed by ADR-0249 §7 and its amendments. |
 | Updated understanding reaches subsequent planning; plans target the resulting revision | [Learning loop](https://github.com/leonapivato/ai-assistant/blob/ec0a23d4e46b0578032460441dc09b2a1d0acab9/src/ai_assistant/orchestration/loop.py#L2550) and [turn tests](https://github.com/leonapivato/ai-assistant/blob/ec0a23d4e46b0578032460441dc09b2a1d0acab9/tests/orchestration/test_loop_understanding.py). |
 | Association, questions, unrelated turns, restart and late answers | [Goal association tests](https://github.com/leonapivato/ai-assistant/blob/ec0a23d4e46b0578032460441dc09b2a1d0acab9/tests/orchestration/test_engine_goal_association.py). |
+| Association inputs, prompt and four verdicts | [Model prompt](https://github.com/leonapivato/ai-assistant/blob/ec0a23d4e46b0578032460441dc09b2a1d0acab9/src/ai_assistant/planning/associator.py#L117), [candidate projection and resolution](https://github.com/leonapivato/ai-assistant/blob/ec0a23d4e46b0578032460441dc09b2a1d0acab9/src/ai_assistant/orchestration/goals.py#L149), and [engine association](https://github.com/leonapivato/ai-assistant/blob/ec0a23d4e46b0578032460441dc09b2a1d0acab9/src/ai_assistant/orchestration/engine.py#L9996), under ADR-0250 §§2–4 and §15. |
 | Materiality comes from subject kind and capability declarations | [Question selection](https://github.com/leonapivato/ai-assistant/blob/ec0a23d4e46b0578032460441dc09b2a1d0acab9/src/ai_assistant/orchestration/goals.py#L812) and [registry check](https://github.com/leonapivato/ai-assistant/blob/ec0a23d4e46b0578032460441dc09b2a1d0acab9/src/ai_assistant/orchestration/loop.py#L3730). |
 | Revision and resumption announcements | [Announcement tests](https://github.com/leonapivato/ai-assistant/blob/ec0a23d4e46b0578032460441dc09b2a1d0acab9/tests/orchestration/test_engine_goal_announcement.py). |
 

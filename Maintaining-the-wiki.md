@@ -68,7 +68,7 @@ Review the structure with two reading tasks: can a reader locate who owns a resp
 
 ## Authority and design changes
 
-The wiki is the canonical home for these explanations and editable diagrams. ADRs govern architectural decisions; code and tests substantiate implementation; issues own work and status. Consult relevant ADR amendments and identify the inspected implementation revision. A wiki page is an orientation aid, not sufficient authority for an implementation change.
+The wiki is the canonical home for these explanations and editable diagrams. ADRs govern architectural decisions; code and tests substantiate implementation; issues own work and evidence, while native GitHub milestones and their linked acceptance issues own agreed delivery scope and acceptance status. The [planning reset (#2518)](https://github.com/leonapivato/ai-assistant/issues/2518) retires legacy milestone plans across all tracks; preserve those records as history, not current dispatch authority. Do not create provisional replacement milestones before their definitions are agreed. Consult relevant ADR amendments and identify the inspected implementation revision. A wiki page is an orientation aid, not sufficient authority for an implementation change.
 
 ADRs must remain self-contained and must not depend on mutable wiki content. If a diagram is necessary to an ADR's decision, include it in that ADR under its normal review process.
 

@@ -33,7 +33,7 @@ The Phase 2 review starts with [Investigating the request — current implementa
 | This wiki | Maintained explanations and diagrams of the intended system. |
 | [Architecture decision records (ADRs)](https://github.com/leonapivato/ai-assistant/tree/main/docs/adr) | Architectural decisions, constraints, and rationale, including amendments. |
 | [Code and tests](https://github.com/leonapivato/ai-assistant) | Evidence of implementation at the revision identified on a page. |
-| [Issues](https://github.com/leonapivato/ai-assistant/issues) | Development work, unresolved decisions, and milestone status. |
+| [Issues](https://github.com/leonapivato/ai-assistant/issues) and [GitHub Milestones](https://github.com/leonapivato/ai-assistant/milestones) | Issues hold development work, unresolved decisions and evidence; native milestones hold agreed delivery scope and acceptance status. Historical track checklists are not the current plan. |
 | [User guides](https://github.com/leonapivato/ai-assistant/tree/main/docs/guide) | Installation and operating instructions. |
 
 Collapsed source notes identify the decisions and any code revision used to inform an explanation. They provide evidence and context without turning these pages into a release checklist. The future vision does not override architectural decisions; unresolved design choices remain explicit.

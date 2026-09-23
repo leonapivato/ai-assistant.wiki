@@ -2,16 +2,22 @@
 
 ## The map
 
-[Open a larger diagram view (Mermaid Live)](https://mermaid.live/view#pako:eNrFVm1v2zYQ_iuE8tWa45fUrlEUqJMiCbC6RuQkHZZ9oKmTRYQSNZKykxXNb98dZb04WIYlGDZ_su-Fd_fc3XP-HggdQzALEqV3IuXGsdX8Lmf4seV6Y3iRsmj5610QFfoe7F3wW6WkTywNCCd1zn6-aqVzNJ4bvbNgPqxN_6ODB8d4HrOtlgIOHlih6anOMtIqmbdKyONnOVxc07sX5ZrdlcPjwZjpHJgBK2PIHSuMFmAtK8CwmDu-T02bxxcSrms8iLG8XH7GIJ-YK01-4PhytfT5RE6o2nJSoyMLw4_sGqXXeQzGOqyvlp6TrbVaSO7A47PRXNXaS9Re5luwTm5qPYFTKN68e4M2N1xJrBMI18qodKk28g-orb6h1ecHEKVrRL-QIxiZPNaSK5RcQaEOUWrAPwBnTpnPwe0Acg-QfQVCi4EvbIOF-XSxX4W2wDLIsEcsMTrz8l3KcVaYhdxqg-3lHrenpye2GOILX9c4VNu2aqHRrkKisRv5mkJTKmApqMow104mUvj-2NZ0jbYLVAlgZSF0JvNN9S5XCAI3DLY4Xa3D2L8t9BbHTOZhouQmdWynzX3P-8WgAJsCDwUiEWP-QpvY_gNwowVtmK_a1gNO1ePwYCAacuZSrAfHfz_qrwD_lMA_rUtKpGrAOiVQv3CpmMVdgZcTXQz8vESLv8qdtjgi_9ckFVFSX3z762yioacDHH9jq0418w-FtEhTTSci6vI5Lo7t-d3oWG6JEURTYkQ9W4LJpLWUhzNY7r5ZQpIIn8BCsM09VJbWNZ4ntKpGpHLbLiK6C_ibjhKFIFQhrkuHEc-9KFo9I7fbM5rp0jX93fd2xjIsVtFPqsZgZhY4ZuJpNEGkBbeuq3ZaqzaraMk-ULuQMysBfqkkt2eVQCgp7tmc3QWpc4Wd9fsb6XC6fsIl6CvQOS-IzXSfy5AjcERhrr-T97Jf3wH0vd1vK0mYtD67VO-YdAw3M8fOo1034Oq_Dnj9loAtaSMfhNiX0MDvJdBk4HMr7FPZtcDd4RvPSYyonPE9u_tT0E3m_N9P5gKL556Nca_zGMnCWVYdlG7ky7dEbu_QSzDQ5uVgQkwuJLZiSuviMPLNWyJXd8vjx5pbhz97dN_rRfbL3hp2g377P4JevSXoVYVoqGQC4lEQM--7SnRg6DTTHRApWC_BUHiQ6sDWPeKR85SDrK5mR_EaeAI96wwuyOxoePJuBOue0Eqb2dFgMjw5GXc9o8XeL4mTYTJt_OL1cDKZ1H7T0WA6HnX9kM_2foPkJHnf-L0bT8bTJt5xghH5QbxV7QeJgDae4FN-PK79JoNRMhh2_W7Par9pwhPR-L0f89F6-jxe0Asy7BiXcTD7HiBqGf29jSHhpXLBj16A_5V09JiLYIZ8D72gLOgPxJnkeAaySvjjT2GAo7c)
+[Open a larger diagram view (Mermaid Live)](https://mermaid.live/view#pako:eNrFVm1PG0cQ_iur40PbyFfjN-xYUaQYEEEiFGEDqep-WO_N-Vbs3V5392zcKPz2zuxxL0QQBVS1_gSz88zLszPP3pdA6AiCaRArvRUJN44tZsuM4c8Wq7XhecKOj06O_1gG81zfgmU8i5iFzGpjl8GfpSv9ImlAOKkzdnbZWOsgh2cY4lBJyNxj3PNY-s0QNTN6a8G8W5nuewd3zpew0VIABmL39_dsQbF1mtKBkhk8SgBZ9EQ983Nq6Yk-vl8PEfEh2zEepdI5QCqIFV_aRnIms1iblBOUKwYb6tYf_pxplhsdFWVYJDACw3bgfql6OOxRE1zhCTcslgre1Ed9PPrEpWLWadOyD9B-pgWmIn_LYq0w7Jun26__qDn4eEX0fixWbFn093tD5hJg3FppHc_cT5YJzPbMJVdT8ijgxemFJ4i5wmQvYPUDgfBo45mj9sLwPbtC6xXxROVElfWEfK3VQnJXEr_WXFWnp3h6mm3AOrmuzmkqcsXruNfoc82VjNCBZql0KlyijfwbKq_P6HV8B6Jwtel3AoKR8a6yXKLlEnK1-4GJm1HlM3BbgMwT9JK5O-_5xtbYmC8XZynXFlgKqTY7Fhudevs24bgfDwvKDPCoGpZzGqLfVrhIm6ZrodGvZKL2G_ieQlMoYAmo0jHTTsZS-PuxjesKfc_xSAArcqFTma3LuNUclytQA4Y-ttAbHH6ZhbGS68SxrTa3HY-LQAFeCtzlyESE9eMERvZH1pkkYE7b8RJW58TqJ09hVeK877UER8jYstt6hiCXFsWy7mZOTJ3g8NmOn6-W50ZGkDX6NKe-L8CkEpcL63AGl_mhYSHJhCGwEaSqg4eFdTVyRONuRCI3zTAjXMB3WKE1xPEMceQa4-zEm-aLb9Tg5ojmonAWS_YCgKOF0e2Updison-pG4OVWeBYiZdflDkQ3Lr2sdNaNVUdnrF3tCJUTGmZn7MnDVWVKEcl5OaoNAglxS2bsWWQOJfbabe7li4pVr_ipHUVoMbmJBm6y2VYy1Z3K29lt3yslgFibx5WgixMlg9YordMOtS3LMPRQL92wsV_nfDqNQkbZcSlC_HiQgN_FUCjg-EWeJFF2wOfDr72i89IL0nmvYR6vW0Xc_LvF_MRm-de8vCdyiKLTFhWqnY78-lrMjdi_xwNtJoZmBCLC0kQmdI6f5z5-jWZy8fB88fqBwX_RTFoNt2rQePYTvr5_0h6-ZqklyWjoZIxiJ1QUN8q6YWh94-eGpHgJwhZhP_MqxJbt8OXxGsSfqWo6V60Ah5DxzqDCzLd648OBrDqCK20me71xv3RaNhGokqUuDiK-_GkxkWr_ng8rnCTQW8yHLRxKEAPuFE8iOMaNxYDDlGF60Nv_2DUxqFQPuB6iHxb4w6G4-GkrnM_xkr5ozoXFQ5iAU2dgk_4_rDCjXuDuNdv426OKtwk5rGocW-HfLCafJsv6AQp3jSXUTD9EiDbKX29RxDzQrngayfADxk932UimOJDAp2gyOl1P5Ic35e0NH79B1Mm6aQ)
 
 ```mermaid
 flowchart TB
-    subgraph SP["Spokes"]
+    subgraph EDGE["Spokes and sensors"]
         direction LR
-        B["Browser<br/>text and voice"]
-        T["Command line"]
+        subgraph CL["Clients"]
+            direction LR
+            B["Browser<br/>text and voice"] ~~~ T["Command line"]
+        end
+        subgraph SN["Sensors"]
+            direction LR
+            E["Any admitted spoke<br/>via informational events<br/>(no production sender yet)"] ~~~ C1["Calendar file*"] ~~~ C2["Mail store*"] ~~~ C3["Local files folder*"]
+        end
     end
-    subgraph HUB["Hub — one resident process per data directory"]
+    subgraph HUB["Hub — the assistant's core"]
         direction TB
         subgraph PIPE["A turn"]
             direction LR
@@ -21,11 +27,6 @@ flowchart TB
             direction LR
             N1["Ingest<br/>propose memory from<br/>what a sensor read"] ~~~ N2["Observe and<br/>consolidate"] ~~~ N3["Re-rule held<br/>notifications"] ~~~ N3b["Notice upcoming<br/>calendar events"] ~~~ N4["Recover in-flight work,<br/>delete expired records"]
         end
-        subgraph SN["Sensors — readers inside the hub process"]
-            direction LR
-            C1["Calendar file"] ~~~ C2["Mail store"]
-        end
-        N1 --> SN
         subgraph ST["Stores"]
             direction LR
             S1["Memory"] ~~~ S2["Conversations<br/>and episodes"] ~~~ S3["Goals, plans<br/>and evidence"] ~~~ S4["Permission trail<br/>decisions, grants, trust"] ~~~ S5["Archive<br/>and traces"]
@@ -34,7 +35,9 @@ flowchart TB
         BG --- ST
     end
     WD["Outside the process: model providers, search and forecast providers, tools"]
-    SP <--> HUB
+    CL <--> PIPE
+    SN --> PIPE
+    SN --> BG
     HUB <--> WD
     click B "https://github.com/leonapivato/ai-assistant/wiki/Spokes" "What a spoke is and how it connects"
     click T "https://github.com/leonapivato/ai-assistant/wiki/Spokes" "What a spoke is and how it connects"
@@ -46,12 +49,13 @@ flowchart TB
     click R "https://github.com/leonapivato/ai-assistant/wiki/Request-lifecycle" "How the reply reaches the client"
     style PIPE fill:#dbeafe,stroke:#2563eb,color:#172554
     style SN fill:#fdf2f8,stroke:#db2777,color:#831843
+    style CL fill:#f5f3ff,stroke:#7c3aed,color:#2e1065
     style BG fill:#f1f5f9,stroke:#64748b,color:#0f172a
     style ST fill:#fefce8,stroke:#ca8a04,color:#713f12
     style WD fill:#f8fafc,stroke:#94a3b8,color:#0f172a
 ```
 
-Blue is one turn, left to right. Grey is what the scheduler runs when no turn is running. Pink is the sensors it reads from: readers that live inside the hub process today, not spokes. Yellow is what the hub keeps. A linked box has a page; an unlinked box is explained only in code and ADRs so far.
+Purple is what carries a person's requests; pink is what supplies observations. Blue is one turn, left to right. Grey is what the scheduler runs when no turn is running. Yellow is what the hub keeps. \* The three starred sensors are readers that run inside the hub process and read files on its machine; the wire path beside them is how a spoke would deliver observations, and nothing in production sends on it yet. A linked box has a page; an unlinked box is explained only in code and ADRs so far.
 
 ## Where to read
 

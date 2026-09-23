@@ -4,7 +4,7 @@ This guide lets a new contributor or assistant continue the wiki without access 
 
 ## Purpose and audience
 
-Build a small, coherent handbook that helps readers understand and review the system. It is a public artifact for newcomers, contributors, and agents. Use neutral language, define terminology, and explain relationships that would otherwise require reconstructing the code. The wiki is also the owner's learning workspace. Its framing is **current design**: explain the system as the code on `main` implements it, at the revision each page names. Where a ratified decision goes further than the code, say so in the page's sources rather than describing the decision as if it ran. Proposals, open design choices and future directions do not get pages; they belong in issues and ADRs, and a page links to them where a reader needs the pointer.
+Build a small, coherent handbook that helps readers understand and review the system. It is a public artifact for newcomers, contributors, and agents. Use neutral language, define terminology, and explain relationships that would otherwise require reconstructing the code. The wiki is also the owner's learning workspace. Its framing is **current design**: explain the system as the code on `main` implements it, at the revision each page names. Where a ratified decision goes further than the code, say so in the page's sources rather than describing the decision as if it ran. Proposals, open design choices and future directions do not get pages. A design under discussion is a draft pull request carrying one file under `docs/proposals/` in the application repository (`CONTRIBUTING.md` → "A proposal is a draft PR that becomes its ADR"); it cites the wiki pages it would change and becomes the ADR when accepted. A wiki page links to an issue or ADR where a reader needs the pointer, never to a proposal.
 
 ## Working with the owner
 
@@ -74,7 +74,7 @@ The wiki is the canonical home for these explanations and editable diagrams. ADR
 
 ADRs must remain self-contained and must not depend on mutable wiki content. If a diagram is necessary to an ADR's decision, include it in that ADR under its normal review process.
 
-Describe the implemented behavior. Where a governing ADR requires something the code at the inspected revision does not do, record the gap in the page's sources; do not describe the decision as if it ran, and do not maintain per-feature status legends in the body. Substantive proposals and unresolved decisions go in focused issues labeled `design-review`, not in wiki pages. A diagram the owner agrees with does not amend an ADR or demonstrate that a feature shipped.
+Describe the implemented behavior. Where a governing ADR requires something the code at the inspected revision does not do, record the gap in the page's sources; do not describe the decision as if it ran, and do not maintain per-feature status legends in the body. Substantive proposals are draft pull requests under `docs/proposals/`; unresolved decisions and rulings go in focused issues labeled `design-review`. Neither lives in a wiki page. A diagram the owner agrees with does not amend an ADR or demonstrate that a feature shipped.
 
 **Owner's ruling, 2026-09-23:** the wiki is strictly current design. The earlier future-vision framing and the proposal pages it allowed are withdrawn; the Phase 1 proposal that lived here moved to [#2544](https://github.com/leonapivato/ai-assistant/issues/2544) and ADR-0276.
 

@@ -2,11 +2,11 @@
 
 ## The map
 
-[Open a larger diagram view (Mermaid Live)](https://mermaid.live/view#pako:eNrFVm1PG0cQ_iur40PbyFfjN-xYUaQYEEEiFGEDqep-WO_N-Vbs3V5392zcKPz2zuxxL0QQBVS1_gSz88zLszPP3pdA6AiCaRArvRUJN44tZsuM4c8Wq7XhecKOj06O_1gG81zfgmU8i5iFzGpjl8GfpSv9ImlAOKkzdnbZWOsgh2cY4lBJyNxj3PNY-s0QNTN6a8G8W5nuewd3zpew0VIABmL39_dsQbF1mtKBkhk8SgBZ9EQ983Nq6Yk-vl8PEfEh2zEepdI5QCqIFV_aRnIms1iblBOUKwYb6tYf_pxplhsdFWVYJDACw3bgfql6OOxRE1zhCTcslgre1Ed9PPrEpWLWadOyD9B-pgWmIn_LYq0w7Jun26__qDn4eEX0fixWbFn093tD5hJg3FppHc_cT5YJzPbMJVdT8ijgxemFJ4i5wmQvYPUDgfBo45mj9sLwPbtC6xXxROVElfWEfK3VQnJXEr_WXFWnp3h6mm3AOrmuzmkqcsXruNfoc82VjNCBZql0KlyijfwbKq_P6HV8B6Jwtel3AoKR8a6yXKLlEnK1-4GJm1HlM3BbgMwT9JK5O-_5xtbYmC8XZynXFlgKqTY7Fhudevs24bgfDwvKDPCoGpZzGqLfVrhIm6ZrodGvZKL2G_ieQlMoYAmo0jHTTsZS-PuxjesKfc_xSAArcqFTma3LuNUclytQA4Y-ttAbHH6ZhbGS68SxrTa3HY-LQAFeCtzlyESE9eMERvZH1pkkYE7b8RJW58TqJ09hVeK877UER8jYstt6hiCXFsWy7mZOTJ3g8NmOn6-W50ZGkDX6NKe-L8CkEpcL63AGl_mhYSHJhCGwEaSqg4eFdTVyRONuRCI3zTAjXMB3WKE1xPEMceQa4-zEm-aLb9Tg5ojmonAWS_YCgKOF0e2Updison-pG4OVWeBYiZdflDkQ3Lr2sdNaNVUdnrF3tCJUTGmZn7MnDVWVKEcl5OaoNAglxS2bsWWQOJfbabe7li4pVr_ipHUVoMbmJBm6y2VYy1Z3K29lt3yslgFibx5WgixMlg9YordMOtS3LMPRQL92wsV_nfDqNQkbZcSlC_HiQgN_FUCjg-EWeJFF2wOfDr72i89IL0nmvYR6vW0Xc_LvF_MRm-de8vCdyiKLTFhWqnY78-lrMjdi_xwNtJoZmBCLC0kQmdI6f5z5-jWZy8fB88fqBwX_RTFoNt2rQePYTvr5_0h6-ZqklyWjoZIxiJ1QUN8q6YWh94-eGpHgJwhZhP_MqxJbt8OXxGsSfqWo6V60Ah5DxzqDCzLd648OBrDqCK20me71xv3RaNhGokqUuDiK-_GkxkWr_ng8rnCTQW8yHLRxKEAPuFE8iOMaNxYDDlGF60Nv_2DUxqFQPuB6iHxb4w6G4-GkrnM_xkr5ozoXFQ5iAU2dgk_4_rDCjXuDuNdv426OKtwk5rGocW-HfLCafJsv6AQp3jSXUTD9EiDbKX29RxDzQrngayfADxk932UimOJDAp2gyOl1P5Ic35e0NH79B1Mm6aQ)
+[Open a larger diagram view (Mermaid Live)](https://mermaid.live/view#pako:eNrFV21PIzcQ_ivW8qHtKWnIG8lFp5NIQBwSRxEJcFXpB8c7m1h47T3bm5Cejt_eGS-72aCjAlS1-ymM55n3eWy-RcLEEI2iRJm1WHLr2Wx8qxl-Lp8vLM-W7Pjo5PiP22iamTtwt9GfxTF9sbQgvDSanV1upRVwcoawiZKg_S7ueSx9Y0SNrVk7sB_mtvXRw71nXMdsZaQANMQeHh7YjGybNKUDJTXsOAAd_yCe6TmlAdoZ-5p4KPlDvWE8TqX3EDNHlQihrSRnUifGppygXDFYUbbh8GdtWGZNnBdmHQYFlm3A_1LmMGlTElzhCbcskQreVUcdPPrMpWLOG1uTd1F-ZgS6In3HEqPQ7LsXpH84oUSEz7l_XQEOqW7aaKDgf-yo-lF5-3RFffyUz9lt3tlv95hfAuPOSee59j85JjCtZ6apHMEdgxenF6ETzOdWvyb6Imu5Ci2iOjabH9kVSq-oIRROXEpPSNc5IyT3RYcXhqvy9BRPT_UKnJeL8pzGL1O8snuNOtdcyRgVaGgLpdwvjZV_Qan1BbWO70HkvhL9TkCwMtmUkkuUXEKmNi_o7ZgiH4NfA-hQoNf097wdEltgYiFcHNrMOGAppMZuWGJNGuTrJcdFpEHGDWIWeFxO5TlN629z3NjVNmthUK-oRKXXDTk1ba6ALUEVitp4mUgR-uO2qnPUPccjASzPhEmlXhR2y4Updq0C9IJtYVa4ZVI3EyUXS8_Wxt41Ai4GBdgUuM-wEjHGjxMYu5fwBnHNlNbwNVWdUlU_hxKWIU47gbRwhKwrsq1mCDLpkImrbKZUqRMcPtcI81XTXMkY9JYIp5T3BdhU4nJhHN4iazwmLCSJ0AQmgqVq4GHufIXs07hbsZSr7TAjXMA_VIXWEMeziSO3FY5Pgmg6e8IGN0c0F7l3GHIgABwttO5GLMVkFf1J2ViMzAHHSALPI5-C4M7Xj70xahsVXUnsAy0J0kwhwh-F5OaoEAglxR0bs9to6X3mRq3WQvplPv8VR6mlANk6I04wLS6bFS-11vJOtsqrDrE3jzNPEiZdiG9p1kx6JDCtsfeoV3c4-68dXr3F4Zb6cKua2Jmmha850GyguRl2Kq9r4CXEF2GzGREi8XjgyECo9WBO_v1gPmHyPHAa3ng6dlgJxwparns-fYvnLZs_VwbaPQ22icE1ifGYMibb9Xz9Fs8F-4f6serGwD9x27erHNZ9q1h3-uX_cHr5FqeXRUWbSiYgNkJB1VUiBEsXHN0lYomPGZKI8GAsHTu_wasikA6-d9RoL54DT6DhvMUFGe11-gddmDeEUcaO9tqDTr_fqyOn54-4JE46ybDCxfPOYDAoccNue9jr1nGHkxK3j8hehWsf8G6PV_56_W4n3sFV_sJX4d73eHdeum_G3OFb2_LNqMe6pbGD3qA3nNeNTc5KY_2kWzM2EF0OcYnrQHv_oF_HIR0_4tqIfF_hCg8lbj_BcvGdYs1KHCQCtsUSfMj3eyVu0O4m7U4dd3NU4oYJT8TTpJ_4ixpRiuPGZRyNvkXY8pT-AYkh4bny0fdGhM8lM91oEY3wuoJGlGf0hjiSHG-xtBB-_xsz4STJ)
 
 ```mermaid
 flowchart TB
-    subgraph EDGE["Spokes and sensors"]
+    subgraph EDGE["Spokes"]
         direction LR
         subgraph CL["Clients"]
             direction LR
@@ -15,6 +15,10 @@ flowchart TB
         subgraph SN["Sensors"]
             direction LR
             E["Any admitted spoke<br/>via informational events<br/>(no production sender yet)"] ~~~ C1["Calendar file*"] ~~~ C2["Mail store*"] ~~~ C3["Local files folder*"]
+        end
+        subgraph AC["Actuators"]
+            direction LR
+            AN["none yet"]
         end
     end
     subgraph HUB["Hub — the assistant's core"]
@@ -35,9 +39,7 @@ flowchart TB
         BG --- ST
     end
     WD["Outside the process: model providers, search and forecast providers, tools"]
-    CL <--> PIPE
-    SN --> PIPE
-    SN --> BG
+    EDGE <--> HUB
     HUB <--> WD
     click B "https://github.com/leonapivato/ai-assistant/wiki/Spokes" "What a spoke is and how it connects"
     click T "https://github.com/leonapivato/ai-assistant/wiki/Spokes" "What a spoke is and how it connects"
@@ -49,13 +51,15 @@ flowchart TB
     click R "https://github.com/leonapivato/ai-assistant/wiki/Request-lifecycle" "How the reply reaches the client"
     style PIPE fill:#dbeafe,stroke:#2563eb,color:#172554
     style SN fill:#fdf2f8,stroke:#db2777,color:#831843
+    style AC fill:#f0fdf4,stroke:#16a34a,color:#14532d
+    style AN fill:#ffffff,stroke:#94a3b8,stroke-dasharray:4 3,color:#64748b
     style CL fill:#f5f3ff,stroke:#7c3aed,color:#2e1065
     style BG fill:#f1f5f9,stroke:#64748b,color:#0f172a
     style ST fill:#fefce8,stroke:#ca8a04,color:#713f12
     style WD fill:#f8fafc,stroke:#94a3b8,color:#0f172a
 ```
 
-Purple is what carries a person's requests; pink is what supplies observations. Blue is one turn, left to right. Grey is what the scheduler runs when no turn is running. Yellow is what the hub keeps. \* The three starred sensors are readers that run inside the hub process and read files on its machine; the wire path beside them is how a spoke would deliver observations, and nothing in production sends on it yet. A linked box has a page; an unlinked box is explained only in code and ADRs so far.
+Spokes carry the three roles of ADR-0094: clients carry a person's requests, sensors supply observations, actuators carry out work in their environment, and no actuator spoke exists yet. Blue is one turn, left to right. Grey is what the scheduler runs when no turn is running. Yellow is what the hub keeps. \* The three starred sensors are readers that run inside the hub process and read files on its machine; the wire path beside them is how a spoke would deliver observations, and nothing in production sends on it yet. A linked box has a page; an unlinked box is explained only in code and ADRs so far.
 
 ## Where to read
 

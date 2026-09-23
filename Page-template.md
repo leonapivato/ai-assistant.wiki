@@ -25,8 +25,8 @@ Responsibility and input overviews can use the map format too. Explain what thei
 - Keep the explanation and examples at the diagram's level of abstraction. Attribute behavior to the components shown at that level: a hub overview says what the hub does; its internal planner belongs on a page that opens up the hub. Examples may name concrete instances of the roles shown without tracing their internal mechanisms. Put deeper explanations on focused pages and supporting implementation notes in the collapsed footer.
 - Provide a larger-view link when the map is difficult to read inline. The link below uses [Mermaid Live's diagram view](https://mermaid.js.org/intro/getting-started.html); generate it from the page's Mermaid block and regenerate it whenever that block changes. The wiki block remains the maintained source.
 - Keep implementation hashes, inspection dates, source references, and supporting technical notes in the collapsed **Sources and verification** section at the end.
-- Follow Home's future-vision framing: describe the intended system without per-feature availability labels, implementation-status legends, or repeated future-vision notices. Keep unresolved design choices or contradictions with governing ADRs explicit; use linked issues for work and status.
-- Use feature-driven examples to show why the architecture matters to the user. They may describe the intended future experience under Home's framing; an illustration does not create a milestone commitment.
+- Describe the system as the code at the inspected revision implements it. Do not describe proposals, open design choices or unimplemented ADR clauses as behavior; where one matters to the reader, name it in the sources as a gap and link the issue or ADR. No per-feature status legends in the body.
+- Use feature-driven examples to show why the architecture matters to the user. An example may name illustrative values and integrations, but the behavior it walks through is the implemented behavior.
 - Use public, illustrative examples. Link published related pages only; omit discussion transcripts, progress logs, and future-page lists.
 
 ## Process and overview template
@@ -85,8 +85,8 @@ keep their internal mechanisms out of the walkthrough.]
 [Identify the governing design sources. If code informed the explanation,
 record: Implementation inspected at SHORT_REVISION (linked), on YYYY-MM-DD.]
 
-[State how these sources inform the intended design and any unresolved design
-questions. Keep implementation status in code, tests, and linked issues.]
+[State how these sources inform the explanation, and name any gap between a
+decision and the code at that revision. Keep status in code, tests, and issues.]
 
 - [Relevant implementation](REVISION_PINNED_CODE_URL).
 - [Governing ADR, including relevant amendments](ADR_URL).

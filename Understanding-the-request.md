@@ -2,7 +2,9 @@
 
 **How does the current implementation select a goal and record its understanding of the request?**
 
-This page describes the implementation at the revision recorded in Sources and verification. The proposed changes have their own page: [Understanding an activation — proposed design](https://github.com/leonapivato/ai-assistant/wiki/Understanding-an-activation-proposed-design).
+This page describes the implementation at the revision recorded in Sources and verification, with one addition checked at main on 2026-09-23: the understanding stage, below.
+
+**Understanding stage (main at b68e3ac1, ADR-0276).** Before goal association, the engine passes the activation's input through an understanding stage: one model call, with one repair attempt if the first answer is unusable, over the input text, the channel's recent context and a bounded window of recent assistant episodes across channels, and nothing else. It produces an **activation understanding**: the input's meaning, its references and what they resolve to, its relationships to recently seen material, the ground of each reading, and what is left unresolved. The understanding is retained with the activation's episode record; a stage that was not reached or that failed is recorded as such. At this revision nothing downstream consumes it: association and the planner's interpretation below run exactly as before, and the owner surface does not yet render it. The stage's contract is ADR-0276; the milestone delivering it is [M37](https://github.com/leonapivato/ai-assistant/milestone/4).
 
 The engine first selects or opens a goal. It then supplies that goal, conversation context and evidence to the planner, which can propose a revised **interpretation**: the outcome, constraints, conditions and success criteria. The initial goal-selection model receives a smaller input without conversation history or retrieved evidence.
 
@@ -153,18 +155,12 @@ The selected goal's interpretation can acquire another revision. A planner-retai
 
 This revision mechanism does not repeat completed actions or establish that old evidence is still applicable. Those duties belong to evidence handling and execution. Goal selection remains a separate decision made before the update: a valid association can select a closed goal and the engine reopens it. The association label checks do not determine whether the user actually intended to reopen work or request a new action concerning a completed result.
 
-## Related pages
-
-| Page | What you’ll understand |
-| --- | --- |
-| [Understanding an activation — proposed design](https://github.com/leonapivato/ai-assistant/wiki/Understanding-an-activation-proposed-design) | A fresh Phase 1 centered on activations, including proactive inputs. |
-
 <details>
 <summary>Sources and verification</summary>
 
 Application revision inspected: [ec0a23d4](https://github.com/leonapivato/ai-assistant/commit/ec0a23d4e46b0578032460441dc09b2a1d0acab9), 2026-09-17. This review checks the implementation mechanisms and existing controlled tests. It does not establish the current live model's reliability on every understanding scenario.
 
-The owner requested separate implementation and proposal pages on 2026-09-17. This page's map and explanation describe the inspected code. The proposed changes and outstanding design decisions live on the companion page; they do not change the implementation evidence below. This documentation split did not change application code or rerun the earlier test suite.
+The understanding-stage paragraph was checked against [b68e3ac1](https://github.com/leonapivato/ai-assistant/commit/b68e3ac1) on 2026-09-23: [UnderstandingStage](https://github.com/leonapivato/ai-assistant/blob/b68e3ac1/src/ai_assistant/orchestration/understanding.py), the engine's entry into it ahead of association, and [ActivationUnderstanding](https://github.com/leonapivato/ai-assistant/blob/b68e3ac1/src/ai_assistant/core/types.py) under ADR-0276 §§1–7. ADR-0276 §8's interfaces lane (episode rendering) had not merged at that revision. The rest of this page has not been rechecked since ec0a23d4.
 
 | Requirement checked | Implementation evidence |
 | --- | --- |

@@ -1,6 +1,6 @@
 [ai-assistant](https://github.com/leonapivato/ai-assistant) is a project building a personalized assistant around interchangeable language models, long-term memory, and tools. Its design centers on coordinating these parts to understand requests, gather information, and carry out work under explicit permissions.
 
-This wiki describes the **future vision of the system**: how its parts should work together and the user experiences that architecture should enable. Diagrams, explanations, and examples describe the intended design; they are not a feature-availability guide. Use code, tests, and issues to establish what is implemented today.
+This wiki explains **the system as it is**: how the code on `main` works, organized by the questions a reader asks, with diagrams and examples. Each page names the application revision it was checked against. Pages describe what is implemented and, where a governing decision goes further than the code, say so plainly. Proposals and design discussion are not kept here; they live in [issues](https://github.com/leonapivato/ai-assistant/issues) and, once decided, in the [ADRs](https://github.com/leonapivato/ai-assistant/tree/main/docs/adr).
 
 It is intended for readers exploring the architecture and contributors reviewing its design. No knowledge of earlier project discussions is assumed.
 
@@ -8,7 +8,7 @@ It is intended for readers exploring the architecture and contributors reviewing
 
 | Page | What you’ll understand |
 | --- | --- |
-| [System overview](https://github.com/leonapivato/ai-assistant/wiki/System-overview) | The hub-and-spokes architecture and the experiences it enables. |
+| [System overview](https://github.com/leonapivato/ai-assistant/wiki/System-overview) | The hub-and-spokes architecture. |
 
 The overview offers three routes: the hub’s responsibilities, the spokes at its edges, and a request’s journey across them. Each page answers one focused question and links to deeper explanations where needed. Navigation includes published pages only. For installation and operating instructions, use the [user guides](https://github.com/leonapivato/ai-assistant/tree/main/docs/guide).
 
@@ -16,35 +16,27 @@ The overview offers three routes: the hub’s responsibilities, the spokes at it
 
 **Definition pages** explain what a term means, show an example, and link back to the processes that use it. For example, [Advertised capability names](https://github.com/leonapivato/ai-assistant/wiki/Advertised-capability-names) explains one input to planning without adding another process map.
 
-## Reviewing the design
+## Currency
 
-The diagrams provide a shared basis for design review. Questions, corrections, and proposed changes can be recorded in [design-review issues](https://github.com/leonapivato/ai-assistant/issues?q=is%3Aissue%20label%3Adesign-review). Maintainers incorporate clarified explanations into the relevant pages; issues retain the discussion and development work.
-
-Pages explain the intended design without maintaining per-feature implementation status. Substantive design changes and unresolved choices belong in linked issues and, where required, architectural decisions.
-
-For the Phase 1 review, two companion pages explicitly separate [Understanding the request — current implementation](https://github.com/leonapivato/ai-assistant/wiki/Understanding-the-request) from [Understanding an activation — proposed design](https://github.com/leonapivato/ai-assistant/wiki/Understanding-an-activation-proposed-design). This lets readers compare the existing behavior with the changes under discussion.
-
-The Phase 2 review starts with [Investigating the request — current implementation](https://github.com/leonapivato/ai-assistant/wiki/Investigating-the-request), keeping the implemented baseline distinct from the proposed activation-based direction.
+Pages are updated lazily: a page is rechecked against `main` when it is next read or edited for a purpose, not on a schedule. Its **Sources and verification** section records the revision it was last checked against. A page checked against an older revision may describe behavior that has since changed; the revision is the reader's signal of how much to trust it.
 
 ## Sources and authority
 
 | Source | What it establishes |
 | --- | --- |
-| This wiki | Maintained explanations and diagrams of the intended system. |
+| This wiki | Maintained explanations and diagrams of the implemented system. |
 | [Architecture decision records (ADRs)](https://github.com/leonapivato/ai-assistant/tree/main/docs/adr) | Architectural decisions, constraints, and rationale, including amendments. |
-| [Code and tests](https://github.com/leonapivato/ai-assistant) | Evidence of implementation at the revision identified on a page. |
-| [Issues](https://github.com/leonapivato/ai-assistant/issues) and [GitHub Milestones](https://github.com/leonapivato/ai-assistant/milestones) | Issues hold development work, unresolved decisions and evidence; native milestones hold agreed delivery scope and acceptance status. Historical track checklists are not the current plan. |
+| [Code and tests](https://github.com/leonapivato/ai-assistant) | The implementation at the revision identified on a page. |
+| [Issues](https://github.com/leonapivato/ai-assistant/issues) and [GitHub Milestones](https://github.com/leonapivato/ai-assistant/milestones) | Issues hold development work, proposals, unresolved decisions and evidence; native milestones hold agreed delivery scope and acceptance status. |
 | [User guides](https://github.com/leonapivato/ai-assistant/tree/main/docs/guide) | Installation and operating instructions. |
 
-Collapsed source notes identify the decisions and any code revision used to inform an explanation. They provide evidence and context without turning these pages into a release checklist. The future vision does not override architectural decisions; unresolved design choices remain explicit.
-
-The wiki links to ADRs; ADRs remain self-contained and do not depend on wiki content. Revising or agreeing with a wiki diagram does not amend an ADR or establish that a change has shipped.
+The wiki links to ADRs; ADRs remain self-contained and do not depend on wiki content. Revising a wiki page does not amend an ADR.
 
 <details>
 <summary>Maintaining these notes</summary>
 
 Use the [page template](https://github.com/leonapivato/ai-assistant/wiki/Page-template) for concept pages. It defines the reading layout, diagram conventions, and placement of supporting evidence.
 
-The [maintainer guide](https://github.com/leonapivato/ai-assistant/wiki/Maintaining-the-wiki) explains how to continue this work, including the review workflow, source authority, and publishing process.
+The [maintainer guide](https://github.com/leonapivato/ai-assistant/wiki/Maintaining-the-wiki) explains how to continue this work, including source authority and the publishing process.
 
 </details>

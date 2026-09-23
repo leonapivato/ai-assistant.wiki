@@ -60,7 +60,7 @@ The web, phone, and home device are different ways to reach the same assistant. 
 
 Implementation inspected at [c1ba38e7](https://github.com/leonapivato/ai-assistant/commit/c1ba38e7c7a5fdae99be65a701fa2780d08197fd), on 2026-09-09.
 
-The role vocabulary and connection direction come from ADR-0094. The client interfaces and component wiring inform the explanation of shared state. The example illustrates the owner's intended experience of continuity and home-device coordination, consistent with the broader [project vision](https://github.com/leonapivato/ai-assistant/blob/c1ba38e7c7a5fdae99be65a701fa2780d08197fd/VISION.md). It does not settle device protocols or create a milestone commitment.
+The role vocabulary and connection direction come from ADR-0094. The client interfaces and component wiring inform the explanation of shared state. The example's home device is illustrative: the sensor and actuator roles are defined by ADR-0094, and the spokes that exist at this revision are the command-line client, the browser gateway and the voice interface. No home-device spoke is implemented.
 
 - [ADR-0094: spoke roles and boundaries](https://github.com/leonapivato/ai-assistant/blob/c1ba38e7c7a5fdae99be65a701fa2780d08197fd/docs/adr/0094-client-sensor-and-actuator-are-profiles-of-one-spoke.md), especially §§1–3, 6, 9–10.
 - [ADR-0083: resident hub](https://github.com/leonapivato/ai-assistant/blob/c1ba38e7c7a5fdae99be65a701fa2780d08197fd/docs/adr/0083-the-hub-is-a-resident-process.md) and [ADR-0084: client API](https://github.com/leonapivato/ai-assistant/blob/c1ba38e7c7a5fdae99be65a701fa2780d08197fd/docs/adr/0084-the-local-api-and-the-cli-as-a-client.md), including their amendment records.

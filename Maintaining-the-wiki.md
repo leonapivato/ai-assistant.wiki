@@ -4,11 +4,12 @@ This guide lets a new contributor or assistant continue the wiki without access 
 
 ## Purpose and audience
 
-Build a small, coherent handbook that helps readers understand and review the system. It is a public artifact for newcomers, contributors, and agents. Use neutral language, define terminology, and explain relationships that would otherwise require reconstructing the code. The wiki is also the owner's learning and design-review workspace. Its framing is future vision: explain the intended system and the user experiences it should enable. Home states that this is not a guide to current feature availability; do not repeat status labels throughout the pages.
+Build a small, coherent handbook that helps readers understand and review the system. It is a public artifact for newcomers, contributors, and agents. Use neutral language, define terminology, and explain relationships that would otherwise require reconstructing the code. The wiki is also the owner's learning workspace. Its framing is **current design**: explain the system as the code on `main` implements it, at the revision each page names. Where a ratified decision goes further than the code, say so in the page's sources rather than describing the decision as if it ran. Proposals, open design choices and future directions do not get pages; they belong in issues and ADRs, and a page links to them where a reader needs the pointer.
 
 ## Working with the owner
 
-1. Refine existing pages before choosing missing topics. Work in coherent batches of a focused page, its definitions, and their navigation. Consult governing ADRs, their amendments, relevant code, and the owner's design direction to ground the explanation.
+1. Refine existing pages before choosing missing topics. Work in coherent batches of a focused page, its definitions, and their navigation. Consult governing ADRs, their amendments and the code at `main` to ground the explanation.
+1. **Currency is lazy.** A page is rechecked against `main` when it is next read or edited for a purpose, not on a schedule. When you touch a page, recheck the claims you touch against the current revision and update its inspected revision; do not leave a page claiming a revision it was not actually checked against. Other pages keep their older revision until someone needs them.
 2. On process pages, maintain a concise explanation and a main Mermaid diagram at one level of detail. On definition pages, give a direct definition and a concrete example; no process map is required. Follow the page template for layout and supporting evidence.
 3. Publish the requested page or revision, link it in the conversation, and show the diagram when it helps the review. Routine authorized wiki edits do not need another approval round.
 4. The owner gives ideas and corrections in ordinary language; the assistant edits the diagrams. Do not require the owner to use an editor or manipulate diagram source.
@@ -53,12 +54,11 @@ The primary-parent map below is the maintained navigation structure. Each publis
 | Request lifecycle | System overview |
 | Task lifecycle | Request lifecycle |
 | Understanding the request | Task lifecycle |
-| Understanding an activation proposed design | Task lifecycle |
 | Investigating the request | Task lifecycle |
 | Page template | Home |
 | Maintaining the wiki | Home |
 
-`Understanding-the-request-proposed-design` is a compatibility link to the activation proposal, not a separate concept page; it is excluded from the primary-parent map.
+`Understanding-the-request-proposed-design` and `Understanding-an-activation-proposed-design` are redirect stubs left where proposal pages used to be, so that links from issues and milestones still land; they are not concept pages and are excluded from the primary-parent map.
 
 Breadcrumbs follow the parent chain. **Explore deeper** lists direct children, including definitions, and describes whether the destination explains a process or a term. **Related pages** connects other branches. A definition's parent is its primary explanatory home, not a restriction on which maps may link to it. Home keeps maintenance guidance separate from the system's reading entry points. Do not create empty pages to fill out the hierarchy.
 
@@ -74,11 +74,9 @@ The wiki is the canonical home for these explanations and editable diagrams. ADR
 
 ADRs must remain self-contained and must not depend on mutable wiki content. If a diagram is necessary to an ADR's decision, include it in that ADR under its normal review process.
 
-Describe intended behavior under Home's future-vision framing. Do not maintain implementation-status legends or per-feature availability notes in concept pages. Keep unresolved design choices and conflicts with governing ADRs explicit. Track substantive proposals and unresolved decisions in focused issues labeled `design-review`; link required implementation work and ADRs. Owner agreement on a diagram does not itself amend an ADR or demonstrate that a feature shipped.
+Describe the implemented behavior. Where a governing ADR requires something the code at the inspected revision does not do, record the gap in the page's sources; do not describe the decision as if it ran, and do not maintain per-feature status legends in the body. Substantive proposals and unresolved decisions go in focused issues labeled `design-review`, not in wiki pages. A diagram the owner agrees with does not amend an ADR or demonstrate that a feature shipped.
 
-**Owner-requested exception for the Phase 1 review, 2026-09-17:** [Understanding the request](https://github.com/leonapivato/ai-assistant/wiki/Understanding-the-request) documents the current implementation at its cited revision. [Understanding an activation — proposed design](https://github.com/leonapivato/ai-assistant/wiki/Understanding-an-activation-proposed-design) contains the new proposed design and open choices. Keep their maps and explanations separate, give both Task lifecycle as their primary parent, and link the pages to each other. Proposed behavior and implementation test results must not be presented as evidence for one another. This explicit page split takes precedence over the general future-vision framing for this pair.
-
-**Owner-requested extension for the Phase 2 review, 2026-09-17:** [Investigating the request](https://github.com/leonapivato/ai-assistant/wiki/Investigating-the-request) documents the current implementation, including differences from the governing ADRs. Its primary parent is Task lifecycle. Keep this baseline separate from the proposed activation-based Phase 1; do not present the Phase 1 proposal as already implemented in investigation.
+**Owner's ruling, 2026-09-23:** the wiki is strictly current design. The earlier future-vision framing and the proposal pages it allowed are withdrawn; the Phase 1 proposal that lived here moved to [#2544](https://github.com/leonapivato/ai-assistant/issues/2544) and ADR-0276.
 
 ## Publishing
 
@@ -92,7 +90,7 @@ Clone it separately from the application repository. Inspect local changes and p
 
 Wiki changes stay in this repository; do not automatically copy pages into the application's `docs/`, change agent instructions, or create an application PR. Wiki edits do not move the application's `main` branch or require its gates and rebases. Changes to application code, ADRs, or repository instructions follow that repository's existing process.
 
-For every revision, verify the changed explanation against the relevant ADRs, their amendments and supersessions, and the code. Record the inspected application revision in the page's sources; distinguish intended behavior from implementation evidence and make conflicts explicit. After publishing, verify that the live wiki contains the checked revision.
+For every revision, verify the changed explanation against the relevant ADRs, their amendments and supersessions, and the code. Record the inspected application revision in the page's sources and make conflicts between a decision and the code explicit. After publishing, verify that the live wiki contains the checked revision.
 
 Before publishing, check Markdown, page links, evidence references, and diagram syntax. Check visual rendering when a renderer is available, and distinguish that from checking Markdown output alone. Click modified diagram links and confirm that the expected explanation is visible; a changed URL alone does not verify the landing. Regenerate any larger-view link from the exact Mermaid source whenever the diagram changes.
 

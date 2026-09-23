@@ -2,7 +2,7 @@
 
 **How does the current implementation gather information, reconsider its plan and decide when to stop looking?**
 
-This page documents the current Phase 2 implementation at the revision in Sources and verification. It is the baseline for reviewing investigation alongside the [proposed activation-based Phase 1](https://github.com/leonapivato/ai-assistant/wiki/Understanding-an-activation-proposed-design), not an implementation of that proposal.
+This page documents the current Phase 2 implementation at the revision in Sources and verification. It has not been rechecked since that revision.
 
 Investigation currently lives inside a **planner-and-read loop**. The planner receives an already selected goal and the available context. It proposes a plan, optionally asks for information, and can reconsider both its understanding and its plan after those reads. Code services the reads and limits further rounds. There is no separate investigator that first produces a complete feasibility report for an otherwise uninvolved planner.
 
@@ -130,7 +130,6 @@ For the campsite scenario, the same mechanism can request relevant memory and th
 | Page | What you'll understand |
 | --- | --- |
 | [Understanding the request](https://github.com/leonapivato/ai-assistant/wiki/Understanding-the-request) | Current goal association and interpretation before and during this loop. |
-| [Understanding an activation — proposed design](https://github.com/leonapivato/ai-assistant/wiki/Understanding-an-activation-proposed-design) | The activation-based handoff under discussion, including proactive inputs. |
 | [Planning](https://github.com/leonapivato/ai-assistant/wiki/Planning) | The broader planner map; its older two-call investigation description is superseded by this page's inspected baseline. |
 
 <details>
@@ -149,6 +148,6 @@ Inspected on 2026-09-17 at application revision [ec0a23d4](https://github.com/le
 
 The older Planning, Read servicing and Plan revision pages retain earlier inspected revisions. This page is the current Phase 2 baseline; those pages' two-call limits must not be read as the current loop's behavior.
 
-Verification for this review: the investigation, read-outcome and goal-evidence test modules passed **139 tests**. A broader run including engine persistence tests was interrupted after it stopped producing progress; no complete passing result is claimed for that broader run. These checks are not a full lifecycle acceptance test or a comparative evaluation of the proposed design. Markdown, local link targets and diagram source were checked; no visual Mermaid rendering was available.
+Verification for this review: the investigation, read-outcome and goal-evidence test modules passed **139 tests**. A broader run including engine persistence tests was interrupted after it stopped producing progress; no complete passing result is claimed for that broader run. These checks are not a full lifecycle acceptance test. Markdown, local link targets and diagram source were checked; no visual Mermaid rendering was available.
 
 </details>

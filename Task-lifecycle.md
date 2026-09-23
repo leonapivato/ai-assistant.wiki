@@ -6,9 +6,9 @@ A task has six responsibilities: understand the request, investigate whether it 
 
 A **goal** describes the outcome being sought. An **attempt** records a particular effort toward it, including its phase, progress and reason for stopping. A **turn** is one interaction with the user. An attempt can pause across turns, and a goal can have several attempts. Ending a turn or attempt does not by itself establish that the goal was achieved.
 
-Phase 1 has two separate explanations for review: [Understanding the request](https://github.com/leonapivato/ai-assistant/wiki/Understanding-the-request) describes the current implementation; [Understanding an activation — proposed design](https://github.com/leonapivato/ai-assistant/wiki/Understanding-an-activation-proposed-design) interprets incoming activations using recent channel context and recent assistant episodes, preserving provisional understanding for later processing. It leaves work selection and the remainder of the phase structure open.
+Phase 1 is explained on [Understanding the request](https://github.com/leonapivato/ai-assistant/wiki/Understanding-the-request). The redesign of Phase 1 around activations is in progress under [M37](https://github.com/leonapivato/ai-assistant/milestone/4); that page records what of it has landed.
 
-The Phase 2 baseline is [Investigating the request](https://github.com/leonapivato/ai-assistant/wiki/Investigating-the-request): the current planner-and-read loop, its evidence records, stopping rules and implementation boundaries. Its relationship to the proposed Phase 1 is under review.
+Phase 2 is explained on [Investigating the request](https://github.com/leonapivato/ai-assistant/wiki/Investigating-the-request): the planner-and-read loop, its evidence records, stopping rules and implementation boundaries.
 
 ## The map
 
@@ -22,7 +22,7 @@ flowchart TD
     G["Retained goal<br/>Understanding, evidence and effects"] --- U
     G --- P
     G --- V
-    click U "https://github.com/leonapivato/ai-assistant/wiki/Understanding-the-request" "Read the current Phase 1 implementation and its link to the proposed design"
+    click U "https://github.com/leonapivato/ai-assistant/wiki/Understanding-the-request" "Read the Phase 1 implementation"
     click I "https://github.com/leonapivato/ai-assistant/wiki/Investigating-the-request" "Read the current Phase 2 investigation implementation"
 ```
 
@@ -58,7 +58,6 @@ Corrections and clarification can arrive on subsequent turns. Live steering duri
 | Page | What you’ll understand |
 | --- | --- |
 | [Understanding the request](https://github.com/leonapivato/ai-assistant/wiki/Understanding-the-request) | Current implementation: association inputs, goal selection, interpretation and clarification. |
-| [Understanding an activation — proposed design](https://github.com/leonapivato/ai-assistant/wiki/Understanding-an-activation-proposed-design) | Proposed flow: understand an activation in short-term context, retaining grounding and uncertainty for later processing. |
 | [Investigating the request](https://github.com/leonapivato/ai-assistant/wiki/Investigating-the-request) | Current implementation: read selection, repeated rounds, evidence retention, stopping rules and gaps against the ADRs. |
 
 ## Related pages

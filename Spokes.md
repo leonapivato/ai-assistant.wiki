@@ -46,7 +46,7 @@ If the home device also reports room temperature and carries out a permitted adj
 <details>
 <summary>Sources and verification</summary>
 
-Design grounded in ADR-0094 and client boundaries inspected at [34b3f9e9](https://github.com/leonapivato/ai-assistant/commit/34b3f9e9cc9aec6af051e13fb0ce06bd1c3f2e63), on 2026-09-09. The home-device example illustrates the intended experience; it does not choose device protocols or a speech-processing deployment.
+Design grounded in ADR-0094 and client boundaries inspected at [34b3f9e9](https://github.com/leonapivato/ai-assistant/commit/34b3f9e9cc9aec6af051e13fb0ce06bd1c3f2e63), on 2026-09-09. The home-device example illustrates the ADR-0094 roles; no such spoke is implemented at this revision, and the spokes that exist are the command-line client, the browser gateway and the voice interface.
 
 - [ADR-0094: spoke roles, connection direction, and edge responsibilities](https://github.com/leonapivato/ai-assistant/blob/34b3f9e9cc9aec6af051e13fb0ce06bd1c3f2e63/docs/adr/0094-client-sensor-and-actuator-are-profiles-of-one-spoke.md), especially §§1–3, 5–9.
 - [Gateway boundary](https://github.com/leonapivato/ai-assistant/blob/34b3f9e9cc9aec6af051e13fb0ce06bd1c3f2e63/src/ai_assistant/interfaces/gateway/server.py) and [command-line interface](https://github.com/leonapivato/ai-assistant/blob/34b3f9e9cc9aec6af051e13fb0ce06bd1c3f2e63/src/ai_assistant/interfaces/cli.py).

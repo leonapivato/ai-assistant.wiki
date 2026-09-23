@@ -45,7 +45,7 @@ flowchart TB
     style WD fill:#f8fafc,stroke:#94a3b8,color:#0f172a
 ```
 
-Read top to bottom. A spoke delivers an input to the hub; the hub runs it through one turn and returns a reply. Between turns the hub's scheduler runs the jobs on the middle row. Everything the hub keeps lives in the stores; spokes keep no authoritative state. The bottom box is everything outside the process the hub calls: model providers, the search and forecast providers the owner configured, and tools. A box with a link has a page; a box without one is drawn so the shape stays honest, and is explained only in code and ADRs for now.
+Blue is one turn, left to right. Grey is what the scheduler runs when no turn is running. Yellow is what the hub keeps. A linked box has a page; an unlinked box is explained only in code and ADRs so far.
 
 ## Where to read
 

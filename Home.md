@@ -4,12 +4,12 @@
 
 ## The map
 
-[Open a larger diagram view (Mermaid Live)](https://mermaid.live/view#pako:eNrFVm1v2zYQ_iuE8lWaY8duMqMoUG9FEmBLDctJOtT7QFMniwhNaiRl1yv63_dQqmQ7RoE2GDZ9sOW7e-7l4d3RnyNhMorGUa7MVhTcevbbbKEZHlctV5aXBUunHxdRWponcovoz0YZnkxaEl4azeaTvXQC44k1W0f29dL23nj65BnXGdsYKejIwRymv5j1OmiV1Hsl6exZDjf3we9NtWSLanDeHzKjiVlyMiPtWWmNIOdYSZZl3POvqRm7-46EuxjT2-k7BHnLfGX1EfAY3BLUPm8DCKoND-q6aDCpNSkmdVl5uGJJ8obdw-5eZ2SdR8Wt9DqgnTNCck81eGW4arW30N7qDTkvV60-0FUqrlubB9g8cCVROQWmG6PKF8bKv6m1-gCrd59IVL4T_RGAZGW-ayUzSGZUqmPeuuM4omsSMp-Q3xLpmjL3A5zd9evCViiMOVNZHF9DHFeIxm3MaM2lOvF4NwDu_RLNtdnXKox2pqn_FHABwJ3xKLK2RUKwRtsgRFUKs5Z6dQoaho5HYWUXo6zsir6DlTQ0dYrWox-hIw10_E7r5x1b6wb1mKAJrKs7zHVdQKV0GN_TSGmo-hp95OK6VQ4gmzAy4pSoNNQ8JbuWzoUUvQX_NSwjIYMIvlCj9vj2tnL-1MUo9LIVhdzsOxV-xLMMO-a6l8dQPipRYZRDhtbFtQdHHP5iloNQwZ1HaGPU3l06Za9D44bZbSThrZE9HgiSJMHRNILJ9dFPoaR4YhO2iArvSzfu9VbSF9XyJzRHT5HRvAyjbXpcJhzchOn1va18kr12KQL7WHCsOeaChElXb7zCbJn0DA2nce6wOww4_68D3r8k4H5fYU4SX1Bi6a-KwuHD3bwgVh1aMLys6sFkYYsx_nWxoXuOk7n-95O5QfG8XkQslzpzYMKxZpceRr59SeT9Cv4WDWHKNNkEyUHHcaEZUx5HfnhJ5GZl1_yxbs3jZxwuu3ZW68HeGx4G_fB_BJ29JOisYTRRMiexE4q6UwXfuOtxK-GTi4JcLUEo3P1tYOd3ippZz6VS47NsSTyn2HmLARmfDUavLmgZC6OMHZ_1Lwej0fAQiaXQ4PJ-Psp_7nCvhpfDqw53ngPJD3HpvMVRLuiqwwl-xc-HLe6yf5H3BwsdxdEaDHKZRePPEapYh_9eGeW8Uj76Eke4tk260yIaY8VSHFVluNV-lRybd90Iv_wDHk0lSw)
+[Open a larger diagram view (Mermaid Live)](https://mermaid.live/view#pako:eNrFVm1v2kgQ_isr5yscgUBDUVSpXKok0l2KMHmpSj8s6zFeZb3r211DadX89s6sa2MiRWqjqucPYGae2Zln3pavkTAJRJMoVWYrMm49W0yXmuHjytXa8iJj8ezjMooL8wBuGX2qlPQk0oLw0mj2z3wvnSJ4as3WgT1b2d4bD5894zphGyMFHBywQOjfJs9Jq6TeK0EnT2K4vKFzL8sVW5aD4_6QGQ3MgpMJaM8KawQ4xwqwLOGe_wjN2N0zAdccD3zMrmbv0Mlb5kurDwyfZ0vPWzJC1YaTGg1Zt_uG3aD0RidgnUd-tfSCsM4ZIbmHkJ-14arWXqH2Sm_Aebmu9ZScQvHm3FvE3HIlkSdQXitQ6TNj5ReoUfeIevcZROkb0QcyBCvTXS2Zo2QOhTrMUpP8g-RMKfIp-C2ADglyv5Ch634gtkZizJnSYrFC2IIr9MZth0HOZUjD4-Mjux4g_P0KO2izpyiMdqai3eBOEHdtPFIKEHSPIGwJPLAshMmlXjfYITUxRl80JxalXcNPUI-pT2PsJvgVzjFx_hfyqglDDPEgNDwW2LrQK66pMBTS4SC6BkrULrA1XCdUv4XcUM-LJgkxEZuBzaVzFIe3mMmATkBIEuERSER7_Pa2dL6xHFEzWpHJzb7V0Fw84XmQFRoSbJ4uNkRr5i-CKF48Gd-7cypk6akmzGdQD-qE5UhW0U9iYzEyBxwjCYsixUwL7nxb7Y1R-6jiGTujBsatUAnwpZLcnVcCoaR4YFO2jDLvCzfp9dbSZ-XqL-yKngKjeUHzanpcdjkmjobU97byQfbqTYe2dxnH3cUcSZh0IbrMbJn0DDtNY-UR13a4-NMOb17icL-WcEC6WJeuhf9KoM7A4xZYp7KNYPiyDoPIaFkx_mN_hWXXDubi9wdzieR52DcslTpxmAnHqpXZ9nz1Es_7TftcGmjyNNguBoc6jreUMcWh59uXeK42c8gfa7Y5_uzQDVYPchj2PbDt9P7_cDp_idN5ldGukimInVDQVJXWgaXLBz-5yMAFCbrCC7127PxOQbVyUqnU5ChZAU-h47zFAZkcDUavTmDVEUYZOznqnw5Go2HbEvdSZZf201H6urF7NTwdjhu74xQtedsuXtR2kAoYN3aCj_nxsLY77Z-k_UHb7u68thunPBWN3eshP1mNn_qLOlGOmecyiSZfI2Sf0x-xBFJeKh9960R4q5t4p0U0wb0Nnags6PY7lxzXeV4Jv30HH_Q4nQ)
 
 ```mermaid
-flowchart LR
+flowchart TB
     subgraph SP["Spokes"]
-        direction TB
+        direction LR
         B["Browser<br/>text and voice"]
         T["Command line"]
     end
@@ -17,29 +17,22 @@ flowchart LR
         direction TB
         subgraph PIPE["A turn"]
             direction LR
-            A["Activation<br/>channel input"] --> U["Understand"] --> G["Associate<br/>goal"] --> I["Investigate<br/>and plan"] --> V["Validate and<br/>authorize"] --> X["Execute"] --> Y["Verify"] --> R["Reply"]
+            A["Activation"] --> U["Understand"] --> G["Associate<br/>goal"] --> I["Investigate<br/>and plan"] --> V["Validate and<br/>authorize"] --> X["Execute"] --> Y["Verify"] --> R["Reply"]
         end
         subgraph BG["Between turns"]
             direction LR
-            N1["Ingest sources<br/>calendar, email"]
-            N2["Observe and<br/>consolidate"]
-            N3["Notify<br/>reconsider, upcoming"]
-            N4["Sweep and<br/>purge"]
+            N1["Ingest sources<br/>calendar, email"] ~~~ N2["Observe and<br/>consolidate"] ~~~ N3["Notify<br/>reconsider, upcoming"] ~~~ N4["Sweep and<br/>purge"]
         end
         subgraph ST["Stores"]
             direction LR
-            S1["Memory"]
-            S2["Conversations<br/>and episodes"]
-            S3["Goals, plans<br/>and evidence"]
-            S4["Permission trail<br/>decisions, grants, trust"]
-            S5["Archive<br/>and traces"]
+            S1["Memory"] ~~~ S2["Conversations<br/>and episodes"] ~~~ S3["Goals, plans<br/>and evidence"] ~~~ S4["Permission trail<br/>decisions, grants, trust"] ~~~ S5["Archive<br/>and traces"]
         end
+        PIPE --- BG
+        BG --- ST
     end
-    W["Model providers,<br/>search, forecast, tools"]
-    SP <--> PIPE
-    PIPE <--> W
-    PIPE --- ST
-    BG --- ST
+    WD["Outside the process: model providers, search and forecast providers, tools"]
+    SP <--> HUB
+    HUB <--> WD
     click B "https://github.com/leonapivato/ai-assistant/wiki/Spokes" "What a spoke is and how it connects"
     click T "https://github.com/leonapivato/ai-assistant/wiki/Spokes" "What a spoke is and how it connects"
     click U "https://github.com/leonapivato/ai-assistant/wiki/Understanding-the-request" "The understanding stage and goal association"
@@ -51,9 +44,10 @@ flowchart LR
     style PIPE fill:#dbeafe,stroke:#2563eb,color:#172554
     style BG fill:#f1f5f9,stroke:#64748b,color:#0f172a
     style ST fill:#fefce8,stroke:#ca8a04,color:#713f12
+    style WD fill:#f8fafc,stroke:#94a3b8,color:#0f172a
 ```
 
-Read left to right. A spoke delivers an input to the hub; the hub runs it through one turn and returns a reply. Between turns the hub's scheduler runs the jobs on the lower row. Everything the hub keeps lives in the stores; spokes keep no authoritative state. The right-hand box is everything outside the process the hub calls: model providers, the search and forecast providers the owner configured, and tools. A box with a link has a page; a box without one is drawn so the shape stays honest, and is explained only in code and ADRs for now.
+Read top to bottom. A spoke delivers an input to the hub; the hub runs it through one turn and returns a reply. Between turns the hub's scheduler runs the jobs on the middle row. Everything the hub keeps lives in the stores; spokes keep no authoritative state. The bottom box is everything outside the process the hub calls: model providers, the search and forecast providers the owner configured, and tools. A box with a link has a page; a box without one is drawn so the shape stays honest, and is explained only in code and ADRs for now.
 
 ## Where to read
 

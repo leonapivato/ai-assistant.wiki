@@ -2,7 +2,7 @@
 
 ## The map
 
-[Open a larger diagram view (Mermaid Live)](https://mermaid.live/view#pako:eNrFVm1v2kgQ_isr5yscgUBDUVSpXKok0l2KMHmpSj8s6zFeZb3r211DadX89s6sa2MiRWqjqucPYGae2Zln3pavkTAJRJMoVWYrMm49W0yXmuHjytXa8iJj8ezjMooL8wBuGX2qlPQk0oLw0mj2z3wvnSJ4as3WgT1b2d4bD5894zphGyMFHBywQOjfJs9Jq6TeK0EnT2K4vKFzL8sVW5aD4_6QGQ3MgpMJaM8KawQ4xwqwLOGe_wjN2N0zAdccD3zMrmbv0Mlb5kurDwyfZ0vPWzJC1YaTGg1Zt_uG3aD0RidgnUd-tfSCsM4ZIbmHkJ-14arWXqH2Sm_Aebmu9ZScQvHm3FvE3HIlkSdQXitQ6TNj5ReoUfeIevcZROkb0QcyBCvTXS2Zo2QOhTrMUpP8g-RMKfIp-C2ADglyv5Ch634gtkZizJnSYrFC2IIr9MZth0HOZUjD4-Mjux4g_P0KO2izpyiMdqai3eBOEHdtPFIKEHSPIGwJPLAshMmlXjfYITUxRl80JxalXcNPUI-pT2PsJvgVzjFx_hfyqglDDPEgNDwW2LrQK66pMBTS4SC6BkrULrA1XCdUv4XcUM-LJgkxEZuBzaVzFIe3mMmATkBIEuERSER7_Pa2dL6xHFEzWpHJzb7V0Fw84XmQFRoSbJ4uNkRr5i-CKF48Gd-7cypk6akmzGdQD-qE5UhW0U9iYzEyBxwjCYsixUwL7nxb7Y1R-6jiGTujBsatUAnwpZLcnVcCoaR4YFO2jDLvCzfp9dbSZ-XqL-yKngKjeUHzanpcdjkmjobU97byQfbqTYe2dxnH3cUcSZh0IbrMbJn0DDtNY-UR13a4-NMOb17icL-WcEC6WJeuhf9KoM7A4xZYp7KNYPiyDoPIaFkx_mN_hWXXDubi9wdzieR52DcslTpxmAnHqpXZ9nz1Es_7TftcGmjyNNguBoc6jreUMcWh59uXeK42c8gfa7Y5_uzQDVYPchj2PbDt9P7_cDp_idN5ldGukimInVDQVJXWgaXLBz-5yMAFCbrCC7127PxOQbVyUqnU5ChZAU-h47zFAZkcDUavTmDVEUYZOznqnw5Go2HbEvdSZZf201H6urF7NTwdjhu74xQtedsuXtR2kAoYN3aCj_nxsLY77Z-k_UHb7u68thunPBWN3eshP1mNn_qLOlGOmecyiSZfI2Sf0x-xBFJeKh9960R4q5t4p0U0wb0Nnags6PY7lxzXeV4Jv30HH_Q4nQ)
+[Open a larger diagram view (Mermaid Live)](https://mermaid.live/view#pako:eNrFVm1v2zYQ_iuE8tWa45fUrlEUqJMiCbC6RuQkHZZ9oKmTRYQSNZKykxXNb98dZb04WIYlGDZ_su-Fd_fc3XP-HggdQzALEqV3IuXGsdX8Lmf4seV6Y3iRsmj5610QFfoe7F3wW6WkTywNCCd1zn6-aqVzNJ4bvbNgPqxN_6ODB8d4HrOtlgIOHlih6anOMtIqmbdKyONnOVxc07sX5ZrdlcPjwZjpHJgBK2PIHSuMFmAtK8CwmDu-T02bxxcSrms8iLG8XH7GIJ-YK01-4PhytfT5RE6o2nJSoyMLw4_sGqXXeQzGOqyvlp6TrbVaSO7A47PRXNXaS9Re5luwTm5qPYFTKN68e4M2N1xJrBMI18qodKk28g-orb6h1ecHEKVrRL-QIxiZPNaSK5RcQaEOUWrAPwBnTpnPwe0Acg-QfQVCi4EvbIOF-XSxX4W2wDLIsEcsMTrz8l3KcVaYhdxqg-3lHrenpye2GOILX9c4VNu2aqHRrkKisRv5mkJTKmApqMow104mUvj-2NZ0jbYLVAlgZSF0JvNN9S5XCAI3DLY4Xa3D2L8t9BbHTOZhouQmdWynzX3P-8WgAJsCDwUiEWP-QpvY_gNwowVtmK_a1gNO1ePwYCAacuZSrAfHfz_qrwD_lMA_rUtKpGrAOiVQv3CpmMVdgZcTXQz8vESLv8qdtjgi_9ckFVFSX3z762yioacDHH9jq0418w-FtEhTTSci6vI5Lo7t-d3oWG6JEURTYkQ9W4LJpLWUhzNY7r5ZQpIIn8BCsM09VJbWNZ4ntKpGpHLbLiK6C_ibjhKFIFQhrkuHEc-9KFo9I7fbM5rp0jX93fd2xjIsVtFPqsZgZhY4ZuJpNEGkBbeuq3ZaqzaraMk-ULuQMysBfqkkt2eVQCgp7tmc3QWpc4Wd9fsb6XC6fsIl6CvQOS-IzXSfy5AjcERhrr-T97Jf3wH0vd1vK0mYtD67VO-YdAw3M8fOo1034Oq_Dnj9loAtaSMfhNiX0MDvJdBk4HMr7FPZtcDd4RvPSYyonPE9u_tT0E3m_N9P5gKL556Nca_zGMnCWVYdlG7ky7dEbu_QSzDQ5uVgQkwuJLZiSuviMPLNWyJXd8vjx5pbhz97dN_rRfbL3hp2g377P4JevSXoVYVoqGQC4lEQM--7SnRg6DTTHRApWC_BUHiQ6sDWPeKR85SDrK5mR_EaeAI96wwuyOxoePJuBOue0Eqb2dFgMjw5GXc9o8XeL4mTYTJt_OL1cDKZ1H7T0WA6HnX9kM_2foPkJHnf-L0bT8bTJt5xghH5QbxV7QeJgDae4FN-PK79JoNRMhh2_W7Par9pwhPR-L0f89F6-jxe0Asy7BiXcTD7HiBqGf29jSHhpXLBj16A_5V09JiLYIZ8D72gLOgPxJnkeAaySvjjT2GAo7c)
 
 ```mermaid
 flowchart TB
@@ -19,8 +19,13 @@ flowchart TB
         end
         subgraph BG["Between turns"]
             direction LR
-            N1["Ingest sources<br/>calendar, email"] ~~~ N2["Observe and<br/>consolidate"] ~~~ N3["Notify<br/>reconsider, upcoming"] ~~~ N4["Sweep and<br/>purge"]
+            N1["Ingest<br/>propose memory from<br/>what a sensor read"] ~~~ N2["Observe and<br/>consolidate"] ~~~ N3["Re-rule held<br/>notifications"] ~~~ N3b["Notice upcoming<br/>calendar events"] ~~~ N4["Recover in-flight work,<br/>delete expired records"]
         end
+        subgraph SN["Sensors — readers inside the hub process"]
+            direction LR
+            C1["Calendar file"] ~~~ C2["Mail store"]
+        end
+        N1 --> SN
         subgraph ST["Stores"]
             direction LR
             S1["Memory"] ~~~ S2["Conversations<br/>and episodes"] ~~~ S3["Goals, plans<br/>and evidence"] ~~~ S4["Permission trail<br/>decisions, grants, trust"] ~~~ S5["Archive<br/>and traces"]
@@ -40,12 +45,13 @@ flowchart TB
     click X "https://github.com/leonapivato/ai-assistant/wiki/Execution" "Validation, permission and execution"
     click R "https://github.com/leonapivato/ai-assistant/wiki/Request-lifecycle" "How the reply reaches the client"
     style PIPE fill:#dbeafe,stroke:#2563eb,color:#172554
+    style SN fill:#fdf2f8,stroke:#db2777,color:#831843
     style BG fill:#f1f5f9,stroke:#64748b,color:#0f172a
     style ST fill:#fefce8,stroke:#ca8a04,color:#713f12
     style WD fill:#f8fafc,stroke:#94a3b8,color:#0f172a
 ```
 
-Blue is one turn, left to right. Grey is what the scheduler runs when no turn is running. Yellow is what the hub keeps. A linked box has a page; an unlinked box is explained only in code and ADRs so far.
+Blue is one turn, left to right. Grey is what the scheduler runs when no turn is running. Pink is the sensors it reads from: readers that live inside the hub process today, not spokes. Yellow is what the hub keeps. A linked box has a page; an unlinked box is explained only in code and ADRs so far.
 
 ## Where to read
 

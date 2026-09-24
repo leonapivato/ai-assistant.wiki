@@ -8,16 +8,14 @@ A **sensor** brings input from the world into the hub. An **internal sensor** ru
 flowchart LR
     EX["External sensor<br/>in a spoke"]
     CH(["Channel"])
-    subgraph HUB["The hub"]
-        H["Hub"]
-        IN["Internal sensor"]
-    end
+    H["Hub"]
+    IN["Internal sensor<br/>inside the hub"]
     EX -- "push" --> CH
     EX -. "doorbell · not built" .-> CH
     EX -. "pull · not built" .-> CH
     CH --> H
     IN -- "pull" --> H
-    style HUB fill:#eff6ff,stroke:#2563eb,color:#172554
+    style H fill:#dbeafe,stroke:#2563eb,color:#172554
     style CH fill:#fdf2f8,stroke:#db2777,color:#831843
     linkStyle 0 stroke:#db2777,stroke-width:2px
     linkStyle 1,2 stroke:#9ca3af,stroke-width:1.5px

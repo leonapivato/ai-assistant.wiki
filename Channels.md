@@ -6,7 +6,7 @@ A **channel** is the path between an external sensor and the hub, owned by neith
 
 ## What a channel decides
 
-| | |
+| It decides | How |
 | --- | --- |
 | **How the input is handled** | The channel type picks the policy. There are two today: a **conversation**, which carries replies, and an **informational event**, which is input only. |
 | **What belongs together** | Inputs on the same channel share its identity: typed and spoken input in one conversation are one channel, whichever spoke sent them. |

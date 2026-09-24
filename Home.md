@@ -6,16 +6,17 @@ The being meets the world through two kinds of part. **Sensors** bring the world
 
 ## The map
 
-[Open a larger diagram view (Mermaid Live)](https://mermaid.live/view#pako:eNpN0TtvwjAQAOC_YpkVGkgCiaIKidKBoWJoWjHUHS5-EAsnRn4UIcR_r3kkijff3Xd3si-YasZxgbBQ-kRrMA59fJIWhbP7Ifir5uikjWKvlYmWsqXKM9nu0Vl7gn_RZLJE5TbUlby12tgutvl-C8GNr-7MhSYVD6xLr9Yhu6LOgxug3WMsVZIebh0QwbVzR1tE0V662lcvVDeR4rqFo_wLNAI5AWulddC66CQPMgojCX70se6s-L2PkEoVI1ZxEHxsndEHXozi-SLh1ZhqpU0xmmXxfJ4OYbl9OsFELPLesSrOsqxzeTLL02ToVuvOTYNMezdbQJJCPy-dJzEbul3HcgGC9myRZmnerzkVYVHAY4QbbhqQ7PZzF4LDCzechAvBjAvwyhF8vZWBd7o8tzSknPE8RPyRgePvEvYGmmf4-g_i06Tc)
+[Open a larger diagram view (Mermaid Live)](https://mermaid.live/view#pako:eNplkT1PwzAQhv-K5S4gtaQfaVNFqANi6MBEQR0ww8V2GiuOHdlnQlXx33GaUiHw5rv3ec46nyi3QtKc0FLbjlfgkDw9M0Pi2d-8MfpSSdJZp8V94ZKNMlwHocyBHG1g9P2WTCaEUS-Nt86TwvUthUQZRmNrQ7avD71lG4ozj9FWyBjq2WFKTAwS4BgAew0H5469xga8ePZDmGvF6zPCaIXY-jxJDgqrUNxx2yRaWgOt-oiaBNQEvFcewWDSqVol8RGMDh6PRy3PnlJpnY9EIaGUY4_O1jIfzZerhSzG3Grr8tEsmy-X6W9wf8HKdQklv2KrNEvXV2xaRhAGTCtT787olPykRTHPsuwCTzolsMrn7edfYHYFZitYpPAPoGNCG-kaUKL_xxOjccuNZPHCqJAlBB23-NXHIKDdHQ2PLXRBxkpoBaB8VHBw0FzKX9-Se6yM)
 
 ```mermaid
 flowchart LR
-    W["The world<br/>including you"] --> SN["Sensors"] --> HUB["Hub<br/>the being"] --> AC["Actuators"] --> W
+    W(["The world<br/>including you"]) -- "sensors bring it in" --> HUB(["Hub<br/>the being"])
+    HUB -- "actuators carry it out" --> W
     click HUB "https://github.com/leonapivato/ai-assistant/wiki/Hub"
     style HUB fill:#dbeafe,stroke:#2563eb,color:#172554
-    style SN fill:#fdf2f8,stroke:#db2777,color:#831843
-    style AC fill:#f0fdf4,stroke:#16a34a,color:#14532d
     style W fill:#f8fafc,stroke:#64748b,color:#0f172a
+    linkStyle 0 stroke:#db2777,stroke-width:2px
+    linkStyle 1 stroke:#16a34a,stroke-width:2px
 ```
 
 The loop is the point: what the hub does changes the world, and it senses the result. The loop does not wait for you. Between conversations the hub starts work of its own, such as updating its sources and learning from past conversations.

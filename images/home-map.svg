@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 620" width="760" height="620" role="img" aria-labelledby="t d">
-  <title id="t">The hub, the being, inside the world</title>
+  <title id="t">The hub, the assistant itself, inside the world</title>
   <desc id="d">The hub sits at the centre of the world. Sensors bring things in from the world: the web, your calendar, email and files, a weather forecast. Actuators carry its decisions out: an email it sends, a booking it makes. You are part of the world, and a conversation is both: it senses what you say and writes the reply.</desc>
   <style>
     :root { --bg:#ffffff; --world:#f8fafc; --world-line:#94a3b8; --ink:#0f172a; --muted:#475569;
@@ -34,7 +34,7 @@
   <text class="worldlabel" x="380" y="58">THE WORLD</text>
   <circle class="hub" cx="380" cy="290" r="84"/>
   <text class="hubname" x="380" y="286">Hub</text>
-  <text class="hubsub" x="380" y="310">the being</text>
+  <text class="hubsub" x="380" y="310">the assistant itself</text>
   <line class="sense" x1="380" y1="140" x2="380" y2="198" marker-end="url(#sense)"/>
   <rect class="pill" x="342" y="82" width="76" height="32" rx="16"/>
   <text class="item" x="380" y="103">the web</text>

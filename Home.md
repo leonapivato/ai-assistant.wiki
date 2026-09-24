@@ -1,16 +1,16 @@
 **What is this system?**
 
-A being, and the ways it meets the world. The **hub** is the being: what persists whichever way you reach it, its memory, its understanding of you, its judgment about what it may do, and the work it carries on between conversations. The language model it reasons with is not the being. It is a faculty the hub uses and can exchange; what makes the assistant yours lives in the hub.
+An assistant, and the ways it meets the world. The **hub** is the assistant itself. Whichever device you use, you reach the same hub, and it holds what makes the assistant yours: its memory, its understanding of you, its judgment about what it may do, and the work it carries on between conversations. The language model is not the assistant. The hub uses a model to reason and can exchange it for another; nothing that makes the assistant yours lives in the model.
 
-The being meets the world through two kinds of part. **Sensors** bring the world in, and **actuators** carry the being's decisions back out. You are part of that world: a conversation is how the being senses you and answers you.
+The assistant meets the world through two kinds of part. **Sensors** bring the world in, and **actuators** carry its decisions out. You are part of that world, and a conversation is how the assistant senses you and answers you.
 
 ## The map
 
 ![The hub at the centre of the world. Sensors bring in the web, your calendar, email and files, and a weather forecast; actuators carry out an email it sends and a booking it makes; you, in a conversation, are both.](images/home-map.svg)
 
-The being sits inside the world, not at the end of a pipeline. Pink arrows are senses coming in, green arrows are actions going out, and what it does changes the world it then senses. The loop does not wait for you. Between conversations the hub starts work of its own, such as updating its sources and learning from past conversations.
+The hub sits inside the world, not at the end of a pipeline. Pink arrows bring the world in and green arrows carry decisions out; what the assistant does changes the world, and it senses the result. The loop does not wait for you: between conversations the hub starts work of its own, such as updating its sources and learning from past conversations.
 
-## Senses and hands today
+## Sensors and actuators today
 
 | | Where it runs | Examples at this revision |
 | --- | --- | --- |
@@ -18,16 +18,16 @@ The being sits inside the world, not at the end of a pipeline. Pink arrows are s
 | **Actuators** | Inside the hub | Sending an email; a booking integration (simulated, not a real provider) |
 | **A conversation** | At the edge, in a spoke | Senses what you say and acts by writing the reply |
 
-Where a part runs is a detail, not a kind. Today most senses and hands run inside the hub. A spoke is a separate program that connects to the hub from the edge, and the spokes that exist today (the command line, the browser, and voice) each carry a conversation. The [Spokes](https://github.com/leonapivato/ai-assistant/wiki/Spokes) page calls that combination a **client**: a sensor for the conversation and an actuator that writes to it, bound together.
+Where a part runs is a detail, not a kind of part. Today most sensors and actuators run inside the hub. A **spoke** is a separate program that connects to the hub from the edge; the spokes that exist today (the command line, the browser, and voice) each carry a conversation. The [Spokes](https://github.com/leonapivato/ai-assistant/wiki/Spokes) page calls that pairing a **client**: a sensor that reads the conversation and an actuator that writes to it.
 
-**What makes a conversation different is authority, not mechanism.** What you say in a conversation carries your authority: it directs the assistant and answers its approval questions. Everything else it senses is outside content: it can inform a plan, but it cannot authorize the plan. An action planned over outside content asks you first, and a belief drawn from it waits for your confirmation (see [Outside-content lineage](https://github.com/leonapivato/ai-assistant/wiki/Outside-content-lineage)).
+**A conversation differs in authority, not in mechanism.** What you say in a conversation directs the assistant and answers its approval questions. Everything else it senses is outside content, which can inform a plan but never authorize one: an action planned over it asks you first, and a belief drawn from it waits for your confirmation. [Outside-content lineage](https://github.com/leonapivato/ai-assistant/wiki/Outside-content-lineage) explains the rule and its one exception, a web search to the configured provider.
 
 ## Where to read
 
 | Page | What you'll understand |
 | --- | --- |
 | [System overview](https://github.com/leonapivato/ai-assistant/wiki/System-overview) | The three routes into the system: the hub, the edge, and a request across both. |
-| [Hub](https://github.com/leonapivato/ai-assistant/wiki/Hub) | What the being owns, and what it does on its own between conversations. |
+| [Hub](https://github.com/leonapivato/ai-assistant/wiki/Hub) | What the assistant itself owns, and the work it does between conversations. |
 | [Spokes](https://github.com/leonapivato/ai-assistant/wiki/Spokes) | The sensors and actuators at the edge, and what connects to the hub today. |
 | [Request lifecycle](https://github.com/leonapivato/ai-assistant/wiki/Request-lifecycle) | One request from a client through the hub and back, including questions and approvals. |
 | [Task lifecycle](https://github.com/leonapivato/ai-assistant/wiki/Task-lifecycle) | The stages a turn carries a goal through, and the retained goal they share. |

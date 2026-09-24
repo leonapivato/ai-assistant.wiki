@@ -4,11 +4,22 @@
 
 A **sensor** brings input from the world into the hub. Either the sensor **pushes** its input to the hub, or the hub **pulls** it from the sensor.
 
-| Sensor | Where it runs | Input is |
-| --- | --- | --- |
-| What you type or say, through the command line, browser or voice | Outside the hub, in a spoke | Pushed |
-| Your calendar, email and files | Inside the hub | Pulled |
-| Web search and the weather forecast | Inside the hub | Pulled |
+```mermaid
+flowchart LR
+    Y["You, or an<br/>event source"] -- "push, on a channel" --> ACT
+    subgraph HUB["The hub"]
+        ACT["Activation"] -- "pull" --> OD["Files, web search,<br/>forecast"]
+        SCH["Schedule"] -- "pull" --> SC["Calendar, email"]
+    end
+    style HUB fill:#eff6ff,stroke:#2563eb,color:#172554
+    linkStyle 0 stroke:#db2777,stroke-width:2px
+```
+
+| Sensor | Where it runs |
+| --- | --- |
+| What you type or say, through the command line, browser or voice | Outside the hub, in a spoke |
+| Your calendar, email and files | Inside the hub |
+| Web search and the weather forecast | Inside the hub |
 
 Push and outside line up because a spoke always opens its own connection to the hub: a sensor outside the hub sends its input rather than waiting to be asked.
 

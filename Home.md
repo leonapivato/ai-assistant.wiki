@@ -1,14 +1,14 @@
 **What is this system?**
 
-An assistant, and the ways it meets the world. The **hub** is the assistant itself. Whichever device you use, you reach the same hub, and it holds what makes the assistant yours: its memory, its understanding of you, its judgment about what it may do, and the work it carries on between conversations. The language model is not the assistant. The hub uses a model to reason and can exchange it for another; nothing that makes the assistant yours lives in the model.
+An assistant and the ways it meets the world. The **hub** is the assistant itself: every device reaches the same hub, which holds the assistant's memory, its understanding of you, its judgment about what it may do, and the work it continues between conversations. The language model is only how the hub reasons, and can be swapped.
 
-The assistant meets the world through two kinds of part. **Sensors** bring the world in, and **actuators** carry its decisions out. You are part of that world, and a conversation is how the assistant senses you and answers you.
+The hub meets the world through **sensors**, which bring the world in, and **actuators**, which carry its decisions out. You are part of that world.
 
 ## The map
 
 ![The hub at the centre of the world. Sensors bring in the web, your calendar, email and files, and a weather forecast; actuators carry out an email it sends and a booking it makes; you, in a conversation, are both.](images/home-map.svg)
 
-The hub sits inside the world, not at the end of a pipeline. Pink arrows bring the world in and green arrows carry decisions out; what the assistant does changes the world, and it senses the result. The loop does not wait for you: between conversations the hub starts work of its own, such as updating its sources and learning from past conversations.
+Pink arrows bring the world in; green arrows carry decisions out. What the assistant does changes the world it senses. Between conversations the hub also works on its own, updating its sources and learning from past conversations.
 
 ## Sensors and actuators today
 
@@ -18,9 +18,9 @@ The hub sits inside the world, not at the end of a pipeline. Pink arrows bring t
 | **Actuators** | Inside the hub | Sending an email; a booking integration (simulated, not a real provider) |
 | **A conversation** | At the edge, in a spoke | Senses what you say and acts by writing the reply |
 
-Where a part runs is a detail, not a kind of part. Today most sensors and actuators run inside the hub. A **spoke** is a separate program that connects to the hub from the edge; the spokes that exist today (the command line, the browser, and voice) each carry a conversation. The [Spokes](https://github.com/leonapivato/ai-assistant/wiki/Spokes) page calls that pairing a **client**: a sensor that reads the conversation and an actuator that writes to it.
+Most run inside the hub. A **spoke** is a separate program that connects from the edge; today's spokes (command line, browser, voice) each carry a conversation, which the [Spokes](https://github.com/leonapivato/ai-assistant/wiki/Spokes) page calls a **client**.
 
-**A conversation differs in authority, not in mechanism.** What you say in a conversation directs the assistant and answers its approval questions. Everything else it senses is outside content, which can inform a plan but never authorize one: an action planned over it asks you first, and a belief drawn from it waits for your confirmation. [Outside-content lineage](https://github.com/leonapivato/ai-assistant/wiki/Outside-content-lineage) explains the rule and its one exception, a web search to the configured provider.
+**A conversation carries authority.** What you say directs the assistant and answers its approval questions. Everything else it senses is outside content: it can inform a plan but not authorize one, so an action planned over it asks you first and a belief drawn from it waits for your confirmation. [Outside-content lineage](https://github.com/leonapivato/ai-assistant/wiki/Outside-content-lineage) has the details and the one exception, web search.
 
 ## Where to read
 
@@ -38,7 +38,7 @@ Where a part runs is a detail, not a kind of part. Today most sensors and actuat
 
 ## Reading the pages
 
-**Process pages** explain how work proceeds and carry one map at one level of detail. **Definition pages** explain what a term means, with an example. Each page names the application revision it was last checked against in its collapsed **Sources and verification** section; a page checked against an older revision may describe behavior that has since changed, and pages are rechecked when next needed rather than on a schedule.
+**Process pages** explain how work proceeds, with one map. **Definition pages** define a term, with an example. Each page's collapsed **Sources and verification** names the revision it was checked against. Pages are rechecked only when next needed, so an older one may be out of date.
 
 <details>
 <summary>Sources and verification</summary>

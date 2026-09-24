@@ -6,22 +6,19 @@ The being meets the world through two kinds of part. **Sensors** bring the world
 
 ## The map
 
-[Open a larger diagram view (Mermaid Live)](https://mermaid.live/view#pako:eNqlkj1v2zAQQP8KQa-2FUuyJQhFADcdMhQZqhYewg4UebQJU6TBjwhGkP_esx0L6tpyIXh3790dwHcqnATaEKqMG8SB-0i-_2CW4Nm9MvrzAGRw3sgvnc8etRUmSW335OwSo7_JYvFI2hesa8EG58M99vzrKwafU3fFIko6QOye3j5hditi4nEC7W5tkSWLJWGUixiIs0RfrsFeVR3EAcAS4ewb-MCjdhYFZHlrejMIo8Xx6mH0EOMpNFm21_GQuqVwfWbAWX7Sb9g843rBQ9AhchuzQR91hkMzOvW0L_-iaU_uCOFv0_bp_00hng1cd1PamGYmO-AK5iF6rGpm-XpTQDcXzjjfzFZVvl6XUxCXuXFKqlzVIye7vKqqO1cXq7osphyO_sk9IFmO3GrDi5KP_cp1kcspt7tjteJKjNimrMp6HPNB4aCczgntwfdcy8t_fGcU_00PDB-MSlA8mcjox6WMp-jasxWYij4BRtJJ8gjfNN973n-GP_4AAi7uWA)
+[Open a larger diagram view (Mermaid Live)](https://mermaid.live/view#pako:eNpN0TtvwjAQAOC_YpkVGkgCiaIKidKBoWJoWjHUHS5-EAsnRn4UIcR_r3kkijff3Xd3si-YasZxgbBQ-kRrMA59fJIWhbP7Ifir5uikjWKvlYmWsqXKM9nu0Vl7gn_RZLJE5TbUlby12tgutvl-C8GNr-7MhSYVD6xLr9Yhu6LOgxug3WMsVZIebh0QwbVzR1tE0V662lcvVDeR4rqFo_wLNAI5AWulddC66CQPMgojCX70se6s-L2PkEoVI1ZxEHxsndEHXozi-SLh1ZhqpU0xmmXxfJ4OYbl9OsFELPLesSrOsqxzeTLL02ToVuvOTYNMezdbQJJCPy-dJzEbul3HcgGC9myRZmnerzkVYVHAY4QbbhqQ7PZzF4LDCzechAvBjAvwyhF8vZWBd7o8tzSknPE8RPyRgePvEvYGmmf4-g_i06Tc)
 
 ```mermaid
 flowchart LR
     W["The world<br/>including you"] --> SN["Sensors"] --> HUB["Hub<br/>the being"] --> AC["Actuators"] --> W
-    HUB -. "acts on its own<br/>between conversations" .-> HUB
     click HUB "https://github.com/leonapivato/ai-assistant/wiki/Hub"
-    click SN "https://github.com/leonapivato/ai-assistant/wiki/Spokes"
-    click AC "https://github.com/leonapivato/ai-assistant/wiki/Spokes"
     style HUB fill:#dbeafe,stroke:#2563eb,color:#172554
     style SN fill:#fdf2f8,stroke:#db2777,color:#831843
     style AC fill:#f0fdf4,stroke:#16a34a,color:#14532d
     style W fill:#f8fafc,stroke:#64748b,color:#0f172a
 ```
 
-The loop is the point: what the hub does changes the world, and it senses the result. The dotted arrow is work the hub starts itself, such as updating its sources and learning from past conversations.
+The loop is the point: what the hub does changes the world, and it senses the result. The loop does not wait for you. Between conversations the hub starts work of its own, such as updating its sources and learning from past conversations.
 
 ## Senses and hands today
 

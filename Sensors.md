@@ -8,18 +8,18 @@ A **sensor** brings input from the world into the hub. An **internal sensor** ru
 flowchart LR
     EX["External sensor<br/>in a spoke"]
     CH(["Channel"])
-    H["Hub"]
-    IN["Internal sensor<br/>inside the hub"]
+    subgraph HUB["Hub"]
+        IN["Internal sensor<br/>pulled directly"]
+    end
     EX -- "push" --> CH
     EX -. "doorbell · not built" .-> CH
     EX -. "pull · not built" .-> CH
-    CH --> H
-    IN -- "pull" --> H
-    style H fill:#dbeafe,stroke:#2563eb,color:#172554
+    CH --> HUB
+    style HUB fill:#dbeafe,stroke:#2563eb,color:#172554
     style CH fill:#fdf2f8,stroke:#db2777,color:#831843
+    style IN fill:#ffffff,stroke:#2563eb,color:#172554
     linkStyle 0 stroke:#db2777,stroke-width:2px
     linkStyle 1,2 stroke:#9ca3af,stroke-width:1.5px
-    linkStyle 4 stroke:#2563eb,stroke-width:2px
 ```
 
 The hub never opens a connection to a spoke. A doorbell or a pull would travel over a connection the spoke opened, and a pull could return only what the spoke has chosen to release.

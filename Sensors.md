@@ -2,43 +2,52 @@
 
 **What brings the world into the assistant?**
 
-A **sensor** brings something from the world into the hub. Most sensors run inside the hub. A **spoke** is a separate program that connects to the hub from the edge; today every spoke carries a conversation, so what you say is the one sense that arrives from the edge.
+A **sensor** brings input from the world into the hub. Either the sensor **pushes** its input to the hub, or the hub **pulls** it from the sensor.
 
-## Sensors today
+| Sensor | Where it runs | Input is |
+| --- | --- | --- |
+| What you type or say, through the command line, browser or voice | Outside the hub, in a spoke | Pushed |
+| Your calendar, email and files | Inside the hub | Pulled |
+| Web search and the weather forecast | Inside the hub | Pulled |
 
-| Sensor | What it brings in |
+Push and outside line up because a spoke always opens its own connection to the hub: a sensor outside the hub sends its input rather than waiting to be asked.
+
+## Key terms
+
+| Term | Meaning |
 | --- | --- |
-| **A conversation** | What you say, through the command line, the browser, or voice. |
-| **Calendar, email and files** | Your events, message envelopes and file contents, from sources you configure. |
-| **Web search** | Results from the configured search provider. |
-| **Weather forecast** | A forecast for a place and time. |
+| **Channel** | The medium pushed input travels on. It identifies where the input came from, and may carry a reply back. There are two kinds today: a conversation, which carries replies, and an informational event, which is input only. |
+| **Activation** | One pushed input waking the assistant. When the hub finishes processing it, an episode records it (see [Hub](https://github.com/leonapivato/ai-assistant/wiki/Hub)). |
 
-Some sensors run on a schedule between conversations (the calendar, for example); others run when a plan asks for evidence (see [Read servicing](https://github.com/leonapivato/ai-assistant/wiki/Read-servicing)).
+## Push activates, pull does not
+
+**Every pushed input is an activation; a pull never is.** The hub pulls either on its own schedule, as with your calendar and email, or during an activation when a plan needs evidence, as with files, web search and the forecast. When to pull is the hub's decision, not the sensor's.
 
 ## Authority
 
-**A conversation is the only sensor that carries authority.** What you say directs the assistant and answers its approval questions. Everything else it senses is outside content: it can inform a plan but not authorize one, so an action planned over it asks you first and a belief drawn from it waits for your confirmation. [Outside-content lineage](https://github.com/leonapivato/ai-assistant/wiki/Outside-content-lineage) has the details and the one exception, web search.
+**Only you carry authority.** Your own input directs the assistant and answers its approval questions. A channel's identity carries none. Everything else the hub senses is outside content: it can inform a plan but not authorize one, so an action planned over it asks you first and a belief drawn from it waits for your confirmation. An informational event leads to no action at all. [Outside-content lineage](https://github.com/leonapivato/ai-assistant/wiki/Outside-content-lineage) has the details and the one exception, web search.
 
 ## Example
 
-You ask what's on tomorrow. The hub already has your calendar, read on its schedule, and answers from it. You then ask for the weather at your first meeting; the plan asks for a forecast, and the answer uses it. Neither the calendar nor the forecast could have told the assistant to do anything; only your questions did.
+Overnight, the hub reads your calendar on its schedule. Nothing activates the assistant. In the morning, a delivery service pushes "your package has arrived" as an informational event. That is an activation: the hub summarizes the event, sends no reply and takes no action.
 
 ## Related pages
 
 | Page | What you'll understand |
 | --- | --- |
-| [Actuators](https://github.com/leonapivato/ai-assistant/wiki/Actuators) | The other half: how decisions leave the hub. |
+| [Actuators](https://github.com/leonapivato/ai-assistant/wiki/Actuators) | How decisions leave the hub. |
 | [Read servicing](https://github.com/leonapivato/ai-assistant/wiki/Read-servicing) | How a plan's request for evidence is served. |
-| [Outside-content lineage](https://github.com/leonapivato/ai-assistant/wiki/Outside-content-lineage) | How content from outside is tracked and where it makes an action ask. |
+| [Outside-content lineage](https://github.com/leonapivato/ai-assistant/wiki/Outside-content-lineage) | How outside content is tracked, and where it makes an action ask. |
 
 <details>
 <summary>Sources and verification</summary>
 
 Checked against [82bfcbe0](https://github.com/leonapivato/ai-assistant/commit/82bfcbe0) on 2026-09-23.
 
-- Readers: [calendar](https://github.com/leonapivato/ai-assistant/blob/82bfcbe0/src/ai_assistant/readers/calendar.py) (one local `.ics` file), [email](https://github.com/leonapivato/ai-assistant/blob/82bfcbe0/src/ai_assistant/readers/email.py) (one local mbox, envelopes only) and [files](https://github.com/leonapivato/ai-assistant/blob/82bfcbe0/src/ai_assistant/readers/files.py) (one configured directory, off until configured). The calendar reader runs as a scheduled job in [the scheduler](https://github.com/leonapivato/ai-assistant/blob/82bfcbe0/src/ai_assistant/service/scheduler.py).
-- Web search and the forecast are filed under `tools/` in the code ([web search](https://github.com/leonapivato/ai-assistant/blob/82bfcbe0/src/ai_assistant/tools/web_search.py), [forecast](https://github.com/leonapivato/ai-assistant/blob/82bfcbe0/src/ai_assistant/tools/forecast.py)); they only read, so this page counts them as sensors. The forecast is a reference provider (ADR-0260 §12).
-- Spokes: [ADR-0094](https://github.com/leonapivato/ai-assistant/blob/82bfcbe0/docs/adr/0094-client-sensor-and-actuator-are-profiles-of-one-spoke.md) names client, sensor and actuator as capability profiles of a spoke, not types. The spokes at this revision are the command line, the browser gateway and voice; ADR-0094 calls each a **client**, which this wiki reads as a conversation sensor plus a conversation actuator. No standalone sensor spoke exists.
-- Authority: outside-content lineage and belief confirmation, as described on the Outside-content lineage page.
+- Channels: [ADR-0274](https://github.com/leonapivato/ai-assistant/blob/82bfcbe0/docs/adr/0274-channel-input-and-reply-contract.md) §2 (identity is a type and an instance; `conversation` and `informational_event` are the two supported types; identity conveys no authority) and §7 (informational processing: one transient summary, no reply). The hub accepts informational events over the local API; no shipped spoke sends one, so the example's delivery service is illustrative.
+- Activations and episodes: [ADR-0275](https://github.com/leonapivato/ai-assistant/blob/82bfcbe0/docs/adr/0275-an-episode-records-one-activation-after-processing-ends.md) and [ADR-0276](https://github.com/leonapivato/ai-assistant/blob/82bfcbe0/docs/adr/0276-an-activation-is-understood-before-it-is-associated-and-the-understanding-is-retained-with-its-episode.md).
+- Scheduled pulls: the calendar and email readers run as jobs in [the scheduler](https://github.com/leonapivato/ai-assistant/blob/82bfcbe0/src/ai_assistant/service/scheduler.py) and propose what they read to memory ([calendar](https://github.com/leonapivato/ai-assistant/blob/82bfcbe0/src/ai_assistant/readers/calendar.py), [email](https://github.com/leonapivato/ai-assistant/blob/82bfcbe0/src/ai_assistant/readers/email.py)).
+- Pulls during an activation: a plan's read kinds, including local files and web search, served as on [Read servicing](https://github.com/leonapivato/ai-assistant/wiki/Read-servicing); [files](https://github.com/leonapivato/ai-assistant/blob/82bfcbe0/src/ai_assistant/readers/files.py), [web search](https://github.com/leonapivato/ai-assistant/blob/82bfcbe0/src/ai_assistant/tools/web_search.py), [forecast](https://github.com/leonapivato/ai-assistant/blob/82bfcbe0/src/ai_assistant/tools/forecast.py) (a reference provider, ADR-0260 §12). Web search and the forecast are filed under `tools/` in the code but only read.
+- Spokes open the connection: [ADR-0094](https://github.com/leonapivato/ai-assistant/blob/82bfcbe0/docs/adr/0094-client-sensor-and-actuator-are-profiles-of-one-spoke.md). No standalone sensor spoke exists.
 
 </details>

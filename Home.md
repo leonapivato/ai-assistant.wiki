@@ -1,10 +1,10 @@
 **What is this system?**
 
-An assistant, and the ways it meets the world. The **hub** is the assistant itself: one process that remembers, decides and acts for one person. **Spokes** are everything at its edge. Sensors bring it input, actuators carry out its output, and a client does both, so a client is where a person meets the assistant. Arrows point the way information moves.
+A being, and the ways it meets the world. The **hub** is the being: what persists whichever way you reach it, its memory, its judgment about what it may do, its commitments, and what it does on its own. **Spokes** are how the world reaches it and how it reaches the world. Sensors bring input, actuators carry output, and a client does both, so a client is where a person meets the being. Arrows point the way information moves.
 
 ## The map
 
-[Open a larger diagram view (Mermaid Live)](https://mermaid.live/view#pako:eNqdkktvozAUhf-K5WzJ0PAIEaoqpbRqF1EXk-lqmIWxr4sVYyM_GlVV__s4UBiyHa-uD-c794rrT0w1A1xiLvWZtsQ4dPhZKxSO9c2bIX2LHh-eHn_X-NjrE9ga_xk_Xw4TBqgTWqFf9__U48vFDcpqY28bE98J1Xt3BVaHYKmkAOUWFkQUQ9q7UA7iuQUDiKAejA09OgBnkbhO2lchaU-dJ25qNybMLlBsLJ5f74P32TeDy7Uh2lphHVEupFqQfGaOL2i9vrsQ4706oNsrIRSDY1-NdyoFPQ1qjVvnelvG8ZtwrW9-UN3FErQivXgPQ8ZErOe-8VmcRBxGqvEyJ7T7j5hpQd_rcx8Shom4kLJcsQYIh8g6E1zlKsm3KTQR1VKbcrUpkjzPlmD4AyPHGU_4buZYkxRFMXG7dLPL0iUXRv_mcp5yPnMFTQmwiUtgc7PNl9y-mrib0DGbuc2WpBmZ58zyNAnrxBHuwHREMFx-4rDK7vKGGXDipcNfESbe6eOHorh0xkOEfc-IgwdBwpPuRvHrL23V9AE)
+[Open a larger diagram view (Mermaid Live)](https://mermaid.live/view#pako:eNqdkk9vozAQxb-K5VzJ0vAnRKiqlNJqe4h62GxPyx4MHgcrYCN7vFFV9buvA4Ul1_Vp_Hi_NyPGH7TWHGhORasvdcMMksOPUhF_rKtOhvUNeX76_vyrpMden8GW9Pf4-Xq4NFCj1Ir8fPynHl-vblBWG3tfmfBBqt7hDVgcvKVoJShcWAhTnGiHvhzESwMGCCM9GOt7dABoibxN2hc-aV-jYzi1GxNmFyg-Fi9vj9774qrBhQ2QCqQ6zcbjK1mvH6628V4cyP2N4IvBsS_Ge93K-jyoJW0Qe5uH4Uli46pvte7CFrRivfzjJwuZXDNrpUWmMLzIswz9HCVd5vh2_xEzbeVrZ_jewjCRkG2br3gFTEBg0XhXvorSbQxVUOtWm3y1yaI0TZag_wMjJ7iIxG7meBVlWTZxu3izS-Il50f_4lIRCzFzWR0z4BMXweZumy65fTFxd75jMnObLYsTNs-ZpHHkd0gD2oHpmOQ0_6B-f9314XIQzLVIPwPKHOrju6ppjsZBQF3PGcKTZP4dd6P4-Rcf5O-F)
 
 ```mermaid
 flowchart LR
@@ -14,7 +14,7 @@ flowchart LR
         CL["Clients<br/>input and output<br/>where a person meets it"]
         AC["Actuators<br/>output"]
     end
-    HUB["Hub<br/>the assistant itself"]
+    HUB["Hub<br/>the being"]
     SN --> HUB
     CL <--> HUB
     HUB --> AC
@@ -30,7 +30,7 @@ flowchart LR
 
 | Page | What you'll understand |
 | --- | --- |
-| [Hub](https://github.com/leonapivato/ai-assistant/wiki/Hub) | What the assistant owns, and what it does on its own between conversations. |
+| [Hub](https://github.com/leonapivato/ai-assistant/wiki/Hub) | What the being owns, and what it does on its own between conversations. |
 | [Spokes](https://github.com/leonapivato/ai-assistant/wiki/Spokes) | What connects to the hub today, and what stays at the edge. |
 | [Request lifecycle](https://github.com/leonapivato/ai-assistant/wiki/Request-lifecycle) | One request from a client through the hub and back, including questions and approvals. |
 | [Task lifecycle](https://github.com/leonapivato/ai-assistant/wiki/Task-lifecycle) | The stages a turn carries a goal through, and the retained goal they share. |

@@ -17,8 +17,8 @@ flowchart LR
 
 ## Connect
 
-- **It opens the connection.** The hub never connects to a spoke; anything the hub sends a spoke travels over a connection the spoke opened.
-- **It is admitted first.** On the hub's machine a spoke connects through a local socket. From another machine it needs two facts, neither enough alone: it is at the network identity you enrolled at the hub, and it presents the credential that enrolment created.
+- **The spoke opens the connection.** The hub never connects to a spoke; anything the hub sends a spoke travels over a connection the spoke opened.
+- **The spoke is admitted first.** On the hub's machine a spoke connects through a local socket. From another machine it needs two facts, neither enough alone: it is at the network identity you enrolled at the hub, and it presents the credential that enrolment created.
 
 ## Send
 

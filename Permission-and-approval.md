@@ -1,4 +1,4 @@
-[Home](https://github.com/leonapivato/ai-assistant/wiki) → [System overview](https://github.com/leonapivato/ai-assistant/wiki/System-overview) → [Hub](https://github.com/leonapivato/ai-assistant/wiki/Hub) → [Execution](https://github.com/leonapivato/ai-assistant/wiki/Execution) → **Permission and approval**
+[Home](https://github.com/leonapivato/ai-assistant/wiki) → [Hub](https://github.com/leonapivato/ai-assistant/wiki/Hub) → [Execution](https://github.com/leonapivato/ai-assistant/wiki/Execution) → **Permission and approval**
 
 **How is a selected call allowed, refused, or paused for the user's answer?**
 

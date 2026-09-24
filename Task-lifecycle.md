@@ -1,4 +1,4 @@
-[Home](https://github.com/leonapivato/ai-assistant/wiki) → [System overview](https://github.com/leonapivato/ai-assistant/wiki/System-overview) → [Request lifecycle](https://github.com/leonapivato/ai-assistant/wiki/Request-lifecycle) → **Task lifecycle**
+[Home](https://github.com/leonapivato/ai-assistant/wiki) → [Hub](https://github.com/leonapivato/ai-assistant/wiki/Hub) → [Request lifecycle](https://github.com/leonapivato/ai-assistant/wiki/Request-lifecycle) → **Task lifecycle**
 
 **How does the assistant carry an understood request through to a supported outcome?**
 

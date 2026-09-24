@@ -1,4 +1,4 @@
-[Home](https://github.com/leonapivato/ai-assistant/wiki) → [System overview](https://github.com/leonapivato/ai-assistant/wiki/System-overview) → [Hub](https://github.com/leonapivato/ai-assistant/wiki/Hub) → [Execution](https://github.com/leonapivato/ai-assistant/wiki/Execution) → [Permission and approval](https://github.com/leonapivato/ai-assistant/wiki/Permission-and-approval) → **Confirmation**
+[Home](https://github.com/leonapivato/ai-assistant/wiki) → [Hub](https://github.com/leonapivato/ai-assistant/wiki/Hub) → [Execution](https://github.com/leonapivato/ai-assistant/wiki/Execution) → [Permission and approval](https://github.com/leonapivato/ai-assistant/wiki/Permission-and-approval) → **Confirmation**
 
 **What is a confirmation, and what is the user approving?**
 

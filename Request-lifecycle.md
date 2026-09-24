@@ -1,4 +1,4 @@
-[Home](https://github.com/leonapivato/ai-assistant/wiki) → [System overview](https://github.com/leonapivato/ai-assistant/wiki/System-overview) → **Request lifecycle**
+[Home](https://github.com/leonapivato/ai-assistant/wiki) → [Hub](https://github.com/leonapivato/ai-assistant/wiki/Hub) → **Request lifecycle**
 
 **How do the parts of the system cooperate to turn a request into an outcome?**
 
@@ -67,7 +67,8 @@ The final account separates the plan from the reservation's outcome. A confirmed
 | [Hub](https://github.com/leonapivato/ai-assistant/wiki/Hub) | Who coordinates the work and keeps its state. |
 | [Planning](https://github.com/leonapivato/ai-assistant/wiki/Planning) | How available capabilities and evidence shape the hub's proposal. |
 | [Execution](https://github.com/leonapivato/ai-assistant/wiki/Execution) | How the hub carries out permitted work and reports what happened. |
-| [Spokes](https://github.com/leonapivato/ai-assistant/wiki/Spokes) | How interfaces and devices carry requests, observations, and outcomes. |
+| [Sensors](https://github.com/leonapivato/ai-assistant/wiki/Sensors) | How a request and everything else the hub senses come in. |
+| [Actuators](https://github.com/leonapivato/ai-assistant/wiki/Actuators) | How the outcome and any actions go back out. |
 
 <details>
 <summary>Sources and verification</summary>

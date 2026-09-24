@@ -6,31 +6,13 @@ The hub meets the world through **sensors**, which bring the world in, and **act
 
 ![The hub at the centre of the world. Sensors bring in the web, your calendar, email and files, and a weather forecast; actuators carry out an email it sends and a booking it makes; you, in a conversation, are both.](images/home-map.svg)
 
-## Sensors and actuators today
-
-| | Where it runs | Examples at this revision |
-| --- | --- | --- |
-| **Sensors** | Inside the hub | Reading your calendar, email and files; searching the web; a weather forecast |
-| **Actuators** | Inside the hub | Sending an email; a booking integration (simulated, not a real provider) |
-| **A conversation** | At the edge, in a spoke | Senses what you say and acts by writing the reply |
-
-Most run inside the hub. A **spoke** is a separate program that connects from the edge; today's spokes (command line, browser, voice) each carry a conversation, which the [Spokes](https://github.com/leonapivato/ai-assistant/wiki/Spokes) page calls a **client**.
-
-**A conversation carries authority.** What you say directs the assistant and answers its approval questions. Everything else it senses is outside content: it can inform a plan but not authorize one, so an action planned over it asks you first and a belief drawn from it waits for your confirmation. [Outside-content lineage](https://github.com/leonapivato/ai-assistant/wiki/Outside-content-lineage) has the details and the one exception, web search.
-
 ## Where to read
 
 | Page | What you'll understand |
 | --- | --- |
-| [System overview](https://github.com/leonapivato/ai-assistant/wiki/System-overview) | The three routes into the system: the hub, the edge, and a request across both. |
-| [Hub](https://github.com/leonapivato/ai-assistant/wiki/Hub) | What the assistant itself owns, and the work it does between conversations. |
-| [Spokes](https://github.com/leonapivato/ai-assistant/wiki/Spokes) | The sensors and actuators at the edge, and what connects to the hub today. |
-| [Request lifecycle](https://github.com/leonapivato/ai-assistant/wiki/Request-lifecycle) | One request from a client through the hub and back, including questions and approvals. |
-| [Task lifecycle](https://github.com/leonapivato/ai-assistant/wiki/Task-lifecycle) | The stages a turn carries a goal through, and the retained goal they share. |
-| [Understanding the request](https://github.com/leonapivato/ai-assistant/wiki/Understanding-the-request) | How the assistant reads what was said and ties it to a goal. |
-| [Investigating the request](https://github.com/leonapivato/ai-assistant/wiki/Investigating-the-request) | How it gathers evidence before committing to a plan. |
-| [Planning](https://github.com/leonapivato/ai-assistant/wiki/Planning) | How a plan is generated from its inputs. |
-| [Execution](https://github.com/leonapivato/ai-assistant/wiki/Execution) | Tool selection, permission and approval, and the reply's account of what happened. |
+| [Hub](https://github.com/leonapivato/ai-assistant/wiki/Hub) | The assistant itself: what it owns, how it handles a request, and what it does between conversations. |
+| [Sensors](https://github.com/leonapivato/ai-assistant/wiki/Sensors) | What brings the world in, and why only a conversation carries your authority. |
+| [Actuators](https://github.com/leonapivato/ai-assistant/wiki/Actuators) | How decisions leave the hub, and the permission every action passes. |
 
 ## Reading the pages
 
@@ -39,13 +21,7 @@ Most run inside the hub. A **spoke** is a separate program that connects from th
 <details>
 <summary>Sources and verification</summary>
 
-Checked against [82bfcbe0](https://github.com/leonapivato/ai-assistant/commit/82bfcbe0) on 2026-09-23.
-
-- Sensors in the hub: the calendar, email and file readers in `src/ai_assistant/readers/`; web search and the forecast in `src/ai_assistant/tools/` (they only read, so this page counts them as senses although the code files them as tools). The forecast is a reference provider (ADR-0260 §12).
-- Actuators in the hub: `send_email` and the simulated booking provider (ADR-0273 §7: it "reaches no system outside the deployment, moves no money").
-- Spokes: [ADR-0094](https://github.com/leonapivato/ai-assistant/blob/main/docs/adr/0094-client-sensor-and-actuator-are-profiles-of-one-spoke.md) names client, sensor and actuator as capability profiles, not types, and rules that "no rule may be conditioned on which profile name … is applied to a spoke". This page reads the client profile as a conversation sensor plus a conversation actuator; the ADR's vocabulary keeps "client" as its own name for that bundle. No standalone sensor or actuator spoke exists at this revision.
-- Authority: outside-content lineage and the confirmation rule for beliefs derived over outside content, as described on the Outside-content lineage page. Web search to the configured provider is the one call that runs without asking; see that page.
-- Background work: the hub's scheduled jobs, as described on the Hub page.
+Checked against [82bfcbe0](https://github.com/leonapivato/ai-assistant/commit/82bfcbe0) on 2026-09-23. The picture names the sensors and actuators listed, with their sources, on the Sensors and Actuators pages. It is a drawn SVG (`images/home-map.svg`), not a Mermaid map; update it when those lists change.
 
 </details>
 

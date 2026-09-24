@@ -1,4 +1,4 @@
-[Home](https://github.com/leonapivato/ai-assistant/wiki) → [System overview](https://github.com/leonapivato/ai-assistant/wiki/System-overview) → [Hub](https://github.com/leonapivato/ai-assistant/wiki/Hub) → [Planning](https://github.com/leonapivato/ai-assistant/wiki/Planning) → [Plan generation](https://github.com/leonapivato/ai-assistant/wiki/Plan-generation) → **Action plan**
+[Home](https://github.com/leonapivato/ai-assistant/wiki) → [Hub](https://github.com/leonapivato/ai-assistant/wiki/Hub) → [Planning](https://github.com/leonapivato/ai-assistant/wiki/Planning) → [Plan generation](https://github.com/leonapivato/ai-assistant/wiki/Plan-generation) → **Action plan**
 
 **What is an action plan, and what does it establish?**
 

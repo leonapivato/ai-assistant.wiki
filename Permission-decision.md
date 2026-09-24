@@ -1,4 +1,4 @@
-[Home](https://github.com/leonapivato/ai-assistant/wiki) → [System overview](https://github.com/leonapivato/ai-assistant/wiki/System-overview) → [Hub](https://github.com/leonapivato/ai-assistant/wiki/Hub) → [Execution](https://github.com/leonapivato/ai-assistant/wiki/Execution) → [Permission and approval](https://github.com/leonapivato/ai-assistant/wiki/Permission-and-approval) → **Permission decision**
+[Home](https://github.com/leonapivato/ai-assistant/wiki) → [Hub](https://github.com/leonapivato/ai-assistant/wiki/Hub) → [Execution](https://github.com/leonapivato/ai-assistant/wiki/Execution) → [Permission and approval](https://github.com/leonapivato/ai-assistant/wiki/Permission-and-approval) → **Permission decision**
 
 **What does a permission decision record?**
 

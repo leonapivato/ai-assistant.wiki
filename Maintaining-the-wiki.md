@@ -19,15 +19,16 @@ Avoid accumulating noise: no conversation transcripts, speculative page lists, m
 
 ## Page structure and navigation
 
-Use a small reading hierarchy, not an exhaustive component taxonomy. System overview offers three complementary routes: Hub explains central ownership, Spokes explains the edge, and Request lifecycle follows work across both. A walkthrough's parent identifies where readers find it, not a component that contains it.
+Use a small reading hierarchy, not an exhaustive component taxonomy. Home branches into three pages: Hub explains the assistant itself, Sensors what brings the world in, and Actuators how decisions go out. A walkthrough's parent identifies where readers find it, not a component that contains it. Home's picture is a drawn SVG (`images/home-map.svg`), the one exception to the Mermaid-map convention; update it when the Sensors or Actuators lists change.
 
 The primary-parent map below is the maintained navigation structure. Each published page except Home has exactly one parent. Cross-links do not change that parent.
 
 | Page | Primary parent |
 | --- | --- |
 | Home | — |
-| System overview | Home |
-| Hub | System overview |
+| Hub | Home |
+| Sensors | Home |
+| Actuators | Home |
 | Planning | Hub |
 | Planner inputs | Planning |
 | Goal and current context | Planner inputs |
@@ -50,8 +51,7 @@ The primary-parent map below is the maintained navigation structure. Each publis
 | Permission and approval | Execution |
 | Permission decision | Permission and approval |
 | Confirmation | Permission and approval |
-| Spokes | System overview |
-| Request lifecycle | System overview |
+| Request lifecycle | Hub |
 | Task lifecycle | Request lifecycle |
 | Understanding the request | Task lifecycle |
 | Investigating the request | Task lifecycle |

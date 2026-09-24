@@ -1,4 +1,4 @@
-[Home](https://github.com/leonapivato/ai-assistant/wiki) → [System overview](https://github.com/leonapivato/ai-assistant/wiki/System-overview) → **Hub**
+[Home](https://github.com/leonapivato/ai-assistant/wiki) → **Hub**
 
 **What does the hub own, and how does it keep the assistant working across interactions?**
 
@@ -52,13 +52,14 @@ When you return through a client, a request can use that updated context. The br
 | --- | --- |
 | [Planning](https://github.com/leonapivato/ai-assistant/wiki/Planning) | How advertised capabilities and evidence shape the work the hub proposes. |
 | [Execution](https://github.com/leonapivato/ai-assistant/wiki/Execution) | How plans lead to permitted work or a zero-step reply, with an honest account of the outcome. |
+| [Request lifecycle](https://github.com/leonapivato/ai-assistant/wiki/Request-lifecycle) | How one request travels from a conversation through the hub and back. |
 
 ## Related pages
 
 | Page | What you’ll understand |
 | --- | --- |
-| [Spokes](https://github.com/leonapivato/ai-assistant/wiki/Spokes) | What belongs at the edge and how it connects to the hub. |
-| [Request lifecycle](https://github.com/leonapivato/ai-assistant/wiki/Request-lifecycle) | How the hub cooperates with other parts to handle a request. |
+| [Sensors](https://github.com/leonapivato/ai-assistant/wiki/Sensors) | What brings the world into the hub. |
+| [Actuators](https://github.com/leonapivato/ai-assistant/wiki/Actuators) | How the hub's decisions leave it. |
 
 <details>
 <summary>Sources and verification</summary>

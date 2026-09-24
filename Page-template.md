@@ -14,7 +14,7 @@ Responsibility and input overviews can use the map format too. Explain what thei
 ## Writing conventions
 
 - GitHub supplies the page title. Do not repeat it as a `#` heading in the body; place a compact breadcrumb first, then the introduction, and use `##` for sections.
-- Begin with a breadcrumb of linked ancestors and the current page in bold, such as Home → System overview → **Hub**. Follow the primary-parent map in the maintainer guide. Home is the root and needs no breadcrumb.
+- Begin with a breadcrumb of linked ancestors and the current page in bold, such as Home → Hub → **Planning**. Follow the primary-parent map in the maintainer guide. Home is the root and needs no breadcrumb.
 - Use **Explore deeper** for direct children and **Related pages** for useful links across branches, before the collapsed sources. Give each destination a short description of what the reader will learn. Breadcrumbs provide the route to ancestors; do not list ancestors as children. Omit empty navigation sections.
 - Link related concepts naturally within the explanation, including across branches. Give each topic one primary home and link to its details. Replace the generic “Back to Home” footer with these navigation elements.
 - Organize around a reader’s question. Component pages explain ownership and relationships; walkthroughs explain cooperation across components. Split out a topic when its explanation needs a different level of detail or its own question, rather than building an exhaustive subsystem catalogue.

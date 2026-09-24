@@ -2,7 +2,7 @@
 
 **What brings the world into the assistant?**
 
-A **sensor** brings input from the world into the hub. An **internal sensor** runs inside the hub, which **pulls** from it directly. An **external sensor** runs outside the hub, in a [spoke](https://github.com/leonapivato/ai-assistant/wiki/External-sensors#spokes), and reaches the hub over a **channel**: it can **push** its input, ring a **doorbell** to say something is waiting, or be **pulled** by the hub. Only push is built today.
+A **sensor** brings input from the world into the hub. An **internal sensor** runs inside the hub, which **pulls** from it directly. An **external sensor** runs outside the hub, in a [spoke](https://github.com/leonapivato/ai-assistant/wiki/External-sensors#connect), and reaches the hub over a **channel**: it can **push** its input, ring a **doorbell** to say something is waiting, or be **pulled** by the hub. Only push is built today.
 
 ![An external sensor, in a spoke outside the hub, reaches the hub over a channel: it can push; a doorbell and a pull are decided but not built. An internal sensor sits inside the hub, which pulls from it directly without a channel.](images/sensors-map.svg)
 

@@ -4,23 +4,7 @@
 
 A **sensor** brings input from the world into the hub. An **internal sensor** runs inside the hub, which **pulls** from it directly. An **external sensor** runs outside the hub, in a spoke, and reaches the hub over a **channel**: it can **push** its input, ring a **doorbell** to say something is waiting, or be **pulled** by the hub. Only push is built today.
 
-```mermaid
-flowchart LR
-    EX["External sensor<br/>in a spoke"]
-    CH(["Channel"])
-    subgraph HUB["Hub"]
-        IN["Internal sensor<br/>pulled directly"]
-    end
-    EX -- "push" --> CH
-    EX -. "doorbell · not built" .-> CH
-    EX -. "pull · not built" .-> CH
-    CH --> HUB
-    style HUB fill:#dbeafe,stroke:#2563eb,color:#172554
-    style CH fill:#fdf2f8,stroke:#db2777,color:#831843
-    style IN fill:#ffffff,stroke:#2563eb,color:#172554
-    linkStyle 0 stroke:#db2777,stroke-width:2px
-    linkStyle 1,2 stroke:#9ca3af,stroke-width:1.5px
-```
+![An external sensor, in a spoke outside the hub, reaches the hub over a channel: it can push; a doorbell and a pull are decided but not built. An internal sensor sits inside the hub, which pulls from it directly without a channel.](images/sensors-map.svg)
 
 The hub never opens a connection to a spoke. A doorbell or a pull would travel over a connection the spoke opened, and a pull could return only what the spoke has chosen to release.
 

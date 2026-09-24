@@ -19,7 +19,7 @@ Avoid accumulating noise: no conversation transcripts, speculative page lists, m
 
 ## Page structure and navigation
 
-Use a small reading hierarchy, not an exhaustive component taxonomy. Home branches into three pages: Hub explains the assistant itself, Sensors what brings the world in, and Actuators how decisions go out. A walkthrough's parent identifies where readers find it, not a component that contains it. Home's picture is a drawn SVG (`images/home-map.svg`), the one exception to the Mermaid-map convention; update it when the Sensors or Actuators lists change.
+Use a small reading hierarchy, not an exhaustive component taxonomy. Home branches into three pages: Hub explains the assistant itself, Sensors what brings the world in, and Actuators how decisions go out. A walkthrough's parent identifies where readers find it, not a component that contains it. Pictures are Mermaid by default; a page may use a drawn SVG in `images/` where Mermaid's layout cannot show the idea (Home and Sensors do). Keep an SVG's labels and alt text in step with its page.
 
 The primary-parent map below is the maintained navigation structure. Each published page except Home has exactly one parent. Cross-links do not change that parent.
 

@@ -9,7 +9,7 @@ Every page follows the shape of [Home](https://github.com/leonapivato/ai-assista
 - **Current design only.** Describe what `main` implements at the revision named in the sources. Proposals get no page. A ratified decision that is not built may appear only where it is essential to the idea, marked **not built** in the text and picture, with its ADR in the sources.
 - **One home per topic.** Link to a topic's page instead of explaining it again.
 - **Breadcrumb first.** List every ancestor from Home, following the parent map in the [maintainer guide](https://github.com/leonapivato/ai-assistant/wiki/Maintaining-the-wiki). GitHub supplies the page title, so the body has no `#` heading.
-- **Pictures:** a Mermaid block by default, placed straight under the intro with no heading. Use full page URLs for node links. Add a Mermaid Live link only if the picture is hard to read inline. Home's drawn SVG is the one exception.
+- **Pictures:** a Mermaid block by default, placed straight under the intro with no heading. Use full page URLs for node links. Add a Mermaid Live link only if the picture is hard to read inline. Where Mermaid's layout cannot show the idea, draw an SVG in `images/` and give it complete alt text.
 - **Examples** use public, illustrative values but walk through implemented behavior.
 
 ## Skeleton

@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 340" width="760" height="340" role="img" aria-labelledby="t d">
+  <title id="t">External and internal sensors</title>
+  <desc id="d">An external sensor, in a spoke outside the hub, reaches the hub over a channel. On the channel it can push its input; a doorbell and a pull are decided but not built. An internal sensor sits inside the hub, which pulls from it directly without a channel.</desc>
+  <style>
+    :root { --bg:#ffffff; --ink:#0f172a; --muted:#475569; --line:#94a3b8;
+            --hub:#dbeafe; --hub-line:#2563eb; --hub-ink:#172554;
+            --chan:#fdf2f8; --chan-line:#f9a8d4; --push:#db2777; --off:#9ca3af; --box:#ffffff; }
+    @media (prefers-color-scheme: dark) {
+      :root { --bg:#0d1117; --ink:#e6edf3; --muted:#9da7b3; --line:#6e7681;
+              --hub:#172554; --hub-line:#60a5fa; --hub-ink:#dbeafe;
+              --chan:#2a1320; --chan-line:#9d174d; --push:#f472b6; --off:#6e7681; --box:#0d1117; }
+    }
+    text { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; fill: var(--ink); text-anchor: middle; }
+    .bg { fill: var(--bg); }
+    .zone { font-size: 12px; letter-spacing: .14em; fill: var(--muted); }
+    .box { fill: var(--box); stroke: var(--line); stroke-width: 1.5; }
+    .name { font-size: 15px; font-weight: 700; }
+    .sub { font-size: 12px; fill: var(--muted); }
+    .hub { fill: var(--hub); stroke: var(--hub-line); stroke-width: 2; }
+    .hubname { font-size: 13px; letter-spacing: .14em; fill: var(--hub-ink); }
+    .inner { fill: var(--box); stroke: var(--hub-line); stroke-width: 1.5; }
+    .chan { fill: var(--chan); stroke: var(--chan-line); stroke-width: 1; }
+    .chanlabel { font-size: 12px; letter-spacing: .14em; fill: var(--push); }
+    .push { stroke: var(--push); stroke-width: 2.5; }
+    .off { stroke: var(--off); stroke-width: 1.8; stroke-dasharray: 6 5; }
+    .lbl { font-size: 12px; }
+    .lbloff { font-size: 12px; fill: var(--muted); }
+    .headpush { fill: var(--push); } .headoff { fill: var(--off); }
+  </style>
+  <defs>
+    <marker id="hp" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path class="headpush" d="M0,0 L10,5 L0,10 z"/></marker>
+    <marker id="ho" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path class="headoff" d="M0,0 L10,5 L0,10 z"/></marker>
+  </defs>
+  <rect class="bg" width="760" height="340"/>
+
+  <text class="zone" x="130" y="40">OUTSIDE THE HUB</text>
+  <rect class="box" x="40" y="126" width="180" height="76" rx="12"/>
+  <text class="name" x="130" y="160">External sensor</text>
+  <text class="sub" x="130" y="180">in a spoke</text>
+
+  <rect class="chan" x="220" y="106" width="232" height="116" rx="4"/>
+  <text class="chanlabel" x="336" y="96">CHANNEL</text>
+
+  <circle class="hub" cx="580" cy="164" r="140"/>
+  <text class="hubname" x="580" y="70">HUB</text>
+  <rect class="inner" x="505" y="130" width="150" height="68" rx="12"/>
+  <text class="name" x="580" y="160">Internal sensor</text>
+  <text class="sub" x="580" y="180">pulled directly</text>
+
+  <text class="lbl" x="336" y="128">push</text>
+  <line class="push" x1="222" y1="136" x2="438" y2="136" marker-end="url(#hp)"/>
+  <text class="lbloff" x="336" y="160">doorbell · not built</text>
+  <line class="off" x1="222" y1="168" x2="438" y2="168" marker-end="url(#ho)"/>
+  <text class="lbloff" x="336" y="192">pull · not built</text>
+  <line class="off" x1="222" y1="200" x2="438" y2="200" marker-end="url(#ho)"/>
+</svg>

@@ -31,6 +31,7 @@ The primary-parent map below is the maintained navigation structure. Each publis
 | External sensors | Sensors |
 | Internal sensors | Sensors |
 | Channels | Hub |
+| Spokes | Hub |
 | Activations | Hub |
 | Actuators | Home |
 | Planning | Hub |

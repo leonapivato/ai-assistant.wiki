@@ -2,7 +2,7 @@
 
 **How do the assistant's decisions leave the hub?**
 
-An **actuator** carries a decision from the hub out into the world. Most actuators run inside the hub. A **spoke** is a separate program that connects to the hub from the edge; today every spoke carries a conversation, so writing the reply is the one action that happens at the edge.
+An **actuator** carries a decision from the hub out into the world. Most actuators run inside the hub. A [spoke](https://github.com/leonapivato/ai-assistant/wiki/Spokes) is a separate program that connects to the hub from the edge; today every spoke carries a conversation, so writing the reply is the one action that happens at the edge.
 
 ## Actuators today
 

@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 520" width="720" height="520" role="img" aria-labelledby="t d">
+  <title id="t">The hub, the being, inside the world</title>
+  <desc id="d">The hub sits at the centre of the world. Sensors bring things in from the world: the web, your calendar, email and files, a weather forecast. Actuators carry its decisions out: an email it sends, a booking it makes. You are part of the world, and a conversation is both: it senses what you say and writes the reply.</desc>
+  <style>
+    :root { --bg:#ffffff; --world:#f8fafc; --world-line:#94a3b8; --ink:#0f172a; --muted:#475569;
+             --hub:#dbeafe; --hub-line:#2563eb; --hub-ink:#172554; --sense:#db2777; --act:#16a34a; --pill:#ffffff; }
+    @media (prefers-color-scheme: dark) {
+      :root { --bg:#0d1117; --world:#161b22; --world-line:#6e7681; --ink:#e6edf3; --muted:#9da7b3;
+               --hub:#172554; --hub-line:#60a5fa; --hub-ink:#dbeafe; --sense:#f472b6; --act:#4ade80; --pill:#0d1117; }
+    }
+    text { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; fill: var(--ink); text-anchor: middle; }
+    .bg { fill: var(--bg); }
+    .world { fill: var(--world); stroke: var(--world-line); stroke-width: 1.5; stroke-dasharray: 6 5; }
+    .worldlabel { font-size: 13px; letter-spacing: .14em; fill: var(--muted); }
+    .hub { fill: var(--hub); stroke: var(--hub-line); stroke-width: 2; }
+    .hubname { font-size: 24px; font-weight: 700; fill: var(--hub-ink); }
+    .hubsub { font-size: 15px; fill: var(--hub-ink); }
+    .pill { fill: var(--pill); stroke: var(--world-line); stroke-width: 1; }
+    .you { stroke: var(--ink); stroke-width: 1.5; }
+    .item { font-size: 13px; }
+    .strong { font-weight: 700; font-size: 15px; }
+    .small { font-size: 12px; fill: var(--muted); }
+    .sense { stroke: var(--sense); stroke-width: 2.5; }
+    .act { stroke: var(--act); stroke-width: 2.5; }
+    .legend { font-size: 13px; text-anchor: start; }
+    .sensehead { fill: var(--sense); } .acthead { fill: var(--act); }
+  </style>
+  <defs>
+    <marker id="sense" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="sensehead" d="M0,0 L10,5 L0,10 z"/></marker>
+    <marker id="act" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="acthead" d="M0,0 L10,5 L0,10 z"/></marker>
+  </defs>
+  <rect class="bg" width="720" height="520"/>
+  <circle class="world" cx="360" cy="262" r="232"/>
+  <text class="worldlabel" x="360" y="57">THE WORLD</text>
+  <circle class="hub" cx="360" cy="262" r="82"/>
+  <text class="hubname" x="360" y="258">Hub</text>
+  <text class="hubsub" x="360" y="282">the being</text>
+  <line class="sense" x1="360" y1="124" x2="360" y2="172" marker-end="url(#sense)"/>
+  <rect class="pill" x="322" y="74" width="76" height="32" rx="16"/>
+  <text class="item" x="360" y="95">the web</text>
+  <line class="sense" x1="480" y1="193" x2="438" y2="217" marker-end="url(#sense)"/>
+  <rect class="pill" x="441" y="151" width="135" height="50" rx="16"/>
+  <text class="item" x="509" y="172">your calendar,</text>
+  <text class="item" x="509" y="190">email and files</text>
+  <line class="sense" x1="240" y1="193" x2="282" y2="217" marker-end="url(#sense)"/>
+  <rect class="pill" x="166" y="151" width="91" height="50" rx="16"/>
+  <text class="item" x="211" y="172">a weather</text>
+  <text class="item" x="211" y="190">forecast</text>
+  <line class="act" x1="438" y1="307" x2="480" y2="331" marker-end="url(#act)"/>
+  <rect class="pill" x="467" y="323" width="83" height="50" rx="16"/>
+  <text class="item" x="509" y="344">an email</text>
+  <text class="item" x="509" y="362">it sends</text>
+  <line class="act" x1="282" y1="307" x2="240" y2="331" marker-end="url(#act)"/>
+  <rect class="pill" x="166" y="323" width="91" height="50" rx="16"/>
+  <text class="item" x="211" y="344">a booking</text>
+  <text class="item" x="211" y="362">it makes</text>
+  <line class="sense" x1="344" y1="402" x2="344" y2="353" marker-end="url(#sense)"/>
+  <line class="act" x1="376" y1="353" x2="376" y2="402" marker-end="url(#act)"/>
+  <rect class="pill you" x="268" y="414" width="184" height="48" rx="16"/>
+  <text class="item strong" x="360" y="434">you</text>
+  <text class="item small" x="360" y="452">in a conversation</text>
+  <line class="sense" x1="20" y1="30" x2="58" y2="30" marker-end="url(#sense)"/>
+  <text class="legend" x="68" y="35">sensor: brings the world in</text>
+  <line class="act" x1="20" y1="56" x2="58" y2="56" marker-end="url(#act)"/>
+  <text class="legend" x="68" y="61">actuator: carries a decision out</text>
+</svg>

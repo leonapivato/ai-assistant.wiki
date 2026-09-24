@@ -6,20 +6,9 @@ The being meets the world through two kinds of part. **Sensors** bring the world
 
 ## The map
 
-[Open a larger diagram view (Mermaid Live)](https://mermaid.live/view#pako:eNplkT1PwzAQhv-K5S4gtaQfaVNFqANi6MBEQR0ww8V2GiuOHdlnQlXx33GaUiHw5rv3ec46nyi3QtKc0FLbjlfgkDw9M0Pi2d-8MfpSSdJZp8V94ZKNMlwHocyBHG1g9P2WTCaEUS-Nt86TwvUthUQZRmNrQ7avD71lG4ozj9FWyBjq2WFKTAwS4BgAew0H5469xga8ePZDmGvF6zPCaIXY-jxJDgqrUNxx2yRaWgOt-oiaBNQEvFcewWDSqVol8RGMDh6PRy3PnlJpnY9EIaGUY4_O1jIfzZerhSzG3Grr8tEsmy-X6W9wf8HKdQklv2KrNEvXV2xaRhAGTCtT787olPykRTHPsuwCTzolsMrn7edfYHYFZitYpPAPoGNCG-kaUKL_xxOjccuNZPHCqJAlBB23-NXHIKDdHQ2PLXRBxkpoBaB8VHBw0FzKX9-Se6yM)
+![The hub at the centre of the world. Sensors bring in the web, your calendar, email and files, and a weather forecast; actuators carry out an email it sends and a booking it makes; you, in a conversation, are both.](images/home-map.svg)
 
-```mermaid
-flowchart LR
-    W(["The world<br/>including you"]) -- "sensors bring it in" --> HUB(["Hub<br/>the being"])
-    HUB -- "actuators carry it out" --> W
-    click HUB "https://github.com/leonapivato/ai-assistant/wiki/Hub"
-    style HUB fill:#dbeafe,stroke:#2563eb,color:#172554
-    style W fill:#f8fafc,stroke:#64748b,color:#0f172a
-    linkStyle 0 stroke:#db2777,stroke-width:2px
-    linkStyle 1 stroke:#16a34a,stroke-width:2px
-```
-
-The loop is the point: what the hub does changes the world, and it senses the result. The loop does not wait for you. Between conversations the hub starts work of its own, such as updating its sources and learning from past conversations.
+The being sits inside the world, not at the end of a pipeline. Pink arrows are senses coming in, green arrows are actions going out, and what it does changes the world it then senses. The loop does not wait for you. Between conversations the hub starts work of its own, such as updating its sources and learning from past conversations.
 
 ## Senses and hands today
 

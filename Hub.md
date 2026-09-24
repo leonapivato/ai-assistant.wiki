@@ -53,6 +53,8 @@ When you return through a client, a request can use that updated context. The br
 | [Planning](https://github.com/leonapivato/ai-assistant/wiki/Planning) | How advertised capabilities and evidence shape the work the hub proposes. |
 | [Execution](https://github.com/leonapivato/ai-assistant/wiki/Execution) | How plans lead to permitted work or a zero-step reply, with an honest account of the outcome. |
 | [Request lifecycle](https://github.com/leonapivato/ai-assistant/wiki/Request-lifecycle) | How one request travels from a conversation through the hub and back. |
+| [Activations](https://github.com/leonapivato/ai-assistant/wiki/Activations) | What happens when pushed input wakes the assistant, and whose input carries authority. |
+| [Channels](https://github.com/leonapivato/ai-assistant/wiki/Channels) | The path between a spoke and the hub, for input and replies. |
 
 ## Related pages
 

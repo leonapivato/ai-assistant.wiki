@@ -14,13 +14,13 @@ The hub never opens a connection to a spoke. A doorbell or a pull would travel o
 | --- | --- |
 | [External sensors](https://github.com/leonapivato/ai-assistant/wiki/External-sensors) | Sensors that run outside the hub, in spokes. |
 | [Internal sensors](https://github.com/leonapivato/ai-assistant/wiki/Internal-sensors) | Sensors that run inside the hub. |
-| [Channels](https://github.com/leonapivato/ai-assistant/wiki/Channels) | The path between an external sensor and the hub. |
-| [Activations](https://github.com/leonapivato/ai-assistant/wiki/Activations) | What happens when pushed input wakes the assistant, and whose input carries authority. |
 
 ## Related pages
 
 | Page | What you'll understand |
 | --- | --- |
+| [Channels](https://github.com/leonapivato/ai-assistant/wiki/Channels) | The path pushed input arrives on, and replies leave by. |
+| [Activations](https://github.com/leonapivato/ai-assistant/wiki/Activations) | What the hub does when pushed input wakes it, and whose input carries authority. |
 | [Actuators](https://github.com/leonapivato/ai-assistant/wiki/Actuators) | How decisions leave the hub. |
 
 <details>

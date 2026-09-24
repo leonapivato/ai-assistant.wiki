@@ -10,7 +10,7 @@ Build a small, coherent handbook that helps readers understand and review the sy
 
 1. Refine existing pages before choosing missing topics. Work in coherent batches of a focused page, its definitions, and their navigation. Consult governing ADRs, their amendments and the code at `main` to ground the explanation.
 1. **Currency is lazy.** A page is rechecked against `main` when it is next read or edited for a purpose, not on a schedule. When you touch a page, recheck the claims you touch against the current revision and update its inspected revision; do not leave a page claiming a revision it was not actually checked against. Other pages keep their older revision until someone needs them.
-2. On process pages, maintain a concise explanation and a main Mermaid diagram at one level of detail. On definition pages, give a direct definition and a concrete example; no process map is required. Follow the page template for layout and supporting evidence.
+2. Follow the page template: a question, a short answer, a picture where one helps, and only the sections that add something.
 3. Publish the requested page or revision, link it in the conversation, and show the diagram when it helps the review. Routine authorized wiki edits do not need another approval round.
 4. The owner gives ideas and corrections in ordinary language; the assistant edits the diagrams. Do not require the owner to use an editor or manipulate diagram source.
 5. Incorporate feedback into the maintained pages. Make routine editorial, example, and navigation decisions independently. Ask focused questions when preferences materially affect the result or the sources leave a substantive design choice unresolved. Clearly separate explanatory corrections from proposals to change the system.
@@ -60,9 +60,9 @@ The primary-parent map below is the maintained navigation structure. Each publis
 
 `Understanding-the-request-proposed-design` and `Understanding-an-activation-proposed-design` are redirect stubs left where proposal pages used to be, so that links from issues and milestones still land; they are not concept pages and are excluded from the primary-parent map.
 
-Breadcrumbs follow the parent chain. **Explore deeper** lists direct children, including definitions, and describes whether the destination explains a process or a term. **Related pages** connects other branches. A definition's parent is its primary explanatory home, not a restriction on which maps may link to it. Home keeps maintenance guidance separate from the system's reading entry points. Do not create empty pages to fill out the hierarchy.
+Breadcrumbs follow the parent chain. **Explore deeper** lists direct children and says what each one answers. **Related pages** connects other branches. A page's parent is its primary explanatory home, not a restriction on which maps may link to it. Home keeps maintenance guidance separate from the system's reading entry points. Do not create empty pages to fill out the hierarchy.
 
-Use two reading formats: process pages answer how work proceeds, and definition pages answer what a term means. Existing responsibility and input maps remain useful overview pages; do not turn their arrows into an invented sequence. A linked process expands an activity; a linked definition explains a term and shows an example. Keep a short explanation beside the original map so readers can understand its flow without opening every link. Create a definition when it resolves a meaningful ambiguity or serves several explanations, rather than making a separate page for every label.
+Keep a short explanation beside a map so readers can follow it without opening every link, and do not turn a responsibility or input map's arrows into an invented sequence. Create a page for a term only when it resolves a meaningful ambiguity or serves several explanations, not for every label.
 
 Before publishing, check that every page is registered, each parent exists, every parent chain reaches Home without a cycle, breadcrumbs match the chain, and child links match the map. Check that cross-links resolve, but allow them in either direction. GitHub does not enforce this structure.
 

@@ -19,7 +19,7 @@ Sections marked *optional* go only where they help.
 ````markdown
 [Home](https://github.com/leonapivato/ai-assistant/wiki) → [Parent](PARENT_URL) → **This page**
 
-**[The question this page answers.]**
+**[The question this page answers: "How does … work?" or "What does … mean?"]**
 
 [Two or three sentences that answer it. Bold each term where it is defined.]
 
@@ -69,5 +69,3 @@ Checked against [SHORT_SHA](COMMIT_URL) on YYYY-MM-DD.
 
 </details>
 ````
-
-**A definition page** answers "What does [term] mean?" and usually has no picture: its answer, a Key terms or rule section if needed, and an example. **A process page** answers "How does [work] proceed?" and its picture is the main explanation.

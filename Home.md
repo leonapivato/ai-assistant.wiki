@@ -14,10 +14,6 @@ The hub meets the world through **sensors**, which bring the world in, and **act
 | [Sensors](https://github.com/leonapivato/ai-assistant/wiki/Sensors) | What brings the world in, and why only a conversation carries your authority. |
 | [Actuators](https://github.com/leonapivato/ai-assistant/wiki/Actuators) | How decisions leave the hub, and the permission every action passes. |
 
-## Reading the pages
-
-**Process pages** explain how work proceeds, with one map. **Definition pages** define a term, with an example. Each page's collapsed **Sources and verification** names the revision it was checked against. Pages are rechecked only when next needed, so an older one may be out of date.
-
 <details>
 <summary>Sources and verification</summary>
 
@@ -28,7 +24,7 @@ Checked against [82bfcbe0](https://github.com/leonapivato/ai-assistant/commit/82
 <details>
 <summary>About this wiki</summary>
 
-This wiki explains the implemented system and nothing else. Proposals and design under discussion are draft pull requests under `docs/proposals/` in the application repository and become ADRs when accepted; they do not get wiki pages.
+This wiki explains the implemented system and nothing else. Proposals and design under discussion are draft pull requests under `docs/proposals/` in the application repository and become ADRs when accepted; they do not get wiki pages. Each page's collapsed **Sources and verification** names the revision it was checked against; pages are rechecked only when next needed, so an older one may be out of date.
 
 | Source | What it establishes |
 | --- | --- |

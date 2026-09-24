@@ -1,23 +1,24 @@
-**What is this system, and where does each part of it live?**
+**What is this system?**
 
-The hub is the assistant itself. Spokes are how it meets the world: sensors give it input, actuators carry its output, and a client does both, so it is the surface a person uses.
+An assistant, and the ways it meets the world. The **hub** is the assistant itself: one process that remembers, decides and acts for one person. **Spokes** are everything at its edge. Sensors bring it input, actuators carry out its output, and a client does both, so a client is where a person meets the assistant. Arrows point the way information moves.
 
 ## The map
 
-[Open a larger diagram view (Mermaid Live)](https://mermaid.live/view#pako:eNpVkk9v4jAQxb-KZQ57CRvIH0BRVYmm1faAelh2T5s9OPaYWDhxZI-LUNXvvg4pWfBpPHq_ec8af1BuBNCCSm1OvGEWye5n1ZFwnK8PlvUNeXn-8fKnovveHMGRyieLZUYacyLYAGHOKYesQ9ICoLv0TsZqUdG_45zhCGWBozId-fX0v7t_G8ZC54x1D7WNHw_qHYhCorre492AchekpVbQ4SitDTbFxa0H60z3zYXAVjIOd9y2DNyWo2d4NeHM2nNwccR4vPWBTozF6--nQL36-qK_f2XgQMuJ2b-R-fxxIMZ7uSMPd41QXBTbcrxzrfhxkFW0QexdEccHhY2vv3PTxhpMx3r1HtLGTM0n2_ikjioeN1DRr_3gWcNlvlRaFzNRA5MQObRBVcySfJVCHXGjjS1my3WS59ktGJKPnBQykZuJE3WyXq-v3CZdbrL0lgvRv7hcplJO3JqnDMSVS2C5WOW33La8covgmE3ccsXSjE05szxNwhpoRFuwLVOCFh80rKAdPqkAybxG-hlR5tHszx2nBVoPEfW9YAjPioU_247Nz38tM-j9)
+[Open a larger diagram view (Mermaid Live)](https://mermaid.live/view#pako:eNqdkktvozAUhf-K5WzJ0PAIEaoqpbRqF1EXk-lqmIWxr4sVYyM_GlVV__s4UBiyHa-uD-c794rrT0w1A1xiLvWZtsQ4dPhZKxSO9c2bIX2LHh-eHn_X-NjrE9ga_xk_Xw4TBqgTWqFf9__U48vFDcpqY28bE98J1Xt3BVaHYKmkAOUWFkQUQ9q7UA7iuQUDiKAejA09OgBnkbhO2lchaU-dJ25qNybMLlBsLJ5f74P32TeDy7Uh2lphHVEupFqQfGaOL2i9vrsQ4706oNsrIRSDY1-NdyoFPQ1qjVvnelvG8ZtwrW9-UN3FErQivXgPQ8ZErOe-8VmcRBxGqvEyJ7T7j5hpQd_rcx8Shom4kLJcsQYIh8g6E1zlKsm3KTQR1VKbcrUpkjzPlmD4AyPHGU_4buZYkxRFMXG7dLPL0iUXRv_mcp5yPnMFTQmwiUtgc7PNl9y-mrib0DGbuc2WpBmZ58zyNAnrxBHuwHREMFx-4rDK7vKGGXDipcNfESbe6eOHorh0xkOEfc-IgwdBwpPuRvHrL23V9AE)
 
 ```mermaid
 flowchart LR
-    subgraph EDGE["Spokes — how the assistant meets the world"]
+    subgraph EDGE["Spokes"]
         direction TB
-        SN["Sensors<br/>give it input"]
-        CL["Clients<br/>both: the person's surface"]
-        AC["Actuators<br/>carry its output"]
+        SN["Sensors<br/>input"]
+        CL["Clients<br/>input and output<br/>where a person meets it"]
+        AC["Actuators<br/>output"]
     end
     HUB["Hub<br/>the assistant itself"]
     SN --> HUB
     CL <--> HUB
     HUB --> AC
+    click HUB "https://github.com/leonapivato/ai-assistant/wiki/Hub"
     click CL "https://github.com/leonapivato/ai-assistant/wiki/Spokes"
     style HUB fill:#dbeafe,stroke:#2563eb,color:#172554
     style SN fill:#fdf2f8,stroke:#db2777,color:#831843
@@ -25,20 +26,18 @@ flowchart LR
     style AC fill:#f0fdf4,stroke:#16a34a,color:#14532d
 ```
 
-Arrows point the way information moves. A linked box has a page.
-
 ## Where to read
 
-| Branch | What you'll understand |
+| Page | What you'll understand |
 | --- | --- |
-| [Spokes](https://github.com/leonapivato/ai-assistant/wiki/Spokes) | What connects to the hub, and what stays at the edge. |
-| [Hub](https://github.com/leonapivato/ai-assistant/wiki/Hub) | What the hub owns, and how it keeps working between interactions. |
-| [Request lifecycle](https://github.com/leonapivato/ai-assistant/wiki/Request-lifecycle) | One request from a spoke through the hub and back, including questions and approvals. |
-| [Task lifecycle](https://github.com/leonapivato/ai-assistant/wiki/Task-lifecycle) | The six responsibilities a turn carries a goal through, and the retained goal they share. |
-| [Understanding the request](https://github.com/leonapivato/ai-assistant/wiki/Understanding-the-request) | The understanding stage, goal association and the recorded interpretation. |
-| [Investigating the request](https://github.com/leonapivato/ai-assistant/wiki/Investigating-the-request) | The planner-and-read loop: read kinds, rounds, evidence and stopping rules. |
-| [Planning](https://github.com/leonapivato/ai-assistant/wiki/Planning) | How a proposal is generated from its inputs, and the definitions behind each input. |
-| [Execution](https://github.com/leonapivato/ai-assistant/wiki/Execution) | Tool selection, permission and approval, execution and the reply's account. |
+| [Hub](https://github.com/leonapivato/ai-assistant/wiki/Hub) | What the assistant owns, and what it does on its own between conversations. |
+| [Spokes](https://github.com/leonapivato/ai-assistant/wiki/Spokes) | What connects to the hub today, and what stays at the edge. |
+| [Request lifecycle](https://github.com/leonapivato/ai-assistant/wiki/Request-lifecycle) | One request from a client through the hub and back, including questions and approvals. |
+| [Task lifecycle](https://github.com/leonapivato/ai-assistant/wiki/Task-lifecycle) | The stages a turn carries a goal through, and the retained goal they share. |
+| [Understanding the request](https://github.com/leonapivato/ai-assistant/wiki/Understanding-the-request) | How the assistant reads what was said and ties it to a goal. |
+| [Investigating the request](https://github.com/leonapivato/ai-assistant/wiki/Investigating-the-request) | How it gathers evidence before committing to a plan. |
+| [Planning](https://github.com/leonapivato/ai-assistant/wiki/Planning) | How a plan is generated from its inputs. |
+| [Execution](https://github.com/leonapivato/ai-assistant/wiki/Execution) | Tool selection, permission and approval, and the reply's account of what happened. |
 
 ## Reading the pages
 

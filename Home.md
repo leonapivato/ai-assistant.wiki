@@ -1,28 +1,19 @@
 **What is this system?**
 
-A being, and the ways it meets the world. The **hub** is the being: what persists whichever way you reach it, its memory, its judgment about what it may do, its commitments, and what it does on its own. **Spokes** are how the world reaches it and how it reaches the world. Sensors bring input, actuators carry output, and a client does both, so a client is where a person meets the being. Arrows point the way information moves.
+A being, and the ways it meets the world. The **hub** is the being: what persists whichever way you reach it, its memory, its judgment about what it may do, its commitments, and what it does on its own. Sensors bring it input from the world and actuators carry its output back out. A person is part of that world: the client they talk through is a sensor and an actuator bound together by a conversation.
 
 ## The map
 
-[Open a larger diagram view (Mermaid Live)](https://mermaid.live/view#pako:eNqdkk9vozAQxb-K5VzJ0vAnRKiqlNJqe4h62GxPyx4MHgcrYCN7vFFV9buvA4Ul1_Vp_Hi_NyPGH7TWHGhORasvdcMMksOPUhF_rKtOhvUNeX76_vyrpMden8GW9Pf4-Xq4NFCj1Ir8fPynHl-vblBWG3tfmfBBqt7hDVgcvKVoJShcWAhTnGiHvhzESwMGCCM9GOt7dABoibxN2hc-aV-jYzi1GxNmFyg-Fi9vj9774qrBhQ2QCqQ6zcbjK1mvH6628V4cyP2N4IvBsS_Ge93K-jyoJW0Qe5uH4Uli46pvte7CFrRivfzjJwuZXDNrpUWmMLzIswz9HCVd5vh2_xEzbeVrZ_jewjCRkG2br3gFTEBg0XhXvorSbQxVUOtWm3y1yaI0TZag_wMjJ7iIxG7meBVlWTZxu3izS-Il50f_4lIRCzFzWR0z4BMXweZumy65fTFxd75jMnObLYsTNs-ZpHHkd0gD2oHpmOQ0_6B-f9314XIQzLVIPwPKHOrju6ppjsZBQF3PGcKTZP4dd6P4-Rcf5O-F)
+[Open a larger diagram view (Mermaid Live)](https://mermaid.live/view#pako:eNqlkj1vwjAQhv9KZNbQlHwQFFVIlA4MFUOjTk2Hi-0QC8eO7HMRAv57DSmIrq3H8_s855PvQKhmnBSkkXpHWzAYvL5VKvCnXH9UpOTKamMr8hmMx_OjUL3DY7B6f_Z3K1c_1SaaY8uDmgu1uaa0w0tssfSpBUUHODgGMZWCbs-OoCItYm-LKNoIbF39QHUXSa4V9OLLQxGIMVgrLILCaCe2IvJNK3LvKdd_0ZS93nL727RY_t9kcS_5ZbZGSFmMWM2h4aFF41PFKM6mCa9DqqU2xWiSx1mW3oN-mIFrWBM3sxvH6jjP8ys3SyazNLnn_NN_uEdPpjduMoUkhVu_NEtiVikSko6bDgQjxYH47-vOG8B4A04iOYUEHOpyrygp0DgeEtczQP4iYGOgG4qnb5Aevuc)
 
 ```mermaid
 flowchart LR
-    subgraph EDGE["Spokes"]
-        direction TB
-        SN["Sensors<br/>input"]
-        CL["Clients<br/>input and output<br/>where a person meets it"]
-        AC["Actuators<br/>output"]
-    end
-    HUB["Hub<br/>the being"]
-    SN --> HUB
-    CL <--> HUB
-    HUB --> AC
+    SN["Sensors"] -->|input| HUB["Hub<br/>the being"] -->|output| AC["Actuators"]
     click HUB "https://github.com/leonapivato/ai-assistant/wiki/Hub"
-    click CL "https://github.com/leonapivato/ai-assistant/wiki/Spokes"
+    click SN "https://github.com/leonapivato/ai-assistant/wiki/Spokes"
+    click AC "https://github.com/leonapivato/ai-assistant/wiki/Spokes"
     style HUB fill:#dbeafe,stroke:#2563eb,color:#172554
     style SN fill:#fdf2f8,stroke:#db2777,color:#831843
-    style CL fill:#f5f3ff,stroke:#7c3aed,color:#2e1065
     style AC fill:#f0fdf4,stroke:#16a34a,color:#14532d
 ```
 

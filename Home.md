@@ -17,25 +17,22 @@ The hub meets the world through **sensors**, which bring the world in, and **act
 <details>
 <summary>Sources and verification</summary>
 
-Checked against [82bfcbe0](https://github.com/leonapivato/ai-assistant/commit/82bfcbe0) on 2026-09-23. The picture names the sensors and actuators listed, with their sources, on the Sensors and Actuators pages. It is a drawn SVG (`images/home-map.svg`), not a Mermaid map; update it when those lists change.
+Checked against [82bfcbe0](https://github.com/leonapivato/ai-assistant/commit/82bfcbe0) on 2026-09-23. The picture's contents are sourced on the Sensors and Actuators pages.
 
 </details>
 
 <details>
 <summary>About this wiki</summary>
 
-This wiki explains the implemented system and nothing else. Proposals and design under discussion are draft pull requests under `docs/proposals/` in the application repository and become ADRs when accepted; they do not get wiki pages. Each page's collapsed **Sources and verification** names the revision it was checked against; pages are rechecked only when next needed, so an older one may be out of date.
+This wiki explains the system as implemented on `main`. Each page names the revision it was checked against, and may be out of date. Proposals are draft pull requests under `docs/proposals/`, not wiki pages.
 
-| Source | What it establishes |
+| Source | What it holds |
 | --- | --- |
-| This wiki | Maintained explanations and diagrams of the implemented system. |
-| [Architecture decision records (ADRs)](https://github.com/leonapivato/ai-assistant/tree/main/docs/adr) | Architectural decisions, constraints, and rationale, including amendments. |
-| [Code and tests](https://github.com/leonapivato/ai-assistant) | The implementation at the revision identified on a page. |
-| [Issues](https://github.com/leonapivato/ai-assistant/issues) and [GitHub Milestones](https://github.com/leonapivato/ai-assistant/milestones) | Issues hold development work, unresolved decisions and evidence; native milestones hold agreed delivery scope and acceptance status. |
-| [User guides](https://github.com/leonapivato/ai-assistant/tree/main/docs/guide) | Installation and operating instructions. |
+| [ADRs](https://github.com/leonapivato/ai-assistant/tree/main/docs/adr) | Decisions and their reasons. The wiki explains them but never amends them. |
+| [Code and tests](https://github.com/leonapivato/ai-assistant) | What actually runs. |
+| [Issues](https://github.com/leonapivato/ai-assistant/issues) and [milestones](https://github.com/leonapivato/ai-assistant/milestones) | Open work, and agreed delivery scope. |
+| [User guides](https://github.com/leonapivato/ai-assistant/tree/main/docs/guide) | Installing and operating the assistant. |
 
-The wiki links to ADRs; ADRs remain self-contained and do not depend on wiki content. Revising a wiki page does not amend an ADR.
-
-Maintainers: use the [page template](https://github.com/leonapivato/ai-assistant/wiki/Page-template) for concept pages and the [maintainer guide](https://github.com/leonapivato/ai-assistant/wiki/Maintaining-the-wiki) for navigation rules, source authority and publishing.
+Editing the wiki? Use the [page template](https://github.com/leonapivato/ai-assistant/wiki/Page-template) and the [maintainer guide](https://github.com/leonapivato/ai-assistant/wiki/Maintaining-the-wiki).
 
 </details>

@@ -2,46 +2,40 @@
 
 **What brings the world into the assistant?**
 
-A **sensor** brings input from the world into the hub. An **external sensor** runs outside the hub, in a spoke, and **pushes** its input over a channel. An **internal sensor** runs inside the hub, which **pulls** input through it.
+A **sensor** brings input from the world into the hub. An **internal sensor** runs inside the hub, which **pulls** from it directly. An **external sensor** runs outside the hub, in a spoke, and reaches the hub over a **channel**: it can **push** its input, ring a **doorbell** to say something is waiting, or be **pulled** by the hub. Only push is built today.
 
 ```mermaid
 flowchart LR
-    subgraph OUT["Outside the hub"]
-        subgraph EXT["External sensors, in spokes"]
-            K["What you type or say<br/>command line, browser, voice"]
-            E["An event source"]
-        end
-        C["Your calendar,<br/>email and files"]
-        WB["The web and a<br/>forecast provider"]
-    end
+    EX["External sensor<br/>in a spoke"]
+    CH(["Channel"])
     subgraph HUB["The hub"]
-        CH["Channels"]
-        subgraph INT["Internal sensors"]
-            R["Calendar, email<br/>and file readers"]
-            S["Web search<br/>and forecast"]
-        end
+        H["Hub"]
+        IN["Internal sensor"]
     end
-    K -- "pushed" --> CH
-    E -- "pushed" --> CH
-    C -. "pulled" .-> R
-    WB -. "pulled" .-> S
+    EX -- "push" --> CH
+    EX -. "doorbell · not built" .-> CH
+    EX -. "pull · not built" .-> CH
+    CH --> H
+    IN -- "pull" --> H
     style HUB fill:#eff6ff,stroke:#2563eb,color:#172554
-    linkStyle 0,1 stroke:#db2777,stroke-width:2px
-    linkStyle 2,3 stroke:#2563eb,stroke-width:2px
+    style CH fill:#fdf2f8,stroke:#db2777,color:#831843
+    linkStyle 0 stroke:#db2777,stroke-width:2px
+    linkStyle 1,2 stroke:#9ca3af,stroke-width:1.5px
+    linkStyle 4 stroke:#2563eb,stroke-width:2px
 ```
 
-External sensors always push because a spoke always opens its own connection to the hub. Pulls do not use channels: an internal sensor reads its source directly.
+The hub never opens a connection to a spoke. A doorbell or a pull would travel over a connection the spoke opened, and a pull could return only what the spoke has chosen to release.
 
 ## Key terms
 
 | Term | Meaning |
 | --- | --- |
-| **Channel** | The medium an external sensor pushes its input on. It identifies where the input came from, and may carry a reply back. There are two kinds today: a conversation, which carries replies, and an informational event, which is input only. |
+| **Channel** | The path between an external sensor and the hub, owned by neither. The spoke opens the connection it rides on and names the channel; the hub resolves it. A channel may carry a reply back. There are two kinds today: a conversation, which carries replies, and an informational event, which is input only. |
 | **Activation** | One pushed input waking the assistant. When the hub finishes processing it, an episode records it (see [Hub](https://github.com/leonapivato/ai-assistant/wiki/Hub)). |
 
 ## Push activates, pull does not
 
-**Every pushed input is an activation; a pull never is.** The hub pulls either on its own schedule, as with your calendar and email, or during an activation when a plan needs evidence, as with files, web search and the forecast. When to pull is the hub's decision, not the sensor's.
+**Every pushed input is an activation; a pull never is.** The hub decides when to pull, on its own schedule or during an activation, so a pull cannot start one.
 
 ## Authority
 
@@ -68,6 +62,6 @@ Checked against [82bfcbe0](https://github.com/leonapivato/ai-assistant/commit/82
 - Activations and episodes: [ADR-0275](https://github.com/leonapivato/ai-assistant/blob/82bfcbe0/docs/adr/0275-an-episode-records-one-activation-after-processing-ends.md) and [ADR-0276](https://github.com/leonapivato/ai-assistant/blob/82bfcbe0/docs/adr/0276-an-activation-is-understood-before-it-is-associated-and-the-understanding-is-retained-with-its-episode.md).
 - Scheduled pulls: the calendar and email readers run as jobs in [the scheduler](https://github.com/leonapivato/ai-assistant/blob/82bfcbe0/src/ai_assistant/service/scheduler.py) and propose what they read to memory ([calendar](https://github.com/leonapivato/ai-assistant/blob/82bfcbe0/src/ai_assistant/readers/calendar.py), [email](https://github.com/leonapivato/ai-assistant/blob/82bfcbe0/src/ai_assistant/readers/email.py)).
 - Pulls during an activation: a plan's read kinds, including local files and web search, served as on [Read servicing](https://github.com/leonapivato/ai-assistant/wiki/Read-servicing); [files](https://github.com/leonapivato/ai-assistant/blob/82bfcbe0/src/ai_assistant/readers/files.py), [web search](https://github.com/leonapivato/ai-assistant/blob/82bfcbe0/src/ai_assistant/tools/web_search.py), [forecast](https://github.com/leonapivato/ai-assistant/blob/82bfcbe0/src/ai_assistant/tools/forecast.py) (a reference provider, ADR-0260 §12). Web search and the forecast are filed under `tools/` in the code but only read.
-- Spokes open the connection: [ADR-0094](https://github.com/leonapivato/ai-assistant/blob/82bfcbe0/docs/adr/0094-client-sensor-and-actuator-are-profiles-of-one-spoke.md). No standalone sensor spoke exists.
+- Push, doorbell and pull: [ADR-0094](https://github.com/leonapivato/ai-assistant/blob/82bfcbe0/docs/adr/0094-client-sensor-and-actuator-are-profiles-of-one-spoke.md) §1 names the three capabilities, §2 rules that the spoke always opens the connection and a pull rides it, §3 that a pull returns only released content, §4 that a doorbell carries no content. Doorbell and pull are ratified but not built ("Pull has no instance today"): the wire protocol is serial and spoke-initiated, so a hub-initiated request is not expressible, and how pull rides the connection is left to a later ADR. How long a spoke's connection stays open is not decided.
 
 </details>

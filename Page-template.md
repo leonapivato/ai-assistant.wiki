@@ -6,7 +6,7 @@ Every page follows the shape of [Home](https://github.com/leonapivato/ai-assista
 
 - **Say it once.** A picture needs no caption that repeats the intro; a table needs no paragraph that restates it. If the picture or a table already says it, cut the sentence.
 - **Stay at one level.** Say what the parts shown do, not how they work inside. Implementation details (models, packages, protocols) belong on a deeper page or in the sources.
-- **Current design only.** Describe what `main` implements at the revision named in the sources. Proposals and unimplemented decisions get no page; name a gap in the sources and link its issue or ADR.
+- **Current design only.** Describe what `main` implements at the revision named in the sources. Proposals get no page. A ratified decision that is not built may appear only where it is essential to the idea, marked **not built** in the text and picture, with its ADR in the sources.
 - **One home per topic.** Link to a topic's page instead of explaining it again.
 - **Breadcrumb first.** List every ancestor from Home, following the parent map in the [maintainer guide](https://github.com/leonapivato/ai-assistant/wiki/Maintaining-the-wiki). GitHub supplies the page title, so the body has no `#` heading.
 - **Pictures:** a Mermaid block by default, placed straight under the intro with no heading. Use full page URLs for node links. Add a Mermaid Live link only if the picture is hard to read inline. Home's drawn SVG is the one exception.

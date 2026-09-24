@@ -4,6 +4,19 @@
 
 An **external sensor** runs outside the hub, in a spoke. Its input takes three steps: the spoke **connects**, the sensor **sends**, and the hub decides how far to **trust** it. Every external sensor today is a way for you to talk to the assistant.
 
+```mermaid
+flowchart LR
+    subgraph SP["Spoke, outside the hub"]
+        S["External sensor"]
+    end
+    S -- "1 · connect: the spoke opens it, admitted first" --> C(["Channel"])
+    C -- "2 · send: detected, released, not interpreted" --> H["Hub"]
+    H --- T["3 · trust: the hub decides"]
+    style H fill:#dbeafe,stroke:#2563eb,color:#172554
+    style C fill:#fdf2f8,stroke:#db2777,color:#831843
+    style T fill:#ffffff,stroke:#94a3b8,stroke-dasharray:4 3
+```
+
 ## Connect
 
 A **spoke** is a separate program that connects to the hub from the edge. It hosts external sensors, and carries the reply back.

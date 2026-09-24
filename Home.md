@@ -1,74 +1,31 @@
 **What is this system, and where does each part of it live?**
 
-The hub is the assistant itself: everything that makes it one continuous agent, with one hub per data directory. Spokes are how it meets the world. A person reaches it through a client, which is a sense that hears them and an act that answers, bound together by a conversation. Providers are what it thinks and searches with, rented from outside the process.
+The hub is the assistant itself. Spokes are how it meets the world: sensors give it input, actuators carry its output, and a client does both, so it is the surface a person uses.
 
 ## The map
 
-[Open a larger diagram view (Mermaid Live)](https://mermaid.live/view#pako:eNq1V9tu4zYQ_RVCeWkBu45vsddYLBA7QdZoNg2iXLao-0BTI5sIJaokZcddbL69M5QlOUF2EQepn4Ihz-HMmZvyLRA6gmAUxEqvxZIbx67Hs5Thz-bzheHZkp2enJ3-NQvCTN-DZbO8c9jusaVeM7cExq2V1vHUsQTAWW9ba6OiWfB3wUO_SBoQTuqUnV_V1uqF8IL4IbXaVA-sl9wx6VgGRoBcgX1C-GNS-pG7x-mG8SiRzkHELPn-cW5an1aSM5nG2iScoFwxWEHqrD_8JdUsMzrKC1oLaQSGbcD9-uRxNL8QxOQcX50oSWx1EDqhIBxX95atpVvuEcUY-cZGry0Y752DB8d4GrGVlgKQiD0-PrJrelUnCR0omcIrPD2ekD7C5dy9IDgXPo1G54t9vD2mHKY6BdLrZSeqPypPPt9QkJ_zeenE05KSzoKKf1BJZZ0-IbycXvrkM5ebdB_vC0XkylcFadtsfmI3aL2hGiB3otJ6Rnet1UJyVxTVQnNVnk7xdJpivTq5KM8pN5niFe8t3rnlSkZ4gTJaXMrdUhv5L5S3vuKt0wcQuatMfxIQjIw3peUKLVeQqc0r8j4mz8fg1gCpF8g2GGqBKjO93keti7YPcoFBetexZzJtAUdAos2GxUYn3u5LilMf4aEBHpVFe9FBgj_mWNmrWgChcQAUolT3uj68pskVsCWo4mKqnYyl8Kmy9dU53r3AIwEsz4ROZLooeLlCPbjZdnoF6HluoVfY4zJtxkoulo6G133D4yJQgPmBhwyFiNB_oU1kX6HzNPTyODA0X3z0-0yv3_0c0eK-VqaMYCVhXfo_oSRMypNYqkq1Can7hUt8Gxu8NpOY5xrJ_G3LYq2wtl8RUEhD5m47H-4Bsn3CCcnPL74ySk_Cjh9a2CXGFlms2gQyaXEjVVkKyekz7C-sVWqhnZsrGUFaD8KQ8nkJJpE4P9APZ1CBbSKFJBNSYDxYAg08zK2rkH3qaCOWuGYqeoQL-Em2adJgBzaxq2rj-MybpmFtmobeFF4_m4F3JzuauqVMcUHQuxY4egLFtmhg1aW0wKilmM6dxZhH3scEVVK0rUgGgyEVQM-B6w0Et2732Gmt6nBop7OPNEBwBBcm_KOw3J0UBqEk1uCYzYKlc5kdtVoLdCmf_4a91VKAyzOjealbXDarmd1ay3vZKr4VZsEu0fV7Ed28hage4zgWmrhmmgb-yYGKYJf77H_knr6Fu14lP-W-fQt3sVz8vtvl-vqOXFdv4boqImwqGYPYCBps2-8Gt8E94DsPJ5gaHURz4DE0rDNYJqODTv-oC_OG0Eqb0UF70On3e7vI8GKLi6O4Ew8rXDTvDAaDEjfstoe97i5ucl7i-nE3jivcQHQ5RCWuA-3Do_4u7nhS4g7xxV6Fax_xbo9Xfvb63U70BFf56X8V7kOPd-el282IW_xgN3wz6rFuSXbUG_SG812y03fkwvm2JWujFB8qsuJmiTuMUXq-i8Mh-Cbhw-sSB7GAGif4kB_2Styg3Y3bnV3c3UmJG8Y8Fs-DfuZn0AgS3BtcRsHoW4A9ltB_RBHEPFcu-N4I8NNMh5tUBCPcG9AI8ow-Uk4kx3WSFMbv_wGdDUdG)
+[Open a larger diagram view (Mermaid Live)](https://mermaid.live/view#pako:eNpVkk9v4jAQxb-KZQ57CRvIH0BRVYmm1faAelh2T5s9OPaYWDhxZI-LUNXvvg4pWfBpPHq_ec8af1BuBNCCSm1OvGEWye5n1ZFwnK8PlvUNeXn-8fKnovveHMGRyieLZUYacyLYAGHOKYesQ9ICoLv0TsZqUdG_45zhCGWBozId-fX0v7t_G8ZC54x1D7WNHw_qHYhCorre492AchekpVbQ4SitDTbFxa0H60z3zYXAVjIOd9y2DNyWo2d4NeHM2nNwccR4vPWBTozF6--nQL36-qK_f2XgQMuJ2b-R-fxxIMZ7uSMPd41QXBTbcrxzrfhxkFW0QexdEccHhY2vv3PTxhpMx3r1HtLGTM0n2_ikjioeN1DRr_3gWcNlvlRaFzNRA5MQObRBVcySfJVCHXGjjS1my3WS59ktGJKPnBQykZuJE3WyXq-v3CZdbrL0lgvRv7hcplJO3JqnDMSVS2C5WOW33La8covgmE3ccsXSjE05szxNwhpoRFuwLVOCFh80rKAdPqkAybxG-hlR5tHszx2nBVoPEfW9YAjPioU_247Nz38tM-j9)
 
 ```mermaid
-flowchart TB
+flowchart LR
     subgraph EDGE["Spokes — how the assistant meets the world"]
-        direction LR
-        subgraph SN["Sensors — what it perceives"]
-            direction LR
-            E["Any admitted spoke<br/>via informational events<br/>(no production sender yet)"]
-        end
-        subgraph CL["Clients — whom it talks with"]
-            direction LR
-            B["Browser<br/>text and voice"] ~~~ T["Command line"]
-        end
-        subgraph AC["Actuators — what it acts through"]
-            direction LR
-            AN["none yet"]
-        end
-    end
-    subgraph HUB["Hub — the assistant itself"]
         direction TB
-        subgraph PIPE["A turn"]
-            direction LR
-            A["Activation"] --> U["Understand"] --> G["Associate<br/>goal"] --> I["Investigate<br/>and plan"] --> V["Validate and<br/>authorize"] --> X["Execute"] --> Y["Verify"] --> R["Reply"]
-        end
-        subgraph BG["Between turns, on its own"]
-            direction LR
-            N1["Ingest<br/>propose memory from<br/>what a sense read"] ~~~ N2["Observe and<br/>consolidate"] ~~~ N3["Re-rule held<br/>notifications"] ~~~ N3b["Notice upcoming<br/>calendar events"] ~~~ N4["Recover in-flight work,<br/>delete expired records"]
-        end
-        subgraph IS["Internal senses"]
-            direction LR
-            K["Clock and<br/>calendar view"] ~~~ C1["Calendar file"] ~~~ C2["Mail store"] ~~~ C3["Local files folder"]
-        end
-        subgraph ST["What it keeps"]
-            direction LR
-            S1["Memory"] ~~~ S2["Conversations<br/>and episodes"] ~~~ S3["Goals, plans<br/>and evidence"] ~~~ S4["Permission trail<br/>decisions, grants, trust"] ~~~ S5["Archive<br/>and traces"]
-        end
-        PIPE --- BG
-        BG --- IS
-        IS --- ST
+        SN["Sensors<br/>give it input"]
+        CL["Clients<br/>both: the person's surface"]
+        AC["Actuators<br/>carry its output"]
     end
-    WD["What it thinks and searches with, rented from outside:<br/>model providers, search and forecast providers, tools"]
-    EDGE <--> HUB
-    HUB <--> WD
-    click B "https://github.com/leonapivato/ai-assistant/wiki/Spokes"
-    click T "https://github.com/leonapivato/ai-assistant/wiki/Spokes"
-    click U "https://github.com/leonapivato/ai-assistant/wiki/Understanding-the-request"
-    click G "https://github.com/leonapivato/ai-assistant/wiki/Understanding-the-request"
-    click I "https://github.com/leonapivato/ai-assistant/wiki/Investigating-the-request"
-    click V "https://github.com/leonapivato/ai-assistant/wiki/Execution"
-    click X "https://github.com/leonapivato/ai-assistant/wiki/Execution"
-    click R "https://github.com/leonapivato/ai-assistant/wiki/Request-lifecycle"
-    style PIPE fill:#dbeafe,stroke:#2563eb,color:#172554
+    HUB["Hub<br/>the assistant itself"]
+    SN --> HUB
+    CL <--> HUB
+    HUB --> AC
+    click CL "https://github.com/leonapivato/ai-assistant/wiki/Spokes"
+    style HUB fill:#dbeafe,stroke:#2563eb,color:#172554
     style SN fill:#fdf2f8,stroke:#db2777,color:#831843
     style CL fill:#f5f3ff,stroke:#7c3aed,color:#2e1065
     style AC fill:#f0fdf4,stroke:#16a34a,color:#14532d
-    style AN fill:#ffffff,stroke:#94a3b8,stroke-dasharray:4 3,color:#64748b
-    style E fill:#ffffff,stroke:#94a3b8,stroke-dasharray:4 3,color:#64748b
-    style BG fill:#f1f5f9,stroke:#64748b,color:#0f172a
-    style IS fill:#fdf2f8,stroke:#db2777,color:#831843
-    style ST fill:#fefce8,stroke:#ca8a04,color:#713f12
-    style WD fill:#f8fafc,stroke:#94a3b8,color:#0f172a
 ```
 
-Pink is sensing: the roles at the edge that ADR-0094 names, and the senses built into the hub, which read the clock and files on its own machine. Purple is a client, a sense and an act bound into a conversation. Green is acting on the world, and no actuator spoke exists yet. The dashed boxes are paths that exist with nothing on them. Blue is one turn, left to right. Grey is what the scheduler runs on its own when no turn is running. Yellow is what the assistant keeps, and nothing durable lives anywhere else. A linked box has a page; an unlinked box is explained only in code and ADRs so far.
+Arrows point the way information moves. A linked box has a page.
 
 ## Where to read
 

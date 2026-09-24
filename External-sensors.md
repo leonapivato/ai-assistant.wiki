@@ -6,15 +6,13 @@ An **external sensor** runs outside the hub, in a spoke. Its input takes three s
 
 ```mermaid
 flowchart LR
-    subgraph SP["Spoke, outside the hub"]
+    subgraph SP["Spoke"]
         S["External sensor"]
     end
-    S -- "1 · connect: the spoke opens it, admitted first" --> C(["Channel"])
-    C -- "2 · send: detected, released, not interpreted" --> H["Hub"]
-    H --- T["3 · trust: the hub decides"]
+    S -- "1 · connect" --> C(["Channel"])
+    C -- "2 · send" --> H["Hub<br/>3 · trust"]
     style H fill:#dbeafe,stroke:#2563eb,color:#172554
     style C fill:#fdf2f8,stroke:#db2777,color:#831843
-    style T fill:#ffffff,stroke:#94a3b8,stroke-dasharray:4 3
 ```
 
 ## Connect

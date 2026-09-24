@@ -1,6 +1,6 @@
 **What is this system?**
 
-An assistant and the ways it meets the world. The **hub** is the assistant itself: every device reaches the same hub, which holds the assistant's memory, its understanding of you, its judgment about what it may do, and the work it continues between conversations. The language model is only how the hub reasons, and can be swapped.
+An assistant and the ways it meets the world. The **hub** is the assistant itself: every device reaches the same hub, which holds the assistant's memory, its understanding of you, its judgment about what it may do, and the work it continues between conversations.
 
 The hub meets the world through **sensors**, which bring the world in, and **actuators**, which carry its decisions out. You are part of that world.
 

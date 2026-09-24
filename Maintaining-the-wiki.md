@@ -28,6 +28,10 @@ The primary-parent map below is the maintained navigation structure. Each publis
 | Home | — |
 | Hub | Home |
 | Sensors | Home |
+| External sensors | Sensors |
+| Internal sensors | Sensors |
+| Channels | Sensors |
+| Activations | Sensors |
 | Actuators | Home |
 | Planning | Hub |
 | Planner inputs | Planning |
@@ -60,7 +64,7 @@ The primary-parent map below is the maintained navigation structure. Each publis
 
 `Understanding-the-request-proposed-design` and `Understanding-an-activation-proposed-design` are redirect stubs left where proposal pages used to be, so that links from issues and milestones still land; they are not concept pages and are excluded from the primary-parent map.
 
-Breadcrumbs follow the parent chain. **Explore deeper** lists direct children and says what each one answers. **Related pages** connects other branches. A page's parent is its primary explanatory home, not a restriction on which maps may link to it. Home keeps maintenance guidance separate from the system's reading entry points. Do not create empty pages to fill out the hierarchy.
+Breadcrumbs follow the parent chain. **Explore deeper** lists direct children and says what each one answers. **Related pages** connects other branches. A page's parent is its primary explanatory home, not a restriction on which maps may link to it. Home keeps maintenance guidance separate from the system's reading entry points. Do not create empty pages to fill out the hierarchy; a placeholder the owner asks for says so in one line.
 
 Keep a short explanation beside a map so readers can follow it without opening every link, and do not turn a responsibility or input map's arrows into an invented sequence. Create a page for a term only when it resolves a meaningful ambiguity or serves several explanations, not for every label.
 

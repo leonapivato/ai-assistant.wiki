@@ -2,7 +2,24 @@
 
 **What runs outside the hub to sense the world?**
 
-An **external sensor** runs in a **spoke**, outside the hub, and pushes input over a [channel](https://github.com/leonapivato/ai-assistant/wiki/Channels). Every external sensor today is a way for you to talk to the assistant.
+An **external sensor** runs outside the hub, in a spoke. Its input takes three steps: the spoke **connects**, the sensor **sends**, and the hub decides how far to **trust** it. Every external sensor today is a way for you to talk to the assistant.
+
+## Connect
+
+A **spoke** is a separate program that connects to the hub from the edge. It hosts external sensors, and carries the reply back.
+
+- **It opens the connection.** The hub never connects to a spoke; anything the hub sends a spoke travels over a connection the spoke opened.
+- **It is admitted first.** On the hub's machine a spoke connects through a local socket. From another machine it needs two facts, neither enough alone: it is at the network identity you enrolled at the hub, and it presents the credential that enrolment created.
+
+## Send
+
+- **It pushes on a [channel](https://github.com/leonapivato/ai-assistant/wiki/Channels).** Doorbell and pull are decided but not built (see [Sensors](https://github.com/leonapivato/ai-assistant/wiki/Sensors)).
+- **It sends only what it has released.** Nothing leaves the edge that the spoke has not chosen to send. *Not built:* no spoke keeps a released set yet.
+- **It detects; it does not interpret.** A spoke may decide whether to send, by detecting speech, a wake word or a threshold. It may not decide what the input means: no summarizing, classifying or extracting facts. That is why speech is sent as audio and becomes text in the hub, which then discards the recording.
+
+## Trust
+
+**The hub decides how far to trust an input, never the spoke.** Whether input counts as your own word or as a source's report is the hub's decision, from what it knows about the spoke; a spoke cannot claim a standing, and input above the spoke's ceiling is refused. *Not built:* today every admitted spoke carries you, so what it pushes counts as your word.
 
 ## External sensors today
 
@@ -12,19 +29,6 @@ An **external sensor** runs in a **spoke**, outside the hub, and pushes input ov
 | **Browser**, through the gateway | What you type or say | Conversation |
 | **Any admitted program** | An event it reports | Informational event (the hub accepts one; no shipped spoke sends one yet) |
 
-## What every external sensor follows
-
-- **Speech arrives as audio and becomes text in the hub.** The recording is discarded once it has been transcribed.
-- **It sends only what it has released.** Nothing leaves the edge that the spoke has not chosen to send, whether pushed or, later, pulled. *Not built:* no spoke keeps a released set yet.
-- **The hub decides how far to trust it.** Whether input counts as your own word or as a source's report is the hub's decision, from what it knows about the spoke; a spoke cannot claim a standing, and input above the spoke's ceiling is refused. *Not built:* today every admitted spoke carries you, so what it pushes counts as your word.
-
-## Spokes
-
-A **spoke** is a separate program that connects to the hub from the edge. It hosts external sensors, and carries the reply back.
-
-- **It opens the connection.** The hub never connects to a spoke; anything the hub sends a spoke travels over a connection the spoke opened.
-- **It is admitted first.** On the hub's machine a spoke connects through a local socket. From another machine it needs two facts, neither enough alone: it is at the network identity you enrolled at the hub, and it presents the credential that enrolment created.
-
 The browser talks to the gateway, and the gateway is the spoke that connects to the hub.
 
 ## Related pages
@@ -32,7 +36,7 @@ The browser talks to the gateway, and the gateway is the spoke that connects to 
 | Page | What you'll understand |
 | --- | --- |
 | [Channels](https://github.com/leonapivato/ai-assistant/wiki/Channels) | The path an external sensor pushes on. |
-| [Activations](https://github.com/leonapivato/ai-assistant/wiki/Activations) | What happens when pushed input arrives. |
+| [Activations](https://github.com/leonapivato/ai-assistant/wiki/Activations) | What happens when pushed input arrives, and whose input carries authority. |
 | [Internal sensors](https://github.com/leonapivato/ai-assistant/wiki/Internal-sensors) | The sensors that run inside the hub. |
 
 <details>
@@ -43,6 +47,7 @@ Checked against [82bfcbe0](https://github.com/leonapivato/ai-assistant/commit/82
 - Spokes today: [command line](https://github.com/leonapivato/ai-assistant/blob/82bfcbe0/src/ai_assistant/interfaces/cli.py) (text) and the [browser gateway](https://github.com/leonapivato/ai-assistant/blob/82bfcbe0/src/ai_assistant/interfaces/gateway/server.py) (text and speech). Informational events: [ADR-0274](https://github.com/leonapivato/ai-assistant/blob/82bfcbe0/docs/adr/0274-channel-input-and-reply-contract.md) §2 and §7, reachable by any admitted caller over the local API.
 - Spokes: [ADR-0094](https://github.com/leonapivato/ai-assistant/blob/82bfcbe0/docs/adr/0094-client-sensor-and-actuator-are-profiles-of-one-spoke.md) §2 ("Every connection between the hub and a spoke is established by the spoke"); admission by [ADR-0124](https://github.com/leonapivato/ai-assistant/blob/82bfcbe0/docs/adr/0124-the-hop-is-a-third-egress-boundary-and-a-device-is-admitted-by-two-facts.md) (two independent facts; the overlay network, Tailscale first) and the [remote hub guide](https://github.com/leonapivato/ai-assistant/blob/82bfcbe0/docs/guide/remote-hub.md). No standalone sensor or actuator spoke exists.
 - Speech: transcribed by the hub's transcriber in `src/ai_assistant/models/`; a recorded channel trigger holds the envelope "after transient audio has been discarded" (`RecordedChannelTrigger` in `core/types.py`).
+- Detection, not interpretation: [ADR-0094](https://github.com/leonapivato/ai-assistant/blob/82bfcbe0/docs/adr/0094-client-sensor-and-actuator-are-profiles-of-one-spoke.md) §6 ("Detection is what rings the doorbell; distillation is the hub's"). Today's spokes send what you typed or said unchanged.
 - Release and trust: [ADR-0094](https://github.com/leonapivato/ai-assistant/blob/82bfcbe0/docs/adr/0094-client-sensor-and-actuator-are-profiles-of-one-spoke.md) §3 (release gate) and §5 (the hub decides the band; a per-spoke ceiling refuses what exceeds it). Neither a released set nor a band ceiling exists in the code at this revision; ADR-0094 itself records that "the band is assigned by the door today", so an admitted caller's input is stamped as the user's own word. The bands are asserted, derived and attested (`BeliefBand`, ADR-0072).
 
 </details>

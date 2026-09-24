@@ -2,32 +2,41 @@
 
 **What brings the world into the assistant?**
 
-A **sensor** brings input from the world into the hub. Either the sensor **pushes** its input to the hub, or the hub **pulls** it from the sensor.
+A **sensor** brings input from the world into the hub. An **external sensor** runs outside the hub, in a spoke, and **pushes** its input over a channel. An **internal sensor** runs inside the hub, which **pulls** input through it.
 
 ```mermaid
 flowchart LR
-    Y["You, or an<br/>event source"] -- "push, on a channel" --> ACT
-    subgraph HUB["The hub"]
-        ACT["Activation"] -- "pull" --> OD["Files, web search,<br/>forecast"]
-        SCH["Schedule"] -- "pull" --> SC["Calendar, email"]
+    subgraph OUT["Outside the hub"]
+        subgraph EXT["External sensors, in spokes"]
+            K["What you type or say<br/>command line, browser, voice"]
+            E["An event source"]
+        end
+        C["Your calendar,<br/>email and files"]
+        WB["The web and a<br/>forecast provider"]
     end
+    subgraph HUB["The hub"]
+        CH["Channels"]
+        subgraph INT["Internal sensors"]
+            R["Calendar, email<br/>and file readers"]
+            S["Web search<br/>and forecast"]
+        end
+    end
+    K -- "pushed" --> CH
+    E -- "pushed" --> CH
+    C -. "pulled" .-> R
+    WB -. "pulled" .-> S
     style HUB fill:#eff6ff,stroke:#2563eb,color:#172554
-    linkStyle 0 stroke:#db2777,stroke-width:2px
+    linkStyle 0,1 stroke:#db2777,stroke-width:2px
+    linkStyle 2,3 stroke:#2563eb,stroke-width:2px
 ```
 
-| Sensor | Where it runs |
-| --- | --- |
-| What you type or say, through the command line, browser or voice | Outside the hub, in a spoke |
-| Your calendar, email and files | Inside the hub |
-| Web search and the weather forecast | Inside the hub |
-
-Push and outside line up because a spoke always opens its own connection to the hub: a sensor outside the hub sends its input rather than waiting to be asked.
+External sensors always push because a spoke always opens its own connection to the hub. Pulls do not use channels: an internal sensor reads its source directly.
 
 ## Key terms
 
 | Term | Meaning |
 | --- | --- |
-| **Channel** | The medium pushed input travels on. It identifies where the input came from, and may carry a reply back. There are two kinds today: a conversation, which carries replies, and an informational event, which is input only. |
+| **Channel** | The medium an external sensor pushes its input on. It identifies where the input came from, and may carry a reply back. There are two kinds today: a conversation, which carries replies, and an informational event, which is input only. |
 | **Activation** | One pushed input waking the assistant. When the hub finishes processing it, an episode records it (see [Hub](https://github.com/leonapivato/ai-assistant/wiki/Hub)). |
 
 ## Push activates, pull does not

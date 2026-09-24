@@ -2,7 +2,7 @@
 
 **What runs outside the hub to sense the world?**
 
-An **external sensor** runs outside the hub, in a spoke. Its input takes three steps: the spoke **connects**, the sensor **sends**, and the hub decides how far to **trust** it. Every external sensor today is a way for you to talk to the assistant.
+An **external sensor** runs outside the hub, in a **spoke**. Its input takes three steps: the spoke **connects**, the sensor **sends**, and the hub decides how far to **trust** it. Every external sensor today is a way for you to talk to the assistant.
 
 ```mermaid
 flowchart LR
@@ -16,8 +16,6 @@ flowchart LR
 ```
 
 ## Connect
-
-A **spoke** is a separate program that connects to the hub from the edge. It hosts external sensors, and carries the reply back.
 
 - **It opens the connection.** The hub never connects to a spoke; anything the hub sends a spoke travels over a connection the spoke opened.
 - **It is admitted first.** On the hub's machine a spoke connects through a local socket. From another machine it needs two facts, neither enough alone: it is at the network identity you enrolled at the hub, and it presents the credential that enrolment created.

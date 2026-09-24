@@ -2,7 +2,7 @@
 
 **What is a channel?**
 
-A **channel** is the path between an external sensor and the hub, owned by neither. The [spoke](https://github.com/leonapivato/ai-assistant/wiki/Spokes) opens the connection it rides on and names the channel with each input; the hub resolves it. It is a name on the input, not a separate hop: a spoke connects to the hub directly.
+A **channel** is the path between an external sensor and the hub, owned by neither. The [spoke](https://github.com/leonapivato/ai-assistant/wiki/External-sensors#spokes) opens the connection it rides on and names the channel with each input; the hub resolves it. It is a name on the input, not a separate hop: a spoke connects to the hub directly.
 
 ## What a channel decides
 

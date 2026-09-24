@@ -55,7 +55,6 @@ When you return through a client, a request can use that updated context. The br
 | [Request lifecycle](https://github.com/leonapivato/ai-assistant/wiki/Request-lifecycle) | How one request travels from a conversation through the hub and back. |
 | [Activations](https://github.com/leonapivato/ai-assistant/wiki/Activations) | What happens when pushed input wakes the assistant, and whose input carries authority. |
 | [Channels](https://github.com/leonapivato/ai-assistant/wiki/Channels) | The path between a spoke and the hub, for input and replies. |
-| [Spokes](https://github.com/leonapivato/ai-assistant/wiki/Spokes) | The programs that connect to the hub from the edge. |
 
 ## Related pages
 

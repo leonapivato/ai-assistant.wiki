@@ -22,9 +22,16 @@ flowchart LR
 
 ## Send
 
-- **It pushes on a [channel](https://github.com/leonapivato/ai-assistant/wiki/Channels).** Doorbell and pull are decided but not built (see [Sensors](https://github.com/leonapivato/ai-assistant/wiki/Sensors)).
+An external sensor reaches the hub in one of three ways:
+
+| | Who starts it | What it carries | Built |
+| --- | --- | --- | --- |
+| **[Push](https://github.com/leonapivato/ai-assistant/wiki/Push)** | The spoke | The input, on a [channel](https://github.com/leonapivato/ai-assistant/wiki/Channels) | Yes |
+| **Doorbell** | The spoke | Nothing: only that something is waiting, not even when it happened | No |
+| **Pull** | The hub, over a connection the spoke opened | Only what the spoke has released | No |
+
 - **It sends only what it has released.** Nothing leaves the edge that the spoke has not chosen to send. *Not built:* no spoke keeps a released set yet.
-- **It detects; it does not interpret.** A spoke may decide whether to send, by detecting speech, a wake word or a threshold. It may not decide what the input means: no summarizing, classifying or extracting facts. That is why speech is sent as audio and becomes text in the hub, which then discards the recording.
+- **It detects; it does not interpret.** A spoke may decide whether to send, by detecting speech, a wake word or a threshold. It may not decide what the input means: no summarizing, classifying or extracting facts. That is the hub's work, which is why speech is sent as audio.
 
 ## Trust
 
@@ -39,6 +46,12 @@ flowchart LR
 | **Any admitted program** | An event it reports | Informational event (the hub accepts one; no shipped spoke sends one yet) |
 
 The browser talks to the gateway, and the gateway is the spoke that connects to the hub.
+
+## Explore deeper
+
+| Page | What you'll understand |
+| --- | --- |
+| [Push](https://github.com/leonapivato/ai-assistant/wiki/Push) | What a push carries, and what comes back. |
 
 ## Related pages
 
@@ -55,7 +68,7 @@ Checked against [82bfcbe0](https://github.com/leonapivato/ai-assistant/commit/82
 
 - Spokes today: [command line](https://github.com/leonapivato/ai-assistant/blob/82bfcbe0/src/ai_assistant/interfaces/cli.py) (text) and the [browser gateway](https://github.com/leonapivato/ai-assistant/blob/82bfcbe0/src/ai_assistant/interfaces/gateway/server.py) (text and speech). Informational events: [ADR-0274](https://github.com/leonapivato/ai-assistant/blob/82bfcbe0/docs/adr/0274-channel-input-and-reply-contract.md) §2 and §7, reachable by any admitted caller over the local API.
 - Spokes: [ADR-0094](https://github.com/leonapivato/ai-assistant/blob/82bfcbe0/docs/adr/0094-client-sensor-and-actuator-are-profiles-of-one-spoke.md) §2 ("Every connection between the hub and a spoke is established by the spoke"); admission by [ADR-0124](https://github.com/leonapivato/ai-assistant/blob/82bfcbe0/docs/adr/0124-the-hop-is-a-third-egress-boundary-and-a-device-is-admitted-by-two-facts.md) (two independent facts; the overlay network, Tailscale first) and the [remote hub guide](https://github.com/leonapivato/ai-assistant/blob/82bfcbe0/docs/guide/remote-hub.md). No standalone sensor or actuator spoke exists.
-- Speech: transcribed by the hub's transcriber in `src/ai_assistant/models/`; a recorded channel trigger holds the envelope "after transient audio has been discarded" (`RecordedChannelTrigger` in `core/types.py`).
+- Push, doorbell and pull: [ADR-0094](https://github.com/leonapivato/ai-assistant/blob/82bfcbe0/docs/adr/0094-client-sensor-and-actuator-are-profiles-of-one-spoke.md) §1 (the three capabilities), §2 (pull rides a connection the spoke opened), §4 (a doorbell carries no content and makes no claim about when its source spoke). Doorbell and pull are not built.
 - Detection, not interpretation: [ADR-0094](https://github.com/leonapivato/ai-assistant/blob/82bfcbe0/docs/adr/0094-client-sensor-and-actuator-are-profiles-of-one-spoke.md) §6 ("Detection is what rings the doorbell; distillation is the hub's"). Today's spokes send what you typed or said unchanged.
 - Release and trust: [ADR-0094](https://github.com/leonapivato/ai-assistant/blob/82bfcbe0/docs/adr/0094-client-sensor-and-actuator-are-profiles-of-one-spoke.md) §3 (release gate) and §5 (the hub decides the band; a per-spoke ceiling refuses what exceeds it). Neither a released set nor a band ceiling exists in the code at this revision; ADR-0094 itself records that "the band is assigned by the door today", so an admitted caller's input is stamped as the user's own word. The bands are asserted, derived and attested (`BeliefBand`, ADR-0072).
 

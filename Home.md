@@ -4,11 +4,9 @@ An assistant and the ways it meets the world. The **hub** is the assistant itsel
 
 The hub meets the world through **sensors**, which bring the world in, and **actuators**, which carry its decisions out. You are part of that world.
 
-## The map
+## The hub in the world
 
 ![The hub at the centre of the world. Sensors bring in the web, your calendar, email and files, and a weather forecast; actuators carry out an email it sends and a booking it makes; you, in a conversation, are both.](images/home-map.svg)
-
-What the assistant does changes the world it senses. Between conversations the hub also works on its own, updating its sources and learning from past conversations.
 
 ## Sensors and actuators today
 

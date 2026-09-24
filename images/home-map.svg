@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 520" width="720" height="520" role="img" aria-labelledby="t d">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 620" width="760" height="620" role="img" aria-labelledby="t d">
   <title id="t">The hub, the being, inside the world</title>
   <desc id="d">The hub sits at the centre of the world. Sensors bring things in from the world: the web, your calendar, email and files, a weather forecast. Actuators carry its decisions out: an email it sends, a booking it makes. You are part of the world, and a conversation is both: it senses what you say and writes the reply.</desc>
   <style>
@@ -29,38 +29,39 @@
     <marker id="sense" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="sensehead" d="M0,0 L10,5 L0,10 z"/></marker>
     <marker id="act" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="acthead" d="M0,0 L10,5 L0,10 z"/></marker>
   </defs>
-  <rect class="bg" width="720" height="520"/>
-  <circle class="world" cx="360" cy="262" r="232"/>
-  <text class="worldlabel" x="360" y="57">THE WORLD</text>
-  <circle class="hub" cx="360" cy="262" r="82"/>
-  <text class="hubname" x="360" y="258">Hub</text>
-  <text class="hubsub" x="360" y="282">the being</text>
-  <line class="sense" x1="360" y1="124" x2="360" y2="172" marker-end="url(#sense)"/>
-  <rect class="pill" x="322" y="74" width="76" height="32" rx="16"/>
-  <text class="item" x="360" y="95">the web</text>
-  <line class="sense" x1="480" y1="193" x2="438" y2="217" marker-end="url(#sense)"/>
-  <rect class="pill" x="441" y="151" width="135" height="50" rx="16"/>
-  <text class="item" x="509" y="172">your calendar,</text>
-  <text class="item" x="509" y="190">email and files</text>
-  <line class="sense" x1="240" y1="193" x2="282" y2="217" marker-end="url(#sense)"/>
-  <rect class="pill" x="166" y="151" width="91" height="50" rx="16"/>
-  <text class="item" x="211" y="172">a weather</text>
-  <text class="item" x="211" y="190">forecast</text>
-  <line class="act" x1="438" y1="307" x2="480" y2="331" marker-end="url(#act)"/>
-  <rect class="pill" x="467" y="323" width="83" height="50" rx="16"/>
-  <text class="item" x="509" y="344">an email</text>
-  <text class="item" x="509" y="362">it sends</text>
-  <line class="act" x1="282" y1="307" x2="240" y2="331" marker-end="url(#act)"/>
-  <rect class="pill" x="166" y="323" width="91" height="50" rx="16"/>
-  <text class="item" x="211" y="344">a booking</text>
-  <text class="item" x="211" y="362">it makes</text>
-  <line class="sense" x1="344" y1="402" x2="344" y2="353" marker-end="url(#sense)"/>
-  <line class="act" x1="376" y1="353" x2="376" y2="402" marker-end="url(#act)"/>
-  <rect class="pill you" x="268" y="414" width="184" height="48" rx="16"/>
-  <text class="item strong" x="360" y="434">you</text>
-  <text class="item small" x="360" y="452">in a conversation</text>
-  <line class="sense" x1="20" y1="30" x2="58" y2="30" marker-end="url(#sense)"/>
-  <text class="legend" x="68" y="35">sensor: brings the world in</text>
-  <line class="act" x1="20" y1="56" x2="58" y2="56" marker-end="url(#act)"/>
-  <text class="legend" x="68" y="61">actuator: carries a decision out</text>
-</svg>
+  <rect class="bg" width="760" height="620"/>
+  <circle class="world" cx="380" cy="290" r="262"/>
+  <text class="worldlabel" x="380" y="58">THE WORLD</text>
+  <circle class="hub" cx="380" cy="290" r="84"/>
+  <text class="hubname" x="380" y="286">Hub</text>
+  <text class="hubsub" x="380" y="310">the being</text>
+  <line class="sense" x1="380" y1="140" x2="380" y2="198" marker-end="url(#sense)"/>
+  <rect class="pill" x="342" y="82" width="76" height="32" rx="16"/>
+  <text class="item" x="380" y="103">the web</text>
+  <line class="sense" x1="510" y1="215" x2="460" y2="244" marker-end="url(#sense)"/>
+  <rect class="pill" x="479" y="169" width="135" height="50" rx="16"/>
+  <text class="item" x="546" y="190">your calendar,</text>
+  <text class="item" x="546" y="208">email and files</text>
+  <line class="sense" x1="250" y1="215" x2="300" y2="244" marker-end="url(#sense)"/>
+  <rect class="pill" x="168" y="169" width="91" height="50" rx="16"/>
+  <text class="item" x="214" y="190">a weather</text>
+  <text class="item" x="214" y="208">forecast</text>
+  <line class="act" x1="460" y1="336" x2="510" y2="365" marker-end="url(#act)"/>
+  <rect class="pill" x="505" y="361" width="83" height="50" rx="16"/>
+  <text class="item" x="546" y="382">an email</text>
+  <text class="item" x="546" y="400">it sends</text>
+  <line class="act" x1="300" y1="336" x2="250" y2="365" marker-end="url(#act)"/>
+  <rect class="pill" x="168" y="361" width="91" height="50" rx="16"/>
+  <text class="item" x="214" y="382">a booking</text>
+  <text class="item" x="214" y="400">it makes</text>
+  <line class="sense" x1="364" y1="454" x2="364" y2="383" marker-end="url(#sense)"/>
+  <line class="act" x1="396" y1="383" x2="396" y2="454" marker-end="url(#act)"/>
+  <rect class="pill you" x="288" y="458" width="184" height="48" rx="16"/>
+  <text class="item strong" x="380" y="478">you</text>
+  <text class="item small" x="380" y="496">in a conversation</text>
+  <line class="sense" x1="150" y1="590" x2="186" y2="590" marker-end="url(#sense)"/>
+  <text class="legend" x="196" y="595">sensor: brings the world in</text>
+  <line class="act" x1="410" y1="590" x2="446" y2="590" marker-end="url(#act)"/>
+  <text class="legend" x="456" y="595">actuator: carries a decision out</text>
+  </svg>
+  

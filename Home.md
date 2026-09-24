@@ -8,7 +8,7 @@ The hub meets the world through **sensors**, which bring the world in, and **act
 
 ![The hub at the centre of the world. Sensors bring in the web, your calendar, email and files, and a weather forecast; actuators carry out an email it sends and a booking it makes; you, in a conversation, are both.](images/home-map.svg)
 
-Pink arrows bring the world in; green arrows carry decisions out. What the assistant does changes the world it senses. Between conversations the hub also works on its own, updating its sources and learning from past conversations.
+What the assistant does changes the world it senses. Between conversations the hub also works on its own, updating its sources and learning from past conversations.
 
 ## Sensors and actuators today
 

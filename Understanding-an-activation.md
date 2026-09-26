@@ -28,9 +28,7 @@ The result is a structured record, the **activation understanding**. The model w
 | **References** | What each phrase in it points at, one phrase at a time. | They tie words like "Riverside" or "the kids" to the actual item, so later phases don't guess. A phrase that cannot be placed stays unattached, never given a made-up target. |
 | **Relationships** | How the input connects to earlier exchanges or reports. | They record that an activation concerns something without making it part of that thing, keeping a single activation apart from an overall goal. |
 | **Grounds** | What the meaning and each relationship rest on, which is the activation's own words (`stated`), a piece of context (`supplied`) or the assistant's own judgment (`inferred`). | They tell later phases how much to rely on the meaning and each relationship. An inferred link, such as the notice being about the same Riverside as the trip, deserves more caution than something the user said. A `supplied` one must point at its source so it can be checked, and the model's guesses can never pass as facts. |
-| **Unresolved matters** | What remains unclear, and why it matters. | They hand the open questions forward, so a later phase can judge whether to settle one before acting. |
-
-Understanding only says what is open and why. It never says how to settle it, so it carries no lookup, no clarifying question and no decision to proceed or stop. An understanding full of unresolved matters is a successful one, because finding an activation unclear is what this step is for.
+| **Unresolved matters** | What remains unclear, and why it matters. | They hand the open questions forward, so a later phase can judge whether to settle one before acting. They never say how to settle it, so they carry no lookup, clarifying question or decision to proceed. Many unresolved matters still make a successful understanding, since finding an activation unclear is part of the job. |
 
 <details>
 <summary>Example record</summary>

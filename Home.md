@@ -1,6 +1,6 @@
 ## What is this system?
 
-A personal assistant that remembers its user and acts for them. Its core is the **hub**: the assistant itself, much as a brain is the person. Every device the user has reaches the same hub. It holds the assistant's memory, its understanding of the user, the permissions that govern what it may do, and the work it carries on between conversations.
+A personal assistant that remembers its user and acts for them. Its core is the **hub**, the assistant's brain. Every device the user has reaches the same hub. It holds the assistant's memory, its understanding of the user, the permissions that govern what it may do, and the work it carries on between conversations.
 
 The hub connects to the world through **sensors**, which bring the world in, and **actuators**, which carry the hub's decisions out. The user is both: in a conversation, the user tells it things and it answers.
 

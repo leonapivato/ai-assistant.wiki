@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 440" width="760" height="440" role="img" aria-labelledby="t d">
   <title id="t">What understanding reads</title>
-  <desc id="d">The activation and five kinds of context feed understanding. The activation, the channel window and the episode window are built. The user's point of view, a sense of now, and a profile of the user built by consolidation are drawn with dashed arrows labelled not built. Understanding produces the activation understanding, which is kept with the episode; its hand-off to later processing is dashed and labelled not built.</desc>
+  <desc id="d">The activation and five kinds of context feed understanding. The activation, the channel window and the episode window are built. The user's point of view, a sense of now, and a user profile built by consolidation are drawn with dashed arrows labelled not built. Understanding produces the activation understanding, which is kept with the episode; its hand-off to later processing is dashed and labelled not built.</desc>
   <style>
     :root { --bg:#ffffff; --ink:#0f172a; --muted:#475569; --line:#94a3b8;
             --hub:#dbeafe; --hub-line:#2563eb; --hub-ink:#172554;

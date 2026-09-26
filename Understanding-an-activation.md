@@ -2,21 +2,11 @@
 
 ## How does the assistant understand an activation?
 
-The assistant reads the activation alongside context it already has at hand, much as a human uses context clues to make sense of a remark, from what is said to who is saying it. It answers the question *what is this activation?* and passes that understanding to the [next phase](https://github.com/leonapivato/ai-assistant/wiki/Processing-an-activation). What it cannot settle, it records as unresolved, and later phases decide whether to ask the user or work it out.
+The assistant reads the activation alongside context it already has at hand from the hub, without searching for any of it, much as a human uses context clues to make sense of a remark, from what is said to who is saying it. It answers the question *what is this activation?* and passes that understanding to the [next phase](https://github.com/leonapivato/ai-assistant/wiki/Processing-an-activation). What it cannot settle, it records as unresolved, and later phases decide whether to ask the user or work it out.
 
 ![The activation and five kinds of context feed understanding. The context is the channel window, the episode window, the user's point of view, a sense of now, and a user profile built by consolidation. The last three arrive on dashed arrows labelled not built. Understanding produces the activation understanding, which is kept with the episode, and its hand-off to later processing is dashed and labelled not built.](images/understanding-inputs.svg)
 
-## What it reads
-
-Understanding reads the activation alongside three kinds of context, which are short-term memory, a sense of now and a picture of who the user is. The assistant already has all of them at hand from the hub. It does not search for them.
-
-| Context | What it holds |
-| --- | --- |
-| [Channel window](https://github.com/leonapivato/ai-assistant/wiki/Channel-window) | The recent context the activation's channel supplies. |
-| [Episode window](https://github.com/leonapivato/ai-assistant/wiki/Episode-window) | What the assistant has been doing lately, across every channel. |
-| [User's point of view](https://github.com/leonapivato/ai-assistant/wiki/User-point-of-view) | What the user is doing, and where. |
-| [Sense of now](https://github.com/leonapivato/ai-assistant/wiki/Sense-of-now) | The current time. |
-| [User profile](https://github.com/leonapivato/ai-assistant/wiki/User-profile) | Who the user is, built by consolidation. |
+*Open* [The activation](https://github.com/leonapivato/ai-assistant/wiki/Activations) · [Channel window](https://github.com/leonapivato/ai-assistant/wiki/Channel-window) · [Episode window](https://github.com/leonapivato/ai-assistant/wiki/Episode-window) · [User's point of view](https://github.com/leonapivato/ai-assistant/wiki/User-point-of-view) · [Sense of now](https://github.com/leonapivato/ai-assistant/wiki/Sense-of-now) · [User profile](https://github.com/leonapivato/ai-assistant/wiki/User-profile)
 
 ## What it produces
 

@@ -16,7 +16,7 @@ An **activation** is one pushed input waking the assistant. When the hub finishe
 
 | Page | What you'll understand |
 | --- | --- |
-| [Understanding an activation](https://github.com/leonapivato/ai-assistant/wiki/Understanding-an-activation) | How the hub works out what an input means from its short-term memory, before anything decides what to do about it. |
+| [Processing an activation](https://github.com/leonapivato/ai-assistant/wiki/Processing-an-activation) | The phases an activation passes through, and how they fit together. |
 
 ## Related pages
 

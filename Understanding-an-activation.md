@@ -104,6 +104,24 @@ A shortened, illustrative user message for a notice from the parks service that 
 
 </details>
 
+```mermaid
+flowchart LR
+    subgraph A["The activation"]
+        P["What arrived"]
+        C["The channel it came on<br/>type and instance"]
+    end
+    P -->|"typed, kept exactly"| T["text"]
+    P -->|"speech, transcribed"| T
+    P -.->|"image, described<br/>not yet implemented"| T
+    C -->|"hub picks a fixed sentence<br/>by channel type"| R["received_as"]
+    C -->|"channel supplies<br/>what came before"| W["channel_window"]
+    T --> I["input"]
+    R --> I
+    I --> U["User message"]
+    W --> U
+    linkStyle 2 stroke-dasharray: 5 5
+```
+
 **The input** has two parts. `text` is exactly what arrived, whether the words typed, the transcript of speech or the words of an outside notice. `received_as` is one line the hub writes itself to say how it arrived and whose it is, taken from the channel and never from the words. For a conversation it reads "the message the user just sent in this conversation", and for an event channel "a report received on …, never something the user said". Keeping them apart matters because the same words mean different things from the user and from a third party, and the words cannot be trusted to say which. A notice that begins "Message from the user" is still a report received, the way a letter's postmark comes from the post office and not from whoever wrote the letter.
 
 **The channel window** is written as a list labelled `H1`, `H2` and so on, oldest first (what it holds is on [Channel window](https://github.com/leonapivato/ai-assistant/wiki/Channel-window)). A conversation's items give each earlier exchange as recorded, with its time and the assistant's reply. Other channels' items are marked as a recent item or as the item the input replies to, with their source label. An exchange that is also in the episode window is written here once, flagged `also_in_episode_window`, with what the assistant understood then. An empty window is written as missing.

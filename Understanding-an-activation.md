@@ -176,7 +176,7 @@ Some context comes from outside the hub's control, and it could contain text tha
 
 ## What understanding does not do
 
-**Understanding describes the activation, and does not decide what to do about it.** It does not choose a task, ask the user anything or authorize anything. An activation the context cannot place is recorded as one it cannot place, never attached to an old conversation that happens to share a word. What to do with it belongs to later phases.
+**Understanding describes the activation, and does not decide what to do about it.** It does not choose a task, ask the user anything or authorize anything. What to do with it belongs to later phases.
 
 ## Explore deeper
 

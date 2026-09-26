@@ -2,7 +2,7 @@
 
 A personal assistant that remembers its user and acts for them. Its core is the **hub**, the assistant's brain. Every device the user has reaches the same hub. It holds the assistant's memory, its understanding of the user, the permissions that govern what it may do, and the work it carries on between conversations.
 
-The hub connects to the world through **sensors**, which bring the world in, and **actuators**, which carry the hub's decisions out. The user is both: in a conversation, the user tells it things and it answers.
+The hub connects to the world through **sensors**, which bring the world in, and **actuators**, which carry the hub's decisions out. A conversation with the user works both ways: it brings in what the user says, and carries the reply back out.
 
 ![The hub at the centre of the world. Sensors bring in the web, a calendar, email and files, and a weather forecast; actuators carry out an email it sends and a booking it makes; the user, in a conversation, is both.](images/home-map.svg)
 

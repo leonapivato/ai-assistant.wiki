@@ -12,7 +12,7 @@ The assistant reads the activation alongside context it already has at hand from
 
 The result is a structured record, the **activation understanding**. The model writes it as JSON, and the hub checks it and adds it to the activation's episode. An episode can hold several versions of the understanding, and a new one never changes an earlier one (see [Provisional and kept](#provisional-and-kept)).
 
-Understanding then hands the result back to the hub and stops. It does not choose what runs next. The hub decides the next step, as described on [Processing an activation](https://github.com/leonapivato/ai-assistant/wiki/Processing-an-activation), and an understanding full of unresolved matters goes to the same next step as a clear one.
+Understanding then hands the result back to the hub and stops. It does not choose what runs next. The hub decides the next step, as described on [Processing an activation](https://github.com/leonapivato/ai-assistant/wiki/Processing-an-activation).
 
 | Part | What it holds | Why it is there |
 | --- | --- | --- |

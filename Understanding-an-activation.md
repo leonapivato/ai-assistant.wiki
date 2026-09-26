@@ -158,7 +158,7 @@ A shortened, illustrative user message for a notice from the parks service that 
 
 </details>
 
-**The input** is written as the two halves of the [activation](https://github.com/leonapivato/ai-assistant/wiki/Activations#what-an-activation-is-made-of). `text` is exactly what arrived. `received_as` is one line the hub writes from the channel, such as "the message the user just sent in this conversation" or "a report received on …, never something the user said".
+**The input** is written as the two halves of the [activation](https://github.com/leonapivato/ai-assistant/wiki/Activations#what-an-activation-is-made-of). `text` is exactly what arrived. `received_as` is one of a few fixed lines, picked by the hub from the channel's type with no model involved, such as "the message the user just sent in this conversation" or "a report received on …, never something the user said".
 
 **The channel window** is written as a list labelled `H1`, `H2` and so on, oldest first (what it holds is on [Channel window](https://github.com/leonapivato/ai-assistant/wiki/Channel-window)). A conversation's items give each earlier exchange as recorded, with its time and the assistant's reply. Other channels' items are marked as a recent item or as the item the input replies to, with their source label. An exchange that is also in the episode window is written here once, flagged `also_in_episode_window`, with what the assistant understood then. An empty window is written as missing.
 

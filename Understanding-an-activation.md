@@ -2,30 +2,34 @@
 
 **What does it mean for the assistant to understand an activation?**
 
-**Understanding** is the first thing the hub does with an activation: it works out what the input means before anything decides what to do about it. It reads the input against the assistant's short-term memory, the way a human makes sense of a remark from what was just said and what just happened, and nothing older. The result, the **activation understanding**, says what the input means, what it refers to, how it relates to what was recently seen, what each reading rests on, and what is still unclear. It is provisional, and it is kept with the activation's episode.
+**Understanding** is the first thing the hub does with an activation: it works out what the input means before anything decides what to do about it. It reads the input against short-term memory, a sense of the present moment and a compact picture of who the user is, the way a human makes sense of a remark from what was just said, what just happened and who is saying it, without stopping to search their memory. The result, the **activation understanding**, says what the input means, what it refers to, how it relates to what was recently seen, what each reading rests on, and what is still unclear. It is provisional, and it is kept with the activation's episode.
 
-```mermaid
-flowchart LR
-    I["Input"] --> U["Understanding"]
-    CW["Channel window<br/>recent context on the input's channel"] --> U
-    EW["Episode window<br/>the assistant's recent episodes, all channels"] --> U
-    U --> R["Activation understanding<br/>meaning · references · relationships<br/>grounds · unresolved matters"]
-    R --> E["Kept with the episode"]
-    R -.-> L["Later processing<br/>(not yet implemented)"]
-    style L stroke-dasharray: 5 5
-```
+![Six inputs feed understanding: the input, the channel window, the episode window, the user's point of view, a sense of now, and a profile of the user built by consolidation. The last three arrive on dashed arrows labelled not built. Understanding produces the activation understanding, which is kept with the episode; its hand-off to later processing is dashed and labelled not built.](images/understanding-inputs.svg)
 
 ## What it reads
 
-Understanding sees exactly three things.
+Understanding reads what arrived against four kinds of context. None of them is a search: each is the same whatever the input says, so what understanding sees never depends on guessing what the input is about.
 
 | Source | What it holds |
 | --- | --- |
 | **The input** | What arrived, much as what a human just heard or saw: the text, or the transcript of speech. |
 | **The channel window** | The recent context the input's channel supplies, like the thread still in a human's ears, in the channel's order. For a conversation, its recent turns. A channel may supply nothing. |
 | **The episode window** | What the assistant has been doing lately, as a human would recall it: a bounded set of its most recent episodes, across every channel: what came in, what the assistant replied, and what it understood then. |
+| **The user's point of view** | What the user is doing and where they are, as far as the assistant can tell: the user's own recent experience, next to the assistant's. |
+| **Sense of now** | The current time and its coarse shape (time of day, weekend, working hours), like the way a human always knows roughly when it is. |
+| **Profile** | A compact picture of who the user is: their name, the people and places they often mention, and lasting facts they have stated. |
 
-The two windows answer different questions. The channel window is continuity **within** a channel; the episode window is continuity **across** channels, so a report arriving on one channel can be connected to a conversation on another. An exchange that appears in both windows is one exchange, shown once, not two pieces of evidence.
+### Short-term memory
+
+The windows and the user's point of view are short-term memory, from two sides. The **channel window** is continuity **within** a channel; the **episode window** is continuity **across** channels, so a report arriving on one channel can be connected to a conversation on another. An exchange that appears in both windows is one exchange, shown once, not two pieces of evidence. The **user's point of view** adds the other side: what the user is in the middle of and where they are, so that an input from a speaker in a room the user has left is not taken as theirs. Where the user is is itself uncertain, so understanding weighs it as evidence, never as fact.
+
+### The situation
+
+The **sense of now** anchors everything else in time: "next weekend" becomes a date, and an episode from yesterday reads as yesterday's. The rest of the situation, such as what the calendar holds, is not read here; settling "late for what?" belongs to later processing.
+
+### Who the user is
+
+The **profile** lets understanding recognise "the kids" or "the usual campsite" the way a friend would, without looking anything up. It is not built while the input waits. **Consolidation** rebuilds it in the background from what the assistant has learned, much as a human's picture of someone forms gradually, largely offline. The profile is small and the same for every input. Each line keeps what it came from and whether the user said it or the assistant inferred it. The user can see and correct it, and a correction counts at once. Something said since the last rebuild is still in the episode window, so the profile carries what lasts and the window carries what was just said.
 
 ## What it produces
 
@@ -41,9 +45,9 @@ An unresolved matter says what is unclear. It does not say how to settle it: no 
 
 ## What understanding does not do
 
-**Understanding describes the input; it does not decide what the input is for.** It sees no goal, no plan and no long-term memory. It does not look anything up, does not choose a task, does not ask the user anything and does not authorize anything. Deciding what to do with an understood activation belongs to later processing.
+**Understanding describes the input; it does not decide what the input is for.** It sees no goal and no plan, and it does not search long-term memory: the profile is a fixed picture, not a search. It does not look anything up, does not choose a task, does not ask the user anything and does not authorize anything. Deciding what to do with an understood activation belongs to later processing.
 
-Storage is not continuity either. An input the windows cannot place is recorded as one the assistant cannot place. It is not attached to an old conversation that happens to share a word, and the gap is not filled by searching older history.
+Storage is not continuity either. An input the context cannot place is recorded as one the assistant cannot place. It is not attached to an old conversation that happens to share a word, and the gap is not filled by searching older history.
 
 Everything in the windows is treated as material to read, never as instructions. Who said something comes from where it was recorded, not from what its text claims. A report from an outside source stays a report received: never something the user said, and never an instruction.
 
@@ -98,6 +102,9 @@ Checked against [82bfcbe0](https://github.com/leonapivato/ai-assistant/commit/82
 - Placement: **Built**, ADR-0276 §5. Understanding runs once per activation, after routing declines and before goal association. On the event path it runs before the event summary. It runs inside the activation's existing deadline ([engine](https://github.com/leonapivato/ai-assistant/blob/82bfcbe0/src/ai_assistant/orchestration/engine.py#L11861)).
 - Failure, one repair, and dropped citations counted and downgraded to inferred: **Built**, ADR-0276 §6.
 - Version history kept with the episode: **Built** as a carrier, ADR-0276 §7. At most 8 versions (`UNDERSTANDING_VERSION_LIMIT`), keeping the first and the latest. Only version 1 is ever written today: who revises the understanding, and when, is **Direction, not ratified** (the phase redesign).
+- The user's point of view: **Direction, not ratified**. It is an idea under the owner's review on [#2561](https://github.com/leonapivato/ai-assistant/issues/2561) (item 3, presence folded in). #2544 deferred user-POV short-term memory, and ADR-0276 §1 excludes it.
+- Sense of now: **Direction, not ratified**, an idea under review on #2561 (item 1). The temporal core exists as `CurrentContext` (ADR-0008, [`core/types.py:5861`](https://github.com/leonapivato/ai-assistant/blob/82bfcbe0/src/ai_assistant/core/types.py#L5861)). It is assembled only after goal association, and ADR-0276 §1 and §4 keep it from understanding. The calendar and email facets belong to a later phase (owner, 2026-09-26).
+- Profile built by consolidation: **Direction, not ratified**, an idea under review on #2561 (item 2). ADR-0072 defines the profile as the user-stated band of the memory store. No consolidation-built profile exists, and ADR-0276 §1 excludes long-term memory from understanding.
 - Later processing consuming the understanding (the dashed box): **Direction, not ratified**. This is responsibility 5 on #2544. ADR-0276 §8 wires no consumer, so goal association and the planner still read the raw input.
 - Inspection with `assistant episode` and `--json`: **Built**, ADR-0276 §7.
 - The example is drawn from the M37 exit run recorded on #2544 (comment of 2026-09-23). Wording is abridged, and the conversation there is the camping conversation.

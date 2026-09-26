@@ -1,0 +1,90 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 430" width="760" height="430" role="img" aria-labelledby="t d">
+  <title id="t">What understanding reads</title>
+  <desc id="d">Six inputs feed understanding. What just arrived, the channel window and the episode window are built. The user's point of view, a sense of now, and a profile of the user built by consolidation are drawn with dashed arrows labelled not built. Understanding produces the activation understanding, which is kept with the episode; its hand-off to later processing is dashed and labelled not built.</desc>
+  <style>
+    :root { --bg:#ffffff; --ink:#0f172a; --muted:#475569; --line:#94a3b8;
+            --hub:#dbeafe; --hub-line:#2563eb; --hub-ink:#172554;
+            --on:#2563eb; --off:#9ca3af; --box:#ffffff; }
+    @media (prefers-color-scheme: dark) {
+      :root { --bg:#0d1117; --ink:#e6edf3; --muted:#9da7b3; --line:#6e7681;
+              --hub:#172554; --hub-line:#60a5fa; --hub-ink:#dbeafe;
+              --on:#60a5fa; --off:#6e7681; --box:#0d1117; }
+    }
+    text { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; fill: var(--ink); text-anchor: middle; }
+    .bg { fill: var(--bg); }
+    .zone { font-size: 11px; letter-spacing: .14em; fill: var(--muted); text-anchor: start; }
+    .box { fill: var(--box); stroke: var(--line); stroke-width: 1.5; }
+    .boxoff { fill: var(--box); stroke: var(--off); stroke-width: 1.5; stroke-dasharray: 6 5; }
+    .name { font-size: 14px; font-weight: 700; }
+    .sub { font-size: 12px; fill: var(--muted); }
+    .core { fill: var(--hub); stroke: var(--hub-line); stroke-width: 2; }
+    .corename { font-size: 15px; font-weight: 700; fill: var(--hub-ink); }
+    .on { stroke: var(--on); stroke-width: 2; fill: none; }
+    .off { stroke: var(--off); stroke-width: 1.8; stroke-dasharray: 6 5; fill: none; }
+    .lbloff { font-size: 11px; fill: var(--muted); paint-order: stroke; stroke: var(--bg); stroke-width: 5px; stroke-linejoin: round; }
+    .headon { fill: var(--on); } .headoff { fill: var(--off); }
+  </style>
+  <defs>
+    <marker id="hon" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path class="headon" d="M0,0 L10,5 L0,10 z"/></marker>
+    <marker id="hoff" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path class="headoff" d="M0,0 L10,5 L0,10 z"/></marker>
+  </defs>
+  <rect class="bg" width="760" height="430"/>
+
+  <!-- inputs -->
+  <text class="zone" x="20" y="22">WHAT ARRIVED</text>
+  <rect class="box" x="20" y="30" width="220" height="48" rx="10"/>
+  <text class="name" x="130" y="51">The input</text>
+  <text class="sub" x="130" y="68">what just arrived</text>
+
+  <text class="zone" x="20" y="100">SHORT-TERM MEMORY</text>
+  <rect class="box" x="20" y="108" width="220" height="48" rx="10"/>
+  <text class="name" x="130" y="129">Channel window</text>
+  <text class="sub" x="130" y="146">the thread on this channel</text>
+  <rect class="box" x="20" y="166" width="220" height="48" rx="10"/>
+  <text class="name" x="130" y="187">Episode window</text>
+  <text class="sub" x="130" y="204">what the assistant did lately</text>
+  <rect class="boxoff" x="20" y="224" width="220" height="48" rx="10"/>
+  <text class="name" x="130" y="245">The user's point of view</text>
+  <text class="sub" x="130" y="262">what the user is doing, and where</text>
+
+  <text class="zone" x="20" y="294">THE SITUATION</text>
+  <rect class="boxoff" x="20" y="302" width="220" height="48" rx="10"/>
+  <text class="name" x="130" y="323">Sense of now</text>
+  <text class="sub" x="130" y="340">the current time</text>
+
+  <text class="zone" x="20" y="372">WHO THE USER IS</text>
+  <rect class="boxoff" x="20" y="380" width="220" height="48" rx="10"/>
+  <text class="name" x="130" y="401">Profile</text>
+  <text class="sub" x="130" y="418">built by consolidation</text>
+
+  <!-- understanding -->
+  <rect class="core" x="400" y="190" width="140" height="70" rx="12"/>
+  <text class="corename" x="470" y="230">Understanding</text>
+
+  <!-- arrows in -->
+  <path class="on" d="M240,54 C320,54 330,200 398,200" marker-end="url(#hon)"/>
+  <path class="on" d="M240,132 C320,132 330,212 398,212" marker-end="url(#hon)"/>
+  <path class="on" d="M240,190 C320,190 330,224 398,224" marker-end="url(#hon)"/>
+  <path class="off" d="M240,248 C320,248 330,236 398,236" marker-end="url(#hoff)"/>
+  <path class="off" d="M240,326 C320,326 330,248 398,248" marker-end="url(#hoff)"/>
+  <path class="off" d="M240,404 C320,404 330,256 398,256" marker-end="url(#hoff)"/>
+  <text class="lbloff" x="290" y="252">not built</text>
+  <text class="lbloff" x="290" y="321">not built</text>
+  <text class="lbloff" x="290" y="392">not built</text>
+
+  <!-- output -->
+  <rect class="box" x="580" y="186" width="170" height="78" rx="10"/>
+  <text class="name" x="665" y="210">Activation</text>
+  <text class="name" x="665" y="228">understanding</text>
+  <text class="sub" x="665" y="250">meaning · references · …</text>
+  <path class="on" d="M540,225 L578,225" marker-end="url(#hon)"/>
+
+  <rect class="box" x="580" y="60" width="170" height="48" rx="10"/>
+  <text class="name" x="665" y="89">Kept with the episode</text>
+  <path class="on" d="M665,186 L665,110" marker-end="url(#hon)"/>
+
+  <rect class="boxoff" x="580" y="340" width="170" height="48" rx="10"/>
+  <text class="name" x="665" y="369">Later processing</text>
+  <path class="off" d="M665,264 L665,338" marker-end="url(#hoff)"/>
+  <text class="lbloff" x="665" y="305">not built</text>
+</svg>

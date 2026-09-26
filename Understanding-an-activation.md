@@ -164,7 +164,7 @@ A shortened, illustrative user message for a notice from the parks service that 
 
 **The episode window** is a list labelled `P1`, `P2` and so on. Each episode's input and response are cut to their first 2000 characters, with the cut flagged. On a spoken activation, the key says the window is not provided. What it holds and how it is chosen are on [Episode window](https://github.com/leonapivato/ai-assistant/wiki/Episode-window).
 
-Nothing else reaches the model. There is no goal, no plan, no retrieved memory, no record identifier and no current time.
+Nothing else reaches the model. There is no goal, no plan, no retrieved memory, no record identifier and no current time. Once they are built, the [user's point of view](https://github.com/leonapivato/ai-assistant/wiki/User-point-of-view), the [sense of now](https://github.com/leonapivato/ai-assistant/wiki/Sense-of-now) and the [user profile](https://github.com/leonapivato/ai-assistant/wiki/User-profile) will reach it too, and the sense of now will bring the current time.
 
 ### Keeping the context as data
 

@@ -12,7 +12,7 @@ Some things about an earlier episode never reach the window. They are the contex
 
 ## How it is chosen
 
-The window is a small set of the most recent episodes, taken across all channels with no channel or status filter. There is no cut-off by age. Each episode carries its time instead, and weighing how much a day-old episode still matters is part of understanding. Episodes the older reads hide, such as reports that arrived as events, are included, because connecting them is what this window is for.
+The window is a small set of the most recent episodes, taken across all channels with no channel or status filter. There is no cut-off by age. Each episode carries its time instead, and weighing how much a day-old episode still matters is part of understanding. Episodes that other parts of the assistant leave out, such as reports that arrived as events, are included here, because connecting them is what this window is for.
 
 The choice of method is kept easy to change. It can move from a count to a time span, mix channels, or add a budget, without changing what the window is. Some things would change what it is, and so stay fixed. It is always bounded, always spans every channel, never ranks episodes by how well they match the input, never uses a model to choose, and holds episodes and nothing else.
 

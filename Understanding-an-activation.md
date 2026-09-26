@@ -8,7 +8,7 @@
 
 ## What it reads
 
-Understanding reads what arrived against four kinds of context. None of them is looked up to match the input. They are already at hand when it arrives, much as a human does not have to search their memory to know what just happened.
+Understanding reads the input alongside three kinds of context, which are short-term memory, a sense of now and a picture of who the user is. The assistant already has all of them at hand. It does not search for them.
 
 | Source | What it holds |
 | --- | --- |

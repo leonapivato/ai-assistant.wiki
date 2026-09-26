@@ -24,8 +24,8 @@ The result is a structured record, the **activation understanding**. The model w
 
 | Part | What it holds | Why it is there |
 | --- | --- | --- |
-| **Meaning** | What the input communicates. One input can ask, answer, correct, instruct and report at once. | Later phases act on this reading instead of each re-reading the raw words. "Sure, but make it Sunday" is recorded as agreeing with a change of day, not as a plain yes, and a restriction such as "don't book" stays part of it. |
-| **References** | Phrases in the input that point at something, and what each one points at. | They tie words like "Riverside" or "the kids" to the actual item, so later phases don't guess. A phrase that cannot be placed stays unattached, never given a made-up target. |
+| **Meaning** | What the activation as a whole says or does, whether it asks, answers, corrects, instructs or reports, often several at once. | Later phases act on this reading instead of each re-reading the raw words. "Sure, but make it Sunday" is recorded as agreeing with a change of day, not as a plain yes, and a restriction such as "don't book" stays part of it. |
+| **References** | What each phrase in it points at, one phrase at a time. | They tie words like "Riverside" or "the kids" to the actual item, so later phases don't guess. A phrase that cannot be placed stays unattached, never given a made-up target. |
 | **Relationships** | How the input connects to earlier exchanges or reports. | They record that an activation concerns something without making it part of that thing, keeping a single activation apart from an overall goal. |
 | **Grounds** | Whether a reading is `stated`, `supplied` or `inferred`. | They say how far to trust each reading. A `supplied` reading must point at its source so it can be checked, and the model's guesses can never pass as facts. |
 | **Unresolved matters** | What remains unclear, and why it matters. | They hand the open questions forward, so a later phase can judge whether to settle one before acting. |

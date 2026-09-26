@@ -57,7 +57,7 @@ flowchart LR
 
 | Page | What you'll understand |
 | --- | --- |
-| [Understanding an activation](https://github.com/leonapivato/ai-assistant/wiki/Understanding-an-activation) | Phase 1: how the hub works out what an activation is from the context it has at hand. |
+| [Understanding an activation](https://github.com/leonapivato/ai-assistant/wiki/Understanding-an-activation) | The understanding phase: how the hub works out what an activation is from the context it has at hand. |
 | [Riverside example](https://github.com/leonapivato/ai-assistant/wiki/Riverside-example) | One situation followed across the phases. |
 
 ## Related pages
@@ -72,6 +72,7 @@ flowchart LR
 Checked against [82bfcbe0](https://github.com/leonapivato/ai-assistant/commit/82bfcbe0) on 2026-09-26. The source code is unchanged at [d2c25133](https://github.com/leonapivato/ai-assistant/commit/d2c25133).
 
 - The controller, choosing by rules, judgment only through a phase's outcome, and a fixed default when a judging phase fails: **Direction, not ratified** (owner, 2026-09-26). The engine runs a fixed order of stages: routing, understanding, goal association and planning on a conversation, and the event summary on an event ([ADR-0276](https://github.com/leonapivato/ai-assistant/blob/82bfcbe0/docs/adr/0276-an-activation-is-understood-before-it-is-associated-and-the-understanding-is-retained-with-its-episode.md) §5, [engine](https://github.com/leonapivato/ai-assistant/blob/82bfcbe0/src/ai_assistant/orchestration/engine.py#L11861)). The planned code name is `ActivationController` in `orchestration/`, next to the `*Stage` classes that implement the phases.
+- Wording: a **phase** is a part of an activation's processing, named by its job rather than numbered, because the order is not fixed. The code's unit of work is a **stage** (`UnderstandingStage` and the other `*Stage` classes). A phase is carried out by a stage, and some stages are no phase, such as routing before understanding and the background stages for consolidation, observation and ingestion (owner, 2026-09-26).
 - No model output decides the path: the direction extends [ADR-0249](https://github.com/leonapivato/ai-assistant/blob/82bfcbe0/docs/adr/0249-the-goal-carries-its-interpretation-the-attempt-carries-the-phase-and-the-planner-returns-its-understanding.md) §6's writer clause (**Built** for goal attempts), under which orchestration stamps an attempt's phase and no model output writes it.
 - Skipping, running again and going back: **Direction, not ratified** (owner, 2026-09-26). It would supersede ADR-0249 §6's rule that an attempt's phase "advances in that order and never moves backwards".
 - A new result added as a version, never overwriting: **Built** for the understanding, as a carrier, ADR-0276 §7. Who writes later versions is part of the phase redesign.

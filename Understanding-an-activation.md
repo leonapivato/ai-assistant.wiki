@@ -30,6 +30,8 @@ The result is a structured record, the **activation understanding**. The model w
 | **Grounds** | What the meaning and each relationship rest on, which is the activation's own words (`stated`), a piece of context (`supplied`) or the assistant's own judgment (`inferred`). | They tell later phases how much to rely on the meaning and each relationship. An inferred link, such as the notice being about the same Riverside as the trip, deserves more caution than something the user said. A `supplied` one must point at its source so it can be checked, and the model's guesses can never pass as facts. |
 | **Unresolved matters** | What remains unclear, and why it matters. | They hand the open questions forward, so a later phase can judge whether to settle one before acting. They never say how to settle it, so they carry no lookup, clarifying question or decision to proceed. Many unresolved matters still make a successful understanding, since finding an activation unclear is part of the job. |
 
+Together they give later phases one account of the activation. It says what the activation means, what it is about, how sure the assistant is and what is still open, each traceable to where it came from. Nothing has to be worked out again, and nothing uncertain passes as settled.
+
 <details>
 <summary>Example record</summary>
 

@@ -10,7 +10,9 @@ The assistant reads the activation alongside context it already has at hand from
 
 ## What it produces
 
-The result is a structured record, the **activation understanding**. The model writes it as JSON, and the hub checks it and turns it into a typed record. The activation's episode does not exist yet at this point. The hub holds the understanding with the activation while processing runs, and writes it into the episode once processing ends, however it ends.
+The result is a structured record, the **activation understanding**. The model writes it as JSON, and the hub checks it and adds it to the activation's episode as **version 1**. Nothing is there before it, because understanding runs once per activation and is the first thing to write a version. A later phase that revises the understanding adds a new version rather than changing an old one (see [Provisional and kept](#provisional-and-kept)).
+
+Understanding then hands the result back to the hub and stops. It does not choose what runs next. The hub decides the next step, as described on [Processing an activation](https://github.com/leonapivato/ai-assistant/wiki/Processing-an-activation), and an understanding full of unresolved matters goes to the same next step as a clear one.
 
 | Part | What it holds | Why it is there |
 | --- | --- | --- |
@@ -206,7 +208,7 @@ Storage is not continuity either. An input the context cannot place is recorded 
 
 ## Provisional and kept
 
-The understanding is the assistant's reading, not a fact. Later processing may find a reference was wrong or an apparent certainty was not, so the design holds a **history of versions**. Each version is the whole understanding as it was handed on at one point. Versions are written with the episode once the activation ends and are never rewritten afterwards. A later activation gets its own understanding and does not correct an earlier episode's.
+The understanding is the assistant's reading, not a fact. Later processing may find a reference was wrong or an apparent certainty was not, so the design holds a **history of versions**. Each version is the whole understanding as it was handed on at one point. Each new version is added to the episode, and none is ever rewritten. The episode keeps up to eight, always including the first and the latest. A later activation gets its own understanding and does not correct an earlier episode's.
 
 The owner can read every kept version back with `assistant episode`.
 
@@ -260,6 +262,7 @@ Checked against [82bfcbe0](https://github.com/leonapivato/ai-assistant/commit/82
 - Unresolved matters carry no remedy: **Built** in the model's instruction (ADR-0276 §6). **Direction, not ratified** as a system-wide rule for later phases (owner, #2544, 2026-09-21).
 - Placement: **Built**, ADR-0276 §5. Understanding runs once per activation, after routing declines and before goal association. On the event path it runs before the event summary. It runs inside the activation's existing deadline ([engine](https://github.com/leonapivato/ai-assistant/blob/82bfcbe0/src/ai_assistant/orchestration/engine.py#L11861)).
 - Failure, one repair, and dropped citations counted and downgraded to inferred: **Built**, ADR-0276 §6.
+- The episode and its working state are presented as one thing (owner, 2026-09-26). In the code the versions accumulate on the activation's working state (`ActivationState`) and are written into the episode once, when processing ends, however it ends (ADR-0276 §7, ADR-0275 §8). What runs after understanding is the engine's fixed order today, goal association then planning on a conversation and the event summary on an event (ADR-0276 §5). Whether something above the phases chooses the next step is open for the phase redesign.
 - Version history kept with the episode: **Built** as a carrier, ADR-0276 §7. At most 8 versions (`UNDERSTANDING_VERSION_LIMIT`), keeping the first and the latest. Only version 1 is ever written today: who revises the understanding, and when, is **Direction, not ratified** (the phase redesign).
 - The user's point of view: **Direction, not ratified**. It is an idea under the owner's review on [#2561](https://github.com/leonapivato/ai-assistant/issues/2561) (item 3, presence folded in). #2544 deferred user-POV short-term memory, and ADR-0276 §1 excludes it.
 - Sense of now: **Direction, not ratified**, an idea under review on #2561 (item 1). The temporal core exists as `CurrentContext` (ADR-0008, [`core/types.py:5861`](https://github.com/leonapivato/ai-assistant/blob/82bfcbe0/src/ai_assistant/core/types.py#L5861)). It is assembled only after goal association, and ADR-0276 §1 and §4 keep it from understanding. The calendar and email facets belong to a later phase (owner, 2026-09-26).

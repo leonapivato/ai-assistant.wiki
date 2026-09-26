@@ -172,9 +172,7 @@ Some context comes from outside the hub's control, and it could contain text tha
 
 ## What understanding does not do
 
-**Understanding describes the input; it does not decide what the input is for.** It sees no goal and no plan, and it does not search long-term memory. The profile is a fixed picture, not a search. It does not look anything up, does not choose a task, does not ask the user anything and does not authorize anything. Deciding what to do with an understood activation belongs to later processing.
-
-Storage is not continuity either. An input the context cannot place is recorded as one the assistant cannot place. It is not attached to an old conversation that happens to share a word, and the gap is not filled by searching older history.
+**Understanding describes the activation, and does not decide what to do about it.** It does not choose a task, ask the user anything or authorize anything. An activation the context cannot place is recorded as one it cannot place, never attached to an old conversation that happens to share a word. What to do with it belongs to later phases.
 
 ## Provisional and kept
 

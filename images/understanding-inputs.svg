@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 440" width="760" height="440" role="img" aria-labelledby="t d">
   <title id="t">What understanding reads</title>
-  <desc id="d">Six inputs feed understanding. What just arrived, the channel window and the episode window are built. The user's point of view, a sense of now, and a profile of the user built by consolidation are drawn with dashed arrows labelled not built. Understanding produces the activation understanding, which is kept with the episode; its hand-off to later processing is dashed and labelled not built.</desc>
+  <desc id="d">The activation and five kinds of context feed understanding. The activation, the channel window and the episode window are built. The user's point of view, a sense of now, and a profile of the user built by consolidation are drawn with dashed arrows labelled not built. Understanding produces the activation understanding, which is kept with the episode; its hand-off to later processing is dashed and labelled not built.</desc>
   <style>
     :root { --bg:#ffffff; --ink:#0f172a; --muted:#475569; --line:#94a3b8;
             --hub:#dbeafe; --hub-line:#2563eb; --hub-ink:#172554;
@@ -33,7 +33,7 @@
   <!-- inputs -->
   <text class="zone" x="20" y="22">WHAT ARRIVED</text>
   <rect class="box" x="20" y="30" width="220" height="48" rx="10"/>
-  <text class="name" x="130" y="51">The input</text>
+  <text class="name" x="130" y="51">The activation</text>
   <text class="sub" x="130" y="68">what just arrived</text>
 
   <text class="zone" x="20" y="100">SHORT-TERM MEMORY</text>
@@ -54,7 +54,7 @@
 
   <text class="zone" x="20" y="372">WHO THE USER IS</text>
   <rect class="boxoff" x="20" y="380" width="220" height="48" rx="10"/>
-  <text class="name" x="130" y="401">Profile</text>
+  <text class="name" x="130" y="401">User profile</text>
   <text class="sub" x="130" y="418">built by consolidation</text>
 
   <!-- understanding -->

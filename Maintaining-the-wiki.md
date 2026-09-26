@@ -39,6 +39,11 @@ The primary-parent map below is the maintained navigation structure. Each publis
 | Activations | Hub |
 | Processing an activation | Activations |
 | Understanding an activation | Processing an activation |
+| Channel window | Understanding an activation |
+| Episode window | Understanding an activation |
+| User's point of view | Understanding an activation |
+| Sense of now | Understanding an activation |
+| User profile | Understanding an activation |
 | Actuators | Home |
 | Planning | Hub |
 | Planner inputs | Planning |

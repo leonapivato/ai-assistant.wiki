@@ -4,32 +4,19 @@
 
 The assistant reads the activation alongside context it already has at hand, much as a human uses context clues to make sense of a remark, from what is said to who is saying it. It answers the question *what is this activation?* and passes that understanding to the [next phase](https://github.com/leonapivato/ai-assistant/wiki/Processing-an-activation). What it cannot settle, it records as unresolved, and later phases decide whether to ask the user or work it out.
 
-![Six inputs feed understanding. They are the input, the channel window, the episode window, the user's point of view, a sense of now, and a profile of the user built by consolidation. The last three arrive on dashed arrows labelled not built. Understanding produces the activation understanding, which is kept with the episode; its hand-off to later processing is dashed and labelled not built.](images/understanding-inputs.svg)
+![The activation and five kinds of context feed understanding. The context is the channel window, the episode window, the user's point of view, a sense of now, and a user profile built by consolidation. The last three arrive on dashed arrows labelled not built. Understanding produces the activation understanding, which is kept with the episode, and its hand-off to later processing is dashed and labelled not built.](images/understanding-inputs.svg)
 
 ## What it reads
 
-Understanding reads the input alongside three kinds of context, which are short-term memory, a sense of now and a picture of who the user is. The assistant already has all of them at hand. It does not search for them.
+Understanding reads the activation alongside three kinds of context, which are short-term memory, a sense of now and a picture of who the user is. The assistant already has all of them at hand. It does not search for them.
 
-| Source | What it holds |
+| Context | What it holds |
 | --- | --- |
-| **The input** | What arrived, much as what a human just heard or saw. It is the text, or the transcript of speech. |
-| **The channel window** | The recent context the input's channel supplies, like the thread still in a human's ears, in the channel's order. For a conversation, its recent turns. A channel may supply nothing. |
-| **The episode window** | What the assistant has been doing lately, as a human would recall it. It is a bounded set of its most recent episodes across every channel, each with what came in, what the assistant replied and what it understood then. |
-| **The user's point of view** | What the user is doing and where they are, as far as the assistant can tell. It is the user's own recent experience, next to the assistant's. |
-| **Sense of now** | The current time and its coarse shape (time of day, weekend, working hours), like the way a human always knows roughly when it is. |
-| **Profile** | A compact picture of who the user is, with their name, the people and places they often mention, and lasting facts they have stated. |
-
-### Short-term memory
-
-The windows and the user's point of view are short-term memory, from two sides. The **channel window** is continuity **within** a channel; the **episode window** is continuity **across** channels, so a report arriving on one channel can be connected to a conversation on another. An exchange that appears in both windows is one exchange, shown once, not two pieces of evidence. The **user's point of view** adds the other side, namely what the user is in the middle of and where they are, so that an input from a speaker in a room the user has left is not taken as theirs. Where the user is is itself uncertain, so understanding weighs it as evidence, never as fact.
-
-### The situation
-
-The **sense of now** anchors everything else in time, so "next weekend" becomes a date and an episode from yesterday reads as yesterday's. The rest of the situation, such as what the calendar holds, is not read here; settling "late for what?" belongs to later processing.
-
-### Who the user is
-
-The **profile** lets understanding recognise "the kids" or "the usual campsite" the way a friend would, without looking anything up. It is not built while the input waits. **Consolidation** rebuilds it in the background from what the assistant has learned, much as a human's picture of someone forms gradually, largely offline. The profile is small and the same for every input. Each line keeps what it came from and whether the user said it or the assistant inferred it. The user can see and correct it, and a correction counts at once. Something said since the last rebuild is still in the episode window, so the profile carries what lasts and the window carries what was just said.
+| [Channel window](https://github.com/leonapivato/ai-assistant/wiki/Channel-window) | The recent context the activation's channel supplies. |
+| [Episode window](https://github.com/leonapivato/ai-assistant/wiki/Episode-window) | What the assistant has been doing lately, across every channel. |
+| [User's point of view](https://github.com/leonapivato/ai-assistant/wiki/User-point-of-view) | What the user is doing, and where. |
+| [Sense of now](https://github.com/leonapivato/ai-assistant/wiki/Sense-of-now) | The current time. |
+| [User profile](https://github.com/leonapivato/ai-assistant/wiki/User-profile) | Who the user is, built by consolidation. |
 
 ## What it produces
 
@@ -80,6 +67,16 @@ A conversation has been planning a two-night camping trip to Riverside with the 
 The notice's channel supplies no context, but the episode window holds the camping conversation. Understanding records the notice's meaning as a closure report. It relates the notice to the planned trip and marks that link as **inferred**, since it rests only on the name. It leaves three things unresolved, namely whether it is the same Riverside, whether "until further notice" overlaps the trip dates, and the fact that the notice is a third-party report rather than something the user said. It does not cancel the trip, suggest another campsite, or ask the user anything.
 
 The same three words, "Riverside is closed", typed into a new conversation with nothing recent to connect them to, are understood as a statement about something unknown, with its referent unresolved.
+
+## Explore deeper
+
+| Page | What you'll understand |
+| --- | --- |
+| [Channel window](https://github.com/leonapivato/ai-assistant/wiki/Channel-window) | The recent context an activation's channel supplies. |
+| [Episode window](https://github.com/leonapivato/ai-assistant/wiki/Episode-window) | The assistant's recent episodes, across every channel. |
+| [User's point of view](https://github.com/leonapivato/ai-assistant/wiki/User-point-of-view) | What the user is doing and where they are. |
+| [Sense of now](https://github.com/leonapivato/ai-assistant/wiki/Sense-of-now) | The current time and its coarse shape. |
+| [User profile](https://github.com/leonapivato/ai-assistant/wiki/User-profile) | The compact picture of who the user is, built by consolidation. |
 
 ## Related pages
 

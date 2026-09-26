@@ -20,7 +20,7 @@ Understanding reads the activation alongside three kinds of context, which are s
 
 ## What it produces
 
-The result is a structured record, the **activation understanding**. The model writes it as JSON, the hub checks it and turns it into a typed record, and the record is stored with the activation's episode. The owner can read it back as text or as JSON with `assistant episode`.
+The result is a structured record, the **activation understanding**. The model writes it as JSON, the hub checks it and turns it into a typed record, and the record is stored with the activation's episode.
 
 | Part | Field | Meaning |
 | --- | --- | --- |

@@ -8,10 +8,8 @@ An **activation** is one pushed input waking the assistant. When the hub finishe
 
 ```mermaid
 flowchart LR
-    E["External sensor"] -->|"pushes over a channel"| A
-    I["Internal sensor"] --x|"has no channel yet"| A
-    click E "https://github.com/leonapivato/ai-assistant/wiki/External-sensors"
-    click I "https://github.com/leonapivato/ai-assistant/wiki/Internal-sensors"
+    CH["A channel"] -->|"carries a pushed input"| A
+    click CH "https://github.com/leonapivato/ai-assistant/wiki/Channels"
     subgraph A["An activation"]
         P["What arrived"]
         C["The channel it came on"]
@@ -21,10 +19,10 @@ flowchart LR
     P -.->|"image, described<br/>not yet implemented"| T
     C -->|"stated by the hub,<br/>never by the words"| R["Where it came from<br/>the user, or a report received"]
     C -->|"recent context"| W["What came before<br/>on that channel"]
-    linkStyle 4 stroke-dasharray: 5 5
+    linkStyle 3 stroke-dasharray: 5 5
 ```
 
-An activation needs a channel, because the channel is what says where an input came from, brings what came before it and decides how it is handled. An [external sensor](https://github.com/leonapivato/ai-assistant/wiki/External-sensors) pushes its input over one. An [internal sensor](https://github.com/leonapivato/ai-assistant/wiki/Internal-sensors) has no channel yet, so for now the hub only reads it while processing. An activation has two halves. **What arrived** becomes words, kept exactly when typed and transcribed when spoken. **The channel it came on** tells the hub where it came from and brings what came before on that channel. Where it came from is stated by the hub from the channel, so nothing in the words can claim to be the user. That is attribution, not authority, which is covered below.
+An activation needs a channel, because the channel is what says where an input came from, brings what came before it and decides how it is handled. Whatever pushes input over a [channel](https://github.com/leonapivato/ai-assistant/wiki/Channels) starts one. An activation has two halves. **What arrived** becomes words, kept exactly when typed and transcribed when spoken. **The channel it came on** tells the hub where it came from and brings what came before on that channel. Where it came from is stated by the hub from the channel, so nothing in the words can claim to be the user. That is attribution, not authority, which is covered below.
 
 ## Push activates, pull does not
 

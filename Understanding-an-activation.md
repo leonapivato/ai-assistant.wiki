@@ -74,7 +74,7 @@ A shortened, illustrative record for the notice in the [Riverside example](https
 
 ## How it understands
 
-Understanding is a quick first reading, like a human's first impression of a remark. It is **one model call** with two messages, and nothing is looked up. The **system prompt** is a fixed instruction, the same on every activation. The **user message** (the chat role, not the user's words) is one JSON object the hub assembles, holding the activation and its context. The hub checks the model's reply, asks once more if it fails the checks, and records it as the understanding.
+Understanding is a quick first reading, like a human's first impression of a remark. It is **one model call** with two messages, and nothing is looked up. The **system prompt** is a fixed instruction, the same on every activation. The **user message** (the chat role, not the user's words) is one JSON object the hub assembles, holding the activation and its context. The hub checks the model's reply, asks once more if it fails the checks, and records it as the understanding. If the second answer is still unusable, the activation fails, and no understanding is guessed.
 
 ### What the model is given
 
@@ -178,18 +178,6 @@ Some context comes from outside the hub's control, and it could contain text tha
 
 The understanding is the assistant's reading, not a fact. Later processing may find that a reference was wrong or that something which seemed certain was not, so the episode holds a **history of versions**. Each version is the whole understanding at one point, and a new one is added without rewriting the earlier ones. The episode keeps up to eight, always including the first and the latest. A later activation gets its own understanding and never corrects an earlier episode's.
 
-## When there is no understanding
-
-Every episode says either what was understood or why nothing was, and never both.
-
-| Recorded as | When |
-| --- | --- |
-| **routed** | The input was a direct command about the assistant's own memory, such as asking it to forget something, handled before understanding. |
-| **no text** | Speech produced no words, or could not be transcribed. |
-| **no input** | The activation resumed earlier work and brought no new input. |
-| **failed** | The model could not produce a usable understanding, even after its second try. The activation fails, and no understanding is guessed. |
-| **not reached** | Processing ended before understanding began, because it was cancelled, ran out of time or failed earlier. |
-
 ## Explore deeper
 
 | Page | What you'll understand |
@@ -213,12 +201,12 @@ Every episode says either what was understood or why nothing was, and never both
 Checked against [82bfcbe0](https://github.com/leonapivato/ai-assistant/commit/82bfcbe0) on 2026-09-26. The source code is unchanged since [8f155498](https://github.com/leonapivato/ai-assistant/commit/8f155498), the revision M37's exit run tested ([#2544](https://github.com/leonapivato/ai-assistant/issues/2544), ruled passed 2026-09-26).
 
 - The definition, the three inputs, and nothing else read (no goal, plan, retrieved memory): **Built**. [ADR-0276](https://github.com/leonapivato/ai-assistant/blob/82bfcbe0/docs/adr/0276-an-activation-is-understood-before-it-is-associated-and-the-understanding-is-retained-with-its-episode.md) §1, [`UnderstandingStage`](https://github.com/leonapivato/ai-assistant/blob/82bfcbe0/src/ai_assistant/orchestration/understanding.py#L297).
-- Channel window: **Built**, ADR-0276 §3. For a conversation it is the conversation's stored recent turns. Other channels supply their own context under the channel payload limit (ADR-0274 §8). There is no separate size cap.
-- Episode window: **Built**, ADR-0276 §4. Initially the 10 most recent episodes (`UNDERSTANDING_EPISODE_LIMIT`) across all channels, with no age cut-off. The legacy model-eligibility flag is ignored, so events are included. Input and reply are each cut to 2000 characters (`UNDERSTANDING_EXCERPT_CHARS`), and the cut is disclosed. Records the user's audience rules withhold never reach the window. A spoken turn gets no episode window (ADR-0250 §15), because it is treated as heard by anyone nearby. The selection method can change by wiring a different [selector](https://github.com/leonapivato/ai-assistant/blob/82bfcbe0/src/ai_assistant/orchestration/understanding.py#L200) without a new ADR.
+- Channel window: **Built**, ADR-0276 §3. Details and their sources are on [Channel window](https://github.com/leonapivato/ai-assistant/wiki/Channel-window).
+- Episode window: **Built**, ADR-0276 §4. Details and their sources are on [Episode window](https://github.com/leonapivato/ai-assistant/wiki/Episode-window).
 - The same exchange in both windows is shown once: **Built**, ADR-0276 §3.
 - Output parts and the three grounds: **Built**, ADR-0276 §2, [`ActivationUnderstanding`](https://github.com/leonapivato/ai-assistant/blob/82bfcbe0/src/ai_assistant/core/types.py#L3398). The model cites items by temporary labels (H1…, P1…). Code resolves them into stored referents with a short excerpt. No label is kept, and a "supplied" claim that names nothing is refused by the record's type.
 - Unresolved matters carry no remedy: **Built** in the model's instruction (ADR-0276 §6). **Direction, not ratified** as a system-wide rule for later phases (owner, #2544, 2026-09-21).
-- Placement: **Built**, ADR-0276 §5. Understanding runs once per activation, after routing declines and before goal association. On the event path it runs before the event summary. It runs inside the activation's existing deadline ([engine](https://github.com/leonapivato/ai-assistant/blob/82bfcbe0/src/ai_assistant/orchestration/engine.py#L11861)).
+- Placement: **Built**, ADR-0276 §5. The engine runs it once per activation today, after routing declines and before goal association. On the event path it runs before the event summary. It runs inside the activation's existing deadline ([engine](https://github.com/leonapivato/ai-assistant/blob/82bfcbe0/src/ai_assistant/orchestration/engine.py#L11861)).
 - Failure, one repair, and dropped citations counted and downgraded to inferred: **Built**, ADR-0276 §6.
 - The episode and its working state are presented as one thing (owner, 2026-09-26). In the code the versions accumulate on the activation's working state (`ActivationState`) and are written into the episode once, when processing ends, however it ends (ADR-0276 §7, ADR-0275 §8). What runs after understanding is the engine's fixed order today, goal association then planning on a conversation and the event summary on an event (ADR-0276 §5). Whether something above the phases chooses the next step is open for the phase redesign.
 - Version history kept with the episode: **Built** as a carrier, ADR-0276 §7. At most 8 versions (`UNDERSTANDING_VERSION_LIMIT`), keeping the first and the latest. Only version 1 is ever written today: who revises the understanding, and when, is **Direction, not ratified** (the phase redesign).
@@ -226,8 +214,7 @@ Checked against [82bfcbe0](https://github.com/leonapivato/ai-assistant/commit/82
 - Sense of now: **Direction, not ratified**, an idea under review on #2561 (item 1). The temporal core exists as `CurrentContext` (ADR-0008, [`core/types.py:5861`](https://github.com/leonapivato/ai-assistant/blob/82bfcbe0/src/ai_assistant/core/types.py#L5861)). It is assembled only after goal association, and ADR-0276 §1 and §4 keep it from understanding. The calendar and email facets belong to a later phase (owner, 2026-09-26).
 - Profile built by consolidation: **Direction, not ratified**, an idea under review on #2561 (item 2). ADR-0072 defines the profile as the user-stated band of the memory store. No consolidation-built profile exists, and ADR-0276 §1 excludes long-term memory from understanding.
 - Later processing consuming the understanding (the dashed box): **Direction, not ratified**. This is responsibility 5 on #2544. ADR-0276 §8 wires no consumer, so goal association and the planner still read the raw input.
-- Inspection with `assistant episode` and `--json`: **Built**, ADR-0276 §7.
-- How it understands: **Built**, checked against [`understanding.py`](https://github.com/leonapivato/ai-assistant/blob/82bfcbe0/src/ai_assistant/orchestration/understanding.py) (the instruction, the payload, the window renderings, the checks, the repair note and label resolution) under ADR-0276 §3, §4 and §6. The prompt shown is shortened and illustrative. Its keys and fixed phrases are the code's, and its values are shortened. The limits are `UNDERSTANDING_EPISODE_LIMIT` = 10, `UNDERSTANDING_EXCERPT_CHARS` = 2000 and the referent excerpt of 240 characters.
-- The example is drawn from the M37 exit run recorded on #2544 (comment of 2026-09-23). Wording is shortened, and the conversation there is the camping conversation.
+- How it understands: **Built**, checked against [`understanding.py`](https://github.com/leonapivato/ai-assistant/blob/82bfcbe0/src/ai_assistant/orchestration/understanding.py) (the instruction, the payload, the window renderings and label resolution) under ADR-0276 §3, §4 and §6. The prompt shown is shortened and illustrative. Its keys and fixed phrases are the code's, and its values are shortened. The limits are `UNDERSTANDING_EPISODE_LIMIT` = 10, `UNDERSTANDING_EXCERPT_CHARS` = 2000 and the referent excerpt of 240 characters.
+- The example record and message 2 are drawn from the M37 exit run recorded on #2544 (comment of 2026-09-23). Wording is shortened.
 
 </details>

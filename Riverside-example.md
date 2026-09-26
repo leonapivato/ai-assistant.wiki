@@ -19,4 +19,6 @@ The same three words, "Riverside is closed", typed into a new conversation with 
 
 The scenario is the one the M37 exit demonstrations ran against a live hub, recorded on [#2544](https://github.com/leonapivato/ai-assistant/issues/2544) (comment of 2026-09-23).
 
+- Understanding: **Built**. What understanding made of the notice, and of "Riverside is closed" in a new conversation, is from the understandings recorded in that run, with wording shortened.
+
 </details>

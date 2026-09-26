@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 620" width="760" height="620" role="img" aria-labelledby="t d">
   <title id="t">The hub, the assistant itself, inside the world</title>
-  <desc id="d">The hub sits at the centre of the world. Sensors bring things in from the world: the web, your calendar, email and files, a weather forecast. Actuators carry its decisions out: an email it sends, a booking it makes. You are part of the world, and a conversation is both: it senses what you say and writes the reply.</desc>
+  <desc id="d">The hub sits at the centre of the world. Sensors bring things in from the world: the web, a calendar, email and files, a weather forecast. Actuators carry its decisions out: an email it sends, a booking it makes. The user is part of the world, and a conversation is both: it senses what the user says and writes the reply.</desc>
   <style>
     :root { --bg:#ffffff; --world:#f8fafc; --world-line:#94a3b8; --ink:#0f172a; --muted:#475569;
              --hub:#dbeafe; --hub-line:#2563eb; --hub-ink:#172554; --sense:#db2777; --act:#16a34a; --pill:#ffffff; }
@@ -40,7 +40,7 @@
   <text class="item" x="380" y="103">the web</text>
   <line class="sense" x1="510" y1="215" x2="460" y2="244" marker-end="url(#sense)"/>
   <rect class="pill" x="479" y="169" width="135" height="50" rx="16"/>
-  <text class="item" x="546" y="190">your calendar,</text>
+  <text class="item" x="546" y="190">a calendar,</text>
   <text class="item" x="546" y="208">email and files</text>
   <line class="sense" x1="250" y1="215" x2="300" y2="244" marker-end="url(#sense)"/>
   <rect class="pill" x="168" y="169" width="91" height="50" rx="16"/>
@@ -57,7 +57,7 @@
   <line class="sense" x1="364" y1="454" x2="364" y2="383" marker-end="url(#sense)"/>
   <line class="act" x1="396" y1="383" x2="396" y2="454" marker-end="url(#act)"/>
   <rect class="pill you" x="288" y="458" width="184" height="48" rx="16"/>
-  <text class="item strong" x="380" y="478">you</text>
+  <text class="item strong" x="380" y="478">the user</text>
   <text class="item small" x="380" y="496">in a conversation</text>
   <line class="sense" x1="150" y1="590" x2="186" y2="590" marker-end="url(#sense)"/>
   <text class="legend" x="196" y="595">sensor: brings the world in</text>

@@ -47,6 +47,31 @@ flowchart LR
 
 ## The phases
 
+```mermaid
+flowchart TD
+    A["Activation"] --> R["Recall"]
+    R --> U["Understanding"]
+    U --> I["Investigating<br/>in rounds"]
+    I --> P["Planning"]
+    U -->|"nothing to find out"| P
+    P -->|"needs more facts"| I
+    P --> B{"Barrier<br/>no recall pending"}
+    B --> Z["Authorizing"]
+    Z --> X["Acting"]
+    X -->|"after actions in the world"| C["Closing<br/>verify and compose"]
+    C -->|"the report to deliver"| Z
+    X -->|"reply delivered"| END(["Processing ends"])
+    U -.->|"new version"| H[["Recall hook<br/>runs in parallel"]]
+    I -.->|"new evidence"| H
+    H -.->|"strong new candidate:<br/>understand again"| U
+    H -.->|"informs"| P
+    click U "https://github.com/leonapivato/ai-assistant/wiki/Understanding-an-activation"
+    click R "https://github.com/leonapivato/ai-assistant/wiki/Recall"
+    click H "https://github.com/leonapivato/ai-assistant/wiki/Recall"
+    classDef unbuilt stroke-dasharray: 5 5
+    class R,I,P,B,Z,X,C,H unbuilt
+```
+
 | Phase | The question it answers |
 | --- | --- |
 | [Understanding](https://github.com/leonapivato/ai-assistant/wiki/Understanding-an-activation) | What is this activation? |

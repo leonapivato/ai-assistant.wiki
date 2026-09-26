@@ -2,6 +2,8 @@
 
 **What phases does an activation pass through, and how do they fit together?**
 
+The first phase is **understanding**. Before anything decides what to do about an activation, the assistant works out what its input means.
+
 *Placeholder: this page will describe all the phases together once the phases after the first are designed.*
 
 ## Explore deeper

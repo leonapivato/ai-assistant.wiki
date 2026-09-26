@@ -11,7 +11,7 @@ The hub connects to the world through **sensors**, which bring the world in, and
 | Page | What you'll understand |
 | --- | --- |
 | [Hub](https://github.com/leonapivato/ai-assistant/wiki/Hub) | The assistant itself: what it owns, how it handles a request, and what it does between conversations. |
-| [Sensors](https://github.com/leonapivato/ai-assistant/wiki/Sensors) | What brings the world in, and why only a conversation carries your authority. |
+| [Sensors](https://github.com/leonapivato/ai-assistant/wiki/Sensors) | What a sensor is, and its two kinds: inside the hub and outside it. |
 | [Actuators](https://github.com/leonapivato/ai-assistant/wiki/Actuators) | How decisions leave the hub, and the permission every action passes. |
 
 <details>

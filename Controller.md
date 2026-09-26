@@ -53,6 +53,55 @@ flowchart LR
 
 *Placeholder: the phases after understanding will be added here once they are designed.*
 
+## Design ideas under discussion
+
+*Working notes between the owner and Claude. Nothing here is settled.*
+
+### 1. Choose by what is missing, not by a fixed chain
+
+Two ways a controller can choose:
+
+- **A transition table.** Each phase outcome maps to the next phase: "understood, with open matters → triage". It is simple and easy to draw, but every way back needs its own edge, and the table grows with every combination.
+- **Readiness, like a build system.** Each phase declares what it needs from the episode and what it adds. The controller runs whichever phase's result is missing or out of date. When a phase adds a new version of something, everything that depended on the old one becomes out of date and runs again. Going back is not a special move. It falls out of a result changing.
+
+Claude leans towards readiness. It matches "the order is only usual": the usual order is just the order results are usually needed in.
+
+```mermaid
+flowchart LR
+    U["Understanding<br/>needs: the activation<br/>adds: understanding"] --> O["Next phase<br/>needs: understanding<br/>adds: …"]
+    O --> R["…"]
+    X["A later phase adds<br/>a new understanding version"] -.->|"marks out of date"| O
+```
+
+### 2. Processing aims at an end result, chosen early
+
+Readiness needs something to aim at. A conversation turn needs a reply. An informational event may need nothing but a record. A request to act needs an outcome and a report. The end result could be chosen by rule from the channel and the understanding, and could change if a later version of the understanding changes it.
+
+### 3. A closing phase always runs
+
+However processing ends, whether done, out of time, refused or failed, one closing phase runs last. On a conversation it gives the user an honest account. The controller keeps a reserve of time for it, as the investigation loop keeps a reserve to answer with.
+
+### 4. Asking ends processing
+
+When processing needs something from the user, it asks and ends. The question is kept where the assistant keeps what it is waiting on (#2561, item 4), so the answer's own understanding finds it in its window and connects the two. Nothing stays running while the user thinks, a restart loses nothing, and an ignored question costs nothing. Approvals could work the same way.
+
+### 5. Rule sets by kind of activation
+
+A conversation turn, a spoken turn and an informational event need different rules: an event never leads to action, a spoken turn sees no other channels. The channel picks the rule set, and the guards apply to all of them.
+
+### 6. Between phases is the safe point
+
+The controller only acts between phases. That is where it checks the deadline and budget, and where a newer activation can interrupt this one, as "cancel that" should. Nothing is ever cut off halfway through a phase.
+
+### 7. Every choice is recorded
+
+Each choice goes into the episode with the rule that made it and what the rule read. "Why did it do that?" can then be answered from the record, and the rules can be tested with every phase outcome faked, including that processing always ends and no guard is ever crossed.
+
+### Open questions
+
+- Two activations at once: a user sends two messages quickly, or a notice arrives mid-turn. Does each run its own processing, and what happens when both touch the same goal?
+- What is the next phase after understanding? A likely candidate answers "what is this activation for?", relating it to goals and choosing the end result of idea 2.
+
 ## Explore deeper
 
 | Page | What you'll understand |

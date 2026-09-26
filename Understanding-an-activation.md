@@ -24,7 +24,7 @@ The result is a structured record, the **activation understanding**. The model w
 
 | Part | What it holds | Why it is there |
 | --- | --- | --- |
-| **Meaning** | What the input communicates. One input can ask, answer, correct, instruct and report at once. | Later phases act on this reading instead of each re-reading the raw words, so restrictions such as "don't book" must survive in it. |
+| **Meaning** | What the input communicates. One input can ask, answer, correct, instruct and report at once. | Later phases act on this reading instead of each re-reading the raw words. The words "make it Sunday" never say what "it" is, while the meaning can read "the user asks to move the Riverside trip to Sunday". Restrictions such as "don't book" belong in it too, so they are not lost. |
 | **References** | Phrases in the input that point at something, and what each one points at. | They tie words like "Riverside" or "the kids" to the actual item, so later phases don't guess. A phrase that cannot be placed stays unattached, never given a made-up target. |
 | **Relationships** | How the input connects to earlier exchanges or reports. | They record that an activation concerns something without making it part of that thing, keeping a single activation apart from an overall goal. |
 | **Grounds** | Whether a reading is `stated`, `supplied` or `inferred`. | They say how far to trust each reading. A `supplied` reading must point at its source so it can be checked, and the model's guesses can never pass as facts. |

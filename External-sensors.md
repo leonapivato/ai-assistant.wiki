@@ -2,42 +2,39 @@
 
 ## What is an external sensor?
 
-An **external sensor** runs outside the hub. Its input takes three steps: the sensor **connects**, it **sends**, and the hub decides how far to **trust** what arrives.
+An **external sensor** runs outside the hub. It **connects** to the hub, **sends** what it senses, and **keeps** nothing that matters.
 
 ```mermaid
 flowchart LR
     S["External sensor"] -- "1 · connect" --> C(["Channel"])
-    C -- "2 · send" --> H["Hub<br/>3 · trust"]
+    C -- "2 · send" --> H["Hub"]
     style H fill:#dbeafe,stroke:#2563eb,color:#172554
     style C fill:#fdf2f8,stroke:#db2777,color:#831843
 ```
 
 ## Connect
 
-- **The external sensor opens the connection.** The hub never reaches out to an external sensor; anything the hub sends back travels over a connection the sensor opened.
-- **It is admitted first.** On the hub's own machine it connects locally. From another machine it needs two facts, neither enough alone: it is at the network identity the user enrolled at the hub, and it presents the credential that enrolment created.
-- **Admission can be withdrawn.** Revoking a device at the hub stops it being admitted and closes the connections it holds.
+- **It opens the connection.** An external sensor always reaches out to the hub, never the other way round; anything the hub sends back travels over a connection the sensor opened.
+- **It proves where it is and what it holds.** On the hub's own machine it connects locally. From another machine it brings two facts, neither enough alone: it is at the network identity the user enrolled at the hub, and it presents the credential that enrolment created.
+- **It can lose its place.** If its device is revoked at the hub, it is no longer let in and its open connections close.
 
 ## Send
 
-An external sensor reaches the hub in one of three ways:
+An external sensor provides its input in one of three ways:
 
-| | Who starts it | What it carries |
-| --- | --- | --- |
-| **[Push](https://github.com/leonapivato/ai-assistant/wiki/Push)** | The sensor | The input, on a [channel](https://github.com/leonapivato/ai-assistant/wiki/Channels) |
-| **Doorbell** | The sensor | Nothing: only that something is waiting, not even when it happened |
-| **Pull** | The hub, over a connection the sensor opened | Only what the sensor has released |
+| | What the sensor does |
+| --- | --- |
+| **[Push](https://github.com/leonapivato/ai-assistant/wiki/Push)** | Sends its input, on a [channel](https://github.com/leonapivato/ai-assistant/wiki/Channels) |
+| **Doorbell** | Signals that something is waiting, without sending it or saying when it happened |
+| **Pull** | Answers when the hub asks, over a connection the sensor opened, with only what it has released |
 
 - **It sends only what it has released.** Nothing leaves the sensor that it has not chosen to send.
-- **It detects; it does not interpret.** A sensor may decide whether to send, by detecting speech, a wake word or a threshold. It may not decide what the input means: no summarizing, classifying or extracting facts. That is the hub's work, which is why speech is sent as audio.
-
-## Trust
-
-**The hub decides how far to trust an input, never the sensor.** Whether input counts as the user's own word or as a source's report is the hub's decision, from what it knows about the sensor; a sensor cannot claim a standing, and input above its ceiling is refused.
+- **It detects; it does not interpret.** A sensor may decide whether to send, by detecting speech, a wake word or a threshold. It may not decide what the input means: no summarizing, classifying or extracting facts. That is left to the hub, which is why speech is sent as audio.
+- **It claims no standing.** A sensor cannot say how far its input should be trusted; that is decided at the hub ([Activations](https://github.com/leonapivato/ai-assistant/wiki/Activations)).
 
 ## Keep
 
-**Nothing that matters stays at the edge.** An external sensor may hold temporary state, such as a rolling capture buffer, bounded in size and age and discarded continuously. That state is never authoritative: the hub never depends on it, and none of it counts as sent until the sensor releases it.
+**Nothing that matters stays with the sensor.** An external sensor may hold temporary state, such as a rolling capture buffer, bounded in size and age and discarded continuously. That state is never authoritative: nothing depends on it, and none of it counts as sent until the sensor releases it.
 
 ## Explore deeper
 

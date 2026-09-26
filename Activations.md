@@ -12,6 +12,12 @@ An **activation** is one pushed input waking the assistant. When the hub finishe
 
 **Only you carry authority.** Your own input directs the assistant and answers its approval questions. A channel's identity carries none. Everything else the hub senses is outside content: it can inform a plan but not authorize one, so an action planned over it asks you first and a belief drawn from it waits for your confirmation. An informational event leads to no action at all. [Outside-content lineage](https://github.com/leonapivato/ai-assistant/wiki/Outside-content-lineage) has the details and the one exception, web search.
 
+## Explore deeper
+
+| Page | What you'll understand |
+| --- | --- |
+| [Understanding an activation](https://github.com/leonapivato/ai-assistant/wiki/Understanding-an-activation) | How the hub works out what an input means from its short-term memory, before anything decides what to do about it. |
+
 ## Related pages
 
 | Page | What you'll understand |

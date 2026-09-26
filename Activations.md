@@ -16,7 +16,7 @@ flowchart LR
     P -->|"speech, transcribed"| T
     P -.->|"image, described<br/>not yet implemented"| T
     C -->|"stated by the hub,<br/>never by the words"| R["Where it came from<br/>the user, or a report received"]
-    C -->|"supplied by the channel"| W["What came before<br/>on that channel"]
+    C -->|"recent context"| W["What came before<br/>on that channel"]
     linkStyle 2 stroke-dasharray: 5 5
 ```
 

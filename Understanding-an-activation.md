@@ -21,9 +21,9 @@ Understanding sees exactly three things.
 
 | Source | What it holds |
 | --- | --- |
-| **The input** | What arrived: the text, or the transcript of speech. |
-| **The channel window** | The recent context the input's channel supplies, in the channel's order. For a conversation, its recent turns. A channel may supply nothing. |
-| **The episode window** | A bounded set of the assistant's most recent episodes, across every channel: what came in, what the assistant replied, and what it understood then. |
+| **The input** | What arrived, much as what a human just heard or saw: the text, or the transcript of speech. |
+| **The channel window** | The recent context the input's channel supplies, like the thread still in a human's ears, in the channel's order. For a conversation, its recent turns. A channel may supply nothing. |
+| **The episode window** | What the assistant has been doing lately, as a human would recall it: a bounded set of its most recent episodes, across every channel: what came in, what the assistant replied, and what it understood then. |
 
 The two windows answer different questions. The channel window is continuity **within** a channel; the episode window is continuity **across** channels, so a report arriving on one channel can be connected to a conversation on another. An exchange that appears in both windows is one exchange, shown once, not two pieces of evidence.
 

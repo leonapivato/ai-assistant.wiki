@@ -22,15 +22,25 @@ Understanding reads the activation alongside three kinds of context, which are s
 
 The result is a structured record, the **activation understanding**. The model writes it as JSON, the hub checks it and turns it into a typed record, and the record is stored with the activation's episode.
 
-| Part | Field | Meaning |
+| Part | Field | What it holds |
 | --- | --- | --- |
-| **Meaning** | `meaning`, `meaning_ground`, `meaning_referents` | What the input communicates, with its ground and what it rests on. One input can ask, answer, correct, instruct and report at once, and restrictions and conditions are part of its meaning. |
-| **References** | `references`, each a `phrase` and its `referents` | Phrases in the input that point at something, and what in the context each one points at, where the context supports it. |
-| **Relationships** | `relationships`, each a `statement`, its `ground` and its `referents` | How the input connects to earlier exchanges or reports. There is no required parent task. |
-| **Grounds** | `meaning_ground` and each relationship's `ground` | What a reading rests on, which is `stated` (the input says it), `supplied` (a named piece of context says it) or `inferred` (the assistant's own judgment). A `supplied` reading must point at something. |
+| **Meaning** | `meaning`, `meaning_ground`, `meaning_referents` | What the input communicates. One input can ask, answer, correct, instruct and report at once. |
+| **References** | `references`, each a `phrase` and its `referents` | Phrases in the input that point at something, and what each one points at. |
+| **Relationships** | `relationships`, each a `statement`, its `ground` and its `referents` | How the input connects to earlier exchanges or reports. |
+| **Grounds** | `meaning_ground` and each relationship's `ground` | Whether a reading is `stated`, `supplied` or `inferred`. |
 | **Unresolved matters** | `unresolved`, each a `matter` and `why_it_matters` | What remains unclear, and why it matters. |
 
-A **referent** is what a reading points at. It records the kind of thing (`input`, `channel_item` or `episode`), its stored identifier, where it came from, and an excerpt of up to 240 characters, so the reading stays intelligible even if the item itself is later gone. The hub adds `version`, `recorded_at`, `producer` and `grounding_dropped`, the number of pointers it had to drop because they matched nothing shown.
+### Why each part is there
+
+**Meaning is what later phases work from.** It is the reading of the whole activation, so later phases act on it instead of each re-reading the raw words and possibly reading them differently. Restrictions and conditions belong in it. In "compare these, but don't book", the "don't book" has to survive into the meaning, or a later phase could lose it.
+
+**References pin down what the words point at.** Words like "Riverside", "that" or "the kids" only mean something once they are tied to something. Each reference names the actual item it points at, with a short excerpt, so a later phase knows which trip or message is meant instead of guessing. A phrase that cannot be placed is kept with nothing attached, never with a made-up target.
+
+**Relationships connect without taking over.** They record how an activation relates to what came before, such as bearing on a planned trip or repeating an earlier report, without making any earlier task its purpose. An activation can relate to several things at once, or to nothing. This keeps "this notice concerns the trip" apart from "this notice is part of the trip plan", which is the confusion between an overall goal and a single activation that this design exists to avoid.
+
+**Grounds say how far to trust each reading.** `stated` rests on the activation's own words. `supplied` rests on a piece of context, and must point at it, so it can be checked. `inferred` is the assistant's own judgment. A later phase can treat an inferred link, such as the notice being about the same Riverside as the trip, with more caution than something the user said, and the model's guesses can never pass as facts.
+
+**Unresolved matters hand the open questions forward.** Each one says what is unclear and why it matters, so a later phase can judge whether it needs settling before acting. Whether the closed campground is the same Riverside matters to the trip, and a later phase might ask the user or look it up. Understanding only says what is open and why. It never says how to settle it, so it carries no lookup, no clarifying question and no decision to proceed or stop. An understanding full of unresolved matters is a successful one, because finding an activation unclear is what this step is for.
 
 <details>
 <summary>Example record</summary>
@@ -79,8 +89,6 @@ A shortened, illustrative record for the notice in the [Riverside example](https
 ```
 
 </details>
-
-An unresolved matter says what is unclear. It does not say how to settle it, so it carries no lookup, no clarifying question and no decision to proceed or stop. An understanding full of unresolved matters is a successful one. Finding an input unclear is what this step is for.
 
 ## How it understands
 
@@ -208,7 +216,7 @@ A second answer that still does not parse fails the activation. A second answer 
 
 ### What is recorded
 
-The labels mean something only inside this one call, so none is kept. Each label that resolved becomes a referent (described under [What it produces](#what-it-produces)), and the hub adds the version, the time, what produced it and the count of dropped labels.
+The labels mean something only inside this one call, so none is kept. Each label that resolved becomes a **referent**, which records the kind of thing it was (`input`, `channel_item` or `episode`), its stored identifier, where it came from and an excerpt of up to 240 characters, so the reading stays intelligible even if the item is later gone. The hub adds `version`, `recorded_at`, `producer` and `grounding_dropped`, the count of labels it had to drop.
 
 ## What understanding does not do
 

@@ -2,7 +2,7 @@
 
 ## What is an external sensor?
 
-An **external sensor** runs outside the hub. It **connects** to the hub, **sends** what it senses, and **keeps** nothing that matters.
+An **external sensor** runs outside the hub, on a [spoke](https://github.com/leonapivato/ai-assistant/wiki/Spokes). It **connects** to the hub, **sends** what it senses, and **keeps** nothing that matters.
 
 ```mermaid
 flowchart LR

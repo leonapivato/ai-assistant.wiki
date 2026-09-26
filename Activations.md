@@ -1,8 +1,26 @@
 [Home](https://github.com/leonapivato/ai-assistant/wiki) → [Hub](https://github.com/leonapivato/ai-assistant/wiki/Hub) → **Activations**
 
-**What is an activation, and whose input can direct it?**
+## What is an activation, and whose input can direct it?
 
 An **activation** is one pushed input waking the assistant. When the hub finishes processing it, an **episode** records it: the input, where it came from, any response, and the outcome.
+
+## What an activation is made of
+
+```mermaid
+flowchart LR
+    subgraph A["An activation"]
+        P["What arrived"]
+        C["The channel it came on"]
+    end
+    P -->|"typed, kept exactly"| T["Its words"]
+    P -->|"speech, transcribed"| T
+    P -.->|"image, described<br/>not yet implemented"| T
+    C -->|"stated by the hub,<br/>never by the words"| R["Where it came from<br/>the user, or a report received"]
+    C -->|"supplied by the channel"| W["What came before<br/>on that channel"]
+    linkStyle 2 stroke-dasharray: 5 5
+```
+
+An activation has two halves. **What arrived** becomes words, kept exactly when typed and transcribed when spoken. **The channel it came on** tells the hub where it came from and brings what came before on that channel. Where it came from is stated by the hub from the channel, so nothing in the words can claim to be the user. That is attribution, not authority, which is covered below.
 
 ## Push activates, pull does not
 

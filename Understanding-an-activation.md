@@ -71,7 +71,7 @@ Understanding is **one model call** with two messages. The **system prompt** is 
 <details>
 <summary>Message 2, the user message</summary>
 
-A shortened, illustrative user message for the Riverside notice in the example below.
+A shortened, illustrative user message for a closure notice about Riverside campground, arriving after a conversation that planned a camping trip there (the [Riverside example](https://github.com/leonapivato/ai-assistant/wiki/Riverside-example)).
 
 ```json
 {

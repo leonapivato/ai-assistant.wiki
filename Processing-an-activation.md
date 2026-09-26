@@ -11,3 +11,4 @@ The first phase is **understanding**. Before anything decides what to do about a
 | Page | What you'll understand |
 | --- | --- |
 | [Understanding an activation](https://github.com/leonapivato/ai-assistant/wiki/Understanding-an-activation) | Phase 1: how the hub works out what an input means from its short-term memory, before anything decides what to do about it. |
+| [Riverside example](https://github.com/leonapivato/ai-assistant/wiki/Riverside-example) | One situation followed across the phases. |

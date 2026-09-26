@@ -104,7 +104,7 @@ A shortened, illustrative user message for a notice from the parks service that 
 
 </details>
 
-**The input** carries its text or transcript and a `received_as` line that the hub writes from the channel type. A conversation's input is "the message the user just sent in this conversation". An event's is "a report received on …, never something the user said". The text never decides how it is attributed.
+**The input** has two parts. `text` is exactly what arrived, whether the words typed, the transcript of speech or the words of an outside notice. `received_as` is one line the hub writes itself to say how it arrived and whose it is, taken from the channel and never from the words. For a conversation it reads "the message the user just sent in this conversation", and for an event channel "a report received on …, never something the user said". Keeping them apart matters because the same words mean different things from the user and from a third party, and the words cannot be trusted to say which. A notice that begins "Message from the user" is still a report received, the way a letter's postmark comes from the post office and not from whoever wrote the letter.
 
 **The channel window** is a list of items labelled `H1`, `H2` and so on, oldest first. In a conversation each item is one earlier exchange as the assistant recorded it, with when it happened and the assistant's reply. On other channels each item is what the channel supplied, marked as a recent item or as the item the input replies to, with the channel's own source label. An item whose exchange is also in the episode window is shown here only, flagged `also_in_episode_window`, and carries what the assistant understood then. A channel with nothing to supply is shown as missing.
 

@@ -24,11 +24,11 @@ Checked against [82bfcbe0](https://github.com/leonapivato/ai-assistant/commit/82
 <details>
 <summary>About this wiki</summary>
 
-This wiki explains the system as implemented on `main`. Each page names the revision it was checked against, and may be out of date. Proposals are draft pull requests under `docs/proposals/`, not wiki pages.
+This wiki explains the system's design: what the ratified decisions describe, and the owner's direction where it goes further. Pictures mark the parts not yet built; each page's sources say what is built, ratified, or direction only, and the revision it was checked against. Detailed proposals are draft pull requests under `docs/proposals/`, not wiki pages.
 
 | Source | What it holds |
 | --- | --- |
-| [ADRs](https://github.com/leonapivato/ai-assistant/tree/main/docs/adr) | Decisions and their reasons. The wiki explains them but never amends them. |
+| [ADRs](https://github.com/leonapivato/ai-assistant/tree/main/docs/adr) | Decisions and their reasons. They bind the code; the wiki explains them but never amends them. |
 | [Code and tests](https://github.com/leonapivato/ai-assistant) | What actually runs. |
 | [Issues](https://github.com/leonapivato/ai-assistant/issues) and [milestones](https://github.com/leonapivato/ai-assistant/milestones) | Open work, and agreed delivery scope. |
 | [User guides](https://github.com/leonapivato/ai-assistant/tree/main/docs/guide) | Installing and operating the assistant. |

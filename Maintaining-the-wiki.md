@@ -4,12 +4,16 @@ This guide lets a new contributor or assistant continue the wiki without access 
 
 ## Purpose and audience
 
-Build a small, coherent handbook that helps readers understand and review the system. It is a public artifact for newcomers, contributors, and agents. Use neutral language, define terminology, and explain relationships that would otherwise require reconstructing the code. The wiki is also the owner's learning workspace. Its framing is **current design**: explain the system as the code on `main` implements it, at the revision each page names. Where a ratified decision goes further than the code, say so in the page's sources rather than describing the decision as if it ran; the one exception is a ratified, unbuilt capability essential to a page's idea, which may be shown marked **not built** (owner ruling 2026-09-23, first used on Sensors). Proposals, open design choices and future directions do not get pages. A design under discussion is a draft pull request carrying one file under `docs/proposals/` in the application repository (`CONTRIBUTING.md` → "A proposal is a draft PR that becomes its ADR"); it cites the wiki pages it would change and becomes the ADR when accepted. A wiki page links to an issue or ADR where a reader needs the pointer, never to a proposal.
+Build a small, coherent handbook that helps readers understand and review the system. It is a public artifact for newcomers, contributors, and agents. Use neutral language, define terminology, and explain relationships that would otherwise require reconstructing the code. The wiki has two purposes: it represents the system's **overall design**, and it is the owner's high-level medium for communicating ideas to the agents that build it. So a page describes the design as intended: what the ratified decisions describe, and the owner's **direction** where it goes further than any decision. The prose does not say what is built or where the work stands; pictures mark unbuilt parts (dashed, "not yet implemented"), and each claim's status lives in the page's sources (below).
+
+The wiki is not wired into dispatch. The owner brings a page up when they want to communicate through it; agents are not required to read it before working, and ADR changes do not owe wiki edits.
+
+Direction is the owner's, given in conversation or on the page itself. Designs an agent is working out in detail are not wiki pages: they are draft pull requests carrying one file under `docs/proposals/` in the application repository (`CONTRIBUTING.md` → "A proposal is a draft PR that becomes its ADR"), which cite the wiki pages they build on and become ADRs when accepted.
 
 ## Working with the owner
 
 1. Refine existing pages before choosing missing topics. Work in coherent batches of a focused page, its definitions, and their navigation. Consult governing ADRs, their amendments and the code at `main` to ground the explanation.
-1. **Currency is lazy.** A page is rechecked against `main` when it is next read or edited for a purpose, not on a schedule. When you touch a page, recheck the claims you touch against the current revision and update its inspected revision; do not leave a page claiming a revision it was not actually checked against. Other pages keep their older revision until someone needs them.
+1. **Currency is lazy.** A page is rechecked when it is next read or edited for a purpose, not on a schedule. When you touch a page, recheck the claims you touch against the ADRs and code at the current revision, update their status in the sources, and update its inspected revision; do not leave a page claiming a revision it was not actually checked against. Other pages keep their older revision until someone needs them.
 2. Follow the page template: a question, a short answer, a picture where one helps, and only the sections that add something.
 3. Publish the requested page or revision, link it in the conversation, and show the diagram when it helps the review. Routine authorized wiki edits do not need another approval round.
 4. The owner gives ideas and corrections in ordinary language; the assistant edits the diagrams. Do not require the owner to use an editor or manipulate diagram source.
@@ -75,13 +79,21 @@ Review the structure with two reading tasks: can a reader locate who owns a resp
 
 ## Authority and design changes
 
-The wiki is the canonical home for these explanations and editable diagrams. ADRs govern architectural decisions; code and tests substantiate implementation; issues own work and evidence, while native GitHub milestones and their linked acceptance issues own agreed delivery scope and acceptance status. The [planning reset (#2518)](https://github.com/leonapivato/ai-assistant/issues/2518) retires legacy milestone plans across all tracks; preserve those records as history, not current dispatch authority. Do not create provisional replacement milestones before their definitions are agreed. Consult relevant ADR amendments and identify the inspected implementation revision. A wiki page is an orientation aid, not sufficient authority for an implementation change.
+The wiki is the canonical home for these explanations, editable diagrams, and the owner's high-level direction. ADRs govern architectural decisions and bind the code; code and tests substantiate implementation; issues own work and evidence, while native GitHub milestones and their linked acceptance issues own agreed delivery scope and acceptance status. The [planning reset (#2518)](https://github.com/leonapivato/ai-assistant/issues/2518) retires legacy milestone plans across all tracks; preserve those records as history, not current dispatch authority. Do not create provisional replacement milestones before their definitions are agreed. Consult relevant ADR amendments and identify the inspected implementation revision. A wiki page is not sufficient authority for an implementation change. Where a page's direction goes beyond or against a ratified ADR, the ADR binds until it is superseded; the direction is work to turn into a proposal and an ADR, not a licence to implement.
 
 ADRs must remain self-contained and must not depend on mutable wiki content. If a diagram is necessary to an ADR's decision, include it in that ADR under its normal review process.
 
-Describe the implemented behavior. Where a governing ADR requires something the code at the inspected revision does not do, record the gap in the page's sources; do not describe the decision as if it ran, and do not maintain per-feature status legends in the body. Substantive proposals are draft pull requests under `docs/proposals/`; unresolved decisions and rulings go in focused issues labeled `design-review`. Neither lives in a wiki page. A diagram the owner agrees with does not amend an ADR or demonstrate that a feature shipped.
+Describe the design, not its progress. The body carries no status legends and no "today" or "not built" wording; the picture's dashed parts and the sources carry status. In the sources, give each claim one of three statuses:
 
-**Owner's ruling, 2026-09-23:** the wiki is strictly current design. The earlier future-vision framing and the proposal pages it allowed are withdrawn; the Phase 1 proposal that lived here moved to [#2544](https://github.com/leonapivato/ai-assistant/issues/2544) and ADR-0276.
+| Status | Meaning |
+| --- | --- |
+| **Built** | Ratified and implemented at the inspected revision; cite the ADR clause and the code. |
+| **Ratified, not built** | An accepted ADR decides it; the code at the inspected revision does not do it yet. |
+| **Direction, not ratified** | The owner's intent; no ADR decides it yet. Cite the owner's ruling (issue or date). |
+
+Where the code contradicts a ratified decision, say so in the sources. Detailed proposals are draft pull requests under `docs/proposals/`; unresolved decisions and rulings go in focused issues labeled `design-review`. A diagram the owner agrees with does not amend an ADR or demonstrate that a feature shipped.
+
+**Owner's rulings.** 2026-09-23: the earlier future-vision framing and the proposal pages it allowed are withdrawn; the Phase 1 proposal that lived here moved to [#2544](https://github.com/leonapivato/ai-assistant/issues/2544) and ADR-0276. 2026-09-25: pages represent the design overall, with no build status in the prose; pictures mark unbuilt parts. 2026-09-26: the wiki is also the owner's medium for communicating direction to agents, and it is not wired into dispatch.
 
 ## Publishing
 
@@ -95,7 +107,7 @@ Clone it separately from the application repository. Inspect local changes and p
 
 Wiki changes stay in this repository; do not automatically copy pages into the application's `docs/`, change agent instructions, or create an application PR. Wiki edits do not move the application's `main` branch or require its gates and rebases. Changes to application code, ADRs, or repository instructions follow that repository's existing process.
 
-For every revision, verify the changed explanation against the relevant ADRs, their amendments and supersessions, and the code. Record the inspected application revision in the page's sources and make conflicts between a decision and the code explicit. After publishing, verify that the live wiki contains the checked revision.
+For every revision, verify the changed explanation against the relevant ADRs, their amendments and supersessions, and the code. Record the inspected application revision and each claim's status in the page's sources, and make conflicts between a decision and the code explicit. After publishing, verify that the live wiki contains the checked revision.
 
 Before publishing, check Markdown, page links, evidence references, and diagram syntax. Check visual rendering when a renderer is available, and distinguish that from checking Markdown output alone. Click modified diagram links and confirm that the expected explanation is visible; a changed URL alone does not verify the landing. Regenerate any larger-view link from the exact Mermaid source whenever the diagram changes.
 

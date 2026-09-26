@@ -1,8 +1,8 @@
-**What is this system?**
+## What is this system?
 
-An assistant and the ways it meets the world. The **hub** is the assistant itself: every device reaches the same hub, which holds the assistant's memory, its understanding of you, its judgment about what it may do, and the work it continues between conversations.
+A personal assistant that remembers you and acts for you. Its core is the **hub**, which is the assistant itself. Every device you use reaches the same hub. It holds the assistant's memory, its understanding of you, the permissions that govern what it may do, and the work it carries on between conversations.
 
-The hub meets the world through **sensors**, which bring the world in, and **actuators**, which carry its decisions out. You are part of that world.
+The hub connects to the world through **sensors**, which bring the world in, and **actuators**, which carry the hub's decisions out. You are both: in a conversation, you tell it things and it answers you.
 
 ![The hub at the centre of the world. Sensors bring in the web, your calendar, email and files, and a weather forecast; actuators carry out an email it sends and a booking it makes; you, in a conversation, are both.](images/home-map.svg)
 

@@ -178,9 +178,7 @@ Storage is not continuity either. An input the context cannot place is recorded 
 
 ## Provisional and kept
 
-The understanding is the assistant's reading, not a fact. Later processing may find a reference was wrong or an apparent certainty was not, so the design holds a **history of versions**. Each version is the whole understanding as it was handed on at one point. Each new version is added to the episode, and none is ever rewritten. The episode keeps up to eight, always including the first and the latest. A later activation gets its own understanding and does not correct an earlier episode's.
-
-The owner can read every kept version back with `assistant episode`.
+The understanding is the assistant's reading, not a fact. Later processing may find that a reference was wrong or that something which seemed certain was not, so the episode holds a **history of versions**. Each version is the whole understanding at one point, and a new one is added without rewriting the earlier ones. The episode keeps up to eight, always including the first and the latest. A later activation gets its own understanding and never corrects an earlier episode's.
 
 ## When there is no understanding
 
@@ -191,7 +189,7 @@ Every episode says either what was understood or why nothing was, and never both
 | **routed** | The input was a direct command about the assistant's own memory, such as asking it to forget something, handled before understanding. |
 | **no text** | Speech produced no words, or could not be transcribed. |
 | **no input** | The activation resumed earlier work and brought no new input. |
-| **failed** | The model could not produce a usable understanding. The activation fails; no understanding is guessed. |
+| **failed** | The model could not produce a usable understanding, even after its second try. The activation fails, and no understanding is guessed. |
 | **not reached** | Processing ended before understanding began, because it was cancelled, ran out of time or failed earlier. |
 
 ## Explore deeper

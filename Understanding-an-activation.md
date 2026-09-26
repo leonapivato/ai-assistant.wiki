@@ -71,7 +71,7 @@ Understanding is **one model call** with two messages. The **system prompt** is 
 <details>
 <summary>Message 2, the user message</summary>
 
-A shortened, illustrative user message for a closure notice about Riverside campground, arriving after a conversation that planned a camping trip there (the [Riverside example](https://github.com/leonapivato/ai-assistant/wiki/Riverside-example)).
+A shortened, illustrative user message for a notice from the parks service that Riverside campground is closed, arriving after a conversation that planned a camping trip there (the [Riverside example](https://github.com/leonapivato/ai-assistant/wiki/Riverside-example)).
 
 ```json
 {
@@ -194,7 +194,7 @@ Every episode says either what was understood or why nothing was, and never both
 
 A conversation has been planning a two-night camping trip to Riverside with the kids. Later, on a separate channel, a notice arrives saying *"Riverside campground is closed until further notice because of flooding on the access road."*
 
-The notice's channel supplies no context, but the episode window holds the camping conversation. Understanding records the notice's meaning as a closure report. It relates the notice to the planned trip and marks that link as **inferred**, since it rests only on the name. It leaves three things unresolved, namely whether it is the same Riverside, whether "until further notice" overlaps the trip dates, and the fact that the notice is a third-party report rather than something the user said. It does not cancel the trip, suggest another campsite, or ask the user anything.
+The notice's channel supplies no context, but the episode window holds the camping conversation. Understanding records the notice's meaning as a report that the campground is closed. It relates the notice to the planned trip and marks that link as **inferred**, since it rests only on the name. It leaves three things unresolved, namely whether it is the same Riverside, whether "until further notice" overlaps the trip dates, and the fact that the notice is a third-party report rather than something the user said. It does not cancel the trip, suggest another campsite, or ask the user anything.
 
 The same three words, "Riverside is closed", typed into a new conversation with nothing recent to connect them to, are understood as a statement about something unknown, with its referent unresolved.
 

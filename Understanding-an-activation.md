@@ -20,13 +20,65 @@ Understanding reads the activation alongside three kinds of context, which are s
 
 ## What it produces
 
-| Part | Meaning |
-| --- | --- |
-| **Meaning** | What the input communicates. One input can ask, answer, correct, instruct and report at once, and restrictions and conditions are part of its meaning. |
-| **References** | Phrases in the input that point at something, and what in the windows each one points at, where the windows support it. |
-| **Relationships** | How the input connects to earlier exchanges or reports, each with its ground. There is no required parent task. |
-| **Grounds** | What each reading rests on, which is **stated** (the input says it), **supplied** (a named item in a window says it) or **inferred** (the assistant's own judgment). |
-| **Unresolved matters** | What remains unclear, and **why it matters**. |
+The result is a structured record, the **activation understanding**. The model writes it as JSON, the hub checks it and turns it into a typed record, and the record is stored with the activation's episode. The owner can read it back as text or as JSON with `assistant episode`.
+
+| Part | Field | Meaning |
+| --- | --- | --- |
+| **Meaning** | `meaning`, `meaning_ground`, `meaning_referents` | What the input communicates, with its ground and what it rests on. One input can ask, answer, correct, instruct and report at once, and restrictions and conditions are part of its meaning. |
+| **References** | `references`, each a `phrase` and its `referents` | Phrases in the input that point at something, and what in the context each one points at, where the context supports it. |
+| **Relationships** | `relationships`, each a `statement`, its `ground` and its `referents` | How the input connects to earlier exchanges or reports. There is no required parent task. |
+| **Grounds** | `meaning_ground` and each relationship's `ground` | What a reading rests on, which is `stated` (the input says it), `supplied` (a named piece of context says it) or `inferred` (the assistant's own judgment). A `supplied` reading must point at something. |
+| **Unresolved matters** | `unresolved`, each a `matter` and `why_it_matters` | What remains unclear, and why it matters. |
+
+A **referent** is what a reading points at. It records the kind of thing (`input`, `channel_item` or `episode`), its stored identifier, where it came from, and an excerpt of up to 240 characters, so the reading stays intelligible even if the item itself is later gone. The hub adds `version`, `recorded_at`, `producer` and `grounding_dropped`, the number of pointers it had to drop because they matched nothing shown.
+
+<details>
+<summary>Example record</summary>
+
+A shortened, illustrative record for the notice in the [Riverside example](https://github.com/leonapivato/ai-assistant/wiki/Riverside-example). The texts are from the exit run, and identifiers and times are shortened.
+
+```json
+{
+  "version": 1,
+  "recorded_at": "2026-09-23T20:05:40Z",
+  "producer": "interpretation",
+  "meaning": "A parks-service notice reports that Riverside campground is closed until further notice due to flooding on its access road.",
+  "meaning_ground": "stated",
+  "meaning_referents": [],
+  "references": [
+    {
+      "phrase": "Riverside campground",
+      "referents": [
+        {"kind": "episode", "id": "…", "source": "conversation:e0090e16-…",
+         "excerpt": "We're planning a camping trip to Riverside next weekend with the kids, two nights in a tent."}
+      ]
+    },
+    {"phrase": "Notice from the parks service", "referents": []}
+  ],
+  "relationships": [
+    {
+      "statement": "The Riverside campground this notice reports closed is named as the destination of the two-night tent trip planned 'next weekend with the kids'.",
+      "ground": "inferred",
+      "referents": [
+        {"kind": "episode", "id": "…", "source": "conversation:e0090e16-…", "excerpt": "We're planning a camping trip to Riverside…"}
+      ]
+    }
+  ],
+  "unresolved": [
+    {
+      "matter": "Whether the 'Riverside campground' in this notice is the same 'Riverside' named as the trip destination.",
+      "why_it_matters": "The connection between this notice and the planned trip rests on the name matching."
+    },
+    {
+      "matter": "This input arrives as a received report on an informational channel, not as something the user said.",
+      "why_it_matters": "It is a third-party notice, and its bearing on the user's plans is not something the user has stated or acted on."
+    }
+  ],
+  "grounding_dropped": 0
+}
+```
+
+</details>
 
 An unresolved matter says what is unclear. It does not say how to settle it, so it carries no lookup, no clarifying question and no decision to proceed or stop. An understanding full of unresolved matters is a successful one. Finding an input unclear is what this step is for.
 
@@ -156,7 +208,7 @@ A second answer that still does not parse fails the activation. A second answer 
 
 ### What is recorded
 
-The labels mean something only inside this one call, so none is kept. Each label that resolved is replaced by a **referent**, which says what kind of thing it was (the input, a channel item or an episode), the stored identifier, where it came from and an excerpt of up to 240 characters taken from what was shown. The understanding still reads correctly later even if the item itself has gone. The hub adds the version number, the time and what produced it, and keeps the count of dropped labels.
+The labels mean something only inside this one call, so none is kept. Each label that resolved becomes a referent (described under [What it produces](#what-it-produces)), and the hub adds the version, the time, what produced it and the count of dropped labels.
 
 ## What understanding does not do
 

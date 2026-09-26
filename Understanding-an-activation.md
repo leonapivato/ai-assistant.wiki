@@ -2,7 +2,7 @@
 
 ## How does the assistant understand an activation?
 
-The assistant reads the activation alongside context it already has at hand from the hub, without searching for any of it, much as a human uses context clues to make sense of a remark, from what is said to who is saying it. It answers the question *what is this activation?*, records that understanding in the activation's episode and hands back to the hub, and the [later phases](https://github.com/leonapivato/ai-assistant/wiki/Processing-an-activation) read it from there. What it cannot settle, it records as unresolved, and later phases decide whether to ask the user or work it out.
+The assistant reads the activation alongside context it already has at hand from the hub, without searching for any of it, much as a human uses context clues to make sense of a remark, from what is said to who is saying it. It answers the question *what is this activation?*, records that understanding in the activation's episode, and hands back to the hub. [Later phases](https://github.com/leonapivato/ai-assistant/wiki/Processing-an-activation) read it from there. What it cannot settle, it records as unresolved, and later phases decide whether to ask the user or work it out.
 
 ![The activation and five kinds of context feed understanding. The context is the channel window, the episode window, the user's point of view, a sense of now, and a user profile built by consolidation. The last three arrive on dashed arrows labelled not built. Understanding produces the activation understanding, which is kept with the episode, and its hand-off to later processing is dashed and labelled not built.](images/understanding-inputs.svg)
 

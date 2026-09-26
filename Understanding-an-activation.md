@@ -24,7 +24,7 @@ The result is a structured record, the **activation understanding**. The model w
 
 | Part | What it holds | Why it is there |
 | --- | --- | --- |
-| **Meaning** | What the activation as a whole says or does, whether it asks, answers, corrects, instructs or reports, often several at once. | Later phases act on this reading instead of each re-reading the raw words. "Sure, but make it Sunday" is recorded as agreeing with a change of day, not as a plain yes, and in "compare the two campsites, but don't book anything", the restriction is part of the meaning, not just the request to compare. |
+| **Meaning** | What the activation as a whole says or does, whether it asks, answers, corrects, instructs or reports, often several at once. | Later phases act on the meaning instead of each re-reading the raw words. "Sure, but make it Sunday" is recorded as agreeing with a change of day, not as a plain yes, and in "compare the two campsites, but don't book anything", the restriction is part of the meaning, not just the request to compare. |
 | **References** | What each phrase in it points at, one phrase at a time. | They tie words like "Riverside" or "the kids" to the actual item, so later phases don't guess. A phrase that cannot be placed stays unattached, never given a made-up target. |
 | **Relationships** | How the input connects to earlier exchanges or reports. | They record that an activation concerns something without making it part of that thing, keeping a single activation apart from an overall goal. |
 | **Grounds** | What the meaning and each relationship rest on, which is the activation's own words (`stated`), a piece of context (`supplied`) or the assistant's own judgment (`inferred`). | They tell later phases how much to rely on the meaning and each relationship. An inferred link, such as the notice being about the same Riverside as the trip, deserves more caution than something the user said. A `supplied` one must point at its source so it can be checked, and the model's guesses can never pass as facts. |
@@ -198,15 +198,15 @@ The system prompt tells the model to state what the input means and not to answe
 
 ### Checking the answer
 
-The hub checks the answer in order. It must parse as that object (one enclosing code fence is tolerated). Every label it names must be one that was shown. Every `supplied` reading must name at least one label.
+The hub checks the answer in order. It must parse as that object (one enclosing code fence is tolerated). Every label it names must be one that was shown. A meaning or relationship grounded `supplied` must name at least one label.
 
 If any check fails, the model gets exactly one more try, which is a second call. It carries four messages, the same system and user messages, the model's first answer as an assistant message, and a new user message the hub writes itself. That note says which labels resolved to nothing and which ranges were actually shown (for example "P1 to P3 (the episode window)"), and asks for the corrected object. No third call is made, and no call starts once the activation's deadline has passed. So an activation costs one call normally and two at most.
 
-A second answer that still does not parse fails the activation. A second answer that parses but still names unknown labels is kept. Each unknown label is dropped and counted, and a `supplied` reading left pointing at nothing is recorded as `inferred`. A dropped label never becomes a grounded claim.
+A second answer that still does not parse fails the activation. A second answer that parses but still names unknown labels is kept. Each unknown label is dropped and counted, and a meaning or relationship grounded `supplied` that is left pointing at nothing is recorded as `inferred`. A dropped label never becomes a grounded claim.
 
 ### What is recorded
 
-The labels mean something only inside this one call, so none is kept. Each label that resolved becomes a **referent**, which records the kind of thing it was (`input`, `channel_item` or `episode`), its stored identifier, where it came from and an excerpt of up to 240 characters, so the reading stays intelligible even if the item is later gone. The hub adds `version`, `recorded_at`, `producer` and `grounding_dropped`, the count of labels it had to drop.
+The labels mean something only inside this one call, so none is kept. Each label that resolved becomes a **referent**, which records the kind of thing it was (`input`, `channel_item` or `episode`), its stored identifier, where it came from and an excerpt of up to 240 characters, so the understanding stays intelligible even if the item is later gone. The hub adds `version`, `recorded_at`, `producer` and `grounding_dropped`, the count of labels it had to drop.
 
 ## What understanding does not do
 
@@ -216,7 +216,7 @@ Storage is not continuity either. An input the context cannot place is recorded 
 
 ## Provisional and kept
 
-The understanding is the assistant's reading, not a fact. Later processing may find a reference was wrong or an apparent certainty was not, so the design holds a **history of versions**. Each version is one reading as it was handed on. Versions are written with the episode once the activation ends and are never rewritten afterwards. A later activation gets its own understanding and does not correct an earlier episode's.
+The understanding is the assistant's reading, not a fact. Later processing may find a reference was wrong or an apparent certainty was not, so the design holds a **history of versions**. Each version is the whole understanding as it was handed on at one point. Versions are written with the episode once the activation ends and are never rewritten afterwards. A later activation gets its own understanding and does not correct an earlier episode's.
 
 The owner can read every kept version back with `assistant episode`.
 

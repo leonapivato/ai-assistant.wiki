@@ -74,11 +74,11 @@ A shortened, illustrative record for the notice in the [Riverside example](https
 
 ## How it understands
 
-Understanding is a quick first reading, much like a human's first impression of what a remark is about before thinking it through. One language model reads everything once and looks nothing up. The hub builds what the model sees, checks what it answers, and records the result. Deeper work belongs to later phases.
+Understanding is a quick first reading, like a human's first impression of a remark. It is **one model call** with two messages, and nothing is looked up. The **system prompt** is a fixed instruction, the same on every activation. The **user message** (the chat role, not the user's words) is one JSON object the hub assembles, holding the activation and its context. The hub checks the model's reply and records it as the understanding.
 
 ### What the model is given
 
-Understanding is **one model call** with two messages. The **system prompt** is a fixed instruction, the same on every activation. The **user message** (the chat role, not the user's words) is one JSON object the hub assembles, holding the activation and all of its context. The model's reply is the understanding.
+Both messages are below, followed by how each part of the user message is written.
 
 <details>
 <summary>Message 1, the system prompt</summary>
@@ -158,7 +158,7 @@ A shortened, illustrative user message for a notice from the parks service that 
 
 </details>
 
-**The input** carries the two halves of the [activation](https://github.com/leonapivato/ai-assistant/wiki/Activations#what-an-activation-is-made-of). `text` is exactly what arrived, whether the words typed, the transcript of speech or the words of an outside notice. `received_as` is one line the hub writes itself to say how it arrived and whose it is, taken from the channel and never from the words. For a conversation it reads "the message the user just sent in this conversation", and for an event channel "a report received on …, never something the user said". Keeping them apart matters because the same words mean different things from the user and from a third party, and the words cannot be trusted to say which. A notice that begins "Message from the user" is still a report received, the way a letter's postmark comes from the post office and not from whoever wrote the letter.
+**The input** is written as the two halves of the [activation](https://github.com/leonapivato/ai-assistant/wiki/Activations#what-an-activation-is-made-of). `text` is exactly what arrived. `received_as` is one line the hub writes from the channel, such as "the message the user just sent in this conversation" or "a report received on …, never something the user said".
 
 **The channel window** is written as a list labelled `H1`, `H2` and so on, oldest first (what it holds is on [Channel window](https://github.com/leonapivato/ai-assistant/wiki/Channel-window)). A conversation's items give each earlier exchange as recorded, with its time and the assistant's reply. Other channels' items are marked as a recent item or as the item the input replies to, with their source label. An exchange that is also in the episode window is written here once, flagged `also_in_episode_window`, with what the assistant understood then. An empty window is written as missing.
 

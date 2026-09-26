@@ -8,7 +8,7 @@ The assistant reads the activation alongside context it already has at hand, muc
 
 ## What it reads
 
-Understanding reads the activation alongside three kinds of context, which are short-term memory, a sense of now and a picture of who the user is. The assistant already has all of them at hand. It does not search for them.
+Understanding reads the activation alongside three kinds of context, which are short-term memory, a sense of now and a picture of who the user is. The assistant already has all of them at hand from the hub. It does not search for them.
 
 | Context | What it holds |
 | --- | --- |

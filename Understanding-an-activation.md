@@ -10,7 +10,7 @@ The assistant reads the activation alongside context it already has at hand from
 
 ## What it produces
 
-The result is a structured record, the **activation understanding**. The model writes it as JSON, and the hub checks it and adds it to the activation's episode as **version 1**. Nothing is there before it, because understanding runs once per activation and is the first thing to write a version. A later phase that revises the understanding adds a new version rather than changing an old one (see [Provisional and kept](#provisional-and-kept)).
+The result is a structured record, the **activation understanding**. The model writes it as JSON, and the hub checks it and adds it to the activation's episode as a new version, numbered one after the last. The first understanding of an activation is **version 1**. A later version, whether from understanding again or from a phase that revises it, is added alongside and never changes an earlier one (see [Provisional and kept](#provisional-and-kept)).
 
 Understanding then hands the result back to the hub and stops. It does not choose what runs next. The hub decides the next step, as described on [Processing an activation](https://github.com/leonapivato/ai-assistant/wiki/Processing-an-activation), and an understanding full of unresolved matters goes to the same next step as a clear one.
 

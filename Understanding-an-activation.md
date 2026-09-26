@@ -10,7 +10,7 @@ The assistant reads the activation alongside context it already has at hand from
 
 ## What it produces
 
-The result is a structured record, the **activation understanding**. The model writes it as JSON, the hub checks it and turns it into a typed record, and the record is stored with the activation's episode.
+The result is a structured record, the **activation understanding**. The model writes it as JSON, and the hub checks it and turns it into a typed record. The activation's episode does not exist yet at this point. The hub holds the understanding with the activation while processing runs, and writes it into the episode once processing ends, however it ends.
 
 | Part | What it holds | Why it is there |
 | --- | --- | --- |

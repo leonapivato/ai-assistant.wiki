@@ -1,8 +1,8 @@
 ## What is this system?
 
-A personal assistant that remembers you and acts for you. Its core is the **hub**, which is the assistant itself. Every device you use reaches the same hub. It holds the assistant's memory, its understanding of you, the permissions that govern what it may do, and the work it carries on between conversations.
+A personal assistant that remembers you and acts for you. Its core is the **hub**: the assistant itself, much as your brain is you. Every device you use reaches the same hub. It holds the assistant's memory, its understanding of you, the permissions that govern what it may do, and the work it carries on between conversations.
 
-The hub connects to the world through **sensors**, which bring the world in, and **actuators**, which carry the hub's decisions out. You are both: in a conversation, you tell it things and it answers you.
+The hub connects to the world through **sensors**, which bring the world in like your senses, and **actuators**, which carry the hub's decisions out like your hands and voice. You are both: in a conversation, you tell it things and it answers you.
 
 ![The hub at the centre of the world. Sensors bring in the web, your calendar, email and files, and a weather forecast; actuators carry out an email it sends and a booking it makes; you, in a conversation, are both.](images/home-map.svg)
 

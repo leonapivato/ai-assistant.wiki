@@ -2,7 +2,7 @@
 
 **What does it mean for the assistant to understand an activation?**
 
-**Understanding** is the first thing the hub does with an activation: it works out what the input means before anything decides what to do about it, much as a human makes sense of a remark before choosing a reply. The result is the **activation understanding**: the assistant's first reading of the input, which later processing can revise.
+**Understanding** is the first thing the hub does with an activation. It works out what the input means before anything decides what to do about it, much as a human makes sense of a remark before choosing a reply. The result is the **activation understanding**, the assistant's first reading of the input, which later processing can revise.
 
 ![Six inputs feed understanding: the input, the channel window, the episode window, the user's point of view, a sense of now, and a profile of the user built by consolidation. The last three arrive on dashed arrows labelled not built. Understanding produces the activation understanding, which is kept with the episode; its hand-off to later processing is dashed and labelled not built.](images/understanding-inputs.svg)
 

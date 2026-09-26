@@ -7,7 +7,7 @@ A **sensor** is anything that brings input from the world into the hub. It reads
 There are two kinds:
 
 - An **internal sensor** runs inside the hub, and the hub reads from it directly, the way you sense time passing.
-- An **external sensor** runs outside the hub, in a [spoke](https://github.com/leonapivato/ai-assistant/wiki/External-sensors#connect) on one of your devices, and reaches the hub over a **channel**: the hub's eyes and ears. Today it **pushes** its input to the hub.
+- An **external sensor**, the hub's eyes and ears, runs outside the hub, in a [spoke](https://github.com/leonapivato/ai-assistant/wiki/External-sensors#connect) on one of your devices, and reaches the hub over a **channel**. Today it **pushes** its input to the hub.
 
 ![An external sensor, in a spoke outside the hub, reaches the hub over a channel: it can push; a doorbell and a pull are decided but not built. An internal sensor sits inside the hub, which pulls from it directly without a channel.](images/sensors-map.svg)
 

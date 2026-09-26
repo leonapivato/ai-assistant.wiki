@@ -2,7 +2,7 @@
 
 ## How does the assistant understand an activation?
 
-The assistant reads the input alongside what it already has at hand, much as a human makes sense of a remark from what was just said and who is saying it. From that it forms the **activation understanding**, its first reading of what the input means, what it refers to, how it connects to what came before and what is still unclear. Later processing can revise it.
+The assistant reads the activation alongside what it already has at hand, much as a human makes sense of a remark from what was just said and who is saying it. From that it forms the **activation understanding**, its first reading of what the activation means, what it refers to, how it connects to what came before and what is still unclear. Later processing can revise it.
 
 ![Six inputs feed understanding. They are the input, the channel window, the episode window, the user's point of view, a sense of now, and a profile of the user built by consolidation. The last three arrive on dashed arrows labelled not built. Understanding produces the activation understanding, which is kept with the episode; its hand-off to later processing is dashed and labelled not built.](images/understanding-inputs.svg)
 

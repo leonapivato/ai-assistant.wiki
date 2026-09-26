@@ -1,6 +1,6 @@
 [Home](https://github.com/leonapivato/ai-assistant/wiki) → [Hub](https://github.com/leonapivato/ai-assistant/wiki/Hub) → [Activations](https://github.com/leonapivato/ai-assistant/wiki/Activations) → [Processing an activation](https://github.com/leonapivato/ai-assistant/wiki/Processing-an-activation) → **Understanding an activation**
 
-**What does it mean for the assistant to understand an activation?**
+## How does the assistant understand an activation?
 
 **Understanding** is the first thing the hub does with an activation. It works out what the input means before anything decides what to do about it, much as a human makes sense of a remark before choosing a reply. The result is the **activation understanding**, the assistant's first reading of the input, which later processing can revise.
 

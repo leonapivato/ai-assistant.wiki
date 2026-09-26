@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 340" width="760" height="340" role="img" aria-labelledby="t d">
   <title id="t">External and internal sensors</title>
-  <desc id="d">An external sensor, in a spoke outside the hub, reaches the hub over a channel in three ways: it can push its input, ring a doorbell, or be pulled. An internal sensor sits inside the hub, which pulls from it directly without a channel.</desc>
+  <desc id="d">An external sensor, outside the hub, reaches the hub over a channel in three ways: it can push its input, ring a doorbell, or be pulled. An internal sensor sits inside the hub, which pulls from it directly without a channel.</desc>
   <style>
     :root { --bg:#ffffff; --ink:#0f172a; --muted:#475569; --line:#94a3b8;
             --hub:#dbeafe; --hub-line:#2563eb; --hub-ink:#172554;
@@ -35,8 +35,7 @@
 
   <text class="zone" x="130" y="40">OUTSIDE THE HUB</text>
   <rect class="box" x="40" y="126" width="180" height="76" rx="12"/>
-  <text class="name" x="130" y="160">External sensor</text>
-  <text class="sub" x="130" y="180">in a spoke</text>
+  <text class="name" x="130" y="169">External sensor</text>
 
   <rect class="chan" x="220" y="106" width="232" height="116" rx="4"/>
   <text class="chanlabel" x="336" y="96">CHANNEL</text>

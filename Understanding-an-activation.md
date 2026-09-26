@@ -22,25 +22,15 @@ Understanding reads the activation alongside three kinds of context, which are s
 
 The result is a structured record, the **activation understanding**. The model writes it as JSON, the hub checks it and turns it into a typed record, and the record is stored with the activation's episode.
 
-| Part | Field | What it holds |
-| --- | --- | --- |
-| **Meaning** | `meaning`, `meaning_ground`, `meaning_referents` | What the input communicates. One input can ask, answer, correct, instruct and report at once. |
-| **References** | `references`, each a `phrase` and its `referents` | Phrases in the input that point at something, and what each one points at. |
-| **Relationships** | `relationships`, each a `statement`, its `ground` and its `referents` | How the input connects to earlier exchanges or reports. |
-| **Grounds** | `meaning_ground` and each relationship's `ground` | Whether a reading is `stated`, `supplied` or `inferred`. |
-| **Unresolved matters** | `unresolved`, each a `matter` and `why_it_matters` | What remains unclear, and why it matters. |
+| Part | Field | What it holds | Why it is there |
+| --- | --- | --- | --- |
+| **Meaning** | `meaning`, `meaning_ground`, `meaning_referents` | What the input communicates. One input can ask, answer, correct, instruct and report at once. | Later phases act on this reading instead of each re-reading the raw words, so restrictions such as "don't book" must survive in it. |
+| **References** | `references`, each a `phrase` and its `referents` | Phrases in the input that point at something, and what each one points at. | They tie words like "Riverside" or "the kids" to the actual item, so later phases don't guess. A phrase that cannot be placed stays unattached, never given a made-up target. |
+| **Relationships** | `relationships`, each a `statement`, its `ground` and its `referents` | How the input connects to earlier exchanges or reports. | They record that an activation concerns something without making it part of that thing, keeping a single activation apart from an overall goal. |
+| **Grounds** | `meaning_ground` and each relationship's `ground` | Whether a reading is `stated`, `supplied` or `inferred`. | They say how far to trust each reading. A `supplied` reading must point at its source so it can be checked, and the model's guesses can never pass as facts. |
+| **Unresolved matters** | `unresolved`, each a `matter` and `why_it_matters` | What remains unclear, and why it matters. | They hand the open questions forward, so a later phase can judge whether to settle one before acting. |
 
-### Why each part is there
-
-**Meaning is what later phases work from.** It is the reading of the whole activation, so later phases act on it instead of each re-reading the raw words and possibly reading them differently. Restrictions and conditions belong in it. In "compare these, but don't book", the "don't book" has to survive into the meaning, or a later phase could lose it.
-
-**References pin down what the words point at.** Words like "Riverside", "that" or "the kids" only mean something once they are tied to something. Each reference names the actual item it points at, with a short excerpt, so a later phase knows which trip or message is meant instead of guessing. A phrase that cannot be placed is kept with nothing attached, never with a made-up target.
-
-**Relationships connect without taking over.** They record how an activation relates to what came before, such as bearing on a planned trip or repeating an earlier report, without making any earlier task its purpose. An activation can relate to several things at once, or to nothing. This keeps "this notice concerns the trip" apart from "this notice is part of the trip plan", which is the confusion between an overall goal and a single activation that this design exists to avoid.
-
-**Grounds say how far to trust each reading.** `stated` rests on the activation's own words. `supplied` rests on a piece of context, and must point at it, so it can be checked. `inferred` is the assistant's own judgment. A later phase can treat an inferred link, such as the notice being about the same Riverside as the trip, with more caution than something the user said, and the model's guesses can never pass as facts.
-
-**Unresolved matters hand the open questions forward.** Each one says what is unclear and why it matters, so a later phase can judge whether it needs settling before acting. Whether the closed campground is the same Riverside matters to the trip, and a later phase might ask the user or look it up. Understanding only says what is open and why. It never says how to settle it, so it carries no lookup, no clarifying question and no decision to proceed or stop. An understanding full of unresolved matters is a successful one, because finding an activation unclear is what this step is for.
+Understanding only says what is open and why. It never says how to settle it, so it carries no lookup, no clarifying question and no decision to proceed or stop. An understanding full of unresolved matters is a successful one, because finding an activation unclear is what this step is for.
 
 <details>
 <summary>Example record</summary>

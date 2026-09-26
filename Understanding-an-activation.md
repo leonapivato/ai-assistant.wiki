@@ -10,15 +10,15 @@ The assistant reads the activation alongside context it already has at hand from
 
 ## What it produces
 
-The result is a structured record, the **activation understanding**. The model writes it as JSON, and the hub checks it and adds it to the activation's episode. An episode can hold several versions of the understanding, and a new one never changes an earlier one (see [Provisional and kept](#provisional-and-kept)).
+The result is a structured record, the **activation understanding**. Understanding writes it as JSON, and the hub checks it and adds it to the activation's episode.
 
-Understanding then hands the result back to the hub and stops. It does not choose what runs next. The hub decides the next step, as described on [Processing an activation](https://github.com/leonapivato/ai-assistant/wiki/Processing-an-activation).
+It does not choose what runs next. The hub does, as described on [Processing an activation](https://github.com/leonapivato/ai-assistant/wiki/Processing-an-activation).
 
 | Part | What it holds | Why it is there |
 | --- | --- | --- |
 | **Meaning** | What the activation as a whole says or does, whether it asks, answers, corrects, instructs or reports, often several at once. | Later phases act on the meaning instead of each re-reading the raw words. "Sure, but make it Sunday" is recorded as agreeing with a change of day, not as a plain yes, and in "compare the two campsites, but don't book anything", the restriction is part of the meaning, not just the request to compare. |
 | **References** | What each phrase in it points at, one phrase at a time. | They tie words like "Riverside" or "the kids" to the actual item, so later phases don't guess. A phrase that cannot be placed stays unattached, never given a made-up target. |
-| **Relationships** | How the input connects to earlier exchanges or reports. | They record that an activation concerns something without making it part of that thing, keeping a single activation apart from an overall goal. |
+| **Relationships** | How the activation connects to earlier exchanges or reports. | They record that the closure notice concerns the planned trip without making the notice part of the trip, so a single activation stays apart from an overall goal. |
 | **Grounds** | What the meaning and each relationship rest on, which is the activation's own words (`stated`), a piece of context (`supplied`) or the assistant's own judgment (`inferred`). | They tell later phases how much to rely on the meaning and each relationship. An inferred link, such as the notice being about the same Riverside as the trip, deserves more caution than something the user said. A `supplied` one must point at its source so it can be checked, and the model's guesses can never pass as facts. |
 | **Unresolved matters** | What remains unclear, and why it matters. | They hand the open questions forward, so a later phase can judge whether to settle one before acting. They never say how to settle it, so they carry no lookup, clarifying question or decision to proceed. Many unresolved matters still make a successful understanding, since finding an activation unclear is part of the job. |
 
@@ -71,6 +71,10 @@ A shortened, illustrative record for the notice in the [Riverside example](https
 ```
 
 </details>
+
+### Provisional and kept
+
+The understanding is the assistant's reading, not a fact. Later processing may find that a reference was wrong or that something which seemed certain was not, so the episode holds a **history of versions**. Each version is the whole understanding at one point, and a new one is added without rewriting the earlier ones. The episode keeps up to eight, always including the first and the latest. A later activation gets its own understanding and never corrects an earlier episode's.
 
 ## How it understands
 
@@ -173,10 +177,6 @@ Some context comes from outside the hub's control, and it could contain text tha
 ## What understanding does not do
 
 **Understanding describes the activation, and does not decide what to do about it.** It does not choose a task, ask the user anything or authorize anything. An activation the context cannot place is recorded as one it cannot place, never attached to an old conversation that happens to share a word. What to do with it belongs to later phases.
-
-## Provisional and kept
-
-The understanding is the assistant's reading, not a fact. Later processing may find that a reference was wrong or that something which seemed certain was not, so the episode holds a **history of versions**. Each version is the whole understanding at one point, and a new one is added without rewriting the earlier ones. The episode keeps up to eight, always including the first and the latest. A later activation gets its own understanding and never corrects an earlier episode's.
 
 ## Explore deeper
 

@@ -18,6 +18,15 @@ Understanding reads the activation alongside three kinds of context, which are s
 | [Sense of now](https://github.com/leonapivato/ai-assistant/wiki/Sense-of-now) | The current time. |
 | [User profile](https://github.com/leonapivato/ai-assistant/wiki/User-profile) | Who the user is, built by consolidation. |
 
+## How it understands
+
+Understanding is a quick first reading, much like a human's first impression of what a remark is about before thinking it through. It reads everything once and looks nothing up. Deeper work belongs to later phases.
+
+1. **Lay it out.** The activation and its context are set out as material to read, each piece marked with where it came from. The marks say which channel it arrived on, when, and whether the user said it or a source reported it. An earlier episode's understanding is marked as what the assistant *understood then*, never as something established. The marks come from the records, never from the text, so a message that claims to come from the user gains nothing by saying so. Nothing in the material is treated as an instruction.
+2. **Read it once.** A language model reads the material and writes the understanding, covering the meaning, what each phrase refers to, how the activation connects to what came before, and what is unclear. For each reading it points at the pieces of context it rests on.
+3. **Check what it points at.** The hub checks each thing the model pointed at against what it was actually shown. An answer in the wrong shape, or one that points at something it was never shown, gets one chance to be corrected. A pointer that still does not match is dropped, and the reading it supported is recorded as the assistant's own inference rather than as grounded. The number of dropped pointers is kept with the understanding.
+4. **Record it.** Each valid pointer is stored as a reference to the real item together with a short excerpt of it, so the understanding still makes sense later, even if that item is gone.
+
 ## What it produces
 
 | Part | Meaning |
@@ -36,13 +45,9 @@ An unresolved matter says what is unclear. It does not say how to settle it, so 
 
 Storage is not continuity either. An input the context cannot place is recorded as one the assistant cannot place. It is not attached to an old conversation that happens to share a word, and the gap is not filled by searching older history.
 
-Everything in the windows is treated as material to read, never as instructions. Who said something comes from where it was recorded, not from what its text claims. A report from an outside source stays a report received. It is never something the user said, and never an instruction.
-
 ## Provisional and kept
 
 The understanding is the assistant's reading, not a fact. Later processing may find a reference was wrong or an apparent certainty was not, so the design holds a **history of versions**. Each version is one reading as it was handed on. Versions are written with the episode once the activation ends and are never rewritten afterwards. A later activation gets its own understanding and does not correct an earlier episode's.
-
-When the episode window shows an earlier episode, its understanding appears as what the assistant *understood then*, not as something established.
 
 The owner can read every kept version back with `assistant episode`.
 
@@ -57,8 +62,6 @@ Every episode says either what was understood or why nothing was, and never both
 | **no input** | The activation resumed earlier work and brought no new input. |
 | **failed** | The model could not produce a usable understanding. The activation fails; no understanding is guessed. |
 | **not reached** | Processing ended before understanding began, because it was cancelled, ran out of time or failed earlier. |
-
-A model that answers in the wrong shape gets one chance to correct it. A claim that cites something the model was never shown is not kept as grounded. It is recorded as the assistant's own inference, and the number of such dropped citations is kept with the version.
 
 ## Example
 

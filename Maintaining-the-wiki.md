@@ -39,6 +39,7 @@ The primary-parent map below is the maintained navigation structure. Each publis
 | Activations | Hub |
 | Controller | Hub |
 | Understanding an activation | Controller |
+| Recall | Controller |
 | Riverside example | Controller |
 | Channel window | Understanding an activation |
 | Episode window | Understanding an activation |

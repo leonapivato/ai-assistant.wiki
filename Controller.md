@@ -50,14 +50,16 @@ flowchart LR
 | Phase | The question it answers |
 | --- | --- |
 | [Understanding](https://github.com/leonapivato/ai-assistant/wiki/Understanding-an-activation) | What is this activation? |
+| [Recall](https://github.com/leonapivato/ai-assistant/wiki/Recall) | What does the assistant already know that bears on it? |
 
-*Placeholder: the phases after understanding will be added here once they are designed.*
+*Placeholder: the phases after recall will be added here once they are designed.*
 
 ## Explore deeper
 
 | Page | What you'll understand |
 | --- | --- |
 | [Understanding an activation](https://github.com/leonapivato/ai-assistant/wiki/Understanding-an-activation) | The understanding phase: how the hub works out what an activation is from the context it has at hand. |
+| [Recall](https://github.com/leonapivato/ai-assistant/wiki/Recall) | How the assistant brings long-term memories to hand for an activation, without interpreting them. |
 | [Riverside example](https://github.com/leonapivato/ai-assistant/wiki/Riverside-example) | One situation followed across the phases. |
 
 ## Related pages

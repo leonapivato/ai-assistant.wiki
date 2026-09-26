@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 340" width="760" height="340" role="img" aria-labelledby="t d">
   <title id="t">External and internal sensors</title>
-  <desc id="d">An external sensor, outside the hub, reaches the hub over a channel in three ways: it can push its input, ring a doorbell, or be pulled. An internal sensor sits inside the hub, which pulls from it directly without a channel.</desc>
+  <desc id="d">An external sensor, outside the hub, reaches the hub over a channel in three ways: it can push its input, ring a doorbell, or be pulled. The doorbell and the pull are not yet implemented. An internal sensor sits inside the hub, which pulls from it directly without a channel.</desc>
   <style>
     :root { --bg:#ffffff; --ink:#0f172a; --muted:#475569; --line:#94a3b8;
             --hub:#dbeafe; --hub-line:#2563eb; --hub-ink:#172554;
@@ -48,8 +48,8 @@
 
   <text class="lbl" x="336" y="128">push</text>
   <line class="push" x1="222" y1="136" x2="438" y2="136" marker-end="url(#hp)"/>
-  <text class="lbl" x="336" y="160">doorbell</text>
-  <line class="push" x1="222" y1="168" x2="438" y2="168" marker-end="url(#hp)"/>
-  <text class="lbl" x="336" y="192">pull</text>
-  <line class="push" x1="222" y1="200" x2="438" y2="200" marker-end="url(#hp)"/>
+  <text class="lbloff" x="336" y="160">doorbell · not yet implemented</text>
+  <line class="off" x1="222" y1="168" x2="438" y2="168" marker-end="url(#ho)"/>
+  <text class="lbloff" x="336" y="192">pull · not yet implemented</text>
+  <line class="off" x1="222" y1="200" x2="438" y2="200" marker-end="url(#ho)"/>
 </svg>

@@ -8,7 +8,7 @@
 
 ## What it reads
 
-Understanding reads what arrived against four kinds of context. None of them is a search. Each is the same whatever the input says, so what understanding sees never depends on guessing what the input is about.
+Understanding reads what arrived against four kinds of context. None of them is looked up to match the input. They are already at hand when it arrives, much as a human does not have to search their memory to know what just happened.
 
 | Source | What it holds |
 | --- | --- |

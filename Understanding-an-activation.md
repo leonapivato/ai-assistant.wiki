@@ -162,9 +162,9 @@ A shortened, illustrative user message for a notice from the parks service that 
 
 </details>
 
-**The input** is written as the two halves of the [activation](https://github.com/leonapivato/ai-assistant/wiki/Activations#what-an-activation-is-made-of). `text` is exactly what arrived. `received_as` is one of a few fixed lines, picked by the hub from the channel's type with no model involved, such as "the message the user just sent in this conversation" or "a report received on …, never something the user said".
+**The input** is written as the two halves of the [activation](https://github.com/leonapivato/ai-assistant/wiki/Activations#what-an-activation-is-made-of). `text` is exactly what arrived. `received_as` is a set sentence the hub fills in from the channel, with no model involved, such as "the message the user just sent in this conversation" or "a report received on …, never something the user said".
 
-**The channel window** is a list labelled `H1`, `H2` and so on, oldest first. An exchange that is also in the episode window appears only here, flagged `also_in_episode_window`. An empty window is written as missing. What it holds is on [Channel window](https://github.com/leonapivato/ai-assistant/wiki/Channel-window).
+**The channel window** is a list labelled `H1`, `H2` and so on, in the channel's order, oldest first for a conversation. An exchange that is also in the episode window appears only here, flagged `also_in_episode_window`. An empty window is written as missing. What it holds is on [Channel window](https://github.com/leonapivato/ai-assistant/wiki/Channel-window).
 
 **The episode window** is a list labelled `P1`, `P2` and so on. Each episode's input and response are cut to their first 2000 characters, with the cut flagged. On a spoken activation, the key says the window is not provided. What it holds and how it is chosen are on [Episode window](https://github.com/leonapivato/ai-assistant/wiki/Episode-window).
 

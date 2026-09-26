@@ -1,8 +1,8 @@
-[Home](https://github.com/leonapivato/ai-assistant/wiki) → [Hub](https://github.com/leonapivato/ai-assistant/wiki/Hub) → [Activations](https://github.com/leonapivato/ai-assistant/wiki/Activations) → [Processing an activation](https://github.com/leonapivato/ai-assistant/wiki/Processing-an-activation) → **Understanding an activation**
+[Home](https://github.com/leonapivato/ai-assistant/wiki) → [Hub](https://github.com/leonapivato/ai-assistant/wiki/Hub) → [Controller](https://github.com/leonapivato/ai-assistant/wiki/Controller) → **Understanding an activation**
 
 ## How does the assistant understand an activation?
 
-The assistant reads the activation alongside context it already has at hand from the hub, without searching for any of it. A human does the same with context clues, making sense of a remark from what is said to who is saying it. It answers the question *what is this activation?*, records that understanding in the activation's episode, and hands back to the hub. [Later phases](https://github.com/leonapivato/ai-assistant/wiki/Processing-an-activation) read it from there. What it cannot settle, it records as unresolved.
+The assistant reads the activation alongside context it already has at hand from the hub, without searching for any of it. A human does the same with context clues, making sense of a remark from what is said to who is saying it. It answers the question *what is this activation?*, records that understanding in the activation's episode, and hands back to the hub. [Later phases](https://github.com/leonapivato/ai-assistant/wiki/Controller) read it from there. What it cannot settle, it records as unresolved.
 
 ![The activation and five kinds of context feed understanding. The context is the channel window, the episode window, the user's point of view, a sense of now, and a user profile built by consolidation. The last three arrive on dashed arrows labelled not built. Understanding, one model call, produces the activation understanding, a structured record, which is added to the episode.](images/understanding-inputs.svg)
 
@@ -12,7 +12,7 @@ The assistant reads the activation alongside context it already has at hand from
 
 The result is a structured record, the **activation understanding**. Understanding writes it as JSON, and the hub checks it and adds it to the activation's episode.
 
-It does not choose what runs next. The hub does, as described on [Processing an activation](https://github.com/leonapivato/ai-assistant/wiki/Processing-an-activation).
+It does not choose what runs next. The hub's [controller](https://github.com/leonapivato/ai-assistant/wiki/Controller) does.
 
 | Part | What it holds | Why it is there |
 | --- | --- | --- |

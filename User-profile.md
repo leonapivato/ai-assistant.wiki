@@ -1,4 +1,4 @@
-[Home](https://github.com/leonapivato/ai-assistant/wiki) → [Hub](https://github.com/leonapivato/ai-assistant/wiki/Hub) → [Activations](https://github.com/leonapivato/ai-assistant/wiki/Activations) → [Processing an activation](https://github.com/leonapivato/ai-assistant/wiki/Processing-an-activation) → [Understanding an activation](https://github.com/leonapivato/ai-assistant/wiki/Understanding-an-activation) → **User profile**
+[Home](https://github.com/leonapivato/ai-assistant/wiki) → [Hub](https://github.com/leonapivato/ai-assistant/wiki/Hub) → [Controller](https://github.com/leonapivato/ai-assistant/wiki/Controller) → [Understanding an activation](https://github.com/leonapivato/ai-assistant/wiki/Understanding-an-activation) → **User profile**
 
 ## What is the user profile?
 

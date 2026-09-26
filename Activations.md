@@ -34,16 +34,11 @@ An activation needs a channel, because the channel is what says where an input c
 
 **Only you carry authority.** Your own input directs the assistant and answers its approval questions. A channel's identity carries none. Everything else the hub senses is outside content: it can inform a plan but not authorize one, so an action planned over it asks you first and a belief drawn from it waits for your confirmation. An informational event leads to no action at all. [Outside-content lineage](https://github.com/leonapivato/ai-assistant/wiki/Outside-content-lineage) has the details and the one exception, web search.
 
-## Explore deeper
-
-| Page | What you'll understand |
-| --- | --- |
-| [Processing an activation](https://github.com/leonapivato/ai-assistant/wiki/Processing-an-activation) | The phases an activation passes through, and how they fit together. |
-
 ## Related pages
 
 | Page | What you'll understand |
 | --- | --- |
+| [Controller](https://github.com/leonapivato/ai-assistant/wiki/Controller) | How the hub takes an activation through its phases. |
 | [Channels](https://github.com/leonapivato/ai-assistant/wiki/Channels) | Where pushed input arrives. |
 | [Outside-content lineage](https://github.com/leonapivato/ai-assistant/wiki/Outside-content-lineage) | How outside content is tracked, and where it makes an action ask. |
 

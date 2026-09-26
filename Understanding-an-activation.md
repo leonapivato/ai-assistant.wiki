@@ -71,7 +71,7 @@ Understanding is **one model call** with two messages. The **system prompt** is 
 <details>
 <summary>Message 2, the user message</summary>
 
-An abridged, illustrative user message for the Riverside notice in the example below.
+A shortened, illustrative user message for the Riverside notice in the example below.
 
 ```json
 {
@@ -234,7 +234,7 @@ Checked against [82bfcbe0](https://github.com/leonapivato/ai-assistant/commit/82
 - Profile built by consolidation: **Direction, not ratified**, an idea under review on #2561 (item 2). ADR-0072 defines the profile as the user-stated band of the memory store. No consolidation-built profile exists, and ADR-0276 §1 excludes long-term memory from understanding.
 - Later processing consuming the understanding (the dashed box): **Direction, not ratified**. This is responsibility 5 on #2544. ADR-0276 §8 wires no consumer, so goal association and the planner still read the raw input.
 - Inspection with `assistant episode` and `--json`: **Built**, ADR-0276 §7.
-- How it understands: **Built**, checked against [`understanding.py`](https://github.com/leonapivato/ai-assistant/blob/82bfcbe0/src/ai_assistant/orchestration/understanding.py) (the instruction, the payload, the window renderings, the checks, the repair note and label resolution) under ADR-0276 §3, §4 and §6. The prompt shown is abridged and illustrative. Its keys and fixed phrases are the code's, and its values are shortened. The limits are `UNDERSTANDING_EPISODE_LIMIT` = 10, `UNDERSTANDING_EXCERPT_CHARS` = 2000 and the referent excerpt of 240 characters.
-- The example is drawn from the M37 exit run recorded on #2544 (comment of 2026-09-23). Wording is abridged, and the conversation there is the camping conversation.
+- How it understands: **Built**, checked against [`understanding.py`](https://github.com/leonapivato/ai-assistant/blob/82bfcbe0/src/ai_assistant/orchestration/understanding.py) (the instruction, the payload, the window renderings, the checks, the repair note and label resolution) under ADR-0276 §3, §4 and §6. The prompt shown is shortened and illustrative. Its keys and fixed phrases are the code's, and its values are shortened. The limits are `UNDERSTANDING_EPISODE_LIMIT` = 10, `UNDERSTANDING_EXCERPT_CHARS` = 2000 and the referent excerpt of 240 characters.
+- The example is drawn from the M37 exit run recorded on #2544 (comment of 2026-09-23). Wording is shortened, and the conversation there is the camping conversation.
 
 </details>

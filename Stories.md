@@ -2,7 +2,7 @@
 
 ## What is a story?
 
-A **story** is the set of [episodes](https://github.com/leonapivato/ai-assistant/wiki/Episodes) that belong together: one matter as it unfolds across several activations, the way a human remembers something going on in their life as one thread rather than as separate moments. Each episode joins a story with a **link** that says how it relates. A story is memory of what happened, not a list of work to do. It lets a later activation find the earlier ones it continues, and it lets the observer see an experience with its context.
+A **story** is the set of episodes that belong together: one matter as it unfolds across several activations, the way a human remembers something going on in their life as one thread rather than as separate moments. Each episode joins a story with a **link** that says how it relates. A story is memory of what happened, not a list of work to do. It lets a later activation find the earlier ones it continues, and it lets the observer see an experience with its context.
 
 ```mermaid
 flowchart LR
@@ -55,6 +55,7 @@ A move never undoes what already happened. When an action relied on a link that 
 
 | Reader | What it gets |
 | --- | --- |
+| **[Recall](https://github.com/leonapivato/ai-assistant/wiki/Recall)** | The memories the story's earlier episodes cited, followed by link rather than searched for, so a short reply such as "yes, same as before" reaches what the question was built on |
 | **Planning** | The earlier plans, questions and answers of the matter, to take up, change or drop |
 | **Authorizing** | The story's current approvals, computed by rule from its links (see [Authority](https://github.com/leonapivato/ai-assistant/wiki/Controller#authority)) |
 | **Timers and watches** | The whole matter when they fire, including anything said since they were set |

@@ -61,6 +61,7 @@ flowchart TD
     X -->|"after actions in the world"| C["Closing<br/>verify and compose"]
     C -->|"the report to deliver"| Z
     X -->|"reply delivered"| END(["Processing ends"])
+    X -->|"an action failed"| P
     U -.->|"new version"| H[["Recall hook<br/>runs in parallel"]]
     I -.->|"new evidence"| H
     H -.->|"strong new candidate:<br/>understand again"| U

@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 844" width="980" height="844" role="img" aria-labelledby="t d">
 <title id="t">The controller's workflow and the growing episode</title>
-<desc id="d">Phases in their usual order on the left: recall, understanding, planning, a barrier that waits for any pending recall, authorizing, acting on reads and acts, digesting outside content into evidence, closing, and processing ends. Unstructured read results go to digesting, whose evidence returns to planning; structured results and failed actions return to planning directly; after actions in the world, acting leads to closing, whose report goes back through authorizing to be delivered; a delivered reply ends processing. On the right, the activation's episode grows as each phase adds to it. A recall hook runs in parallel, set off by new understanding versions, read results, effects and evidence, adds recalled memories, and sends processing back to understanding only on a strong new candidate. The controller reads the episode to choose what runs next. Everything but the activation and understanding is dashed as not yet implemented.</desc>
+<desc id="d">Phases in their usual order on the left: recall, understanding, planning, a barrier (no action on a plan older than the latest recall finding), authorizing, acting on reads and acts, digesting outside content into evidence, closing, and processing ends. Unstructured read results go to digesting, whose evidence returns to planning; structured results and failed actions return to planning directly; after actions in the world, acting leads to closing, whose report goes back through authorizing to be delivered; a delivered reply or question ends processing. When an action needs approval, authorizing sends processing back to planning to ask. On the right, the activation's episode grows as each phase adds to it. A recall hook runs in parallel, set off by new understanding versions, read results, effects and evidence, adds recalled memories, and sends processing back to understanding only on a strong new candidate. The controller reads the episode to choose what runs next. Everything but the activation and understanding is dashed as not yet implemented.</desc>
 <style>
 :root { --bg:#ffffff; --ink:#0f172a; --muted:#475569; --line:#94a3b8; --frame:#f8fafc; --on:#2563eb; --off:#9ca3af; --box:#ffffff; --ep:#fefce8; --ep-line:#ca8a04; }
 @media (prefers-color-scheme: dark) { :root { --bg:#0d1117; --ink:#e6edf3; --muted:#9da7b3; --line:#6e7681; --frame:#161b22; --on:#60a5fa; --off:#6e7681; --box:#0d1117; --ep:#1c1a0f; --ep-line:#a16207; } }
@@ -36,8 +36,8 @@ text { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Ar
 <text class="name" x="290.0" y="247">Understanding</text>
 <rect class="boxoff" x="190" y="290" width="200" height="44" rx="10"/>
 <text class="name" x="290.0" y="317">Planning</text>
-<rect class="boxoff" x="190" y="360" width="200" height="44" rx="10"/>
-<text class="name" x="290.0" y="379">Barrier</text><text class="sub" x="290.0" y="395">waits for any pending recall</text>
+<rect x="250.0" y="377" width="80" height="10" rx="3" fill="var(--off)"/>
+<text class="lblf" x="244.0" y="364" style="text-anchor:end">barrier:</text><text class="lblf" x="244.0" y="377" style="text-anchor:end">no action on a</text><text class="lblf" x="244.0" y="390" style="text-anchor:end">plan older than</text><text class="lblf" x="244.0" y="403" style="text-anchor:end">the latest</text><text class="lblf" x="244.0" y="416" style="text-anchor:end">recall finding</text>
 <rect class="boxoff" x="190" y="430" width="200" height="44" rx="10"/>
 <text class="name" x="290.0" y="457">Authorizing</text>
 <rect class="boxoff" x="190" y="500" width="200" height="44" rx="10"/>
@@ -51,8 +51,8 @@ text { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Ar
 <path class="flow" d="M290.0,124 L290.0,148" marker-end="url(#mon)"/>
 <path class="flow" d="M290.0,194 L290.0,218" marker-end="url(#mon)"/>
 <path class="flow" d="M290.0,264 L290.0,288" marker-end="url(#mon)"/>
-<path class="flow" d="M290.0,334 L290.0,358" marker-end="url(#mon)"/>
-<path class="flow" d="M290.0,404 L290.0,428" marker-end="url(#mon)"/>
+<path class="flow" d="M290.0,334 L290.0,375"/>
+<path class="flow" d="M290.0,389 L290.0,428" marker-end="url(#mon)"/>
 <path class="flow" d="M290.0,474 L290.0,498" marker-end="url(#mon)"/>
 <path class="flow" d="M290.0,544 L290.0,568" marker-end="url(#mon)"/>
 <text class="lblf" x="298.0" y="562" style="text-anchor:start">unstructured read results</text>
@@ -65,7 +65,9 @@ text { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Ar
 <path class="loop" d="M190,668 L100,668 Q92,668 92,660 L92,466 Q92,458 100,458 L188,458" marker-end="url(#mon)"/>
 <text class="lblf" transform="translate(87,563.0) rotate(-90)">the report to deliver</text>
 <path class="loop" d="M190,534 L70,534 Q62,534 62,542 L62,724 Q62,732 70,732 L188,732" marker-end="url(#mon)"/>
-<text class="lblf" transform="translate(57,633.0) rotate(-90)">reply delivered</text>
+<text class="lblf" transform="translate(57,633.0) rotate(-90)">reply or question delivered</text>
+<path class="loop" d="M390,438 L400,438 Q406,438 406,432 L406,332 Q406,326 400,326 L392,326" marker-end="url(#mon)"/>
+<text class="lbl" x="412" y="386.0" style="text-anchor:start">needs approval: ask</text>
 <rect class="box" x="640" y="80" width="276" height="44" rx="8"/><text class="name" style="font-weight:600;font-size:12.5px" x="778.0" y="107">The activation</text>
 <rect class="boxoff" x="640" y="150" width="276" height="44" rx="8"/><text class="name" style="font-weight:600;font-size:12.5px" x="778.0" y="177">Recalled memories and commitments</text>
 <rect class="box" x="640" y="220" width="276" height="44" rx="8"/><text class="name" style="font-weight:600;font-size:12.5px" x="778.0" y="247">Understanding, version 1, 2, …</text>
@@ -74,7 +76,7 @@ text { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Ar
 <rect class="boxoff" x="640" y="500" width="276" height="44" rx="8"/><text class="name" style="font-weight:600;font-size:12.5px" x="778.0" y="527">Read results and effects, failures included</text>
 <rect class="boxoff" x="640" y="570" width="276" height="44" rx="8"/><text class="name" style="font-weight:600;font-size:12.5px" x="778.0" y="597">Evidence</text>
 <rect class="boxoff" x="640" y="640" width="276" height="44" rx="8"/><text class="name" style="font-weight:600;font-size:12.5px" x="778.0" y="667">Report</text>
-<rect class="boxoff" x="640" y="710" width="276" height="44" rx="8"/><text class="name" style="font-weight:600;font-size:12.5px" x="778.0" y="737">Delivered reply</text>
+<rect class="boxoff" x="640" y="710" width="276" height="44" rx="8"/><text class="name" style="font-weight:600;font-size:12.5px" x="778.0" y="737">Delivered reply or question</text>
 <path class="adds" d="M390,172 L638,172" marker-end="url(#mep)"/>
 <path class="adds" d="M390,242 L638,242" marker-end="url(#mep)"/>
 <path class="adds" d="M390,312 L638,312" marker-end="url(#mep)"/>
@@ -91,7 +93,7 @@ text { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Ar
 <path class="hook" d="M588,205 C612,205 612,180 638,180" marker-end="url(#moff)"/>
 <path class="hook" d="M438,231 C415,231 410,238 392,238" marker-end="url(#moff)"/>
 <text class="lbl" x="543.0" y="189">set off by new versions, results and evidence</text>
-<text class="lbl" x="432" y="259" style="text-anchor:end">strong new candidate:</text><text class="lbl" x="432" y="272" style="text-anchor:end">understand again</text>
+<text class="lbl" x="432" y="259" style="text-anchor:end">contests a reference:</text><text class="lbl" x="432" y="272" style="text-anchor:end">understand again</text>
 <path class="loop" d="M778.0,768 L778.0,800 L236,800 L236,770" marker-end="url(#mon)"/>
 <text class="lbl" x="498.0" y="794">the controller reads the episode to choose what runs next</text>
 <text class="sub" x="964" y="834" style="text-anchor:end">dashed: not yet implemented</text>

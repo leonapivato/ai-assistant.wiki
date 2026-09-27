@@ -48,30 +48,49 @@ flowchart LR
 ## The phases
 
 ```mermaid
-flowchart TD
-    A["Activation"] --> R["Recall"]
-    R --> U["Understanding"]
-    U --> I["Investigating<br/>in rounds"]
-    I --> P["Planning"]
-    U -->|"nothing to find out"| P
-    P -->|"needs more facts"| I
-    P --> B{"Barrier<br/>no recall pending"}
-    B --> Z["Authorizing"]
-    Z --> X["Acting"]
-    X -->|"after actions in the world"| C["Closing<br/>verify and compose"]
-    C -->|"the report to deliver"| Z
-    X -->|"reply delivered"| END(["Processing ends"])
-    X -->|"an action failed"| P
-    U -.->|"new version"| H[["Recall hook<br/>runs in parallel"]]
-    I -.->|"new evidence"| H
-    H -.->|"strong new candidate:<br/>understand again"| U
-    H -.->|"informs"| P
+flowchart LR
+    subgraph W["Phases, chosen by the controller"]
+        direction TB
+        A["Activation"] --> R["Recall"]
+        R --> U["Understanding"]
+        U --> I["Investigating<br/>in rounds"]
+        U -->|"nothing to find out"| P
+        I --> P["Planning"]
+        P -->|"needs more facts"| I
+        P --> B{"Barrier<br/>no recall pending"}
+        B --> Z["Authorizing"]
+        Z --> X["Acting"]
+        X -->|"an action failed"| P
+        X -->|"after actions in the world"| C["Closing<br/>verify and compose"]
+        C -->|"the report to deliver"| Z
+        X -->|"reply delivered"| END(["Processing ends"])
+        H[["Recall hook<br/>runs in parallel"]]
+        H -.->|"strong new candidate"| U
+    end
+    subgraph E["The activation's episode, growing as phases add to it"]
+        direction TB
+        e0["The activation"] ~~~ e1["Recalled memories<br/>and commitments"] ~~~ e2["Understanding<br/>version 1, 2, …"] ~~~ e3["Evidence"] ~~~ e4["Plan"] ~~~ e5["Authorizations"] ~~~ e6["Effects, failures included"] ~~~ e7["Report"] ~~~ e8["Delivered reply"]
+    end
+    R -.-> e1
+    H -.-> e1
+    U -.-> e2
+    I -.-> e3
+    P -.-> e4
+    Z -.-> e5
+    X -.-> e6
+    C -.-> e7
+    X -.-> e8
+    e2 -.->|"new versions and evidence<br/>set off the hook"| H
+    e3 -.-> H
     click U "https://github.com/leonapivato/ai-assistant/wiki/Understanding-an-activation"
     click R "https://github.com/leonapivato/ai-assistant/wiki/Recall"
     click H "https://github.com/leonapivato/ai-assistant/wiki/Recall"
     classDef unbuilt stroke-dasharray: 5 5
     class R,I,P,B,Z,X,C,H unbuilt
 ```
+
+Solid arrows are the usual order. Dotted arrows show what each phase adds to the episode, which the controller reads to choose what runs next.
+
 
 | Phase | The question it answers |
 | --- | --- |

@@ -1,12 +1,14 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 844" width="980" height="844" role="img" aria-labelledby="t d">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 890" width="980" height="890" role="img" aria-labelledby="t d">
 <title id="t">The controller's workflow and the growing episode</title>
-<desc id="d">Phases in their usual order on the left: recall, understanding, planning (which waits for any pending recall), authorizing, acting on reads and acts, digesting outside content into evidence, closing (which also waits for any pending recall), and processing ends. Unstructured read results go to digesting, whose evidence returns to planning; structured results, failed actions and effects while the plan has steps left return to planning; when the plan is done after actions in the world, acting leads to closing, whose report goes back through authorizing to be delivered; a delivered reply or question ends processing. When an action needs approval, authorizing sends processing back to planning to ask. On the right, the activation's episode grows as each phase adds to it. A recall hook runs in parallel, set off by new understanding versions, read results, effects and evidence, adds recalled memories, and sends processing back to understanding only when a finding contests a reference. The controller reads the episode to choose what runs next. Everything but the activation and understanding is dashed as not yet implemented.</desc>
+<desc id="d">An activation arrives at the top and enters the phases. Phases in their usual order on the left: recall, understanding, planning (which waits for any pending recall), authorizing, acting on reads and acts, digesting outside content into evidence, closing (which also waits for any pending recall), and processing ends. Unstructured read results go to digesting, whose evidence returns to planning; structured results, failed actions and effects while the plan has steps left return to planning; when the plan is done after actions in the world, acting leads to closing, whose report goes back through authorizing to be delivered; a delivered reply or question ends processing. When an action needs approval, authorizing sends processing back to planning to ask. On the right, the activation's episode grows as each phase adds to it. A recall hook runs in parallel, set off by new understanding versions, read results, effects and evidence, adds recalled memories, and sends processing back to understanding only when a finding contests a reference. Below, the controller reads the episode and runs the next phase, choosing by rules. Everything but the activation and understanding is dashed as not yet implemented.</desc>
 <style>
-:root { --bg:#ffffff; --ink:#0f172a; --muted:#475569; --line:#94a3b8; --frame:#f8fafc; --on:#2563eb; --off:#9ca3af; --box:#ffffff; --ep:#fefce8; --ep-line:#ca8a04; }
-@media (prefers-color-scheme: dark) { :root { --bg:#0d1117; --ink:#e6edf3; --muted:#9da7b3; --line:#6e7681; --frame:#161b22; --on:#60a5fa; --off:#6e7681; --box:#0d1117; --ep:#1c1a0f; --ep-line:#a16207; } }
+:root { --bg:#ffffff; --ink:#0f172a; --muted:#475569; --line:#94a3b8; --frame:#f8fafc; --on:#2563eb; --off:#9ca3af; --box:#ffffff; --ep:#fefce8; --ep-line:#ca8a04; --hub:#dbeafe; --hub-line:#2563eb; --hub-ink:#172554; }
+@media (prefers-color-scheme: dark) { :root { --bg:#0d1117; --ink:#e6edf3; --muted:#9da7b3; --line:#6e7681; --frame:#161b22; --on:#60a5fa; --off:#6e7681; --box:#0d1117; --ep:#1c1a0f; --ep-line:#a16207; --hub:#172554; --hub-line:#60a5fa; --hub-ink:#dbeafe; } }
 text { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; fill: var(--ink); text-anchor: middle; }
 .bg { fill: var(--bg); }
 .frame { fill: var(--frame); stroke: var(--line); stroke-width: 1; }
+.ctrl { fill: var(--hub); stroke: var(--hub-line); stroke-width: 1.8; stroke-dasharray: 6 5; }
+.ctrlname { font-size: 14px; font-weight: 700; fill: var(--hub-ink); }
 .epframe { fill: var(--ep); stroke: var(--ep-line); stroke-width: 1.2; }
 .zone { font-size: 11px; letter-spacing: .12em; fill: var(--muted); text-anchor: start; font-weight: 600; }
 .zsub { font-size: 11px; fill: var(--muted); text-anchor: start; }
@@ -23,13 +25,14 @@ text { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Ar
 .hon { fill: var(--on); } .hep { fill: var(--ep-line); } .hoff { fill: var(--off); }
 </style>
 <defs><marker id="mon" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path class="hon" d="M0,0 L10,5 L0,10 z"/></marker><marker id="mep" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path class="hep" d="M0,0 L10,5 L0,10 z"/></marker><marker id="moff" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path class="hoff" d="M0,0 L10,5 L0,10 z"/></marker></defs>
-<rect class="bg" width="980" height="844"/>
-<rect class="frame" x="12" y="12" width="408" height="756" rx="12"/>
-<text class="zone" x="28" y="34">PHASES</text><text class="zsub" x="28" y="52">chosen by the controller</text>
+<rect class="bg" width="980" height="890"/>
+<rect class="frame" x="12" y="96" width="408" height="672" rx="12"/>
+<text class="zone" x="28" y="116">PHASES</text><text class="zsub" x="28" y="132">chosen by the controller</text>
+<rect class="box" x="200" y="26" width="180" height="36" rx="18"/><text class="name" x="290.0" y="49">An activation arrives</text>
+<path class="flow" d="M290.0,62 L290.0,148" marker-end="url(#mon)"/>
+<path class="adds" d="M380,44 C520,44 560,102 638,102" marker-end="url(#mep)"/>
 <rect class="epframe" x="620" y="12" width="336" height="756" rx="12"/>
 <text class="zone" x="636" y="34">THE ACTIVATION'S EPISODE</text><text class="zsub" x="636" y="52">grows as phases add to it; linked into its stories</text>
-<rect class="box" x="190" y="80" width="200" height="44" rx="10"/>
-<text class="name" x="290.0" y="107">Activation</text>
 <rect class="boxoff" x="190" y="150" width="200" height="44" rx="10"/>
 <text class="name" x="290.0" y="177">Recall</text>
 <rect class="box" x="190" y="220" width="200" height="44" rx="10"/>
@@ -46,7 +49,6 @@ text { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Ar
 <text class="name" x="290.0" y="659">Closing</text><text class="sub" x="290.0" y="675">verify and compose; waits for recall</text>
 <rect class="box" x="190" y="710" width="200" height="44" rx="22"/>
 <text class="name" x="290.0" y="737">Processing ends</text>
-<path class="flow" d="M290.0,124 L290.0,148" marker-end="url(#mon)"/>
 <path class="flow" d="M290.0,194 L290.0,218" marker-end="url(#mon)"/>
 <path class="flow" d="M290.0,264 L290.0,288" marker-end="url(#mon)"/>
 <path class="flow" d="M290.0,334 L290.0,428" marker-end="url(#mon)"/>
@@ -91,7 +93,10 @@ text { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Ar
 <path class="hook" d="M438,231 C415,231 410,238 392,238" marker-end="url(#moff)"/>
 <text class="lbl" x="543.0" y="189">set off by new versions, results and evidence</text>
 <text class="lbl" x="432" y="259" style="text-anchor:end">contests a reference:</text><text class="lbl" x="432" y="272" style="text-anchor:end">understand again</text>
-<path class="loop" d="M778.0,768 L778.0,800 L236,800 L236,770" marker-end="url(#mon)"/>
-<text class="lbl" x="498.0" y="794">the controller reads the episode to choose what runs next</text>
-<text class="sub" x="964" y="834" style="text-anchor:end">dashed: not yet implemented</text>
+<rect class="ctrl" x="415.0" y="798" width="210" height="52" rx="12"/><text class="ctrlname" x="520" y="820">Controller</text><text class="sub" x="520" y="837">chooses the next phase by rules</text>
+<path class="loop" d="M778.0,768 L778.0,824.0 L627.0,824.0" marker-end="url(#mon)"/>
+<text class="lbl" x="770.0" y="816.0" style="text-anchor:end">reads the episode</text>
+<path class="loop" d="M415.0,824.0 L236,824.0 L236,770" marker-end="url(#mon)"/>
+<text class="lbl" x="244" y="816.0" style="text-anchor:start">runs the next phase</text>
+<text class="sub" x="964" y="880" style="text-anchor:end">dashed: not yet implemented</text>
 </svg>

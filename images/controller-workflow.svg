@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 844" width="980" height="844" role="img" aria-labelledby="t d">
 <title id="t">The controller's workflow and the growing episode</title>
-<desc id="d">Phases in their usual order on the left: recall, understanding, planning, a barrier (no action on a plan older than the latest recall finding), authorizing, acting on reads and acts, digesting outside content into evidence, closing, and processing ends. Unstructured read results go to digesting, whose evidence returns to planning; structured results and failed actions return to planning directly; after actions in the world, acting leads to closing, whose report goes back through authorizing to be delivered; a delivered reply or question ends processing. When an action needs approval, authorizing sends processing back to planning to ask. On the right, the activation's episode grows as each phase adds to it. A recall hook runs in parallel, set off by new understanding versions, read results, effects and evidence, adds recalled memories, and sends processing back to understanding only when a finding contests a reference. The controller reads the episode to choose what runs next. Everything but the activation and understanding is dashed as not yet implemented.</desc>
+<desc id="d">Phases in their usual order on the left: recall, understanding, planning (which waits for any pending recall), authorizing, acting on reads and acts, digesting outside content into evidence, closing (which also waits for any pending recall), and processing ends. Unstructured read results go to digesting, whose evidence returns to planning; structured results and failed actions return to planning directly; after actions in the world, acting leads to closing, whose report goes back through authorizing to be delivered; a delivered reply or question ends processing. When an action needs approval, authorizing sends processing back to planning to ask. On the right, the activation's episode grows as each phase adds to it. A recall hook runs in parallel, set off by new understanding versions, read results, effects and evidence, adds recalled memories, and sends processing back to understanding only when a finding contests a reference. The controller reads the episode to choose what runs next. Everything but the activation and understanding is dashed as not yet implemented.</desc>
 <style>
 :root { --bg:#ffffff; --ink:#0f172a; --muted:#475569; --line:#94a3b8; --frame:#f8fafc; --on:#2563eb; --off:#9ca3af; --box:#ffffff; --ep:#fefce8; --ep-line:#ca8a04; }
 @media (prefers-color-scheme: dark) { :root { --bg:#0d1117; --ink:#e6edf3; --muted:#9da7b3; --line:#6e7681; --frame:#161b22; --on:#60a5fa; --off:#6e7681; --box:#0d1117; --ep:#1c1a0f; --ep-line:#a16207; } }
@@ -35,9 +35,7 @@ text { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Ar
 <rect class="box" x="190" y="220" width="200" height="44" rx="10"/>
 <text class="name" x="290.0" y="247">Understanding</text>
 <rect class="boxoff" x="190" y="290" width="200" height="44" rx="10"/>
-<text class="name" x="290.0" y="317">Planning</text>
-<rect x="250.0" y="377" width="80" height="10" rx="3" fill="var(--off)"/>
-<text class="lblf" x="244.0" y="364" style="text-anchor:end">barrier:</text><text class="lblf" x="244.0" y="377" style="text-anchor:end">no action on a</text><text class="lblf" x="244.0" y="390" style="text-anchor:end">plan older than</text><text class="lblf" x="244.0" y="403" style="text-anchor:end">the latest</text><text class="lblf" x="244.0" y="416" style="text-anchor:end">recall finding</text>
+<text class="name" x="290.0" y="309">Planning</text><text class="sub" x="290.0" y="325">waits for any pending recall</text>
 <rect class="boxoff" x="190" y="430" width="200" height="44" rx="10"/>
 <text class="name" x="290.0" y="457">Authorizing</text>
 <rect class="boxoff" x="190" y="500" width="200" height="44" rx="10"/>
@@ -45,14 +43,13 @@ text { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Ar
 <rect class="boxoff" x="190" y="570" width="200" height="44" rx="10"/>
 <text class="name" x="290.0" y="589">Digesting</text><text class="sub" x="290.0" y="605">outside content into evidence</text>
 <rect class="boxoff" x="190" y="640" width="200" height="44" rx="10"/>
-<text class="name" x="290.0" y="659">Closing</text><text class="sub" x="290.0" y="675">verify and compose</text>
+<text class="name" x="290.0" y="659">Closing</text><text class="sub" x="290.0" y="675">verify and compose; waits for recall</text>
 <rect class="box" x="190" y="710" width="200" height="44" rx="22"/>
 <text class="name" x="290.0" y="737">Processing ends</text>
 <path class="flow" d="M290.0,124 L290.0,148" marker-end="url(#mon)"/>
 <path class="flow" d="M290.0,194 L290.0,218" marker-end="url(#mon)"/>
 <path class="flow" d="M290.0,264 L290.0,288" marker-end="url(#mon)"/>
-<path class="flow" d="M290.0,334 L290.0,375"/>
-<path class="flow" d="M290.0,389 L290.0,428" marker-end="url(#mon)"/>
+<path class="flow" d="M290.0,334 L290.0,428" marker-end="url(#mon)"/>
 <path class="flow" d="M290.0,474 L290.0,498" marker-end="url(#mon)"/>
 <path class="flow" d="M290.0,544 L290.0,568" marker-end="url(#mon)"/>
 <text class="lblf" x="298.0" y="562" style="text-anchor:start">unstructured read results</text>
@@ -69,11 +66,11 @@ text { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Ar
 <path class="loop" d="M390,438 L400,438 Q406,438 406,432 L406,332 Q406,326 400,326 L392,326" marker-end="url(#mon)"/>
 <text class="lbl" x="412" y="386.0" style="text-anchor:start">needs approval: ask</text>
 <rect class="box" x="640" y="80" width="276" height="44" rx="8"/><text class="name" style="font-weight:600;font-size:12.5px" x="778.0" y="107">The activation</text>
-<rect class="boxoff" x="640" y="150" width="276" height="44" rx="8"/><text class="name" style="font-weight:600;font-size:12.5px" x="778.0" y="177">Recalled memories and commitments</text>
+<rect class="boxoff" x="640" y="150" width="276" height="44" rx="8"/><text class="name" style="font-weight:600;font-size:12.5px" x="778.0" y="177">Recalled memories</text>
 <rect class="box" x="640" y="220" width="276" height="44" rx="8"/><text class="name" style="font-weight:600;font-size:12.5px" x="778.0" y="247">Understanding, version 1, 2, …</text>
 <rect class="boxoff" x="640" y="290" width="276" height="44" rx="8"/><text class="name" style="font-weight:600;font-size:12.5px" x="778.0" y="317">Plan</text>
 <rect class="boxoff" x="640" y="430" width="276" height="44" rx="8"/><text class="name" style="font-weight:600;font-size:12.5px" x="778.0" y="457">Authorizations</text>
-<rect class="boxoff" x="640" y="500" width="276" height="44" rx="8"/><text class="name" style="font-weight:600;font-size:12.5px" x="778.0" y="527">Read results and effects, failures included</text>
+<rect class="boxoff" x="640" y="500" width="276" height="44" rx="8"/><text class="name" style="font-weight:600;font-size:12.5px" x="778.0" y="527">Results and effects, with outcomes</text>
 <rect class="boxoff" x="640" y="570" width="276" height="44" rx="8"/><text class="name" style="font-weight:600;font-size:12.5px" x="778.0" y="597">Evidence</text>
 <rect class="boxoff" x="640" y="640" width="276" height="44" rx="8"/><text class="name" style="font-weight:600;font-size:12.5px" x="778.0" y="667">Report</text>
 <rect class="boxoff" x="640" y="710" width="276" height="44" rx="8"/><text class="name" style="font-weight:600;font-size:12.5px" x="778.0" y="737">Delivered reply or question</text>

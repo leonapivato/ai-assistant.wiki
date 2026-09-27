@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 844" width="980" height="844" role="img" aria-labelledby="t d">
 <title id="t">The controller's workflow and the growing episode</title>
-<desc id="d">Phases in their usual order on the left: recall, understanding, investigating in rounds, planning, a barrier that waits for any pending recall, authorizing, acting, closing, and processing ends. Loops return from planning to investigating when it needs more facts, from understanding straight to planning when nothing needs finding out, from acting to planning when an action fails, and from closing back to authorizing to deliver the report. On the right, the activation's episode grows as each phase adds to it: the activation, recalled memories and commitments, understanding versions, evidence, the plan, authorizations, effects including failures, the report and the delivered reply. A recall hook runs in parallel, set off by new understanding versions, evidence and effects, failures included, adds recalled memories, and sends processing back to understanding only on a strong new candidate. The controller reads the episode to choose what runs next. Everything but the activation and understanding is dashed as not yet implemented.</desc>
+<desc id="d">Phases in their usual order on the left: recall, understanding, planning, a barrier that waits for any pending recall, authorizing, acting on reads and acts, digesting outside content into evidence, closing, and processing ends. Unstructured read results go to digesting, whose evidence returns to planning; structured results and failed actions return to planning directly; after actions in the world, acting leads to closing, whose report goes back through authorizing to be delivered; a delivered reply ends processing. On the right, the activation's episode grows as each phase adds to it. A recall hook runs in parallel, set off by new understanding versions, read results, effects and evidence, adds recalled memories, and sends processing back to understanding only on a strong new candidate. The controller reads the episode to choose what runs next. Everything but the activation and understanding is dashed as not yet implemented.</desc>
 <style>
 :root { --bg:#ffffff; --ink:#0f172a; --muted:#475569; --line:#94a3b8; --frame:#f8fafc; --on:#2563eb; --off:#9ca3af; --box:#ffffff; --ep:#fefce8; --ep-line:#ca8a04; }
 @media (prefers-color-scheme: dark) { :root { --bg:#0d1117; --ink:#e6edf3; --muted:#9da7b3; --line:#6e7681; --frame:#161b22; --on:#60a5fa; --off:#6e7681; --box:#0d1117; --ep:#1c1a0f; --ep-line:#a16207; } }
@@ -35,15 +35,15 @@ text { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Ar
 <rect class="box" x="190" y="220" width="200" height="44" rx="10"/>
 <text class="name" x="290.0" y="247">Understanding</text>
 <rect class="boxoff" x="190" y="290" width="200" height="44" rx="10"/>
-<text class="name" x="290.0" y="309">Investigating</text><text class="sub" x="290.0" y="325">in rounds</text>
+<text class="name" x="290.0" y="317">Planning</text>
 <rect class="boxoff" x="190" y="360" width="200" height="44" rx="10"/>
-<text class="name" x="290.0" y="387">Planning</text>
+<text class="name" x="290.0" y="379">Barrier</text><text class="sub" x="290.0" y="395">waits for any pending recall</text>
 <rect class="boxoff" x="190" y="430" width="200" height="44" rx="10"/>
-<text class="name" x="290.0" y="449">Barrier</text><text class="sub" x="290.0" y="465">waits for any pending recall</text>
+<text class="name" x="290.0" y="457">Authorizing</text>
 <rect class="boxoff" x="190" y="500" width="200" height="44" rx="10"/>
-<text class="name" x="290.0" y="527">Authorizing</text>
+<text class="name" x="290.0" y="519">Acting</text><text class="sub" x="290.0" y="535">reads and acts</text>
 <rect class="boxoff" x="190" y="570" width="200" height="44" rx="10"/>
-<text class="name" x="290.0" y="597">Acting</text>
+<text class="name" x="290.0" y="589">Digesting</text><text class="sub" x="290.0" y="605">outside content into evidence</text>
 <rect class="boxoff" x="190" y="640" width="200" height="44" rx="10"/>
 <text class="name" x="290.0" y="659">Closing</text><text class="sub" x="290.0" y="675">verify and compose</text>
 <rect class="box" x="190" y="710" width="200" height="44" rx="22"/>
@@ -55,43 +55,42 @@ text { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Ar
 <path class="flow" d="M290.0,404 L290.0,428" marker-end="url(#mon)"/>
 <path class="flow" d="M290.0,474 L290.0,498" marker-end="url(#mon)"/>
 <path class="flow" d="M290.0,544 L290.0,568" marker-end="url(#mon)"/>
-<path class="flow" d="M290.0,614 L290.0,638" marker-end="url(#mon)"/>
-<text class="lblf" x="298.0" y="632" style="text-anchor:start">after actions in the world</text>
-<path class="loop" d="M190,250 L158,250 Q150,250 150,258 L150,366 Q150,374 158,374 L188,374" marker-end="url(#mon)"/>
-<text class="lblf" transform="translate(145,312.0) rotate(-90)">nothing to find out</text>
-<path class="loop" d="M190,586 L126,586 Q118,586 118,578 L118,396 Q118,388 126,388 L188,388" marker-end="url(#mon)"/>
-<text class="lblf" transform="translate(113,487.0) rotate(-90)">an action failed</text>
-<path class="loop" d="M190,656 L98,656 Q90,656 90,648 L90,536 Q90,528 98,528 L188,528" marker-end="url(#mon)"/>
-<text class="lblf" transform="translate(85,592.0) rotate(-90)">the report to deliver</text>
-<path class="loop" d="M190,600 L68,600 Q60,600 60,608 L60,724 Q60,732 68,732 L188,732" marker-end="url(#mon)"/>
-<text class="lblf" transform="translate(55,666.0) rotate(-90)">reply delivered</text>
-<path class="loop" d="M390,370 L400,370 Q408,370 408,362 L408,332 Q408,324 400,324 L392,324" marker-end="url(#mon)"/>
-<text class="lbl" x="416" y="351.0" style="text-anchor:start">needs more facts</text>
+<text class="lblf" x="298.0" y="562" style="text-anchor:start">unstructured read results</text>
+<path class="loop" d="M190,592 L176,592 Q168,592 168,584 L168,330 Q168,322 176,322 L188,322" marker-end="url(#mon)"/>
+<text class="lblf" transform="translate(163,457.0) rotate(-90)">evidence</text>
+<path class="loop" d="M190,514 L152,514 Q144,514 144,506 L144,322 Q144,314 152,314 L188,314" marker-end="url(#mon)"/>
+<text class="lblf" transform="translate(139,414.0) rotate(-90)">results, or an action failed</text>
+<path class="loop" d="M190,526 L126,526 Q118,526 118,534 L118,648 Q118,656 126,656 L188,656" marker-end="url(#mon)"/>
+<text class="lblf" transform="translate(113,591.0) rotate(-90)">after actions in the world</text>
+<path class="loop" d="M190,668 L100,668 Q92,668 92,660 L92,466 Q92,458 100,458 L188,458" marker-end="url(#mon)"/>
+<text class="lblf" transform="translate(87,563.0) rotate(-90)">the report to deliver</text>
+<path class="loop" d="M190,534 L70,534 Q62,534 62,542 L62,724 Q62,732 70,732 L188,732" marker-end="url(#mon)"/>
+<text class="lblf" transform="translate(57,633.0) rotate(-90)">reply delivered</text>
 <rect class="box" x="640" y="80" width="276" height="44" rx="8"/><text class="name" style="font-weight:600;font-size:12.5px" x="778.0" y="107">The activation</text>
 <rect class="boxoff" x="640" y="150" width="276" height="44" rx="8"/><text class="name" style="font-weight:600;font-size:12.5px" x="778.0" y="177">Recalled memories and commitments</text>
 <rect class="box" x="640" y="220" width="276" height="44" rx="8"/><text class="name" style="font-weight:600;font-size:12.5px" x="778.0" y="247">Understanding, version 1, 2, …</text>
-<rect class="boxoff" x="640" y="290" width="276" height="44" rx="8"/><text class="name" style="font-weight:600;font-size:12.5px" x="778.0" y="317">Evidence</text>
-<rect class="boxoff" x="640" y="360" width="276" height="44" rx="8"/><text class="name" style="font-weight:600;font-size:12.5px" x="778.0" y="387">Plan</text>
-<rect class="boxoff" x="640" y="500" width="276" height="44" rx="8"/><text class="name" style="font-weight:600;font-size:12.5px" x="778.0" y="527">Authorizations</text>
-<rect class="boxoff" x="640" y="570" width="276" height="44" rx="8"/><text class="name" style="font-weight:600;font-size:12.5px" x="778.0" y="597">Effects, failures included</text>
+<rect class="boxoff" x="640" y="290" width="276" height="44" rx="8"/><text class="name" style="font-weight:600;font-size:12.5px" x="778.0" y="317">Plan</text>
+<rect class="boxoff" x="640" y="430" width="276" height="44" rx="8"/><text class="name" style="font-weight:600;font-size:12.5px" x="778.0" y="457">Authorizations</text>
+<rect class="boxoff" x="640" y="500" width="276" height="44" rx="8"/><text class="name" style="font-weight:600;font-size:12.5px" x="778.0" y="527">Read results and effects, failures included</text>
+<rect class="boxoff" x="640" y="570" width="276" height="44" rx="8"/><text class="name" style="font-weight:600;font-size:12.5px" x="778.0" y="597">Evidence</text>
 <rect class="boxoff" x="640" y="640" width="276" height="44" rx="8"/><text class="name" style="font-weight:600;font-size:12.5px" x="778.0" y="667">Report</text>
 <rect class="boxoff" x="640" y="710" width="276" height="44" rx="8"/><text class="name" style="font-weight:600;font-size:12.5px" x="778.0" y="737">Delivered reply</text>
 <path class="adds" d="M390,172 L638,172" marker-end="url(#mep)"/>
 <path class="adds" d="M390,242 L638,242" marker-end="url(#mep)"/>
 <path class="adds" d="M390,312 L638,312" marker-end="url(#mep)"/>
-<path class="adds" d="M390,382 L638,382" marker-end="url(#mep)"/>
+<path class="adds" d="M390,452 L638,452" marker-end="url(#mep)"/>
 <path class="adds" d="M390,522 L638,522" marker-end="url(#mep)"/>
 <path class="adds" d="M390,592 L638,592" marker-end="url(#mep)"/>
 <path class="adds" d="M390,662 L638,662" marker-end="url(#mep)"/>
-<path class="adds" d="M390,602 C520,602 540,732 638,732" marker-end="url(#mep)"/>
-<text class="lbl" x="555.0" y="375">adds</text>
+<path class="adds" d="M390,534 C500,562 520,732 638,732" marker-end="url(#mep)"/>
+<text class="lbl" x="555.0" y="305">adds</text>
 <rect class="boxoff" x="438" y="197" width="150" height="40" rx="8"/><text class="name" style="font-size:12.5px" x="513.0" y="214">Recall hook</text><text class="sub" x="513.0" y="229">runs in parallel</text>
 <path class="hook" d="M640,248 C610,248 605,229 590,227" marker-end="url(#moff)"/>
-<path class="hook" d="M640,312 C600,312 610,233 590,233" marker-end="url(#moff)"/>
-<path class="hook" d="M640,584 C596,584 600,267 568,239" marker-end="url(#moff)"/>
+<path class="hook" d="M640,584 C606,584 606,257 582,239" marker-end="url(#moff)"/>
+<path class="hook" d="M640,514 C592,514 596,267 566,239" marker-end="url(#moff)"/>
 <path class="hook" d="M588,205 C612,205 612,180 638,180" marker-end="url(#moff)"/>
 <path class="hook" d="M438,231 C415,231 410,238 392,238" marker-end="url(#moff)"/>
-<text class="lbl" x="543.0" y="189">set off by new versions, evidence and effects</text>
+<text class="lbl" x="543.0" y="189">set off by new versions, results and evidence</text>
 <text class="lbl" x="432" y="259" style="text-anchor:end">strong new candidate:</text><text class="lbl" x="432" y="272" style="text-anchor:end">understand again</text>
 <path class="loop" d="M778.0,768 L778.0,800 L236,800 L236,770" marker-end="url(#mon)"/>
 <text class="lbl" x="498.0" y="794">the controller reads the episode to choose what runs next</text>

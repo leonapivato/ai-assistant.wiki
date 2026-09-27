@@ -4,7 +4,7 @@
 
 The **controller** is the part of the hub that takes each [activation](https://github.com/leonapivato/ai-assistant/wiki/Activations) through its **phases**. A phase does one job, adds what it found to the activation's [episode](https://github.com/leonapivato/ai-assistant/wiki/Episodes), its record of the activation, and hands back. Like the part of a human mind that chooses what to attend to next, the controller uses rules to decide which phase runs next and when processing ends. It runs one activation at a time; a matter that spans several activations is held together by a [story](https://github.com/leonapivato/ai-assistant/wiki/Stories).
 
-![An activation arrives and is added to its episode. The phases in their usual order: recall, understanding, planning, authorizing, acting, digesting, closing, then processing ends; the order is only usual, and the controller may skip, repeat or go back. Each phase adds its result to the activation's episode on the right. Below, the controller reads the episode and runs the next phase, choosing by rules.](images/controller-workflow.svg)
+![An activation arrives and is added to its episode. The phases in their usual order: recall, understanding, planning, authorizing, acting, digesting, closing, then processing ends; the order is only usual, and the controller may skip, repeat or go back. Each phase adds its result to the activation's episode on the right, from the activation itself to the report. Below, the controller reads the episode and runs the next phase, choosing by rules.](images/controller-workflow.svg)
 
 *Open* [Recall](https://github.com/leonapivato/ai-assistant/wiki/Recall) · [Understanding](https://github.com/leonapivato/ai-assistant/wiki/Understanding-an-activation) · [Stories](https://github.com/leonapivato/ai-assistant/wiki/Stories)
 
@@ -43,15 +43,15 @@ The **controller** is the part of the hub that takes each [activation](https://g
 | --- | --- | --- | --- |
 | [Recall](https://github.com/leonapivato/ai-assistant/wiki/Recall) | What does the assistant already know that might bear on this? | None | Memories, with where each came from |
 | [Understanding](https://github.com/leonapivato/ai-assistant/wiki/Understanding-an-activation) | What is this activation? | One | Its meaning, settled references, the stories it belongs to, and what stays unresolved |
-| Planning | What should the assistant do? | One per round | A plan of reads, acts, timers, watches and where to reply; with nothing to do in the world, the reply itself |
+| Planning | What should the assistant do? | One per round | A plan of reads, acts, timers, watches and anything to deliver; with nothing to do in the world, what to deliver itself |
 | Authorizing | Is each action allowed? | None | Authorizations, or a need to ask |
-| Acting | Run the authorized actions | None | Results and effects, each done, not done or unknown, and the delivered reply or question |
+| Acting | Run the authorized actions | None | Results and effects, each done, not done or unknown, including anything delivered |
 | Digesting | What does this outside content say? | One per unstructured result | Evidence |
 | Closing | Did it work, and what is the report? | One | A report checked against the evidence |
 
 **Reads are actions, like acts.** Both are chosen by planning, authorized and run by acting; reads have their own rules about what is disclosed to whom. Setting a timer or watch, writing memory and linking a story are actions too, but inside the assistant, so they never make closing due.
 
-**Replying is composing plus delivering.** Planning or closing composes the reply; delivering it is an action like any other.
+**Output is composed, then delivered.** Planning or closing composes what goes to the user, whether a reply, a question or a notification; delivering it is an action like any other.
 
 **Planning reads the activation's stories.** When a story holds an earlier plan, planning takes it up, changes it or drops it, the way a human remembers what they meant to do and reconsiders it.
 

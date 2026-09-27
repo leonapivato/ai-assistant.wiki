@@ -47,7 +47,7 @@ text { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Ar
 <path class="flow" d="M210.0,524 L210.0,540" marker-end="url(#mon)"/>
 <path class="loop" style="stroke:var(--muted);stroke-width:1" d="M98,146 L92,146 L92,514 L98,514"/>
 <text class="lblf" transform="translate(82,330.0) rotate(-90)">usual order only: the controller may skip, repeat or go back</text>
-<rect class="epframe" x="480" y="12" width="368" height="588" rx="12"/>
+<rect class="epframe" x="480" y="12" width="368" height="530" rx="12"/>
 <text class="zone" x="496" y="34">THE ACTIVATION'S EPISODE</text><text class="zsub" x="496" y="52">grows as phases add to it; linked into its stories</text>
 <rect class="box" x="500" y="78" width="328" height="40" rx="8"/><text class="name" style="font-weight:600;font-size:12.5px" x="664.0" y="103">The activation</text>
 <rect class="boxoff" x="500" y="136" width="328" height="40" rx="8"/><text class="name" style="font-weight:600;font-size:12.5px" x="664.0" y="161">Recalled memories</text>
@@ -57,7 +57,6 @@ text { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Ar
 <rect class="boxoff" x="500" y="368" width="328" height="40" rx="8"/><text class="name" style="font-weight:600;font-size:12.5px" x="664.0" y="393">Results and effects</text>
 <rect class="boxoff" x="500" y="426" width="328" height="40" rx="8"/><text class="name" style="font-weight:600;font-size:12.5px" x="664.0" y="451">Evidence</text>
 <rect class="boxoff" x="500" y="484" width="328" height="40" rx="8"/><text class="name" style="font-weight:600;font-size:12.5px" x="664.0" y="509">Report</text>
-<rect class="boxoff" x="500" y="542" width="328" height="40" rx="8"/><text class="name" style="font-weight:600;font-size:12.5px" x="664.0" y="567">Delivered reply or question</text>
 <path class="adds" d="M300,42 C420,42 440,98 498,98" marker-end="url(#mep)"/>
 <path class="adds" d="M310,156.0 L498,156.0" marker-end="url(#mep)"/>
 <path class="adds" d="M310,214.0 L498,214.0" marker-end="url(#mep)"/>
@@ -66,10 +65,9 @@ text { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Ar
 <path class="adds" d="M310,388.0 L498,388.0" marker-end="url(#mep)"/>
 <path class="adds" d="M310,446.0 L498,446.0" marker-end="url(#mep)"/>
 <path class="adds" d="M310,504.0 L498,504.0" marker-end="url(#mep)"/>
-<path class="adds" d="M310,396.0 C430,428 440,562.0 498,562.0" marker-end="url(#mep)"/>
 <text class="lbl" x="425.0" y="265.0">adds</text>
 <rect class="ctrl" x="326.0" y="630" width="220" height="52" rx="12"/><text class="ctrlname" x="436" y="652">Controller</text><text class="sub" x="436" y="669">chooses the next phase by rules</text>
-<path class="loop" d="M664.0,600 L664.0,656.0 L548.0,656.0" marker-end="url(#mon)"/>
+<path class="loop" d="M664.0,542 L664.0,656.0 L548.0,656.0" marker-end="url(#mon)"/>
 <text class="lbl" x="656.0" y="648.0" style="text-anchor:end">reads the episode</text>
 <path class="loop" d="M326.0,656.0 L210.0,656.0 L210.0,602" marker-end="url(#mon)"/>
 <text class="lbl" x="218.0" y="648.0" style="text-anchor:start">runs the next phase</text>

@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 844" width="980" height="844" role="img" aria-labelledby="t d">
 <title id="t">The controller's workflow and the growing episode</title>
-<desc id="d">Phases in their usual order on the left: recall, understanding, investigating in rounds, planning, a barrier that waits for any pending recall, authorizing, acting, closing, and processing ends. Loops return from planning to investigating when it needs more facts, from understanding straight to planning when nothing needs finding out, from acting to planning when an action fails, and from closing back to authorizing to deliver the report. On the right, the activation's episode grows as each phase adds to it: the activation, recalled memories and commitments, understanding versions, evidence, the plan, authorizations, effects including failures, the report and the delivered reply. A recall hook runs in parallel, set off by new understanding versions and evidence, adds recalled memories, and sends processing back to understanding only on a strong new candidate. The controller reads the episode to choose what runs next. Everything but the activation and understanding is dashed as not yet implemented.</desc>
+<desc id="d">Phases in their usual order on the left: recall, understanding, investigating in rounds, planning, a barrier that waits for any pending recall, authorizing, acting, closing, and processing ends. Loops return from planning to investigating when it needs more facts, from understanding straight to planning when nothing needs finding out, from acting to planning when an action fails, and from closing back to authorizing to deliver the report. On the right, the activation's episode grows as each phase adds to it: the activation, recalled memories and commitments, understanding versions, evidence, the plan, authorizations, effects including failures, the report and the delivered reply. A recall hook runs in parallel, set off by new understanding versions, evidence and effects, failures included, adds recalled memories, and sends processing back to understanding only on a strong new candidate. The controller reads the episode to choose what runs next. Everything but the activation and understanding is dashed as not yet implemented.</desc>
 <style>
 :root { --bg:#ffffff; --ink:#0f172a; --muted:#475569; --line:#94a3b8; --frame:#f8fafc; --on:#2563eb; --off:#9ca3af; --box:#ffffff; --ep:#fefce8; --ep-line:#ca8a04; }
 @media (prefers-color-scheme: dark) { :root { --bg:#0d1117; --ink:#e6edf3; --muted:#9da7b3; --line:#6e7681; --frame:#161b22; --on:#60a5fa; --off:#6e7681; --box:#0d1117; --ep:#1c1a0f; --ep-line:#a16207; } }
@@ -88,9 +88,10 @@ text { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Ar
 <rect class="boxoff" x="438" y="197" width="150" height="40" rx="8"/><text class="name" style="font-size:12.5px" x="513.0" y="214">Recall hook</text><text class="sub" x="513.0" y="229">runs in parallel</text>
 <path class="hook" d="M640,248 C610,248 605,229 590,227" marker-end="url(#moff)"/>
 <path class="hook" d="M640,312 C600,312 610,233 590,233" marker-end="url(#moff)"/>
+<path class="hook" d="M640,584 C596,584 600,267 568,239" marker-end="url(#moff)"/>
 <path class="hook" d="M588,205 C612,205 612,180 638,180" marker-end="url(#moff)"/>
 <path class="hook" d="M438,231 C415,231 410,238 392,238" marker-end="url(#moff)"/>
-<text class="lbl" x="543.0" y="189">set off by new versions and evidence</text>
+<text class="lbl" x="543.0" y="189">set off by new versions, evidence and effects</text>
 <text class="lbl" x="432" y="259" style="text-anchor:end">strong new candidate:</text><text class="lbl" x="432" y="272" style="text-anchor:end">understand again</text>
 <path class="loop" d="M778.0,768 L778.0,800 L236,800 L236,770" marker-end="url(#mon)"/>
 <text class="lbl" x="498.0" y="794">the controller reads the episode to choose what runs next</text>

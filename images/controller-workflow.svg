@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 844" width="980" height="844" role="img" aria-labelledby="t d">
 <title id="t">The controller's workflow and the growing episode</title>
-<desc id="d">Phases in their usual order on the left: recall, understanding, planning (which waits for any pending recall), authorizing, acting on reads and acts, digesting outside content into evidence, closing (which also waits for any pending recall), and processing ends. Unstructured read results go to digesting, whose evidence returns to planning; structured results and failed actions return to planning directly; after actions in the world, acting leads to closing, whose report goes back through authorizing to be delivered; a delivered reply or question ends processing. When an action needs approval, authorizing sends processing back to planning to ask. On the right, the activation's episode grows as each phase adds to it. A recall hook runs in parallel, set off by new understanding versions, read results, effects and evidence, adds recalled memories, and sends processing back to understanding only when a finding contests a reference. The controller reads the episode to choose what runs next. Everything but the activation and understanding is dashed as not yet implemented.</desc>
+<desc id="d">Phases in their usual order on the left: recall, understanding, planning (which waits for any pending recall), authorizing, acting on reads and acts, digesting outside content into evidence, closing (which also waits for any pending recall), and processing ends. Unstructured read results go to digesting, whose evidence returns to planning; structured results, failed actions and effects while the plan has steps left return to planning; when the plan is done after actions in the world, acting leads to closing, whose report goes back through authorizing to be delivered; a delivered reply or question ends processing. When an action needs approval, authorizing sends processing back to planning to ask. On the right, the activation's episode grows as each phase adds to it. A recall hook runs in parallel, set off by new understanding versions, read results, effects and evidence, adds recalled memories, and sends processing back to understanding only when a finding contests a reference. The controller reads the episode to choose what runs next. Everything but the activation and understanding is dashed as not yet implemented.</desc>
 <style>
 :root { --bg:#ffffff; --ink:#0f172a; --muted:#475569; --line:#94a3b8; --frame:#f8fafc; --on:#2563eb; --off:#9ca3af; --box:#ffffff; --ep:#fefce8; --ep-line:#ca8a04; }
 @media (prefers-color-scheme: dark) { :root { --bg:#0d1117; --ink:#e6edf3; --muted:#9da7b3; --line:#6e7681; --frame:#161b22; --on:#60a5fa; --off:#6e7681; --box:#0d1117; --ep:#1c1a0f; --ep-line:#a16207; } }
@@ -27,7 +27,7 @@ text { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Ar
 <rect class="frame" x="12" y="12" width="408" height="756" rx="12"/>
 <text class="zone" x="28" y="34">PHASES</text><text class="zsub" x="28" y="52">chosen by the controller</text>
 <rect class="epframe" x="620" y="12" width="336" height="756" rx="12"/>
-<text class="zone" x="636" y="34">THE ACTIVATION'S EPISODE</text><text class="zsub" x="636" y="52">grows as phases add to it; nothing is rewritten</text>
+<text class="zone" x="636" y="34">THE ACTIVATION'S EPISODE</text><text class="zsub" x="636" y="52">grows as phases add to it; linked into its stories</text>
 <rect class="box" x="190" y="80" width="200" height="44" rx="10"/>
 <text class="name" x="290.0" y="107">Activation</text>
 <rect class="boxoff" x="190" y="150" width="200" height="44" rx="10"/>
@@ -56,9 +56,9 @@ text { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Ar
 <path class="loop" d="M190,592 L176,592 Q168,592 168,584 L168,330 Q168,322 176,322 L188,322" marker-end="url(#mon)"/>
 <text class="lblf" transform="translate(163,457.0) rotate(-90)">evidence</text>
 <path class="loop" d="M190,514 L152,514 Q144,514 144,506 L144,322 Q144,314 152,314 L188,314" marker-end="url(#mon)"/>
-<text class="lblf" transform="translate(139,414.0) rotate(-90)">results, or an action failed</text>
+<text class="lblf" transform="translate(139,414.0) rotate(-90)">results, failures, steps left</text>
 <path class="loop" d="M190,526 L126,526 Q118,526 118,534 L118,648 Q118,656 126,656 L188,656" marker-end="url(#mon)"/>
-<text class="lblf" transform="translate(113,591.0) rotate(-90)">after actions in the world</text>
+<text class="lblf" transform="translate(113,591.0) rotate(-90)">plan done, after world actions</text>
 <path class="loop" d="M190,668 L100,668 Q92,668 92,660 L92,466 Q92,458 100,458 L188,458" marker-end="url(#mon)"/>
 <text class="lblf" transform="translate(87,563.0) rotate(-90)">the report to deliver</text>
 <path class="loop" d="M190,534 L70,534 Q62,534 62,542 L62,724 Q62,732 70,732 L188,732" marker-end="url(#mon)"/>

@@ -4,7 +4,7 @@
 
 **Recall** brings the assistant's long-term memories to hand for an activation. It runs first, before the activation is [understood](https://github.com/leonapivato/ai-assistant/wiki/Understanding-an-activation), so understanding can use what it finds. It gathers memories that might bear on the activation, and adds them to the activation's episode, without using or interpreting any of it. It is like the way a remark brings related memories to mind for a human, before any thought about what they mean. The [channel window](https://github.com/leonapivato/ai-assistant/wiki/Channel-window) and [episode window](https://github.com/leonapivato/ai-assistant/wiki/Episode-window) provide short-term memory, and recall provides long-term memory.
 
-*Working record: this page holds what has been agreed about recall so far (2026-09-26, revised 2026-09-27). Not polished, not ratified.*
+*Working record: this page holds what has been agreed about recall so far (2026-09-26, revised twice on 2026-09-27). Not polished, not ratified.*
 
 ```mermaid
 flowchart LR
@@ -33,7 +33,7 @@ It searches everything the assistant keeps long-term, including stored beliefs a
 
 ## Earlier work
 
-Recall does not track open work. There are no commitments (dropped on 2026-09-27; see [Controller](https://github.com/leonapivato/ai-assistant/wiki/Controller#work-that-spans-activations)). An answer such as "make it Sunday" is connected to what it continues through short-term memory first, then recall's search of older episodes, then the planner reading them. If none of these finds it, it is not connected.
+Recall does not track open work. Episodes that belong together are linked into **stories** (see [Controller](https://github.com/leonapivato/ai-assistant/wiki/Controller#stories)). Recall finds earlier episodes by search; understanding links the activation into their stories. Links that are mechanical, such as a timer firing or an answer to a question in the channel window, are made by rule and need no search. If nothing finds the story, the activation is not linked.
 
 ## What it adds
 
@@ -62,7 +62,7 @@ Recall does not track open work. There are no commitments (dropped on 2026-09-27
 
 After the first recall, a **recall hook** runs in parallel with the other phases. It is set off when the episode gains a new understanding version, read results, effects (failures included) or evidence, and searches again with cues built from them, such as the understanding's meaning and references. Recall's own additions never set it off. Planning and closing wait for any pending hook run before they start.
 
-It either adds quietly or contests a reference, which reruns understanding. A found item contests a reference only when it is new since that understanding version was built, the reference was settled from long-term memory, its similarity score is close to or above the chosen referent's, and, once a plan exists, the plan cited that reference. An unplaced reference plus a candidate also reruns understanding. After an action, a contest on a reference the action cited becomes a note for closing. At the rerun limit, a contest becomes an unresolved matter. Contests are recorded so the observer can learn from repeated ones. The full rules are on [Controller](https://github.com/leonapivato/ai-assistant/wiki/Controller#the-recall-hook).
+It either adds quietly or contests a reference, which reruns understanding. A found item contests a reference only when it is new since that understanding version was built, the reference was not settled from the user's own recent words (one settled from an email can be contested), its similarity score is close to or above the chosen referent's, and, once a plan exists, the plan cited that reference. An unplaced reference plus a new, well-scoring candidate also reruns understanding. After an action in the world, a contest on a reference the action cited becomes a note for closing. At the rerun limit, a contest becomes an unresolved matter. Contests are recorded so the observer can learn from repeated ones. The full rules are on [Controller](https://github.com/leonapivato/ai-assistant/wiki/Controller#the-recall-hook).
 
 ## Forgetting and guards
 

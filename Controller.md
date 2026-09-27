@@ -47,49 +47,9 @@ flowchart LR
 
 ## The phases
 
-```mermaid
-flowchart LR
-    subgraph W["Phases, chosen by the controller"]
-        direction TB
-        A["Activation"] --> R["Recall"]
-        R --> U["Understanding"]
-        U --> I["Investigating<br/>in rounds"]
-        U -->|"nothing to find out"| P
-        I --> P["Planning"]
-        P -->|"needs more facts"| I
-        P --> B{"Barrier<br/>no recall pending"}
-        B --> Z["Authorizing"]
-        Z --> X["Acting"]
-        X -->|"an action failed"| P
-        X -->|"after actions in the world"| C["Closing<br/>verify and compose"]
-        C -->|"the report to deliver"| Z
-        X -->|"reply delivered"| END(["Processing ends"])
-        H[["Recall hook<br/>runs in parallel"]]
-        H -.->|"strong new candidate"| U
-    end
-    subgraph E["The activation's episode, growing as phases add to it"]
-        direction TB
-        e0["The activation"] ~~~ e1["Recalled memories<br/>and commitments"] ~~~ e2["Understanding<br/>version 1, 2, …"] ~~~ e3["Evidence"] ~~~ e4["Plan"] ~~~ e5["Authorizations"] ~~~ e6["Effects, failures included"] ~~~ e7["Report"] ~~~ e8["Delivered reply"]
-    end
-    R -.-> e1
-    H -.-> e1
-    U -.-> e2
-    I -.-> e3
-    P -.-> e4
-    Z -.-> e5
-    X -.-> e6
-    C -.-> e7
-    X -.-> e8
-    e2 -.->|"new versions and evidence<br/>set off the hook"| H
-    e3 -.-> H
-    click U "https://github.com/leonapivato/ai-assistant/wiki/Understanding-an-activation"
-    click R "https://github.com/leonapivato/ai-assistant/wiki/Recall"
-    click H "https://github.com/leonapivato/ai-assistant/wiki/Recall"
-    classDef unbuilt stroke-dasharray: 5 5
-    class R,I,P,B,Z,X,C,H unbuilt
-```
+![Phases in their usual order on the left: recall, understanding, investigating in rounds, planning, a barrier that waits for any pending recall, authorizing, acting, closing, and processing ends. Loops return from planning to investigating when more facts are needed, from understanding straight to planning when nothing needs finding out, from acting to planning when an action fails, and from closing to authorizing to deliver the report. On the right, the activation's episode grows as each phase adds to it. A recall hook runs in parallel, set off by new understanding versions and evidence, and sends processing back to understanding only on a strong new candidate. The controller reads the episode to choose what runs next.](images/controller-workflow.svg)
 
-Solid arrows are the usual order. Dotted arrows show what each phase adds to the episode, which the controller reads to choose what runs next.
+*Open* [Recall](https://github.com/leonapivato/ai-assistant/wiki/Recall) · [Understanding](https://github.com/leonapivato/ai-assistant/wiki/Understanding-an-activation)
 
 
 | Phase | The question it answers |

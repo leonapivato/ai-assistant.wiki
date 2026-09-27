@@ -1,0 +1,98 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 844" width="980" height="844" role="img" aria-labelledby="t d">
+<title id="t">The controller's workflow and the growing episode</title>
+<desc id="d">Phases in their usual order on the left: recall, understanding, investigating in rounds, planning, a barrier that waits for any pending recall, authorizing, acting, closing, and processing ends. Loops return from planning to investigating when it needs more facts, from understanding straight to planning when nothing needs finding out, from acting to planning when an action fails, and from closing back to authorizing to deliver the report. On the right, the activation's episode grows as each phase adds to it: the activation, recalled memories and commitments, understanding versions, evidence, the plan, authorizations, effects including failures, the report and the delivered reply. A recall hook runs in parallel, set off by new understanding versions and evidence, adds recalled memories, and sends processing back to understanding only on a strong new candidate. The controller reads the episode to choose what runs next. Everything but the activation and understanding is dashed as not yet implemented.</desc>
+<style>
+:root { --bg:#ffffff; --ink:#0f172a; --muted:#475569; --line:#94a3b8; --frame:#f8fafc; --on:#2563eb; --off:#9ca3af; --box:#ffffff; --ep:#fefce8; --ep-line:#ca8a04; }
+@media (prefers-color-scheme: dark) { :root { --bg:#0d1117; --ink:#e6edf3; --muted:#9da7b3; --line:#6e7681; --frame:#161b22; --on:#60a5fa; --off:#6e7681; --box:#0d1117; --ep:#1c1a0f; --ep-line:#a16207; } }
+text { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; fill: var(--ink); text-anchor: middle; }
+.bg { fill: var(--bg); }
+.frame { fill: var(--frame); stroke: var(--line); stroke-width: 1; }
+.epframe { fill: var(--ep); stroke: var(--ep-line); stroke-width: 1.2; }
+.zone { font-size: 11px; letter-spacing: .12em; fill: var(--muted); text-anchor: start; font-weight: 600; }
+.zsub { font-size: 11px; fill: var(--muted); text-anchor: start; }
+.box { fill: var(--box); stroke: var(--line); stroke-width: 1.5; }
+.boxoff { fill: var(--box); stroke: var(--off); stroke-width: 1.5; stroke-dasharray: 6 5; }
+.name { font-size: 13.5px; font-weight: 700; }
+.sub { font-size: 11px; fill: var(--muted); }
+.flow { stroke: var(--on); stroke-width: 1.8; fill: none; }
+.loop { stroke: var(--on); stroke-width: 1.4; fill: none; }
+.adds { stroke: var(--ep-line); stroke-width: 1.3; fill: none; stroke-dasharray: 3 4; }
+.hook { stroke: var(--off); stroke-width: 1.4; fill: none; stroke-dasharray: 3 4; }
+.lbl { font-size: 10.5px; fill: var(--muted); paint-order: stroke; stroke: var(--bg); stroke-width: 4px; stroke-linejoin: round; }
+.lblf { font-size: 10.5px; fill: var(--muted); paint-order: stroke; stroke: var(--frame); stroke-width: 4px; stroke-linejoin: round; }
+.hon { fill: var(--on); } .hep { fill: var(--ep-line); } .hoff { fill: var(--off); }
+</style>
+<defs><marker id="mon" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path class="hon" d="M0,0 L10,5 L0,10 z"/></marker><marker id="mep" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path class="hep" d="M0,0 L10,5 L0,10 z"/></marker><marker id="moff" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path class="hoff" d="M0,0 L10,5 L0,10 z"/></marker></defs>
+<rect class="bg" width="980" height="844"/>
+<rect class="frame" x="12" y="12" width="408" height="756" rx="12"/>
+<text class="zone" x="28" y="34">PHASES</text><text class="zsub" x="28" y="52">chosen by the controller</text>
+<rect class="epframe" x="620" y="12" width="336" height="756" rx="12"/>
+<text class="zone" x="636" y="34">THE ACTIVATION'S EPISODE</text><text class="zsub" x="636" y="52">grows as phases add to it; nothing is rewritten</text>
+<rect class="box" x="190" y="80" width="200" height="44" rx="10"/>
+<text class="name" x="290.0" y="107">Activation</text>
+<rect class="boxoff" x="190" y="150" width="200" height="44" rx="10"/>
+<text class="name" x="290.0" y="177">Recall</text>
+<rect class="box" x="190" y="220" width="200" height="44" rx="10"/>
+<text class="name" x="290.0" y="247">Understanding</text>
+<rect class="boxoff" x="190" y="290" width="200" height="44" rx="10"/>
+<text class="name" x="290.0" y="309">Investigating</text><text class="sub" x="290.0" y="325">in rounds</text>
+<rect class="boxoff" x="190" y="360" width="200" height="44" rx="10"/>
+<text class="name" x="290.0" y="387">Planning</text>
+<rect class="boxoff" x="190" y="430" width="200" height="44" rx="10"/>
+<text class="name" x="290.0" y="449">Barrier</text><text class="sub" x="290.0" y="465">waits for any pending recall</text>
+<rect class="boxoff" x="190" y="500" width="200" height="44" rx="10"/>
+<text class="name" x="290.0" y="527">Authorizing</text>
+<rect class="boxoff" x="190" y="570" width="200" height="44" rx="10"/>
+<text class="name" x="290.0" y="597">Acting</text>
+<rect class="boxoff" x="190" y="640" width="200" height="44" rx="10"/>
+<text class="name" x="290.0" y="659">Closing</text><text class="sub" x="290.0" y="675">verify and compose</text>
+<rect class="box" x="190" y="710" width="200" height="44" rx="22"/>
+<text class="name" x="290.0" y="737">Processing ends</text>
+<path class="flow" d="M290.0,124 L290.0,148" marker-end="url(#mon)"/>
+<path class="flow" d="M290.0,194 L290.0,218" marker-end="url(#mon)"/>
+<path class="flow" d="M290.0,264 L290.0,288" marker-end="url(#mon)"/>
+<path class="flow" d="M290.0,334 L290.0,358" marker-end="url(#mon)"/>
+<path class="flow" d="M290.0,404 L290.0,428" marker-end="url(#mon)"/>
+<path class="flow" d="M290.0,474 L290.0,498" marker-end="url(#mon)"/>
+<path class="flow" d="M290.0,544 L290.0,568" marker-end="url(#mon)"/>
+<path class="flow" d="M290.0,614 L290.0,638" marker-end="url(#mon)"/>
+<text class="lblf" x="298.0" y="632" style="text-anchor:start">after actions in the world</text>
+<path class="loop" d="M190,250 L158,250 Q150,250 150,258 L150,366 Q150,374 158,374 L188,374" marker-end="url(#mon)"/>
+<text class="lblf" transform="translate(145,312.0) rotate(-90)">nothing to find out</text>
+<path class="loop" d="M190,586 L126,586 Q118,586 118,578 L118,396 Q118,388 126,388 L188,388" marker-end="url(#mon)"/>
+<text class="lblf" transform="translate(113,487.0) rotate(-90)">an action failed</text>
+<path class="loop" d="M190,656 L98,656 Q90,656 90,648 L90,536 Q90,528 98,528 L188,528" marker-end="url(#mon)"/>
+<text class="lblf" transform="translate(85,592.0) rotate(-90)">the report to deliver</text>
+<path class="loop" d="M190,600 L68,600 Q60,600 60,608 L60,724 Q60,732 68,732 L188,732" marker-end="url(#mon)"/>
+<text class="lblf" transform="translate(55,666.0) rotate(-90)">reply delivered</text>
+<path class="loop" d="M390,370 L400,370 Q408,370 408,362 L408,332 Q408,324 400,324 L392,324" marker-end="url(#mon)"/>
+<text class="lbl" x="416" y="351.0" style="text-anchor:start">needs more facts</text>
+<rect class="box" x="640" y="80" width="276" height="44" rx="8"/><text class="name" style="font-weight:600;font-size:12.5px" x="778.0" y="107">The activation</text>
+<rect class="boxoff" x="640" y="150" width="276" height="44" rx="8"/><text class="name" style="font-weight:600;font-size:12.5px" x="778.0" y="177">Recalled memories and commitments</text>
+<rect class="box" x="640" y="220" width="276" height="44" rx="8"/><text class="name" style="font-weight:600;font-size:12.5px" x="778.0" y="247">Understanding, version 1, 2, …</text>
+<rect class="boxoff" x="640" y="290" width="276" height="44" rx="8"/><text class="name" style="font-weight:600;font-size:12.5px" x="778.0" y="317">Evidence</text>
+<rect class="boxoff" x="640" y="360" width="276" height="44" rx="8"/><text class="name" style="font-weight:600;font-size:12.5px" x="778.0" y="387">Plan</text>
+<rect class="boxoff" x="640" y="500" width="276" height="44" rx="8"/><text class="name" style="font-weight:600;font-size:12.5px" x="778.0" y="527">Authorizations</text>
+<rect class="boxoff" x="640" y="570" width="276" height="44" rx="8"/><text class="name" style="font-weight:600;font-size:12.5px" x="778.0" y="597">Effects, failures included</text>
+<rect class="boxoff" x="640" y="640" width="276" height="44" rx="8"/><text class="name" style="font-weight:600;font-size:12.5px" x="778.0" y="667">Report</text>
+<rect class="boxoff" x="640" y="710" width="276" height="44" rx="8"/><text class="name" style="font-weight:600;font-size:12.5px" x="778.0" y="737">Delivered reply</text>
+<path class="adds" d="M390,172 L638,172" marker-end="url(#mep)"/>
+<path class="adds" d="M390,242 L638,242" marker-end="url(#mep)"/>
+<path class="adds" d="M390,312 L638,312" marker-end="url(#mep)"/>
+<path class="adds" d="M390,382 L638,382" marker-end="url(#mep)"/>
+<path class="adds" d="M390,522 L638,522" marker-end="url(#mep)"/>
+<path class="adds" d="M390,592 L638,592" marker-end="url(#mep)"/>
+<path class="adds" d="M390,662 L638,662" marker-end="url(#mep)"/>
+<path class="adds" d="M390,602 C520,602 540,732 638,732" marker-end="url(#mep)"/>
+<text class="lbl" x="555.0" y="375">adds</text>
+<rect class="boxoff" x="438" y="197" width="150" height="40" rx="8"/><text class="name" style="font-size:12.5px" x="513.0" y="214">Recall hook</text><text class="sub" x="513.0" y="229">runs in parallel</text>
+<path class="hook" d="M640,248 C610,248 605,229 590,227" marker-end="url(#moff)"/>
+<path class="hook" d="M640,312 C600,312 610,233 590,233" marker-end="url(#moff)"/>
+<path class="hook" d="M588,205 C612,205 612,180 638,180" marker-end="url(#moff)"/>
+<path class="hook" d="M438,231 C415,231 410,238 392,238" marker-end="url(#moff)"/>
+<text class="lbl" x="543.0" y="189">set off by new versions and evidence</text>
+<text class="lbl" x="432" y="259" style="text-anchor:end">strong new candidate:</text><text class="lbl" x="432" y="272" style="text-anchor:end">understand again</text>
+<path class="loop" d="M778.0,768 L778.0,800 L236,800 L236,770" marker-end="url(#mon)"/>
+<text class="lbl" x="498.0" y="794">the controller reads the episode to choose what runs next</text>
+<text class="sub" x="964" y="834" style="text-anchor:end">dashed: not yet implemented</text>
+</svg>

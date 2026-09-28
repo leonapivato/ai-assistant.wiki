@@ -51,10 +51,7 @@ When you return through a client, a request can use that updated context. The br
 
 | Page | What you’ll understand |
 | --- | --- |
-| [Controller](https://github.com/leonapivato/ai-assistant/wiki/Controller) | How the hub takes an activation through its phases, and decides which runs next. |
-| [Planning](https://github.com/leonapivato/ai-assistant/wiki/Planning) | How advertised capabilities and evidence shape the work the hub proposes. |
-| [Execution](https://github.com/leonapivato/ai-assistant/wiki/Execution) | How plans lead to permitted work or a zero-step reply, with an honest account of the outcome. |
-| [Request lifecycle](https://github.com/leonapivato/ai-assistant/wiki/Request-lifecycle) | How one request travels from a conversation through the hub and back. |
+| [Controller](https://github.com/leonapivato/ai-assistant/wiki/Controller) | How the hub takes an activation through its phases, from recall and understanding through planning, authorizing and acting, and decides which runs next. |
 | [Activations](https://github.com/leonapivato/ai-assistant/wiki/Activations) | What happens when pushed input wakes the assistant, and whose input carries authority. |
 | [Channels](https://github.com/leonapivato/ai-assistant/wiki/Channels) | The path between a spoke and the hub, for input and replies. |
 
@@ -68,7 +65,7 @@ When you return through a client, a request can use that updated context. The br
 <details>
 <summary>Sources and verification</summary>
 
-The Planning and Execution links and division of responsibility were rechecked at [4e150836](https://github.com/leonapivato/ai-assistant/commit/4e150836f0a3b95352d36ce98bd41b123aecfef9), on 2026-09-10, against ADR-0211, ADR-0176 §6, and the orchestration loop and engine. The broader source review below retains its inspected revision.
+Explore deeper was updated on 2026-09-27: Planning, Authorizing and Acting are phases under the [Controller](https://github.com/leonapivato/ai-assistant/wiki/Controller) (owner, 2026-09-27), and the earlier Execution and Request lifecycle pages are retired. The broader source review below retains its inspected revision.
 
 Implementation inspected at [34b3f9e9](https://github.com/leonapivato/ai-assistant/commit/34b3f9e9cc9aec6af051e13fb0ce06bd1c3f2e63), on 2026-09-09.
 

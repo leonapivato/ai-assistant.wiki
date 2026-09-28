@@ -193,7 +193,7 @@ Some context comes from outside the hub's control, and it could contain text tha
 | Page | What you'll understand |
 | --- | --- |
 | [Channels](https://github.com/leonapivato/ai-assistant/wiki/Channels) | Where the input and its channel context come from. |
-| [Understanding the request](https://github.com/leonapivato/ai-assistant/wiki/Understanding-the-request) | How goal selection and the planner's interpretation work, which later processing still runs unchanged. |
+| [Stories](https://github.com/leonapivato/ai-assistant/wiki/Stories) | How the stories understanding links an activation into hold episodes together. |
 
 <details>
 <summary>Sources and verification</summary>

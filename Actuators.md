@@ -25,8 +25,8 @@ You ask the assistant to email a friend the plan for Saturday. It drafts the mes
 | Page | What you'll understand |
 | --- | --- |
 | [Sensors](https://github.com/leonapivato/ai-assistant/wiki/Sensors) | The other half: how the world comes into the hub. |
-| [Execution](https://github.com/leonapivato/ai-assistant/wiki/Execution) | How the hub carries out a plan's steps. |
-| [Permission and approval](https://github.com/leonapivato/ai-assistant/wiki/Permission-and-approval) | How a call is allowed, refused, or paused for your answer. |
+| [Acting](https://github.com/leonapivato/ai-assistant/wiki/Acting) | How the hub carries out a plan's steps. |
+| [Permission and approval](https://github.com/leonapivato/ai-assistant/wiki/Permission-and-approval) | How an action is allowed, refused, or asked about first. |
 
 <details>
 <summary>Sources and verification</summary>

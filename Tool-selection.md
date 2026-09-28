@@ -1,8 +1,8 @@
-[Home](https://github.com/leonapivato/ai-assistant/wiki) → [Hub](https://github.com/leonapivato/ai-assistant/wiki/Hub) → [Execution](https://github.com/leonapivato/ai-assistant/wiki/Execution) → **Tool selection**
+[Home](https://github.com/leonapivato/ai-assistant/wiki) → [Hub](https://github.com/leonapivato/ai-assistant/wiki/Hub) → [Controller](https://github.com/leonapivato/ai-assistant/wiki/Controller) → [Acting](https://github.com/leonapivato/ai-assistant/wiki/Acting) → **Tool selection**
 
 **How does a proposed step become a choice of one concrete tool?**
 
-Tool selection resolves the step's capability, finds tools that advertise it, checks whether they accept the proposed arguments, and ranks the eligible candidates. It selects a tool only when one candidate ranks ahead of every other. The selected tool then enters Execution's permission path.
+Tool selection resolves the step's capability, finds tools that advertise it, checks whether they accept the proposed arguments, and ranks the eligible candidates. It selects a tool only when one candidate ranks ahead of every other. The selected tool then goes to the permission check in [authorizing](https://github.com/leonapivato/ai-assistant/wiki/Authorizing).
 
 ## The map
 
@@ -30,7 +30,7 @@ flowchart TD
     style P fill:#dcfce7,stroke:#16a34a,color:#14532d
 ```
 
-Read downward. The three reporting exits select no tool and make no call. Selecting a tool also makes no call yet: authorization follows. This map opens one step of Execution; it does not choose the next step in a workflow.
+Read downward. The three reporting exits select no tool and make no call. Selecting a tool also makes no call yet: authorization follows. This map opens one step of acting; it does not choose the next step in a workflow.
 
 ## How it works
 
@@ -69,12 +69,12 @@ Booking B still needs the applicable permission checks. If a fourth eligible too
 
 | Result | Meaning |
 | --- | --- |
-| No capable tool | The resolved capability has no candidate. Execution records the corresponding skipped step. |
+| No capable tool | The resolved capability has no candidate. Acting records the corresponding skipped step. |
 | Invalid parameters | No candidate accepts the arguments, or evaluation failed. The step remains pending; no selection or permission decision is committed. |
 | Ambiguous capability | Several eligible tools share the best rank. The step remains pending with no committed selection or permission decision. |
-| Selected tool | One candidate won. Execution can construct the request and apply disclosure and permission checks. Selection grants no authorization. |
+| Selected tool | One candidate won. The hub can construct the request and apply disclosure and permission checks. Selection grants no authorization. |
 
-Once Execution records a selected call and its permission decision, refusal is not a reason to try the next candidate. Approval resumes the recorded work under its own checks. [Permission and approval](https://github.com/leonapivato/ai-assistant/wiki/Permission-and-approval) explains those paths within Execution.
+Once a selected call and its permission decision are recorded, refusal is not a reason to try the next candidate. An approval covers the parts its question showed and is checked again before acting. [Permission and approval](https://github.com/leonapivato/ai-assistant/wiki/Permission-and-approval) explains those paths.
 
 ## Related pages
 
@@ -92,5 +92,7 @@ Design and implementation inspected at [4e150836](https://github.com/leonapivato
 - [ADR-0144](https://github.com/leonapivato/ai-assistant/blob/4e150836f0a3b95352d36ce98bd41b123aecfef9/docs/adr/0144-selection-prefers-the-least-severe-capable-declaration-and-opens-no-question-of-its-own.md) §§1–7 defines the unique minimum, six comparison keys, residual tie, and separation from permission. It replaces ADR-0037 §1's original refusal whenever several tools match; multiplicity alone is no longer ambiguity.
 - [ADR-0145](https://github.com/leonapivato/ai-assistant/blob/4e150836f0a3b95352d36ce98bd41b123aecfef9/docs/adr/0145-arguments-are-checked-before-anyone-is-asked-and-one-dialect-is-read.md) §§1–4, 7, 9 places argument validation before ranking and permission. Its recorded amendment by ADR-0196 corrects depth-bound rationale, without changing these rules. Evaluation failure and an empty eligible set both produce `INVALID_PARAMETERS`; neither is a tool invocation failure.
 - Checked against [eligible_candidates, selection_key, and select](https://github.com/leonapivato/ai-assistant/blob/4e150836f0a3b95352d36ce98bd41b123aecfef9/src/ai_assistant/orchestration/selection.py) and [StepRunner.run and _select](https://github.com/leonapivato/ai-assistant/blob/4e150836f0a3b95352d36ce98bd41b123aecfef9/src/ai_assistant/orchestration/runner.py). Capability resolution is the ADR-0053 path retained by ADR-0211 §7, checked in [capability_alias](https://github.com/leonapivato/ai-assistant/blob/4e150836f0a3b95352d36ce98bd41b123aecfef9/src/ai_assistant/orchestration/capability_alias.py). A permission or egress refusal after selection belongs to the parent process, not one of this map's three exits.
+- Controller direction (owner, 2026-09-27): **Direction, not ratified.** The page moved under Acting and "Execution" became acting or authorizing; "approval resumes the recorded work" became an approval covering the parts its question showed, checked again before acting. Once ratified this would supersede ADR-0037's resumption of the recorded step (§§2–5).
+- Left open by the direction: where tool selection sits relative to authorizing (this page still selects before the permission check), and whether reads pass through it.
 
 </details>

@@ -6,7 +6,7 @@ The **controller** is the part of the hub that takes each [activation](https://g
 
 ![Phases in their usual order on the left: recall, understanding, planning (which waits for any pending recall), authorizing, acting on reads and acts, digesting outside content into evidence, closing (which also waits for any pending recall), and processing ends. Unstructured read results go to digesting, whose evidence returns to planning. Structured results, failed actions and effects while the plan has steps left return to planning. When the plan is done after actions in the world, acting leads to closing, whose report goes back through authorizing to be delivered, and a delivered reply or question ends processing. When an action needs approval, authorizing sends processing back to planning to ask. On the right, the activation's episode grows as each phase adds to it and is linked into its stories. A recall hook runs in parallel, set off by new understanding versions, read results, effects and evidence, adds recalled memories, and sends processing back to understanding only when a finding contests a reference. The controller reads the episode to choose what runs next.](images/controller-workflow.svg)
 
-*Open* [Recall](https://github.com/leonapivato/ai-assistant/wiki/Recall) · [Understanding](https://github.com/leonapivato/ai-assistant/wiki/Understanding-an-activation) · [Stories](https://github.com/leonapivato/ai-assistant/wiki/Stories)
+*Open* [Recall](https://github.com/leonapivato/ai-assistant/wiki/Recall) · [Understanding](https://github.com/leonapivato/ai-assistant/wiki/Understanding-an-activation) · [Planning](https://github.com/leonapivato/ai-assistant/wiki/Planning) · [Authorizing](https://github.com/leonapivato/ai-assistant/wiki/Authorizing) · [Acting](https://github.com/leonapivato/ai-assistant/wiki/Acting) · [Episodes](https://github.com/leonapivato/ai-assistant/wiki/Episodes) · [Stories](https://github.com/leonapivato/ai-assistant/wiki/Stories)
 
 ## The parts
 
@@ -43,9 +43,9 @@ The **controller** is the part of the hub that takes each [activation](https://g
 | --- | --- | --- | --- |
 | [Recall](https://github.com/leonapivato/ai-assistant/wiki/Recall) | What does the assistant already know that might bear on this? | None | Memories, with where each came from |
 | [Understanding](https://github.com/leonapivato/ai-assistant/wiki/Understanding-an-activation) | What is this activation? | One | Its meaning, settled references, the stories it belongs to, and what stays unresolved |
-| Planning | What should the assistant do? | One per round | A plan of reads, acts, timers, watches and where to reply; with nothing to do in the world, the reply itself |
-| Authorizing | Is each action allowed? | None | Authorizations, or a need to ask |
-| Acting | Run the authorized actions | None | Results and effects, each done, not done or unknown, and the delivered reply or question |
+| [Planning](https://github.com/leonapivato/ai-assistant/wiki/Planning) | What should the assistant do? | One per round | A plan of reads, acts, timers, watches and where to reply; with nothing to do in the world, the reply itself |
+| [Authorizing](https://github.com/leonapivato/ai-assistant/wiki/Authorizing) | Is each action allowed? | None | Authorizations, or a need to ask |
+| [Acting](https://github.com/leonapivato/ai-assistant/wiki/Acting) | Run the authorized actions | None | Results and effects, each done, not done or unknown, and the delivered reply or question |
 | Digesting | What does this outside content say? | One per unstructured result | Evidence |
 | Closing | Did it work, and what is the report? | One | A report checked against the evidence |
 
@@ -130,6 +130,9 @@ The user asks to book Riverside for Saturday if the weekend is dry. Recall bring
 | --- | --- |
 | [Understanding an activation](https://github.com/leonapivato/ai-assistant/wiki/Understanding-an-activation) | How the hub works out what an activation is from the context it has at hand. |
 | [Recall](https://github.com/leonapivato/ai-assistant/wiki/Recall) | How long-term memories are brought to hand for an activation, and how the recall hook keeps them current. |
+| [Planning](https://github.com/leonapivato/ai-assistant/wiki/Planning) | How the assistant decides what to do, in rounds. |
+| [Authorizing](https://github.com/leonapivato/ai-assistant/wiki/Authorizing) | How each proposed action is checked, by rule, before it runs. |
+| [Acting](https://github.com/leonapivato/ai-assistant/wiki/Acting) | How authorized actions run, and how their results are recorded. |
 | [Episodes](https://github.com/leonapivato/ai-assistant/wiki/Episodes) | What the record of one activation holds, and why it never changes once written. |
 | [Stories](https://github.com/leonapivato/ai-assistant/wiki/Stories) | How episodes that belong together are linked across activations. |
 | [Riverside example](https://github.com/leonapivato/ai-assistant/wiki/Riverside-example) | One situation followed across the phases. |

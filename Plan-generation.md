@@ -1,4 +1,4 @@
-[Home](https://github.com/leonapivato/ai-assistant/wiki) → [Hub](https://github.com/leonapivato/ai-assistant/wiki/Hub) → [Planning](https://github.com/leonapivato/ai-assistant/wiki/Planning) → **Plan generation**
+[Home](https://github.com/leonapivato/ai-assistant/wiki) → [Hub](https://github.com/leonapivato/ai-assistant/wiki/Hub) → [Controller](https://github.com/leonapivato/ai-assistant/wiki/Controller) → [Planning](https://github.com/leonapivato/ai-assistant/wiki/Planning) → **Plan generation**
 
 **How does the planner use the supplied information to produce a structured proposal?**
 
@@ -30,7 +30,7 @@ flowchart TD
     style H fill:#dcfce7,stroke:#16a34a,color:#14532d
 ```
 
-The small loop repairs an unusable response within one planner call. It gathers no new evidence. The [revision loop](https://github.com/leonapivato/ai-assistant/wiki/Plan-revision) on Planning instead calls the planner again after a read.
+The small loop repairs an unusable response within one planner call. It gathers no new evidence. [Planning](https://github.com/leonapivato/ai-assistant/wiki/Planning)'s rounds instead call the planner again when read results or evidence arrive.
 
 ## What the planner receives
 
@@ -42,7 +42,7 @@ A step names an intent, an abstract capability, and parameters. A proposal of no
 
 Code parses the response, assigns step and plan identifiers, and validates the resulting structure. The [read request definition](https://github.com/leonapivato/ai-assistant/wiki/Read-request) shows how model fields become typed asks. A malformed optional read is dropped and logged; usable asks can still survive. It does not force an otherwise valid plan into repair.
 
-**Structural validity does not establish executability.** An unsupported capability can survive parsing, and a parameters object can omit an argument that a selected tool requires. [Execution](https://github.com/leonapivato/ai-assistant/wiki/Execution) resolves capabilities, validates tool arguments, and checks permission.
+**Structural validity does not establish executability.** An unsupported capability can survive parsing, and a parameters object can omit an argument that a selected tool requires. [Tool selection](https://github.com/leonapivato/ai-assistant/wiki/Tool-selection) resolves capabilities and validates tool arguments, and [authorizing](https://github.com/leonapivato/ai-assistant/wiki/Authorizing) checks permission.
 
 If the plan itself cannot be built, the adapter sends validation feedback for a bounded repair attempt. Exhausting that allowance raises `PlanningError`; provider errors propagate as provider errors. Neither is converted into a successful zero-step plan.
 
@@ -80,7 +80,7 @@ The dates and party size are in the request, but the campsite identifier is not 
 
 The model proposes steps and a read in one response. The read asks about the owner's stored memories; it is not a booking step or a web search. The planner adapter turns the response into a plan, called `plan-1` here.
 
-The proposed booking is still missing a required argument. If it reaches Execution unchanged, argument validation must prevent the call under the illustrative tool contract above. A read request is not a condition that automatically makes a proposal safe to execute.
+The proposed booking is still missing a required argument. If it reaches acting unchanged, argument validation must prevent the call under the illustrative tool contract above. A read request is not a condition that automatically makes a proposal safe to execute.
 
 ### 2. Evidence returned
 
@@ -90,9 +90,9 @@ Suppose the permitted read completes and supplies this previously unseen memory 
 
 This is a readable excerpt, not a complete memory-record object. It identifies the previous campsite; it does not establish availability for the new dates or confirm a new reservation.
 
-With new evidence and room within the [revision limits](https://github.com/leonapivato/ai-assistant/wiki/Plan-revision), orchestration refreshes the capability list and calls the planner again. If no revision were allowed, the first plan would remain final; the missing argument would still need to be handled.
+The new evidence makes the next planning round due: orchestration refreshes the capability list and calls the planner again.
 
-### 3. Final plan handed to Execution
+### 3. The revised plan handed on
 
 The revised proposal includes the campsite identifier and requests no further read. After the planner adapter builds the plan and orchestration links it to its predecessor, the `ActionPlan` looks like this:
 
@@ -122,9 +122,9 @@ The revised proposal includes the campsite identifier and requests no further re
 
 The added `campsite_id` is the evidence's effect on the proposal. Code assigns the plan and step identifiers and timestamp; orchestration sets `supersedes`. Those values are not authored by the model. The goal stays the same, and the earlier plan remains part of the decision history.
 
-This artifact proposes a reservation. It contains no selected tool, permission decision, or successful booking result. Those belong to [Execution](https://github.com/leonapivato/ai-assistant/wiki/Execution#the-map).
+This artifact proposes a reservation. It contains no selected tool, permission decision, or successful booking result. Those belong to [authorizing](https://github.com/leonapivato/ai-assistant/wiki/Authorizing) and [acting](https://github.com/leonapivato/ai-assistant/wiki/Acting).
 
-Adding the confirmed booking to the calendar extends the example into [dependent work](https://github.com/leonapivato/ai-assistant/wiki/Execution#example). Its output-reference contract remains an open design detail, so the JSON above does not invent a way to encode that dependency.
+Adding the confirmed booking to the calendar extends the example into dependent work. Its output-reference contract remains an open design detail, so the JSON above does not invent a way to encode that dependency.
 
 
 ## Explore deeper
@@ -138,9 +138,9 @@ Adding the confirmed booking to the calendar extends the example into [dependent
 | Page | What you’ll understand |
 | --- | --- |
 | [Planner inputs](https://github.com/leonapivato/ai-assistant/wiki/Planner-inputs) | What information is supplied to each planning call. |
-| [Read servicing](https://github.com/leonapivato/ai-assistant/wiki/Read-servicing) | How the optional read request supplies evidence. |
-| [Plan revision](https://github.com/leonapivato/ai-assistant/wiki/Plan-revision) | How a second proposal replaces the first. |
-| [Execution](https://github.com/leonapivato/ai-assistant/wiki/Execution) | How proposed steps reach selection and permission checks. |
+| [Read servicing](https://github.com/leonapivato/ai-assistant/wiki/Read-servicing) | How acting runs the reads a plan chooses and returns their results. |
+| [Authorizing](https://github.com/leonapivato/ai-assistant/wiki/Authorizing) | How proposed actions are checked before they run. |
+| [Acting](https://github.com/leonapivato/ai-assistant/wiki/Acting) | How authorized actions are run and their results returned. |
 
 <details>
 <summary>Sources and verification</summary>
@@ -149,6 +149,8 @@ Implementation and governing clauses inspected at [4e150836](https://github.com/
 
 - **Generation and repair:** [ADR-0047](https://github.com/leonapivato/ai-assistant/blob/4e150836f0a3b95352d36ce98bd41b123aecfef9/docs/adr/0047-the-model-backed-planner.md) §§2–6, with [ADR-0071](https://github.com/leonapivato/ai-assistant/blob/4e150836f0a3b95352d36ce98bd41b123aecfef9/docs/adr/0071-strengthen-the-planner-envelope-extraction.md)'s extraction replacement and [ADR-0176](https://github.com/leonapivato/ai-assistant/blob/4e150836f0a3b95352d36ce98bd41b123aecfef9/docs/adr/0176-a-planner-may-decline-to-name-a-capability-and-the-decline-is-asserted-rather-than-empty.md)'s explicit zero-step envelope. Checked against [ModelBackedPlanner.plan, _build_plan, _require_steps, and _optional_read_request](https://github.com/leonapivato/ai-assistant/blob/4e150836f0a3b95352d36ce98bd41b123aecfef9/src/ai_assistant/planning/planner.py). The adapter's model-call allowance defaults to two attempts; this is distinct from ADR-0228's two calls to Planner.plan.
 - **Inputs:** [ADR-0211](https://github.com/leonapivato/ai-assistant/blob/4e150836f0a3b95352d36ce98bd41b123aecfef9/docs/adr/0211-the-planner-is-told-which-capabilities-exist-and-an-act-nothing-advertises-is-declined.md) §§1, 3–7 supplies names before each planner call. [ADR-0230](https://github.com/leonapivato/ai-assistant/blob/4e150836f0a3b95352d36ce98bd41b123aecfef9/docs/adr/0230-the-planner-names-a-file-it-was-shown-and-the-loop-fetches-it-into-the-supply.md) §3 supplies the same shown-file listing across the turn; [ADR-0240](https://github.com/leonapivato/ai-assistant/blob/4e150836f0a3b95352d36ce98bd41b123aecfef9/docs/adr/0240-the-planner-asks-by-window-and-label-and-an-empty-structured-read-sends-it-back-to-plan.md) §7 supplies empty structured-read facts on revision. Checked against [LearningLoop._planned](https://github.com/leonapivato/ai-assistant/blob/4e150836f0a3b95352d36ce98bd41b123aecfef9/src/ai_assistant/orchestration/loop.py) and the planner's prompt construction. No post-parse capability-membership filter or tool-argument schema is implied.
+- **Controller direction (owner, 2026-09-27): Direction, not ratified.** Read results and evidence make the next planning round due, replacing "room within the revision limits" and "if no revision were allowed, the first plan would remain final"; "Execution" is split into authorizing (permission) and acting (the run). Once ratified this would supersede ADR-0228's single revision (§§1, 4) and its final-plan rule.
+- **Left open by the direction:** how a step's dependency on an earlier result is represented (the example still invents no encoding), and where tool selection sits relative to authorizing.
 - **Example artifacts:** The two JSON blocks distinguish a model response from the built `ActionPlan`. Field structure was checked against [planner conversion](https://github.com/leonapivato/ai-assistant/blob/4e150836f0a3b95352d36ce98bd41b123aecfef9/src/ai_assistant/planning/planner.py), [core plan and read types](https://github.com/leonapivato/ai-assistant/blob/4e150836f0a3b95352d36ce98bd41b123aecfef9/src/ai_assistant/core/types.py), and [orchestration's revision stamping](https://github.com/leonapivato/ai-assistant/blob/4e150836f0a3b95352d36ce98bd41b123aecfef9/src/ai_assistant/orchestration/loop.py), under ADR-0014 §2, ADR-0226 §4, and ADR-0228 §5. [ADR-0145](https://github.com/leonapivato/ai-assistant/blob/4e150836f0a3b95352d36ce98bd41b123aecfef9/docs/adr/0145-arguments-are-checked-before-anyone-is-asked-and-one-dialect-is-read.md) §§1, 4 and the [step runner](https://github.com/leonapivato/ai-assistant/blob/4e150836f0a3b95352d36ce98bd41b123aecfef9/src/ai_assistant/orchestration/runner.py) ground the rejection of missing required arguments. The booking capability, its parameter contract, returned memory, identifiers, and timestamp are illustrative. JSON syntax was checked; this is not a captured planner run, booking integration, or dependent-workflow test.
 
 </details>

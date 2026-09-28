@@ -53,18 +53,18 @@
   <!-- phases -->
   <rect class="group" x="354" y="18" width="382" height="226" rx="14"/>
   <text class="grouplabel" x="545" y="44">PHASES · EACH DOES ONE JOB</text>
-  <rect class="pill" x="370" y="58" width="176" height="32" rx="16"/><text class="item" x="458" y="79">Recall</text>
-  <rect class="pill" x="560" y="58" width="176" height="32" rx="16"/><text class="item" x="648" y="79">Understanding</text>
-  <rect class="pill" x="370" y="100" width="176" height="32" rx="16"/><text class="item" x="458" y="121">Planning</text>
-  <rect class="pill" x="560" y="100" width="176" height="32" rx="16"/><text class="item" x="648" y="121">Authorizing</text>
-  <rect class="pill" x="370" y="142" width="176" height="32" rx="16"/><text class="item" x="458" y="163">Acting</text>
-  <rect class="pill" x="560" y="142" width="176" height="32" rx="16"/><text class="item" x="648" y="163">Digesting</text>
-  <rect class="pill" x="370" y="184" width="176" height="32" rx="16"/><text class="item" x="458" y="205">Closing</text>
+  <rect class="pill" x="368" y="58" width="170" height="32" rx="16"/><text class="item" x="453" y="79">Recall</text>
+  <rect class="pill" x="552" y="58" width="170" height="32" rx="16"/><text class="item" x="637" y="79">Understanding</text>
+  <rect class="pill" x="368" y="100" width="170" height="32" rx="16"/><text class="item" x="453" y="121">Planning</text>
+  <rect class="pill" x="552" y="100" width="170" height="32" rx="16"/><text class="item" x="637" y="121">Authorizing</text>
+  <rect class="pill" x="368" y="142" width="170" height="32" rx="16"/><text class="item" x="453" y="163">Acting</text>
+  <rect class="pill" x="552" y="142" width="170" height="32" rx="16"/><text class="item" x="637" y="163">Digesting</text>
+  <rect class="pill" x="368" y="184" width="170" height="32" rx="16"/><text class="item" x="453" y="205">Closing</text>
 
   <!-- controller runs a phase -->
   <path class="arrow" d="M230,222 C280,222 300,150 350,150" marker-end="url(#a)"/>
-  <text class="label" x="292" y="160">runs the phase</text>
-  <text class="label" x="292" y="176">that is due</text>
+  <text class="label" x="282" y="128">runs the phase</text>
+  <text class="label" x="282" y="144">that is due</text>
 
   <!-- phase adds to episode -->
   <path class="arrow" d="M545,244 L545,346" marker-end="url(#a)"/>
@@ -77,6 +77,6 @@
 
   <!-- rules read the episode -->
   <path class="arrow" d="M354,390 C300,390 280,280 234,280" marker-end="url(#a)"/>
-  <text class="label" x="292" y="382">read by</text>
-  <text class="label" x="292" y="398">the rules</text>
+  <text class="label" x="296" y="424">read by</text>
+  <text class="label" x="296" y="440">the rules</text>
 </svg>

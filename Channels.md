@@ -71,7 +71,7 @@ A text chat about a camping trip is open on a phone and a laptop: one channel, r
 
 Checked against [851200b5](https://github.com/leonapivato/ai-assistant/commit/851200b5) on 2026-09-28.
 
-- A channel as a medium that carries all input and output, held by the hub, each instance as separate as a sense, kinds sharing rules, the window as its echoic memory,  the input never naming its channel, text inside the hub: **Direction, not ratified** (owner, 2026-09-28). The redesign is tracked on [#2578](https://github.com/leonapivato/ai-assistant/issues/2578); for now only text channels are supported, and voice returns when a channel's medium can sense and produce speech.
+- A channel as a medium that carries all input and output, held by the hub, each instance as separate as a sense, kinds sharing rules, the window as its echoic memory, the input never naming its channel, text inside the hub: **Direction, not ratified** (owner, 2026-09-28). The redesign is tracked on [#2578](https://github.com/leonapivato/ai-assistant/issues/2578); for now only text channels are supported, and voice returns when a channel's medium can sense and produce speech.
 - What is built ([ADR-0274](https://github.com/leonapivato/ai-assistant/blob/851200b5/docs/adr/0274-channel-input-and-reply-contract.md)):
   - A channel identity is a type and an instance, and conveys no authority, audience, modality or memory ownership (§2): **Built**.
   - Two types, `conversation` and `informational_event`, each dispatching a fixed processing policy (§2, §4); an informational event returns one summary and no reply (§7). The direction replaces per-type pipelines with the controller, and events become activations like any other.

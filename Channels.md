@@ -50,7 +50,7 @@ One device can carry channels of both sorts.
 
 - **The channel carries the input; the input never names its channel.** Which channel an input is on follows from what carried it, so where something came from is stated by the hub, never by its content.
 - **All output leaves on a channel.** Replying, asking, notifying, searching and booking are all output on some channel, and what that channel declares about who perceives it applies to every one.
-- **A channel's identity grants nothing.** It says where input came from, not what the input may authorize. Only the user's own input carries [authority](https://github.com/leonapivato/ai-assistant/wiki/Controller#authority).
+- **A channel's identity grants nothing.** It says where input came from, not what the input may authorize. Only the user's own input carries [authority](https://github.com/leonapivato/ai-assistant/wiki/Authorizing#authority).
 - **Channels do not share memory.** Each window holds only what its own channel carried. What connects channels is the rest of the assistant's memory: the [episode window](https://github.com/leonapivato/ai-assistant/wiki/Episode-window), [recall](https://github.com/leonapivato/ai-assistant/wiki/Recall) and [stories](https://github.com/leonapivato/ai-assistant/wiki/Stories).
 - **A channel outlives its devices.** Several devices can reach one channel, one device can reach several channels, and a channel with no device attached still exists; nothing can reach it until one returns.
 - **Inside the hub, everything is text.** Turning speech, images or other signals into input, and output into them, belongs to the channel's medium.

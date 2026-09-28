@@ -48,7 +48,7 @@ If the plan itself cannot be built, the adapter sends validation feedback for a 
 
 ## Example
 
-Consider the campsite request from [Planning](https://github.com/leonapivato/ai-assistant/wiki/Planning#example):
+Consider the campsite request from the [Riverside example](https://github.com/leonapivato/ai-assistant/wiki/Riverside-example):
 
 > Reserve the campsite we used last summer for September 19–20, 2026, for two people.
 

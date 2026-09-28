@@ -49,7 +49,7 @@ Planning never starts while a [recall hook](https://github.com/leonapivato/ai-as
 - **It proposes; it never permits.** A plan grants nothing. Whether each action may run is authorizing's decision, by rule.
 - **It never reads raw outside content.** It sees outside content only through [understanding's](https://github.com/leonapivato/ai-assistant/wiki/Understanding-an-activation) and digesting's records, which keep the mark of where the content came from. It may ask a digest a specific question.
 - **It takes up what the story holds.** When a story holds an earlier plan, planning takes it up, changes it or drops it, the way a human remembers what they meant to do and reconsiders it.
-- **It asks about what it had to choose.** A direct instruction covers the values the user stated or that are obvious from context; anything material planning had to choose is asked about first. The approval question is generated from the parts and limits the plan shows (see [Authority](https://github.com/leonapivato/ai-assistant/wiki/Controller#authority)).
+- **It asks about what it had to choose.** A direct instruction covers the values the user stated or that are obvious from context; anything material planning had to choose is asked about first. The approval question is generated from the parts and limits the plan shows (see [Authority](https://github.com/leonapivato/ai-assistant/wiki/Authorizing#authority)).
 - **Asking what the user means and asking whether to act are different questions.** One settles the request; the other grants authority for an action.
 - **It cites what it relies on,** by the labels the hub supplied.
 

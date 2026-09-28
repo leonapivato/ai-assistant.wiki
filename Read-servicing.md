@@ -84,7 +84,7 @@ A source returning a typed failure is different from servicing itself failing pa
 
 ## Example
 
-In a variation of the [campsite example](https://github.com/leonapivato/ai-assistant/wiki/Planning#example), suppose the planner is shown a trip-notes file and requests both that file and a stored-record query for last summer's reservation. The hub handles the file first, skips the three unrequested kinds, then handles the query. The planner is not called between the two reads.
+In a variation of the [campsite example](https://github.com/leonapivato/ai-assistant/wiki/Riverside-example), suppose the planner is shown a trip-notes file and requests both that file and a stored-record query for last summer's reservation. The hub handles the file first, skips the three unrequested kinds, then handles the query. The planner is not called between the two reads.
 
 If the file is refused, the query can still return the campsite identifier `PR-07`. If the query instead suffers a handled servicing failure, any new record from the file is discarded too. Successful evidence can inform the next planning round; it confirms neither current availability nor a new reservation.
 

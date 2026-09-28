@@ -57,7 +57,7 @@ A move never undoes what already happened. When an action relied on a link that 
 | --- | --- |
 | **[Recall](https://github.com/leonapivato/ai-assistant/wiki/Recall)** | The memories the story's earlier episodes cited, followed by link rather than searched for, so a short reply such as "yes, same as before" reaches what the question was built on |
 | **Planning** | The earlier plans, questions and answers of the matter, to take up, change or drop |
-| **Authorizing** | The story's current approvals, computed by rule from its links (see [Authority](https://github.com/leonapivato/ai-assistant/wiki/Controller#authority)) |
+| **Authorizing** | The story's current approvals, computed by rule from its links (see [Authority](https://github.com/leonapivato/ai-assistant/wiki/Authorizing#authority)) |
 | **Timers and watches** | The whole matter when they fire, including anything said since they were set |
 | **The observer** | Experiences with their context instead of isolated episodes, and the change log's corrections |
 | **The user** | An answer to "what is the assistant working on?": the open stories and their pending timers and watches |

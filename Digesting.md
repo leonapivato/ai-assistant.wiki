@@ -1,0 +1,40 @@
+[Home](https://github.com/leonapivato/ai-assistant/wiki) → [Hub](https://github.com/leonapivato/ai-assistant/wiki/Hub) → [Controller](https://github.com/leonapivato/ai-assistant/wiki/Controller) → **Digesting**
+
+## What does digesting do?
+
+**Digesting** is the phase that reads outside content a read brought back, such as a web page, and turns it into **evidence**: what the content says that bears on the activation, marked with where it came from. It is one of the two readers that see raw outside content, alongside [understanding](https://github.com/leonapivato/ai-assistant/wiki/Understanding-an-activation), and it cannot choose actions. [Planning](https://github.com/leonapivato/ai-assistant/wiki/Planning) sees the evidence, never the raw content.
+
+```mermaid
+flowchart LR
+    X["Acting<br/>an unstructured read result"] --> D["Digesting<br/>one call per result"]
+    D -->|"evidence, marked<br/>with its source"| P["Planning"]
+    click X "https://github.com/leonapivato/ai-assistant/wiki/Acting"
+    click P "https://github.com/leonapivato/ai-assistant/wiki/Planning"
+    classDef unbuilt stroke-dasharray: 5 5
+    class D unbuilt
+```
+
+## Rules
+
+- **It cannot choose actions.** What it produces is evidence, which planning may use and authorizing still checks.
+- **One call per unstructured result.** Several pages are digested in parallel. Structured results, such as a forecast, skip digesting and go straight to planning.
+- **The mark of where it came from stays.** Evidence carries the source it was drawn from, so outside content never passes as the user's own words.
+- **Planning may ask it a specific question** about a result it has digested.
+
+## Related pages
+
+| Page | What you'll understand |
+| --- | --- |
+| [Acting](https://github.com/leonapivato/ai-assistant/wiki/Acting) | Where read results come from. |
+| [Model calls](https://github.com/leonapivato/ai-assistant/wiki/Model-calls) | Why outside content reaches only understanding and digesting. |
+| [Outside-content lineage](https://github.com/leonapivato/ai-assistant/wiki/Outside-content-lineage) | How the hub tracks where content came from. |
+
+<details>
+<summary>Sources and verification</summary>
+
+Checked against [851200b5](https://github.com/leonapivato/ai-assistant/commit/851200b5) on 2026-09-28.
+
+- Digesting as a phase, one call per unstructured result, evidence to planning, and planning never reading raw outside content: **Direction, not ratified** (owner, 2026-09-26 and 2026-09-27). Its details are left to the phase's design ([#2593](https://github.com/leonapivato/ai-assistant/issues/2593)).
+- Nothing like it is built: today a serviced read's result goes into the planner's supply ([ADR-0226](https://github.com/leonapivato/ai-assistant/blob/851200b5/docs/adr/0226-the-planner-names-one-more-read-beside-its-plan-and-the-loop-services-it-into-the-supply.md)).
+
+</details>

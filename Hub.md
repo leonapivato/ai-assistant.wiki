@@ -28,7 +28,7 @@ The boxes inside the hub group the hub's responsibilities. Arrows show requests,
 | Part | What it owns or coordinates |
 | --- | --- |
 | **Client access** | Accepts admitted spoke connections, exposes the hub's operations, and carries requests, responses, and deliveries over those connections. |
-| **[Controller](https://github.com/leonapivato/ai-assistant/wiki/Controller)** | Takes each activation through its phases, such as understanding it, planning, checking permission, executing and composing an answer, and decides by rules which phase runs next. This is where the assistant's workflow lives. |
+| **[Controller](https://github.com/leonapivato/ai-assistant/wiki/Controller)** | Chooses, by rules, which phase runs next for each activation and when processing ends. The phases, such as understanding, planning and acting, are its children; this is where the assistant's workflow lives. |
 | **Knowledge and records** | Keeps memories and preferences, conversation history, stored plans, grants, notifications, and records of decisions and outcomes. These have their own retention and deletion rules. |
 | **Capability access** | Connects the workflow to configured information sources, language models, and tools. Reading, disclosure, and action follow the rules applicable to each capability. |
 | **Background work** | Starts configured operations between interactions, including source updates, learning from conversations, notification reconsideration, and maintenance. It runs outside any activation, reading sources through capability access and writing to the hub's records. |
@@ -51,7 +51,7 @@ When you return through a client, a request can use that updated context. The br
 
 | Page | What you’ll understand |
 | --- | --- |
-| [Controller](https://github.com/leonapivato/ai-assistant/wiki/Controller) | How the hub takes an activation through its phases, from recall and understanding through planning, authorizing and acting, and decides which runs next. |
+| [Controller](https://github.com/leonapivato/ai-assistant/wiki/Controller) | How the hub chooses which phase runs next for an activation, and the phases it chooses among. |
 | [Activations](https://github.com/leonapivato/ai-assistant/wiki/Activations) | What happens when pushed input wakes the assistant, and whose input carries authority. |
 | [Channels](https://github.com/leonapivato/ai-assistant/wiki/Channels) | The path between a spoke and the hub, for input and replies. |
 

@@ -14,6 +14,8 @@ flowchart LR
     click Z "https://github.com/leonapivato/ai-assistant/wiki/Authorizing"
     click P "https://github.com/leonapivato/ai-assistant/wiki/Planning"
     click S "https://github.com/leonapivato/ai-assistant/wiki/Stories"
+    click D "https://github.com/leonapivato/ai-assistant/wiki/Digesting"
+    click C "https://github.com/leonapivato/ai-assistant/wiki/Closing"
     classDef unbuilt stroke-dasharray: 5 5
     class D,C,S unbuilt
 ```

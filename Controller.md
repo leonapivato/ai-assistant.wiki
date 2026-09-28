@@ -2,9 +2,7 @@
 
 ## What is the controller?
 
-Handling an [activation](https://github.com/leonapivato/ai-assistant/wiki/Activations) takes several separate jobs, each done by a **phase**: recalling what is relevant, understanding it, planning, authorizing, acting, digesting what comes back and closing. The **controller** is the part of the hub that decides which phase runs next and when processing is done, much like the part of a human mind that decides what to attend to next. It keeps asking one question: given everything the activation's [episode](https://github.com/leonapivato/ai-assistant/wiki/Episodes) records so far, what is due next? When a phase is due, the controller runs it; the phase adds what it found to the episode and hands back. When nothing is due, processing ends and the channel the activation arrived on gets what it is owed.
-
-The controller does none of the work and never calls a model. Every choice is a fixed rule that reads what the phases produced, so its behaviour is predictable, each choice can be explained, and nothing inside an activation can steer it. The phases do the thinking and the doing; the controller decides what comes next and makes sure processing stops.
+Handling an [activation](https://github.com/leonapivato/ai-assistant/wiki/Activations) takes several separate jobs, each done by a **phase**. The **controller** is the part of the hub that decides which phase runs next and when processing is done, much like the part of a human mind that decides what to attend to next. It does none of the work itself, and it decides by fixed rules, never by a model.
 
 ```mermaid
 flowchart LR
@@ -17,17 +15,20 @@ flowchart LR
     click E "https://github.com/leonapivato/ai-assistant/wiki/Episodes"
 ```
 
-## How it chooses
+## It only chooses
 
-| Principle | What it means |
-| --- | --- |
-| **Models propose, rules decide** | Where a choice needs judgment, a phase makes that judgment and the rule reads its outcome. |
-| **Readiness, not a script** | The controller runs whatever is due, so it can skip a phase with nothing to do, run one again, or go back when a later phase learns something that changes an earlier result. |
-| **Rules read results, not history** | A rule asks whether what a phase would produce is missing, not whether the phase has run, so a later rule that makes a phase due again changes nothing else. |
-| **A fixed default on failure** | A phase that fails or runs out of time has a fixed default, such as ending processing, so a broken model call never leaves the controller to guess. |
-| **Every choice is recorded** | The episode keeps each phase the controller ran, the rule that made it due and how it ended, closed by the rule that ended processing. |
+The controller keeps asking what is due next, given what the activation's [episode](https://github.com/leonapivato/ai-assistant/wiki/Episodes) records so far. A phase that is due runs, adds what it found to the episode and hands back; the controller never does a phase's work. The episode keeps each phase the controller ran, the rule that made it due and how it ended, closed by the rule that ended processing.
 
-## What makes a phase due
+## It decides by rules
+
+- **No model call.** Every choice is a fixed rule that reads what the phases produced, so the controller is predictable, each choice can be explained, and nothing written inside an activation can steer it.
+- **Judgment lives in phases.** Where a choice needs judgment, a phase makes that judgment and the rule reads its outcome.
+- **Rules read results, not history.** A rule asks whether what a phase would produce is missing, not whether the phase has run, so a later rule that makes a phase due again changes nothing else.
+- **A fixed default on failure.** A phase that fails or runs out of time has a fixed default, such as ending processing, so a broken model call never leaves the controller to guess.
+
+## The order is not fixed
+
+The controller runs whatever is due, so it can skip a phase with nothing to do, run one again, or go back when a later phase learns something that changes an earlier result.
 
 | When the episode gains | What becomes due |
 | --- | --- |
@@ -45,16 +46,7 @@ Two rules hold a phase back:
 - **Planning and closing wait for the recall hook.** They never start while a hook run is pending, so nothing can appear during planning that the plan missed.
 - **Outside content can skip planning.** When the input is outside content, such as an email, and understanding links it to no [story](https://github.com/leonapivato/ai-assistant/wiki/Stories) and finds nothing that needs the user, planning is not due.
 
-## What it owes the channel
-
-The controller reads two things each [channel](https://github.com/leonapivato/ai-assistant/wiki/Channels) declares:
-
-| What a channel declares | What the controller does with it |
-| --- | --- |
-| What a finished activation owes it | Makes sure it is delivered: a text chat is owed a reply; an inbox is owed nothing, though the user may be notified; a timer is owed what its story's plan calls for |
-| Who may perceive its output | Holds everything sent there to it, so nothing private goes out where others may perceive it |
-
-## How processing ends
+## It always ends
 
 | Guard | What it does |
 | --- | --- |
@@ -62,6 +54,15 @@ The controller reads two things each [channel](https://github.com/leonapivato/ai
 | **Start deadline** | After it, no new action begins. |
 | **Finish deadline** | Comes later, leaving room for running actions, closing and the reply. |
 | **Fixed message** | An owed reply is never dropped: when processing cannot finish on a channel that is owed a reply, the controller delivers a fixed message without a model call, listing any effects that did happen. |
+
+### What the channel declares
+
+The controller reads two things each [channel](https://github.com/leonapivato/ai-assistant/wiki/Channels) declares:
+
+| What a channel declares | What the controller does with it |
+| --- | --- |
+| What a finished activation owes it | Makes sure it is delivered: a text chat is owed a reply; an inbox is owed nothing, though the user may be notified; a timer is owed what its story's plan calls for |
+| Who may perceive its output | Holds everything sent there to it, so nothing private goes out where others may perceive it |
 
 ## Example
 

@@ -6,20 +6,19 @@ The **episode window** is what the assistant has been doing lately, across every
 
 ## What it holds
 
-Each episode in the window shows where it arrived, when, what came in, what the assistant replied, how its processing ended, and what the assistant understood at the time. That earlier understanding is marked as provisional, what the assistant *understood then*, never an established fact. An episode from an event channel is a report received, never something the user said or the assistant did.
+Each episode in the window shows where it arrived, when, what came in, what the assistant replied, how its processing ended, and what the assistant understood at the time. That earlier understanding is marked as provisional, what the assistant *understood then*, never an established fact. An episode whose input was outside content, such as an email arriving on an inbox, is a report received, never something the user said or the assistant did.
 
 Some things about an earlier episode never reach the window. They are the context that was attached to it, its links to other records, its identifiers and its earlier versions of understanding beyond the latest.
 
 ## How it is chosen
 
-The window is a small set of the most recent episodes, taken across all channels with no channel or status filter. There is no cut-off by age. Each episode carries its time instead, and weighing how much a day-old episode still matters is part of understanding. Episodes that other parts of the assistant leave out, such as reports that arrived as events, are included here, because connecting them is what this window is for.
+The window is a small set of the most recent episodes, taken across all channels with no channel or status filter. There is no cut-off by age. Each episode carries its time instead, and weighing how much a day-old episode still matters is part of understanding. Episodes that other parts of the assistant leave out, such as reports of outside content, are included here, because connecting them is what this window is for.
 
 The choice of method is kept easy to change. It can move from a count to a time span, mix channels, or add a budget, without changing what the window is. Some things would change what it is, and so stay fixed. It is always bounded, always spans every channel, never ranks episodes by how well they match the input, never uses a model to choose, and holds episodes and nothing else.
 
 ## Rules
 
-- **Audience comes first.** Episodes pass through the user's audience rules before anything reads them, so on a turn that anyone nearby might hear, private episodes are held back.
-- **Spoken activations get no episode window.** Speech is treated as possibly heard by anyone nearby, so nothing from other channels reaches it.
+- **Audience comes first.** Episodes pass through the audience rules before anything reads them, according to who the activation's [channel](https://github.com/leonapivato/ai-assistant/wiki/Channels) declares may perceive its output. On a channel that others might perceive, private episodes are held back.
 - **One exchange counts once.** An episode that is also an item in the [channel window](https://github.com/leonapivato/ai-assistant/wiki/Channel-window) is shown there, not here.
 
 ## Related pages
@@ -28,6 +27,8 @@ The choice of method is kept easy to change. It can move from a count to a time 
 | --- | --- |
 | [Channel window](https://github.com/leonapivato/ai-assistant/wiki/Channel-window) | Continuity within one channel, next to this window's continuity across channels. |
 | [Activations](https://github.com/leonapivato/ai-assistant/wiki/Activations) | What an activation and its episode are. |
+| [Episodes](https://github.com/leonapivato/ai-assistant/wiki/Episodes) | What an episode holds, of which the window shows a part. |
+| [Channels](https://github.com/leonapivato/ai-assistant/wiki/Channels) | What a channel declares, including who may perceive its output. |
 
 <details>
 <summary>Sources and verification</summary>
@@ -36,7 +37,7 @@ Checked against [82bfcbe0](https://github.com/leonapivato/ai-assistant/commit/82
 
 - What each episode shows, and what it leaves out: **Built**, [ADR-0276](https://github.com/leonapivato/ai-assistant/blob/82bfcbe0/docs/adr/0276-an-activation-is-understood-before-it-is-associated-and-the-understanding-is-retained-with-its-episode.md) §4 (the projection), [`_EpisodeProjection`](https://github.com/leonapivato/ai-assistant/blob/82bfcbe0/src/ai_assistant/orchestration/understanding.py). Only the latest understanding's meaning, ground and unresolved matters are shown.
 - How it is chosen: **Built**, ADR-0276 §4. The initial selector ([`RecentEpisodes`](https://github.com/leonapivato/ai-assistant/blob/82bfcbe0/src/ai_assistant/orchestration/understanding.py#L200)) takes the `UNDERSTANDING_EPISODE_LIMIT` = 10 most recent episodes by occurrence. There is no age horizon, and no eligibility filter (ADR-0275 §7's flag is superseded for this read). The walls that fix what it is (bounded, all channels, no relevance ranking, no model, episodes only) are ADR-0276 §4. A different selector inside them needs no new ADR.
-- Audience filtering: **Built**, ADR-0276 §4. Spoken activations get no window: **Built**, ADR-0276 §4 reading ADR-0250 §15.
+- Audience filtering: **Built**, ADR-0276 §4. In the code the one case that withholds anything is a spoken activation, which gets no window at all (ADR-0276 §4 reading ADR-0250 §15). Reading the audience from what the channel declares, with spoken input a channel of its own medium: **Direction, not ratified** (owner, 2026-09-28; [Channels](https://github.com/leonapivato/ai-assistant/wiki/Channels), #2578). Spoken input is refused for now (M38).
 - Same exchange once: **Built**, ADR-0276 §3.
 - Ideas under the owner's review on [#2561](https://github.com/leonapivato/ai-assistant/issues/2561) (not in this page's prose): selection by time with salience, and keeping questions the assistant is still waiting on in the window.
 

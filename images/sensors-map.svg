@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 340" width="760" height="340" role="img" aria-labelledby="t d">
   <title id="t">External and internal sensors</title>
-  <desc id="d">An external sensor, outside the hub, reaches the hub over a channel in three ways: it can push its input, ring a doorbell, or be pulled. The doorbell and the pull are decided but not built. An internal sensor sits inside the hub, which pulls from it directly without a channel.</desc>
+  <desc id="d">Channels sit inside the hub. An external sensor, outside the hub, reaches a channel in three ways: it can push its input, ring a doorbell, or be pulled. The doorbell and the pull are decided but not built. An internal sensor sits inside the hub, and its input also arrives on a channel.</desc>
   <style>
     :root { --bg:#ffffff; --ink:#0f172a; --muted:#475569; --line:#94a3b8;
             --hub:#dbeafe; --hub-line:#2563eb; --hub-ink:#172554;
@@ -35,21 +35,24 @@
 
   <text class="zone" x="130" y="40">OUTSIDE THE HUB</text>
   <rect class="box" x="40" y="126" width="180" height="76" rx="12"/>
-  <text class="name" x="130" y="169">External sensor</text>
+  <text class="name" x="130" y="160">External sensor</text>
+  <text class="sub" x="130" y="180">on a spoke</text>
 
-  <rect class="chan" x="220" y="106" width="232" height="116" rx="4"/>
-  <text class="chanlabel" x="336" y="96">CHANNEL</text>
+  <circle class="hub" cx="560" cy="164" r="150"/>
+  <text class="hubname" x="560" y="52">HUB</text>
 
-  <circle class="hub" cx="580" cy="164" r="140"/>
-  <text class="hubname" x="580" y="70">HUB</text>
-  <rect class="inner" x="505" y="130" width="150" height="68" rx="12"/>
-  <text class="name" x="580" y="160">Internal sensor</text>
-  <text class="sub" x="580" y="180">pulled directly</text>
+  <rect class="chan" x="432" y="110" width="88" height="110" rx="4"/>
+  <text class="chanlabel" x="476" y="100">CHANNELS</text>
 
-  <text class="lbl" x="336" y="128">push</text>
-  <line class="push" x1="222" y1="136" x2="438" y2="136" marker-end="url(#hp)"/>
-  <text class="lbloff" x="336" y="160">doorbell · not built</text>
-  <line class="off" x1="222" y1="168" x2="438" y2="168" marker-end="url(#ho)"/>
-  <text class="lbloff" x="336" y="192">pull · not built</text>
-  <line class="off" x1="222" y1="200" x2="438" y2="200" marker-end="url(#ho)"/>
+  <rect class="inner" x="560" y="134" width="130" height="60" rx="12"/>
+  <text class="name" x="625" y="161">Internal sensor</text>
+  <text class="sub" x="625" y="180">inside the hub</text>
+  <line class="push" x1="560" y1="164" x2="524" y2="164" marker-end="url(#hp)"/>
+
+  <text class="lbl" x="326" y="128">push</text>
+  <line class="push" x1="222" y1="136" x2="428" y2="136" marker-end="url(#hp)"/>
+  <text class="lbloff" x="326" y="160">doorbell · not built</text>
+  <line class="off" x1="222" y1="168" x2="428" y2="168" marker-end="url(#ho)"/>
+  <text class="lbloff" x="326" y="192">pull · not built</text>
+  <line class="off" x1="222" y1="200" x2="428" y2="200" marker-end="url(#ho)"/>
 </svg>

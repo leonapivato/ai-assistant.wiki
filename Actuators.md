@@ -1,40 +1,63 @@
 [Home](https://github.com/leonapivato/ai-assistant/wiki) → **Actuators**
 
-**How do the assistant's decisions leave the hub?**
+## What is an actuator?
 
-An **actuator** carries a decision from the hub out into the world. Most actuators run inside the hub. Today every [spoke](https://github.com/leonapivato/ai-assistant/wiki/External-sensors#connect) carries a conversation, so writing the reply is the one action that happens at the edge.
+An **actuator** is anything that carries output from the hub out into the world. It takes what a [channel](https://github.com/leonapivato/ai-assistant/wiki/Channels) carries out and acts on it; an actuator never takes output from the rest of the hub directly, so what the channel declares about who perceives its output applies to everything an actuator does.
 
-## Actuators today
+There are two kinds, by where they run:
 
-| Actuator | What it does |
-| --- | --- |
-| **A conversation** | Writes the reply, including questions and approval requests, to the command line, the browser, or voice. |
-| **Email** | Sends a message from a connected account, when one is configured. |
-| **Booking** | Quotes and makes a booking. Simulated: it reaches no real provider and moves no money. |
+- An **internal actuator** runs inside the hub and reaches a service over the network itself.
+- An **external actuator**, the hub's voice and hands, runs outside the hub, on a spoke, and receives its output over a connection the spoke opened.
 
-## Permission
+```mermaid
+flowchart LR
+    subgraph H["Hub"]
+        CO["Controller<br/>acting"] --> CH(["Channel"])
+        CH --> IA["Internal actuator"]
+    end
+    IA --> SV["A service<br/>email, booking"]
+    CH --> EA["External actuator<br/>on a spoke"]
+    EA --> U["The user<br/>a screen, a speaker"]
+    click CH "https://github.com/leonapivato/ai-assistant/wiki/Channels"
+    click CO "https://github.com/leonapivato/ai-assistant/wiki/Acting"
+    style H fill:#dbeafe,stroke:#2563eb,color:#172554
+    style CH fill:#fdf2f8,stroke:#db2777,color:#831843
+```
 
-**No action leaves without a ruling.** Before an actuator runs, the hub prepares the complete call and gets a policy ruling: allow, refuse, or ask you. Asking pauses the work until you answer in the conversation. Every decision is recorded. [Permission and approval](https://github.com/leonapivato/ai-assistant/wiki/Permission-and-approval) follows the process.
+## What goes out
+
+| Output | Its channel | Its actuator |
+| --- | --- | --- |
+| **A reply, a question or a notice to the user** | An activating channel that reaches the user, such as a text chat | External, on the spoke that shows or says it |
+| **An act in the world**, such as sending an email or making a booking | A service channel | Internal, calling the service |
+| **A read**, such as a search or a forecast | A service channel; the answer comes back on the same channel | Internal, sending the request |
+
+## Rules
+
+- **Nothing leaves before it is authorized.** Every output is an action that [planning](https://github.com/leonapivato/ai-assistant/wiki/Planning) chose, [authorizing](https://github.com/leonapivato/ai-assistant/wiki/Authorizing) allowed and [acting](https://github.com/leonapivato/ai-assistant/wiki/Acting) runs; an actuator carries out that decision and makes none of its own.
+- **Every outcome is recorded.** Each act is recorded as done, not done or unknown, and an unknown outcome is never treated as a failure.
+- **An external actuator keeps nothing that matters.** It shows or says what it is given; the record of what went out stays in the hub.
 
 ## Example
 
-You ask the assistant to email a friend the plan for Saturday. It drafts the message, and the hub rules on the send. Without a standing permission it asks you first; you approve in the conversation, the email goes, and the reply tells you it was sent.
+The user asks the assistant to email a friend the plan for Saturday. Planning drafts the message, and authorizing checks the send. Without a standing permission, a question goes out on the user's chat and a spoke shows it. The user's yes starts a new activation; the email then goes out on the email service's channel, sent by an internal actuator, and the reply confirming it goes back out on the chat.
 
 ## Related pages
 
 | Page | What you'll understand |
 | --- | --- |
 | [Sensors](https://github.com/leonapivato/ai-assistant/wiki/Sensors) | The other half: how the world comes into the hub. |
-| [Acting](https://github.com/leonapivato/ai-assistant/wiki/Acting) | How the hub carries out a plan's steps. |
-| [Permission and approval](https://github.com/leonapivato/ai-assistant/wiki/Permission-and-approval) | How an action is allowed, refused, or asked about first. |
+| [Channels](https://github.com/leonapivato/ai-assistant/wiki/Channels) | The medium every output leaves by, and what it declares. |
+| [Acting](https://github.com/leonapivato/ai-assistant/wiki/Acting) | The phase that runs authorized actions and records what happened. |
 
 <details>
 <summary>Sources and verification</summary>
 
-Checked against [82bfcbe0](https://github.com/leonapivato/ai-assistant/commit/82bfcbe0) on 2026-09-23.
+Checked against [851200b5](https://github.com/leonapivato/ai-assistant/commit/851200b5) on 2026-09-28.
 
-- [Email sending](https://github.com/leonapivato/ai-assistant/blob/82bfcbe0/src/ai_assistant/tools/send_email.py) and the [simulated booking provider](https://github.com/leonapivato/ai-assistant/blob/82bfcbe0/src/ai_assistant/tools/booking.py) (ADR-0273 §7: it "reaches no system outside the deployment, moves no money").
-- Permission: the ruling, recording and confirmation steps as described on the Permission and approval page.
-- Spokes: [ADR-0094](https://github.com/leonapivato/ai-assistant/blob/82bfcbe0/docs/adr/0094-client-sensor-and-actuator-are-profiles-of-one-spoke.md); see the Sensors page's sources for how this wiki reads the client profile. No standalone actuator spoke exists.
+- What is built: [email sending](https://github.com/leonapivato/ai-assistant/blob/851200b5/src/ai_assistant/tools/send_email.py) from a connected account, and a [simulated booking provider](https://github.com/leonapivato/ai-assistant/blob/851200b5/src/ai_assistant/tools/booking.py) that "reaches no system outside the deployment, moves no money" (ADR-0273 §7). Replies are written to the command line, the browser or voice as the response to the request the input arrived on ([ADR-0274](https://github.com/leonapivato/ai-assistant/blob/851200b5/docs/adr/0274-channel-input-and-reply-contract.md) §3–§4). Every outbound call passes one egress seam (ADR-0154).
+- Spokes carry both a sensor and an actuator profile: [ADR-0094](https://github.com/leonapivato/ai-assistant/blob/851200b5/docs/adr/0094-client-sensor-and-actuator-are-profiles-of-one-spoke.md). No standalone actuator spoke exists.
+- Every output leaving on a channel, actuators taking output only from a channel, replies and questions as actions, reads and acts on service channels: **Direction, not ratified** (owner, 2026-09-28; [Channels](https://github.com/leonapivato/ai-assistant/wiki/Channels)). Delivering a reply as an action departs from [ADR-0170](https://github.com/leonapivato/ai-assistant/blob/851200b5/docs/adr/0170-a-reply-is-not-a-tool-the-turn-composes-its-answer-and-the-outcome-carries-it.md)'s "a reply is not a tool"; open on [#2593](https://github.com/leonapivato/ai-assistant/issues/2593).
+- Authorization, the done / not done / unknown record and the answer as a new activation: **Direction, not ratified**, on [Controller](https://github.com/leonapivato/ai-assistant/wiki/Controller). The built permission path is on [Permission and approval](https://github.com/leonapivato/ai-assistant/wiki/Permission-and-approval).
 
 </details>

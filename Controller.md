@@ -51,7 +51,7 @@ The **controller** is the part of the hub that takes each [activation](https://g
 
 **Reads are actions, like acts.** Both are chosen by planning, authorized and run by acting; reads have their own rules about what is disclosed to whom. Setting a timer or watch, writing memory and linking a story are actions too, but inside the assistant, so they never make closing due.
 
-**Replying is composing plus delivering.** Planning or closing composes the reply; delivering it is an action like any other.
+**Replying is composing plus delivering.** Planning or closing composes the reply; delivering it is an action like any other, output on a channel.
 
 **Planning reads the activation's stories.** When a story holds an earlier plan, planning takes it up, changes it or drops it, the way a human remembers what they meant to do and reconsiders it.
 
@@ -90,16 +90,14 @@ An action already running is not stopped halfway; cancelling it afterwards is a 
 
 ## Channels
 
-Every channel brings an activation like any other and declares what a finished activation owes:
+Activations arrive on activating [channels](https://github.com/leonapivato/ai-assistant/wiki/Channels), and every output, a reply, a question, a read or an act, leaves on a channel. A read goes out on a service channel and its answer comes back to the activation that is waiting. The controller reads two things a channel declares:
 
-| Channel | What processing owes | Limits |
-| --- | --- | --- |
-| Conversation | A reply on the same channel | None |
-| Spoken | A spoken reply | Nothing private said aloud |
-| Event | Nothing; may notify | Its content is outside content |
-| Timer | What its story's plan calls for | Only under the story's current approvals |
+| What a channel declares | What the controller does with it |
+| --- | --- |
+| What a finished activation owes it | Makes sure it is delivered: a text chat is owed a reply; an inbox is owed nothing, though the user may be notified; a timer is owed what its story's plan calls for, and acts only under the story's current approvals |
+| Who may perceive its output | Holds it to everything sent there, so nothing private goes out where others may perceive it |
 
-The user is asked or notified on a channel that reaches them. Events take a cheaper path: when understanding links an event to no story and finds nothing that needs the user, planning is skipped.
+The user is asked or notified on a channel that reaches them. Input that is outside content, such as an email, takes a cheaper path: when understanding links it to no story and finds nothing that needs the user, planning is skipped.
 
 ## Limits no path can cross
 
@@ -142,16 +140,16 @@ The user asks to book Riverside for Saturday if the weekend is dry. Recall bring
 | Page | What you'll understand |
 | --- | --- |
 | [Activations](https://github.com/leonapivato/ai-assistant/wiki/Activations) | What an activation is made of. |
-| [Channels](https://github.com/leonapivato/ai-assistant/wiki/Channels) | The channels activations arrive on. |
+| [Channels](https://github.com/leonapivato/ai-assistant/wiki/Channels) | The media activations arrive on and output leaves by, and what each declares. |
 | [Outside-content lineage](https://github.com/leonapivato/ai-assistant/wiki/Outside-content-lineage) | The built rule that outside content can never change a call's destination, which the authority rules extend. |
 
 <details>
 <summary>Sources and verification</summary>
 
-Checked against [82bfcbe0](https://github.com/leonapivato/ai-assistant/commit/82bfcbe0) on 2026-09-27. The source code is unchanged at [d2c25133](https://github.com/leonapivato/ai-assistant/commit/d2c25133).
+Checked against [82bfcbe0](https://github.com/leonapivato/ai-assistant/commit/82bfcbe0) on 2026-09-27. The source code is unchanged at [d2c25133](https://github.com/leonapivato/ai-assistant/commit/d2c25133). What is built and the channel claims were rechecked at [851200b5](https://github.com/leonapivato/ai-assistant/commit/851200b5) on 2026-09-28.
 
-- The controller, its phases and their order, readiness, the recall wait, what each call may read, cites, authority, concurrency, channels' obligations, the limits, timers and watches: **Direction, not ratified** (owner, 2026-09-26 and 2026-09-27, refined through three rounds of scenario stress tests).
-- What is built: the engine runs a fixed order of stages: routing, understanding, goal association and planning on a conversation, and the event summary on an event ([ADR-0276](https://github.com/leonapivato/ai-assistant/blob/82bfcbe0/docs/adr/0276-an-activation-is-understood-before-it-is-associated-and-the-understanding-is-retained-with-its-episode.md) §5, [engine](https://github.com/leonapivato/ai-assistant/blob/82bfcbe0/src/ai_assistant/orchestration/engine.py#L11861)). The planned code name is `ActivationController` in `orchestration/`, next to the `*Stage` classes.
+- The controller, its phases and their order, readiness, the recall wait, what each call may read, cites, authority, concurrency, what the controller reads from channels, the limits, timers and watches: **Direction, not ratified** (owner, 2026-09-26 and 2026-09-27, refined through three rounds of scenario stress tests).
+- What is built: the controller's skeleton. `ActivationController` ([`controller.py`](https://github.com/leonapivato/ai-assistant/blob/851200b5/src/ai_assistant/orchestration/controller.py)) runs every channel activation's existing stages by ordered readiness rules, calls no model, and records each stage it ran, the rule that made it due and how it ended with the episode: **Built**, [ADR-0280](https://github.com/leonapivato/ai-assistant/blob/851200b5/docs/adr/0280-an-activation-controller-runs-the-stages-by-rules-and-records-every-choice-with-the-episode.md) (M38). Its stages are today's (routing, understanding, goal association, the turn loop, driving a step, composing, the event summary), not yet the phases above; a stage is the code's unit and does not map one to one onto a phase. `resume` of parked work keeps its own path. Recall as the first stage is proposed in ADR-0281 ([#2594](https://github.com/leonapivato/ai-assistant/pull/2594), M39).
 - Wording: a **phase** is a part of an activation's processing, named by its job rather than numbered; the code's unit is a **stage**, and some stages, such as routing and the background stages, are no phase (owner, 2026-09-26).
 - The direction would supersede, once ratified:
   - [ADR-0249](https://github.com/leonapivato/ai-assistant/blob/82bfcbe0/docs/adr/0249-the-goal-carries-its-interpretation-the-attempt-carries-the-phase-and-the-planner-returns-its-understanding.md) §6's rule that an attempt's phase "advances in that order and never moves backwards".

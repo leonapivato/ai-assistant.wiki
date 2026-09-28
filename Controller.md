@@ -4,16 +4,7 @@
 
 Handling an [activation](https://github.com/leonapivato/ai-assistant/wiki/Activations) takes several separate jobs, each done by a **phase**. The **controller** is the part of the hub that decides which phase runs next and whether processing is done, much like the way a human brain moves from one step of reacting to the next without deliberating. It does none of the work itself, and it decides by fixed rules, never by a model.
 
-```mermaid
-flowchart LR
-    IN["Activation<br/>arrives on a channel"] --> C{"Controller<br/>is a phase due?"}
-    C -->|"yes: run it"| P["Phase"]
-    P -->|"adds its result"| E["Episode"]
-    E -->|"read by the rules"| C
-    C -->|"nothing is due"| X["Processing ends<br/>the channel gets what it is owed"]
-    click IN "https://github.com/leonapivato/ai-assistant/wiki/Activations"
-    click E "https://github.com/leonapivato/ai-assistant/wiki/Episodes"
-```
+![An activation arrives on a channel and goes to the controller, which asks by fixed rules, with no model, whether a phase is due. It runs the phase that is due: recall, understanding, planning, authorizing, acting, digesting or closing. The phase adds what it found to the episode, everything the activation holds so far, and the rules read the episode to choose again. When nothing is due, processing ends and the channel gets what it is owed.](images/controller-loop.svg)
 
 ## It only chooses
 

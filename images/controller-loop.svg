@@ -1,0 +1,82 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 480" width="760" height="480" role="img" aria-labelledby="t d">
+  <title id="t">The controller chooses which phase runs next</title>
+  <desc id="d">An activation arrives on a channel and goes to the controller, which asks whether a phase is due, by fixed rules and with no model. The controller runs the phase that is due: recall, understanding, planning, authorizing, acting, digesting or closing. The phase adds what it found to the episode, everything the activation holds so far, and the controller's rules read the episode to choose again. When nothing is due, processing ends and the channel gets what it is owed.</desc>
+  <style>
+    :root { --bg:#ffffff; --panel:#f8fafc; --line:#94a3b8; --ink:#0f172a; --muted:#475569;
+             --hub:#dbeafe; --hub-line:#2563eb; --hub-ink:#172554; --ep:#fef3c7; --ep-line:#d97706; --ep-ink:#451a03; --pill:#ffffff; --arrow:#475569; }
+    @media (prefers-color-scheme: dark) {
+      :root { --bg:#0d1117; --panel:#161b22; --line:#6e7681; --ink:#e6edf3; --muted:#9da7b3;
+               --hub:#172554; --hub-line:#60a5fa; --hub-ink:#dbeafe; --ep:#3b2a0a; --ep-line:#f59e0b; --ep-ink:#fef3c7; --pill:#0d1117; --arrow:#9da7b3; }
+    }
+    text { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; fill: var(--ink); text-anchor: middle; }
+    .bg { fill: var(--bg); }
+    .panel { fill: var(--panel); stroke: var(--line); stroke-width: 1.5; }
+    .group { fill: var(--panel); stroke: var(--line); stroke-width: 1.5; stroke-dasharray: 6 5; }
+    .ctl { fill: var(--hub); stroke: var(--hub-line); stroke-width: 2; }
+    .ctlname { font-size: 20px; font-weight: 700; fill: var(--hub-ink); }
+    .ctlsub { font-size: 14px; fill: var(--hub-ink); }
+    .ep { fill: var(--ep); stroke: var(--ep-line); stroke-width: 2; }
+    .epname { font-size: 18px; font-weight: 700; fill: var(--ep-ink); }
+    .epsub { font-size: 14px; fill: var(--ep-ink); }
+    .pill { fill: var(--pill); stroke: var(--line); stroke-width: 1; }
+    .item { font-size: 14px; }
+    .strong { font-size: 15px; font-weight: 700; }
+    .label { font-size: 13px; fill: var(--muted); }
+    .grouplabel { font-size: 13px; letter-spacing: .08em; fill: var(--muted); }
+    .arrow { stroke: var(--arrow); stroke-width: 2; fill: none; }
+    .head { fill: var(--arrow); }
+  </style>
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="head" d="M0,0 L10,5 L0,10 z"/></marker>
+  </defs>
+  <rect class="bg" width="760" height="480"/>
+
+  <!-- activation in -->
+  <rect class="panel" x="30" y="40" width="200" height="64" rx="10"/>
+  <text class="strong" x="130" y="67">Activation</text>
+  <text class="label" x="130" y="88">arrives on a channel</text>
+  <path class="arrow" d="M130,104 L130,196" marker-end="url(#a)"/>
+
+  <!-- controller -->
+  <rect class="ctl" x="30" y="200" width="200" height="100" rx="14"/>
+  <text class="ctlname" x="130" y="232">Controller</text>
+  <text class="ctlsub" x="130" y="256">is a phase due?</text>
+  <text class="ctlsub" x="130" y="280">fixed rules, no model</text>
+
+  <!-- processing ends -->
+  <path class="arrow" d="M130,300 L130,386" marker-end="url(#a)"/>
+  <text class="label" x="138" y="348" style="text-anchor:start">nothing is due</text>
+  <rect class="panel" x="30" y="390" width="200" height="64" rx="10"/>
+  <text class="strong" x="130" y="417">Processing ends</text>
+  <text class="label" x="130" y="438">the channel gets what it is owed</text>
+
+  <!-- phases -->
+  <rect class="group" x="354" y="18" width="382" height="226" rx="14"/>
+  <text class="grouplabel" x="545" y="44">PHASES · EACH DOES ONE JOB</text>
+  <rect class="pill" x="370" y="58" width="176" height="32" rx="16"/><text class="item" x="458" y="79">Recall</text>
+  <rect class="pill" x="560" y="58" width="176" height="32" rx="16"/><text class="item" x="648" y="79">Understanding</text>
+  <rect class="pill" x="370" y="100" width="176" height="32" rx="16"/><text class="item" x="458" y="121">Planning</text>
+  <rect class="pill" x="560" y="100" width="176" height="32" rx="16"/><text class="item" x="648" y="121">Authorizing</text>
+  <rect class="pill" x="370" y="142" width="176" height="32" rx="16"/><text class="item" x="458" y="163">Acting</text>
+  <rect class="pill" x="560" y="142" width="176" height="32" rx="16"/><text class="item" x="648" y="163">Digesting</text>
+  <rect class="pill" x="370" y="184" width="176" height="32" rx="16"/><text class="item" x="458" y="205">Closing</text>
+
+  <!-- controller runs a phase -->
+  <path class="arrow" d="M230,222 C280,222 300,150 350,150" marker-end="url(#a)"/>
+  <text class="label" x="292" y="160">runs the phase</text>
+  <text class="label" x="292" y="176">that is due</text>
+
+  <!-- phase adds to episode -->
+  <path class="arrow" d="M545,244 L545,346" marker-end="url(#a)"/>
+  <text class="label" x="555" y="300" style="text-anchor:start">adds what it found</text>
+
+  <!-- episode -->
+  <rect class="ep" x="354" y="350" width="382" height="80" rx="14"/>
+  <text class="epname" x="545" y="382">Episode</text>
+  <text class="epsub" x="545" y="406">everything the activation holds so far</text>
+
+  <!-- rules read the episode -->
+  <path class="arrow" d="M354,390 C300,390 280,280 234,280" marker-end="url(#a)"/>
+  <text class="label" x="292" y="382">read by</text>
+  <text class="label" x="292" y="398">the rules</text>
+</svg>

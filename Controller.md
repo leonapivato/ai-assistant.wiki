@@ -2,9 +2,9 @@
 
 ## How does the hub take an activation through its phases?
 
-The **controller** is the part of the hub that takes each [activation](https://github.com/leonapivato/ai-assistant/wiki/Activations) through its **phases**. A phase does one job, adds what it found to the activation's [episode](https://github.com/leonapivato/ai-assistant/wiki/Episodes), its record of the activation, and hands back. Like the part of a human mind that chooses what to attend to next, the controller uses rules to decide which phase runs next and when processing ends. It runs one activation at a time; a matter that spans several activations is held together by a [story](https://github.com/leonapivato/ai-assistant/wiki/Stories).
+The **controller** is the part of the hub that takes each [activation](https://github.com/leonapivato/ai-assistant/wiki/Activations) through its **phases**. A phase does one job, adds what it found to the activation's episode and hands back. The controller decides by rules which phase runs next, and when processing is done, like the part of a human mind that decides what to attend to next while other parts do the work. It runs one activation at a time; a matter that spans several activations is held together by a [story](https://github.com/leonapivato/ai-assistant/wiki/Stories).
 
-![An activation arrives and is added to its episode. The phases in their usual order: recall, understanding, planning, authorizing, acting, digesting, closing, then processing ends; the order is only usual, and the controller may skip, repeat or go back. Each phase adds its result to the activation's episode on the right, from the activation itself to the report. Below, the controller reads the episode and runs the next phase, choosing by rules.](images/controller-workflow.svg)
+![Phases in their usual order on the left: recall, understanding, planning (which waits for any pending recall), authorizing, acting on reads and acts, digesting outside content into evidence, closing (which also waits for any pending recall), and processing ends. Unstructured read results go to digesting, whose evidence returns to planning. Structured results, failed actions and effects while the plan has steps left return to planning. When the plan is done after actions in the world, acting leads to closing, whose report goes back through authorizing to be delivered, and a delivered reply or question ends processing. When an action needs approval, authorizing sends processing back to planning to ask. On the right, the activation's episode grows as each phase adds to it and is linked into its stories. A recall hook runs in parallel, set off by new understanding versions, read results, effects and evidence, adds recalled memories, and sends processing back to understanding only when a finding contests a reference. The controller reads the episode to choose what runs next.](images/controller-workflow.svg)
 
 *Open* [Recall](https://github.com/leonapivato/ai-assistant/wiki/Recall) · [Understanding](https://github.com/leonapivato/ai-assistant/wiki/Understanding-an-activation) · [Stories](https://github.com/leonapivato/ai-assistant/wiki/Stories)
 
@@ -43,15 +43,15 @@ The **controller** is the part of the hub that takes each [activation](https://g
 | --- | --- | --- | --- |
 | [Recall](https://github.com/leonapivato/ai-assistant/wiki/Recall) | What does the assistant already know that might bear on this? | None | Memories, with where each came from |
 | [Understanding](https://github.com/leonapivato/ai-assistant/wiki/Understanding-an-activation) | What is this activation? | One | Its meaning, settled references, the stories it belongs to, and what stays unresolved |
-| Planning | What should the assistant do? | One per round | A plan of reads, acts, timers, watches and anything to deliver; with nothing to do in the world, what to deliver itself |
+| Planning | What should the assistant do? | One per round | A plan of reads, acts, timers, watches and where to reply; with nothing to do in the world, the reply itself |
 | Authorizing | Is each action allowed? | None | Authorizations, or a need to ask |
-| Acting | Run the authorized actions | None | Results and effects, each done, not done or unknown, including anything delivered |
+| Acting | Run the authorized actions | None | Results and effects, each done, not done or unknown, and the delivered reply or question |
 | Digesting | What does this outside content say? | One per unstructured result | Evidence |
 | Closing | Did it work, and what is the report? | One | A report checked against the evidence |
 
 **Reads are actions, like acts.** Both are chosen by planning, authorized and run by acting; reads have their own rules about what is disclosed to whom. Setting a timer or watch, writing memory and linking a story are actions too, but inside the assistant, so they never make closing due.
 
-**Output is composed, then delivered.** Planning or closing composes what goes to the user, whether a reply, a question or a notification; delivering it is an action like any other.
+**Replying is composing plus delivering.** Planning or closing composes the reply; delivering it is an action like any other.
 
 **Planning reads the activation's stories.** When a story holds an earlier plan, planning takes it up, changes it or drops it, the way a human remembers what they meant to do and reconsiders it.
 
@@ -130,7 +130,7 @@ The user asks to book Riverside for Saturday if the weekend is dry. Recall bring
 | --- | --- |
 | [Understanding an activation](https://github.com/leonapivato/ai-assistant/wiki/Understanding-an-activation) | How the hub works out what an activation is from the context it has at hand. |
 | [Recall](https://github.com/leonapivato/ai-assistant/wiki/Recall) | How long-term memories are brought to hand for an activation, and how the recall hook keeps them current. |
-| [Episodes](https://github.com/leonapivato/ai-assistant/wiki/Episodes) | What an activation's record holds. |
+| [Episodes](https://github.com/leonapivato/ai-assistant/wiki/Episodes) | What the record of one activation holds, and why it never changes once written. |
 | [Stories](https://github.com/leonapivato/ai-assistant/wiki/Stories) | How episodes that belong together are linked across activations. |
 | [Riverside example](https://github.com/leonapivato/ai-assistant/wiki/Riverside-example) | One situation followed across the phases. |
 

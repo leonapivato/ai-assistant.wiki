@@ -6,15 +6,14 @@ The **controller** is the part of the hub that decides, for each [activation](ht
 
 ```mermaid
 flowchart LR
-    O["The last phase's outcome"] --> R["The controller's rules"]
-    E["What the episode holds"] --> R
-    C["What the channel is owed"] --> R
-    R -->|"the first rule that answers"| N["Run the next phase"]
-    R --> X["End processing"]
-    R --> L["Record the choice<br/>with the episode"]
-    N -->|"its outcome"| O
-    click E "https://github.com/leonapivato/ai-assistant/wiki/Episodes"
-    click C "https://github.com/leonapivato/ai-assistant/wiki/Channels"
+    CH["Channel<br/>what is owed"] -->|"carries"| A["Activation"]
+    CH --> C["Controller"]
+    A --> C
+    C -->|"applies a phase<br/>to the activation"| P["Phase"]
+    P -->|"the result"| C
+    C -->|"when nothing is due"| X["End processing"]
+    click CH "https://github.com/leonapivato/ai-assistant/wiki/Channels"
+    click A "https://github.com/leonapivato/ai-assistant/wiki/Activations"
 ```
 
 ## The phases it chooses among

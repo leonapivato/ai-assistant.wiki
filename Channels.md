@@ -40,7 +40,7 @@ Every channel declares whether its input starts an [activation](https://github.c
 | **Where their output starts** | Replying, asking or notifying | A read or an act that [planning](https://github.com/leonapivato/ai-assistant/wiki/Planning) chose and [acting](https://github.com/leonapivato/ai-assistant/wiki/Acting) runs |
 | **Authority** | The user's own input can carry it | Never; everything on them is outside content |
 
-A human draws the same line between a watch and its alarm. A glance at the watch happens when the human chooses, and the time goes straight into whatever they were doing; the alarm goes off on its own and claims their attention. One device can carry both kinds.
+Living things draw the same line between passive and active sensing. A bat's echolocation is a service channel: the bat sends out a call and the echo comes back on the same channel, into the hunt already under way, and never interrupts it. A sudden sound or a touch is an activating channel: nothing asked for it, and it claims attention on its own. One organ can carry both, as a human's peripheral vision catches sudden movement and turns the head while the centre of vision is pointed deliberately to inspect; one device can likewise carry both kinds of channel.
 
 **A service channel only answers the assistant's own calls.** A read is output followed by input on the same channel: the query goes out and the results come back to the activation that is waiting. A service that answers later does so on an activating channel, such as a booking confirmed by email, and that answer starts an activation of its own that can join the [story](https://github.com/leonapivato/ai-assistant/wiki/Stories).
 

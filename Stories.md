@@ -36,7 +36,7 @@ One episode can belong to several stories. A preference can bear on several sepa
 
 **By rule, where the connection is mechanical.** An answer to a question still in the channel window, a timer or watch firing into its story, a newer activation taking over an older one, and the effects of the story's own actions are linked by rule. Effects are written to the story the moment they happen. Links made by rule are facts and do not move.
 
-**By judgment, where it takes interpretation.** [Understanding](https://github.com/leonapivato/ai-assistant/wiki/Understanding-an-activation) decides that a remark relates to a matter from days ago, and how. If nothing finds the story, through short-term memory, [recall](https://github.com/leonapivato/ai-assistant/wiki/Recall) or planning reading older episodes, the episode is not linked, and the assistant treats it as new or asks what it refers to.
+**By judgment, where it takes interpretation.** [Understanding](https://github.com/leonapivato/ai-assistant/wiki/Understanding-an-activation) decides that a remark relates to a matter from days ago, and how. [Recall](https://github.com/leonapivato/ai-assistant/wiki/Recall) suggests the candidates; it never links. If nothing finds the story, through short-term memory, [recall](https://github.com/leonapivato/ai-assistant/wiki/Recall) or planning reading older episodes, the episode is not linked, and the assistant treats it as new or asks what it refers to.
 
 ## Links that move
 

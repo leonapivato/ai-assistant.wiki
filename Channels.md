@@ -25,7 +25,7 @@ flowchart LR
 | --- | --- |
 | **Its kind** | The medium it is, such as a text chat, an inbox, a timer or a service the assistant calls. Channels of one kind share their rules. |
 | **Its identity** | Which channel this is. The hub states it; nothing carried on the channel can claim it. |
-| **Its window** | The last few things it carried, kept exactly as they arrived: the channel's brief, raw memory, much as a human's echoic memory holds what was just heard before any thought about it. Only activating channels keep one. See [Channel window](https://github.com/leonapivato/ai-assistant/wiki/Channel-window). |
+| **Its window** | The last few things it carried, kept exactly as they arrived: the channel's brief, raw memory, much as a human's echoic memory holds what was just heard before any thought about it. Every channel keeps one. See [Channel window](https://github.com/leonapivato/ai-assistant/wiki/Channel-window). |
 | **What it declares** | How its input is sensed and its output produced; who may perceive what goes out on it; what a finished [activation](https://github.com/leonapivato/ai-assistant/wiki/Activations) owes it, such as a reply; and whether it can carry output at all. |
 
 ## Two kinds of channel
@@ -35,7 +35,7 @@ Every channel declares whether its input starts an [activation](https://github.c
 | | Activating channels | Service channels |
 | --- | --- | --- |
 | **What input on them does** | Starts an activation, whatever it is, including the user's answer to a question | Returns to the call that asked for it; it never wakes the assistant |
-| **Their window** | Kept, as the channel's brief memory | None; what comes back joins the activation's episode |
+| **Their window** | What arrived lately, which understanding reads | The recent calls, what was asked, when and how each ended, and what came back; the results are outside content and reach a model only through digesting |
 | **What an activation may owe them** | A reply, a question or a notice | Nothing |
 | **Where their output starts** | Replying, asking or notifying | A read or an act that [planning](https://github.com/leonapivato/ai-assistant/wiki/Planning) chose and [acting](https://github.com/leonapivato/ai-assistant/wiki/Acting) runs |
 | **Authority** | The user's own input can carry it | Never; everything on them is outside content |
@@ -79,7 +79,7 @@ Checked against [851200b5](https://github.com/leonapivato/ai-assistant/commit/85
   - A reply returns on the request its input arrived on, in the form the caller declared (`ReplyCapability`, §3–§4); the direction makes output an action on a channel.
   - Typed and spoken input in one conversation share one channel (§2); under the direction they are different media, and so different channels.
 - Reads and acts as output on a service's channel: **Direction, not ratified** (owner, 2026-09-28). Today they are tool calls through the permission path and ADR-0154's single egress seam, which every outbound call already passes.
-- Two kinds of channel, activating and service, declared per channel, with only activating channels keeping a window: **Direction, not ratified** (owner, 2026-09-28). What happens to a service's answer that arrives after its call has ended, such as a result after a timeout, is open with the durability questions on [#2584](https://github.com/leonapivato/ai-assistant/issues/2584).
+- Two kinds of channel, activating and service, declared per channel: **Direction, not ratified** (owner, 2026-09-28). What happens to a service's answer that arrives after its call has ended, such as a result after a timeout, is open with the durability questions on [#2584](https://github.com/leonapivato/ai-assistant/issues/2584).
 - What each kind of channel declares in detail: left to the channel design on #2578.
 
 </details>

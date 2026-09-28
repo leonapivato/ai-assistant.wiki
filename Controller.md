@@ -6,18 +6,17 @@ Handling an [activation](https://github.com/leonapivato/ai-assistant/wiki/Activa
 
 ![An activation arrives on a channel and goes to the controller, which asks by fixed rules, with no model, whether a phase is due. It runs the phase that is due: recall, understanding, planning, authorizing, acting, digesting or closing. The phase adds what it found to the episode, everything the activation holds so far, and the rules read the episode to choose again. When nothing is due, processing ends and the episode is recorded.](images/controller-loop.svg)
 
-## It only chooses
+## How it decides
 
-The controller keeps asking what is due next, given what the activation's [episode](https://github.com/leonapivato/ai-assistant/wiki/Episodes) records so far. A phase that is due runs, adds what it found to the episode and hands back; the controller never does a phase's work. The episode keeps each phase the controller ran, the rule that made it due and how it ended, closed by the rule that ended processing.
+The controller decides only **whether** a phase runs. **What** a phase is given is assembled by the hub, and **how** it does its job belongs to the phase.
 
-## It decides by rules
+- **Models propose, rules decide.** Every choice is a fixed rule that reads what the phases produced, so the controller is predictable, each choice can be explained, and nothing written inside an activation can steer it. Where a choice needs judgment, a phase makes that judgment and the rule reads its outcome.
+- **The first rule that applies decides.** The rules are checked in a fixed order. The last one, "nothing is due", always applies, so the controller always has an answer.
+- **Rules read decisions, not history.** A rule asks whether a decision a phase makes is still missing, not whether the phase has run. A decision that came to nothing, such as a search that found nothing, is still a decision, so a later rule that makes a phase due again changes nothing else.
+- **It only reads.** The controller reads and writes no stores of its own; everything it decides on is what the phases have added to the episode.
+- **A fixed default on failure.** A phase that fails or runs out of time has a fixed default, so a broken model call never leaves the controller to guess. For most phases the default ends processing; a phase whose result can be missing without harm, such as [recall](https://github.com/leonapivato/ai-assistant/wiki/Recall), records its failure and processing goes on.
 
-- **No model call.** Every choice is a fixed rule that reads what the phases produced, so the controller is predictable, each choice can be explained, and nothing written inside an activation can steer it.
-- **Judgment lives in phases.** Where a choice needs judgment, a phase makes that judgment and the rule reads its outcome.
-- **Rules read results, not history.** A rule asks whether what a phase would produce is missing, not whether the phase has run, so a later rule that makes a phase due again changes nothing else.
-- **A fixed default on failure.** A phase that fails or runs out of time has a fixed default, such as ending processing, so a broken model call never leaves the controller to guess.
-
-## The order is not fixed
+## What makes a phase due
 
 The controller runs whatever is due, so it can skip a phase with nothing to do, run one again, or go back when a later phase learns something that changes an earlier result.
 
@@ -37,21 +36,24 @@ Two rules hold a phase back:
 - **Planning and closing wait for the recall hook.** They never start while a hook run is pending, so nothing can appear during planning that the plan missed.
 - **Outside content can skip planning.** When the input is outside content, such as an email, and understanding links it to no [story](https://github.com/leonapivato/ai-assistant/wiki/Stories) and finds nothing that needs the user, planning is not due.
 
+## What it records
+
+The episode keeps each phase the controller ran, the rule that made it due and how it ended: **done**, **failed** or **timed out**. It always closes with exactly one **end entry** saying why processing ended: nothing was due, a phase failed or ran out of time, processing was interrupted, or a limit was reached. Nothing is left out to carry meaning, so the record alone explains every choice.
+
 ## It always ends
 
 | Guard | What it does |
 | --- | --- |
-| **Phase limit** | Processing always ends: there is a limit on phases, and processing ends when no progress is made. |
+| **Phase limit** | There is a limit on phases, and processing ends when no progress is made. |
 | **Start deadline** | After it, no new action begins. |
 | **Finish deadline** | Comes later, leaving room for running actions, closing and the reply. |
+| **Interruption** | When processing is stopped from outside, the end entry records it before it stops. |
 | **Fixed message** | Failure is never silent: when processing cannot finish on a channel that expects a reply, the controller delivers a fixed message without a model call, listing any effects that did happen. |
 
-### What the channel declares
+## What it covers
 
-| What a channel declares | How it is met |
-| --- | --- |
-| What it is and what it expects, such as a reply | Given to [planning](https://github.com/leonapivato/ai-assistant/wiki/Planning), which decides what to do; the controller does not enforce it |
-| Requirements, such as who may perceive its output | Enforced by rule, whatever a model produced: everything sent there is held to who may perceive it, so nothing private goes out where others may perceive it |
+- **One activation.** The controller takes one [activation](https://github.com/leonapivato/ai-assistant/wiki/Activations) from admission until its episode is recorded. Work that spans activations belongs to [stories](https://github.com/leonapivato/ai-assistant/wiki/Stories), and activations that overlap are covered in [Concurrent activations](https://github.com/leonapivato/ai-assistant/wiki/Concurrent-activations).
+- **The edges are outside it.** Checks made before an activation is admitted, and turning speech or other signals into text and back, belong to the hub and the [channel](https://github.com/leonapivato/ai-assistant/wiki/Channels), not to the controller.
 
 ## Example
 
@@ -101,12 +103,13 @@ When the user's yes arrives, it is a new activation, and the same rules take it 
 <details>
 <summary>Sources and verification</summary>
 
-Checked against [851200b5](https://github.com/leonapivato/ai-assistant/commit/851200b5) on 2026-09-28.
+Checked against [7835d82a](https://github.com/leonapivato/ai-assistant/commit/7835d82a) on 2026-09-28.
 
-- The controller as the chooser, readiness, the recall wait, rules over results, fixed defaults, the record, what it reads from channels, the deadlines and how processing ends: **Direction, not ratified** (owner, 2026-09-26 to 2026-09-28, refined through three rounds of scenario stress tests). The controller is the chooser only (owner, 2026-09-28); the phases, authority, concurrency and model calls each have their own page.
-- What is built: the controller's skeleton. `ActivationController` ([`controller.py`](https://github.com/leonapivato/ai-assistant/blob/851200b5/src/ai_assistant/orchestration/controller.py)) runs every channel activation's existing stages by ordered rules over decisions, never over whether a stage has run, with a separate once-per-pass guard; it calls no model, ends a pass on a failed or timed-out stage by a fixed default, and records each stage it ran, the rule that made it due and how it ended with the episode: **Built**, [ADR-0280](https://github.com/leonapivato/ai-assistant/blob/851200b5/docs/adr/0280-an-activation-controller-runs-the-stages-by-rules-and-records-every-choice-with-the-episode.md) (M38). Its stages are today's (routing, understanding, goal association, the turn loop, driving a step, composing, the event summary), not yet the phases; a stage is the code's unit and does not map one to one onto a phase. `resume` of parked work keeps its own path. Recall as the first stage is proposed in ADR-0281 ([#2594](https://github.com/leonapivato/ai-assistant/pull/2594), M39).
+- **Built**, [ADR-0280](https://github.com/leonapivato/ai-assistant/blob/7835d82a/docs/adr/0280-an-activation-controller-runs-the-stages-by-rules-and-records-every-choice-with-the-episode.md) (M38): `ActivationController` ([`controller.py`](https://github.com/leonapivato/ai-assistant/blob/7835d82a/src/ai_assistant/orchestration/controller.py)) calls no model and makes no store read or write of its own (§3); its rules are evaluated in a fixed order, the first that answers decides and `nothing_due` is last and always answers (§3, §4); rules read decisions, and a decision that came to nothing is still present (§3); outcomes are `done`, `failed` and `timed_out`, and the fixed default ends the pass and re-raises (§5); the record keeps each stage, its rule and its outcome, and closes with exactly one end entry, `interrupted` included, and no meaning is carried by an absent entry (§5, §6); only channel activations go through it, `resume` keeps its own path, and checks before admission and speech at the channel's edge stay outside (§1, §2). Its units are stages, today's (routing, recall, understanding, goal association, the turn loop, driving a step, composing, the event summary), and a stage may or may not map one to one onto a phase; ADR-0280 §1 says of today's stages that they "do not map one to one". A separate once-per-pass guard ends a repeat with `stage_repeated`; the phase limit and no-progress end are meant to replace it (§4). The record is bounded, keeping the end entry (§6).
+- **Built**, [ADR-0281](https://github.com/leonapivato/ai-assistant/blob/7835d82a/docs/adr/0281-recall-runs-before-understanding-and-understanding-reads-what-it-found.md) (M39): recall is due first by a rule, and it is failure-tolerant: a store failure or its own budget running out is recorded and the pass continues to understanding (§2, §5).
+- **Direction, not ratified** (owner, 2026-09-26 to 2026-09-28, refined through three rounds of scenario stress tests): phases as the controller's units; readiness beyond today's stages, going back included, and the rows of the due table after understanding; planning and closing waiting for the recall hook; outside content skipping planning; the phase limit, no-progress end and the two deadlines; the fixed message, where ADR-0280 today re-raises and delivers none; whether, what and how as the split between the controller, the hub and the phases ([#2576](https://github.com/leonapivato/ai-assistant/issues/2576)). The controller is the chooser only (owner, 2026-09-28); the phases, authority, concurrency and model calls each have their own page.
 - The direction would supersede, once ratified: [ADR-0249](https://github.com/leonapivato/ai-assistant/blob/851200b5/docs/adr/0249-the-goal-carries-its-interpretation-the-attempt-carries-the-phase-and-the-planner-returns-its-understanding.md) §6's rule that an attempt's phase "advances in that order and never moves backwards"; ADR-0276 §1's exclusion of long-term memory from understanding; [ADR-0274](https://github.com/leonapivato/ai-assistant/blob/851200b5/docs/adr/0274-channel-input-and-reply-contract.md) §7's informational-event processing, since events become activations like any other; routing of memory commands before understanding (ADR-0276 §5), which become understanding, planning and tool calls. Supersessions about authority are on Authorizing.
 - What the direction relies on, as built: ADR-0249 §6's writer clause (orchestration stamps the phase and no model output writes it); [ADR-0275](https://github.com/leonapivato/ai-assistant/blob/851200b5/docs/adr/0275-an-episode-records-one-activation-after-processing-ends.md) §8 (an episode is recorded once processing ends and never changes); ADR-0276 §7 (a new understanding is added as a version); [ADR-0251](https://github.com/leonapivato/ai-assistant/blob/851200b5/docs/adr/0251-an-attempt-investigates-in-bounded-rounds-over-typed-read-outcomes-and-keeps-a-reserve-to-answer-with.md), the nearest built bound on rounds.
-- Open: the numbers (deadlines, phase limit, no-progress rounds) on [#2589](https://github.com/leonapivato/ai-assistant/issues/2589); endings on [#2588](https://github.com/leonapivato/ai-assistant/issues/2588); the recall hook needing a stage that runs alongside the others on [#2591](https://github.com/leonapivato/ai-assistant/issues/2591).
+- Open: the numbers (deadlines, phase limit, no-progress rounds) on [#2589](https://github.com/leonapivato/ai-assistant/issues/2589); endings on [#2588](https://github.com/leonapivato/ai-assistant/issues/2588); the recall hook needing a stage that runs alongside the others on [#2591](https://github.com/leonapivato/ai-assistant/issues/2591); one shared working set for every channel kind and decisions held as values on [#2598](https://github.com/leonapivato/ai-assistant/issues/2598).
 
 </details>

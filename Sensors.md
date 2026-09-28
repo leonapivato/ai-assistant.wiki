@@ -9,7 +9,7 @@ There are two kinds, by where they run:
 - An **internal sensor** runs inside the hub, like a human's sense of time.
 - An **external sensor**, the hub's eyes and ears, runs outside the hub, on a spoke, and reaches its channel over a connection it opens.
 
-![An external sensor, outside the hub, reaches the hub over a channel in three ways: push, doorbell and pull; the doorbell and the pull are drawn dashed as not built. An internal sensor sits inside the hub, which pulls from it directly without a channel.](images/sensors-map.svg)
+![Channels sit inside the hub. An external sensor, outside the hub, reaches a channel in three ways: push, doorbell and pull; the doorbell and the pull are drawn dashed as not built. An internal sensor sits inside the hub, and its input also arrives on a channel.](images/sensors-map.svg)
 
 An external sensor reaches its channel in three ways. It can **push** its input, ring a **doorbell** to say something is waiting without saying what, or be **pulled** when the hub asks for input. Whichever way, the external sensor opens the connection, and a pull returns only what it has chosen to release. A push or a doorbell on an activating channel starts an [activation](https://github.com/leonapivato/ai-assistant/wiki/Activations); a pull is the hub's own request, answered on the same channel.
 

@@ -2,7 +2,9 @@
 
 ## What is the controller?
 
-The **controller** is the part of the hub that decides, for each [activation](https://github.com/leonapivato/ai-assistant/wiki/Activations), which phase runs next and when processing is done. A **phase** does one job, adds what it found to the activation's [episode](https://github.com/leonapivato/ai-assistant/wiki/Episodes) and hands back. The controller reads what came back, applies fixed rules and picks again. It does none of the work itself and never calls a model, like the part of a human mind that decides what to attend to next.
+Handling an [activation](https://github.com/leonapivato/ai-assistant/wiki/Activations) takes several separate jobs, each done by a **phase**: recalling what is relevant, understanding it, planning, authorizing, acting, digesting what comes back and closing. The **controller** is the part of the hub that decides which phase runs next and when processing is done, much like the part of a human mind that decides what to attend to next. It keeps asking one question: given everything the activation's [episode](https://github.com/leonapivato/ai-assistant/wiki/Episodes) records so far, what is due next? When a phase is due, the controller runs it; the phase adds what it found to the episode and hands back. When nothing is due, processing ends and the channel the activation arrived on gets what it is owed.
+
+The controller does none of the work and never calls a model. Every choice is a fixed rule that reads what the phases produced, so its behaviour is predictable, each choice can be explained, and nothing inside an activation can steer it. The phases do the thinking and the doing; the controller decides what comes next and makes sure processing stops.
 
 ```mermaid
 flowchart LR
@@ -19,7 +21,7 @@ flowchart LR
 
 | Principle | What it means |
 | --- | --- |
-| **Models propose, rules decide** | Each choice is a rule applied to what the last phase returned and what the episode holds. Where a choice needs judgment, a phase makes that judgment and the rule reads its outcome. Nothing written inside an activation can steer the controller. |
+| **Models propose, rules decide** | Where a choice needs judgment, a phase makes that judgment and the rule reads its outcome. |
 | **Readiness, not a script** | The controller runs whatever is due, so it can skip a phase with nothing to do, run one again, or go back when a later phase learns something that changes an earlier result. |
 | **Rules read results, not history** | A rule asks whether what a phase would produce is missing, not whether the phase has run, so a later rule that makes a phase due again changes nothing else. |
 | **A fixed default on failure** | A phase that fails or runs out of time has a fixed default, such as ending processing, so a broken model call never leaves the controller to guess. |

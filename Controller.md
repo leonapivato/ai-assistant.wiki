@@ -2,7 +2,7 @@
 
 ## What is the controller?
 
-Handling an [activation](https://github.com/leonapivato/ai-assistant/wiki/Activations) takes several separate jobs, each done by a **phase**. The **controller** is the part of the hub that decides which phase runs next and when processing is done, much like the part of a human mind that decides what to attend to next. It does none of the work itself, and it decides by fixed rules, never by a model.
+Handling an [activation](https://github.com/leonapivato/ai-assistant/wiki/Activations) takes several separate jobs, each done by a **phase**. The **controller** is the part of the hub that decides which phase runs next and whether processing is done, much like the way a human brain moves from one step of reacting to the next without deliberating. It does none of the work itself, and it decides by fixed rules, never by a model.
 
 ```mermaid
 flowchart LR

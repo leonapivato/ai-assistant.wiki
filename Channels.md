@@ -6,12 +6,14 @@ A **channel** is a medium through which the hub meets the world: it carries inpu
 
 ```mermaid
 flowchart LR
-    W["The world<br/>people, places, services"] <--> SP["Spokes<br/>keyboards, screens, services"]
+    U["People and places"] <--> SP["Spokes<br/>keyboards, screens, microphones"]
+    SV["Services<br/>search, forecasts, bookings"]
     subgraph H["Hub"]
         CH["Channel<br/>its kind, its window,<br/>what it declares"]
         CO["Controller"]
     end
     SP <-->|"attach to"| CH
+    SV <-->|"called through"| CH
     CH -->|"carries input"| CO
     CO -->|"output, as an action"| CH
     click CO "https://github.com/leonapivato/ai-assistant/wiki/Controller"
@@ -28,9 +30,9 @@ flowchart LR
 | **Its window** | The last few things it carried, kept exactly as they arrived: the channel's brief, raw memory, much as a human's echoic memory holds what was just heard before any thought about it. Every channel keeps one. See [Channel window](https://github.com/leonapivato/ai-assistant/wiki/Channel-window). |
 | **What it declares** | How its input is sensed and its output produced; who may perceive what goes out on it; what a finished [activation](https://github.com/leonapivato/ai-assistant/wiki/Activations) owes it, such as a reply; and whether it can carry output at all. |
 
-## Two kinds of channel
+## Activating and service channels
 
-Every channel declares whether its input starts an [activation](https://github.com/leonapivato/ai-assistant/wiki/Activations).
+Every kind of channel declares whether its input starts an [activation](https://github.com/leonapivato/ai-assistant/wiki/Activations): a text chat, an inbox or a timer is **activating**; a search, a forecast or a booking service is a **service** channel.
 
 | | Activating channels | Service channels |
 | --- | --- | --- |
@@ -40,7 +42,7 @@ Every channel declares whether its input starts an [activation](https://github.c
 | **Where their output starts** | Replying, asking or notifying | A read or an act that [planning](https://github.com/leonapivato/ai-assistant/wiki/Planning) chose and [acting](https://github.com/leonapivato/ai-assistant/wiki/Acting) runs |
 | **Authority** | The user's own input can carry it | Never; everything on them is outside content |
 
-One device can carry both kinds of channel.
+One device can carry channels of both sorts.
 
 **A service channel only answers the assistant's own calls.** A read is output followed by input on the same channel: the query goes out and the results come back to the activation that is waiting. A service that answers later does so on an activating channel, such as a booking confirmed by email, and that answer starts an activation of its own that can join the [story](https://github.com/leonapivato/ai-assistant/wiki/Stories).
 

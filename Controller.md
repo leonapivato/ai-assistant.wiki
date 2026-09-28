@@ -2,68 +2,82 @@
 
 ## What is the controller?
 
-The **controller** is the part of the hub that decides, for each [activation](https://github.com/leonapivato/ai-assistant/wiki/Activations), which phase runs next and when processing is done. A **phase** does one job, adds what it found to the activation's [episode](https://github.com/leonapivato/ai-assistant/wiki/Episodes) and hands back; the controller reads what came back and what the episode now holds, and applies fixed rules. It does none of the work itself and never calls a model, like the part of a human mind that decides what to attend to next while other parts do the work.
+The **controller** is the part of the hub that decides, for each [activation](https://github.com/leonapivato/ai-assistant/wiki/Activations), which phase runs next and when processing is done. A **phase** does one job, adds what it found to the activation's [episode](https://github.com/leonapivato/ai-assistant/wiki/Episodes) and hands back. The controller reads what came back, applies fixed rules and picks again. It does none of the work itself and never calls a model, like the part of a human mind that decides what to attend to next.
 
 ```mermaid
 flowchart LR
-    CH["Channel<br/>what is owed"] -->|"carries"| A["Activation"]
-    CH --> C["Controller"]
-    A --> C
-    C -->|"applies a phase<br/>to the activation"| P["Phase"]
-    P -->|"the result"| C
-    C -->|"when nothing is due"| X["End processing"]
-    click CH "https://github.com/leonapivato/ai-assistant/wiki/Channels"
-    click A "https://github.com/leonapivato/ai-assistant/wiki/Activations"
+    IN["Activation<br/>arrives on a channel"] --> C{"Controller<br/>is a phase due?"}
+    C -->|"yes: run it"| P["Phase"]
+    P -->|"adds its result"| E["Episode"]
+    E -->|"read by the rules"| C
+    C -->|"nothing is due"| X["Processing ends<br/>the channel gets what it is owed"]
+    click IN "https://github.com/leonapivato/ai-assistant/wiki/Activations"
+    click E "https://github.com/leonapivato/ai-assistant/wiki/Episodes"
 ```
-
-## The phases it chooses among
-
-[Recall](https://github.com/leonapivato/ai-assistant/wiki/Recall), [understanding](https://github.com/leonapivato/ai-assistant/wiki/Understanding-an-activation), [planning](https://github.com/leonapivato/ai-assistant/wiki/Planning), [authorizing](https://github.com/leonapivato/ai-assistant/wiki/Authorizing), [acting](https://github.com/leonapivato/ai-assistant/wiki/Acting), [digesting](https://github.com/leonapivato/ai-assistant/wiki/Digesting) and [closing](https://github.com/leonapivato/ai-assistant/wiki/Closing). Each phase's page says what it does; to the controller, a phase is something that can be due, runs, and returns an outcome.
 
 ## How it chooses
 
-**Models propose, rules decide.** Each choice is a rule applied to the outcome the last phase returned and to what the episode holds. Where a choice needs judgment, a phase makes that judgment and the rule reads its outcome. Nothing written inside an activation can steer the controller.
+| Principle | What it means |
+| --- | --- |
+| **Models propose, rules decide** | Each choice is a rule applied to what the last phase returned and what the episode holds. Where a choice needs judgment, a phase makes that judgment and the rule reads its outcome. Nothing written inside an activation can steer the controller. |
+| **Readiness, not a script** | The controller runs whatever is due, so it can skip a phase with nothing to do, run one again, or go back when a later phase learns something that changes an earlier result. |
+| **Rules read results, not history** | A rule asks whether what a phase would produce is missing, not whether the phase has run, so a later rule that makes a phase due again changes nothing else. |
+| **A fixed default on failure** | A phase that fails or runs out of time has a fixed default, such as ending processing, so a broken model call never leaves the controller to guess. |
+| **Every choice is recorded** | The episode keeps each phase the controller ran, the rule that made it due and how it ended, closed by the rule that ended processing. |
 
-**Readiness, not a script.** The controller runs whatever is due, so it can skip a phase with nothing to do, run one again, or go back when a later phase learns something that changes an earlier result:
+## What makes a phase due
 
 | When the episode gains | What becomes due |
 | --- | --- |
-| A new understanding version | Planning starts over |
+| A newly arrived activation | [Recall](https://github.com/leonapivato/ai-assistant/wiki/Recall) |
+| Input that nothing understands yet | [Understanding](https://github.com/leonapivato/ai-assistant/wiki/Understanding-an-activation) |
+| A new understanding version | [Planning](https://github.com/leonapivato/ai-assistant/wiki/Planning) starts over |
+| A plan with an action to take | [Authorizing](https://github.com/leonapivato/ai-assistant/wiki/Authorizing), then [acting](https://github.com/leonapivato/ai-assistant/wiki/Acting) |
 | Read results or evidence | The next planning round |
 | Effects of actions in the world, while the plan has steps left | The next planning round |
-| Effects of actions in the world, when the plan is done | Closing |
+| Effects of actions in the world, when the plan is done | [Closing](https://github.com/leonapivato/ai-assistant/wiki/Closing) |
 | A contest from the [recall hook](https://github.com/leonapivato/ai-assistant/wiki/Recall#the-recall-hook) | Understanding runs again |
 
-**Planning and closing never start while a recall hook run is pending,** so nothing can appear during planning that the plan missed.
+Two rules hold a phase back:
 
-**Rules read results, not history.** A rule asks whether what a phase would produce is missing, not whether the phase has run, so a later rule that makes a phase due again changes nothing else.
+- **Planning and closing wait for the recall hook.** They never start while a hook run is pending, so nothing can appear during planning that the plan missed.
+- **Outside content can skip planning.** When the input is outside content, such as an email, and understanding links it to no [story](https://github.com/leonapivato/ai-assistant/wiki/Stories) and finds nothing that needs the user, planning is not due.
 
-**A fixed default when a phase fails.** A phase that fails or runs out of time has a fixed default, such as ending processing, so a broken model call never leaves the controller to guess.
+## What it owes the channel
 
-**Every choice is recorded.** The episode keeps each phase the controller ran, the rule that made it due and how it ended, closed by the rule that ended processing.
-
-## What it reads from channels
-
-Every output, a reply, a question, a read or an act, leaves on a [channel](https://github.com/leonapivato/ai-assistant/wiki/Channels). The controller reads two things a channel declares:
+The controller reads two things each [channel](https://github.com/leonapivato/ai-assistant/wiki/Channels) declares:
 
 | What a channel declares | What the controller does with it |
 | --- | --- |
 | What a finished activation owes it | Makes sure it is delivered: a text chat is owed a reply; an inbox is owed nothing, though the user may be notified; a timer is owed what its story's plan calls for |
 | Who may perceive its output | Holds everything sent there to it, so nothing private goes out where others may perceive it |
 
-Input that is outside content, such as an email, takes a cheaper path: when understanding links it to no story and finds nothing that needs the user, planning is not due.
-
 ## How processing ends
 
-- **Processing always ends.** A limit on phases, and an end when no progress is made.
-- **Two deadlines.** After the start deadline no new action begins; the finish deadline leaves room for running actions, closing and the reply.
-- **An owed reply is never dropped.** When processing cannot finish on a channel that is owed a reply, the controller delivers a fixed message without a model call, listing any effects that did happen.
+| Guard | What it does |
+| --- | --- |
+| **Phase limit** | Processing always ends: there is a limit on phases, and processing ends when no progress is made. |
+| **Start deadline** | After it, no new action begins. |
+| **Finish deadline** | Comes later, leaving room for running actions, closing and the reply. |
+| **Fixed message** | An owed reply is never dropped: when processing cannot finish on a channel that is owed a reply, the controller delivers a fixed message without a model call, listing any effects that did happen. |
 
 ## Example
 
-The user asks to book Riverside for Saturday if the weekend is dry. Recall is due first and runs; understanding is due because nothing understands the input yet. Planning is due once understanding has recorded a version and no recall run is pending; its plan asks to confirm the site and price, so authorizing, then acting, which delivers the question, and processing ends. When the user's yes arrives, it is a new activation, and the same rules take it through again.
+The user asks to book Riverside for Saturday if the weekend is dry.
+
+| Step | Why it is due |
+| --- | --- |
+| 1. Recall | The activation has just arrived. |
+| 2. Understanding | Nothing understands the input yet. |
+| 3. Planning | Understanding has recorded a version and no recall hook run is pending. The plan asks the user to confirm the site and price. |
+| 4. Authorizing, then acting | The plan has an action to take: delivering the question. |
+| End | Nothing is due, so processing ends. |
+
+When the user's yes arrives, it is a new activation, and the same rules take it through again.
 
 ## Explore deeper
+
+**The phases**
 
 | Page | What you'll understand |
 | --- | --- |
@@ -74,10 +88,15 @@ The user asks to book Riverside for Saturday if the weekend is dry. Recall is du
 | [Acting](https://github.com/leonapivato/ai-assistant/wiki/Acting) | How authorized actions run, and how their results are recorded. |
 | [Digesting](https://github.com/leonapivato/ai-assistant/wiki/Digesting) | How outside content a read brought back becomes evidence. |
 | [Closing](https://github.com/leonapivato/ai-assistant/wiki/Closing) | How the report is checked against the evidence. |
-| [Model calls](https://github.com/leonapivato/ai-assistant/wiki/Model-calls) | What a model call may read, what it cites, and how many are made. |
-| [Concurrent activations](https://github.com/leonapivato/ai-assistant/wiki/Concurrent-activations) | What happens when two activations overlap. |
+
+**Around the phases**
+
+| Page | What you'll understand |
+| --- | --- |
 | [Episodes](https://github.com/leonapivato/ai-assistant/wiki/Episodes) | The record of one activation that the phases add to. |
 | [Stories](https://github.com/leonapivato/ai-assistant/wiki/Stories) | How episodes that belong together are linked across activations. |
+| [Model calls](https://github.com/leonapivato/ai-assistant/wiki/Model-calls) | What a model call may read, what it cites, and how many are made. |
+| [Concurrent activations](https://github.com/leonapivato/ai-assistant/wiki/Concurrent-activations) | What happens when two activations overlap. |
 | [Riverside example](https://github.com/leonapivato/ai-assistant/wiki/Riverside-example) | One situation followed across the phases. |
 
 ## Related pages

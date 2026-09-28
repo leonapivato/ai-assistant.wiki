@@ -61,7 +61,7 @@ A text chat about a camping trip is open on a phone and a laptop: one channel, r
 
 | Page | What you'll understand |
 | --- | --- |
-| [Activations](https://github.com/leonapivato/ai-assistant/wiki/Activations) | What unasked input on a channel starts. |
+| [Activations](https://github.com/leonapivato/ai-assistant/wiki/Activations) | What input on an activating channel starts. |
 | [Channel window](https://github.com/leonapivato/ai-assistant/wiki/Channel-window) | The channel's brief memory, as understanding reads it. |
 | [External sensors](https://github.com/leonapivato/ai-assistant/wiki/External-sensors) | The devices that reach the hub from outside. |
 | [Actuators](https://github.com/leonapivato/ai-assistant/wiki/Actuators) | How the hub's decisions leave it. |

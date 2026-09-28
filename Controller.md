@@ -44,7 +44,7 @@ Two rules hold a phase back:
 | **Phase limit** | Processing always ends: there is a limit on phases, and processing ends when no progress is made. |
 | **Start deadline** | After it, no new action begins. |
 | **Finish deadline** | Comes later, leaving room for running actions, closing and the reply. |
-| **Fixed message** | An owed reply is never dropped: when processing cannot finish on a channel that is owed a reply, the controller delivers a fixed message without a model call, listing any effects that did happen. |
+| **Fixed message** | An owed reply is never dropped: when processing ends on a channel that is owed a reply and none was delivered, the controller delivers a fixed message without a model call, listing any effects that did happen. |
 
 ### What the channel declares
 
@@ -52,7 +52,7 @@ The controller reads two things each [channel](https://github.com/leonapivato/ai
 
 | What a channel declares | What the controller does with it |
 | --- | --- |
-| What a finished activation owes it | Makes sure it is delivered: a text chat is owed a reply; an inbox is owed nothing, though the user may be notified; a timer is owed what its story's plan calls for |
+| What a finished activation owes it | [Planning](https://github.com/leonapivato/ai-assistant/wiki/Planning) is told what is owed and plans for it; the controller only checks it was delivered. A text chat is owed a reply; an inbox is owed nothing, though the user may be notified; a timer is owed what its story's plan calls for. |
 | Who may perceive its output | Holds everything sent there to it, so nothing private goes out where others may perceive it |
 
 ## Example

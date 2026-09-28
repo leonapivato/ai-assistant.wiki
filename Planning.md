@@ -2,7 +2,7 @@
 
 ## What does planning decide?
 
-**Planning** is the phase that decides what the assistant should do for an activation. It reads what the activation has become so far, what the activation's [stories](https://github.com/leonapivato/ai-assistant/wiki/Stories) already hold, and what the assistant is able to do, and it proposes a **plan**: the reads and acts to carry out, the timers and watches to set, and where to reply. When there is nothing to do in the world, the plan is the reply itself. Planning proposes and never permits; every action it names goes to [authorizing](https://github.com/leonapivato/ai-assistant/wiki/Authorizing) first. It works in rounds, the way a human forms a plan, looks something up and plans again with what they found.
+**Planning** is the phase that decides what the assistant should do for an activation. It reads what the activation has become so far, what the activation's [stories](https://github.com/leonapivato/ai-assistant/wiki/Stories) already hold, what the assistant is able to do and what the activation's [channel](https://github.com/leonapivato/ai-assistant/wiki/Channels) expects back, and it proposes a **plan**: the reads and acts to carry out, the timers and watches to set, and where to reply. When there is nothing to do in the world, the plan is the reply itself. Planning proposes and never permits; every action it names goes to [authorizing](https://github.com/leonapivato/ai-assistant/wiki/Authorizing) first. It works in rounds, the way a human forms a plan, looks something up and plans again with what they found.
 
 ```mermaid
 flowchart LR
@@ -10,6 +10,7 @@ flowchart LR
     S["The activation's stories<br/>earlier plans, questions, approvals"] --> P
     D["Digested evidence"] --> P
     C["Advertised capability names"] --> P
+    CH["What the channel expects back"] --> P
     P -->|"a plan"| A["Authorizing"]
     A --> X["Acting"]
     X -->|"results, evidence, effects<br/>while the plan has steps left"| P
@@ -17,8 +18,9 @@ flowchart LR
     click X "https://github.com/leonapivato/ai-assistant/wiki/Acting"
     click S "https://github.com/leonapivato/ai-assistant/wiki/Stories"
     click C "https://github.com/leonapivato/ai-assistant/wiki/Advertised-capability-names"
+    click CH "https://github.com/leonapivato/ai-assistant/wiki/Channels"
     classDef unbuilt stroke-dasharray: 5 5
-    class S,D unbuilt
+    class S,D,CH unbuilt
 ```
 
 ## What a plan holds
@@ -74,6 +76,7 @@ Planning never starts while a [recall hook](https://github.com/leonapivato/ai-as
 Checked against [31c793a3](https://github.com/leonapivato/ai-assistant/commit/31c793a3) on 2026-09-27.
 
 - Planning as a phase of the controller, its rounds, reads as actions, timers and watches in the plan, reading stories, never reading raw outside content, asking about material choices, and cites: **Direction, not ratified** (owner, 2026-09-26 and 2026-09-27; [Controller](https://github.com/leonapivato/ai-assistant/wiki/Controller)). Details the direction leaves to the phase's design, among them what exactly planning is given, the round limit, how plans encode steps that depend on each other, and when a clarification is material, are parked on [#2593](https://github.com/leonapivato/ai-assistant/issues/2593).
+- Planning is told what the activation's channel expects back, such as a reply, and plans for it; the controller only checks it was delivered: **Direction, not ratified** (owner, 2026-09-28). Today a turn's answer is composed after the step runner, not planned ([ADR-0170](https://github.com/leonapivato/ai-assistant/blob/851200b5/docs/adr/0170-a-reply-is-not-a-tool-the-turn-composes-its-answer-and-the-outcome-carries-it.md)).
 - What is built: a planner-and-read loop in `LearningLoop` ([`loop.py`](https://github.com/leonapivato/ai-assistant/blob/31c793a3/src/ai_assistant/orchestration/loop.py)) with bounded rounds under [ADR-0251](https://github.com/leonapivato/ai-assistant/blob/31c793a3/docs/adr/0251-an-attempt-investigates-in-bounded-rounds-over-typed-read-outcomes-and-keeps-a-reserve-to-answer-with.md), where a read request sits beside the plan's steps rather than among them ([ADR-0226](https://github.com/leonapivato/ai-assistant/blob/31c793a3/docs/adr/0226-the-planner-names-one-more-read-beside-its-plan-and-the-loop-services-it-into-the-supply.md)), and the plan goes on to the step runner with no return after an effect. The direction would change all three.
 - A plan is immutable and a changed plan names the one it replaces (`supersedes`): **Built**, [ADR-0228](https://github.com/leonapivato/ai-assistant/blob/31c793a3/docs/adr/0228-a-serviced-read-may-revise-the-plan-once-and-the-turn-stops-looking-at-a-bound-or-a-deadline.md), on Action plan.
 - A plan grants no permission, and capability names inform proposals only: **Built**, [ADR-0211](https://github.com/leonapivato/ai-assistant/blob/31c793a3/docs/adr/0211-the-planner-is-told-which-capabilities-exist-and-an-act-nothing-advertises-is-declined.md).

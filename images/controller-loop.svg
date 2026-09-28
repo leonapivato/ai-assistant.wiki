@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 480" width="760" height="480" role="img" aria-labelledby="t d">
   <title id="t">The controller chooses which phase runs next</title>
-  <desc id="d">An activation arrives on a channel and goes to the controller, which asks whether a phase is due, by fixed rules and with no model. The controller runs the phase that is due: recall, understanding, planning, authorizing, acting, digesting or closing. The phase adds what it found to the episode, everything the activation holds so far, and the controller's rules read the episode to choose again. When nothing is due, processing ends and the channel gets what it is owed.</desc>
+  <desc id="d">An activation arrives on a channel and goes to the controller, which asks whether a phase is due, by fixed rules and with no model. The controller runs the phase that is due: recall, understanding, planning, authorizing, acting, digesting or closing. The phase adds what it found to the episode, everything the activation holds so far, and the controller's rules read the episode to choose again. When nothing is due, processing ends and the episode is recorded.</desc>
   <style>
     :root { --bg:#ffffff; --panel:#f8fafc; --line:#94a3b8; --ink:#0f172a; --muted:#475569;
              --hub:#dbeafe; --hub-line:#2563eb; --hub-ink:#172554; --ep:#fef3c7; --ep-line:#d97706; --ep-ink:#451a03; --pill:#ffffff; --arrow:#475569; }
@@ -48,7 +48,7 @@
   <text class="label" x="138" y="348" style="text-anchor:start">nothing is due</text>
   <rect class="panel" x="30" y="390" width="200" height="64" rx="10"/>
   <text class="strong" x="130" y="417">Processing ends</text>
-  <text class="label" x="130" y="438">the channel gets what it is owed</text>
+  <text class="label" x="130" y="438">the episode is recorded</text>
 
   <!-- phases -->
   <rect class="group" x="354" y="18" width="382" height="226" rx="14"/>

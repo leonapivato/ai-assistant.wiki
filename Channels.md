@@ -28,7 +28,7 @@ flowchart LR
 | **Its kind** | The medium it is, such as a text chat, an inbox, a timer or a service the assistant calls. Channels of one kind share their rules. |
 | **Its identity** | Which channel this is. The hub states it; nothing carried on the channel can claim it. |
 | **Its window** | The last few things it carried, kept exactly as they arrived: the channel's brief, raw memory, much as a human's echoic memory holds what was just heard before any thought about it. Every channel keeps one. See [Channel window](https://github.com/leonapivato/ai-assistant/wiki/Channel-window). |
-| **What it declares** | How its input is sensed and its output produced; who may perceive what goes out on it; what a finished [activation](https://github.com/leonapivato/ai-assistant/wiki/Activations) owes it, such as a reply; and whether it can carry output at all. |
+| **What it declares** | How its input is sensed and its output produced, and whether it can carry output at all; a **description** of what it is and what it expects, such as a reply, which [planning](https://github.com/leonapivato/ai-assistant/wiki/Planning) is given and decides from; and its **requirements**, such as who may perceive what goes out on it, which the hub enforces by rule. |
 
 ## Activating and service channels
 
@@ -38,7 +38,7 @@ Every kind of channel declares whether its input starts an [activation](https://
 | --- | --- | --- |
 | **What input on them does** | Starts an activation, whatever it is, including the user's answer to a question | Returns to the call that asked for it; it never wakes the assistant |
 | **Their window** | What arrived lately, which understanding reads | The recent calls, what was asked, when and how each ended, and what came back; the results are outside content and reach a model only through digesting |
-| **What an activation may owe them** | A reply, a question or a notice | Nothing |
+| **What they expect** | Usually a reply, a question or a notice | Nothing |
 | **Where their output starts** | Replying, asking or notifying | A read or an act that [planning](https://github.com/leonapivato/ai-assistant/wiki/Planning) chose and [acting](https://github.com/leonapivato/ai-assistant/wiki/Acting) runs |
 | **Authority** | The user's own input can carry it | Never; everything on them is outside content |
 
@@ -50,6 +50,7 @@ One device can carry channels of both sorts.
 
 - **The channel carries the input; the input never names its channel.** Which channel an input is on follows from what carried it, so where something came from is stated by the hub, never by its content.
 - **All output leaves on a channel.** Replying, asking, notifying, searching and booking are all output on some channel, and what that channel declares about who perceives it applies to every one.
+- **Expectations guide; requirements are enforced.** Planning is given what a channel expects and decides what to do, so the user can ask for no reply to one message. A requirement holds whatever a model produces: a rule checks it, and a fixed default takes over when it is not met.
 - **A channel's identity grants nothing.** It says where input came from, not what the input may authorize. Only the user's own input carries [authority](https://github.com/leonapivato/ai-assistant/wiki/Authorizing#authority).
 - **Channels do not share memory.** Each window holds only what its own channel carried. What connects channels is the rest of the assistant's memory: the [episode window](https://github.com/leonapivato/ai-assistant/wiki/Episode-window), [recall](https://github.com/leonapivato/ai-assistant/wiki/Recall) and [stories](https://github.com/leonapivato/ai-assistant/wiki/Stories).
 - **A channel outlives its devices.** Several devices can reach one channel, one device can reach several channels, and a channel with no device attached still exists; nothing can reach it until one returns.
@@ -82,6 +83,7 @@ Checked against [851200b5](https://github.com/leonapivato/ai-assistant/commit/85
   - Typed and spoken input in one conversation share one channel (§2); under the direction they are different media, and so different channels.
 - Reads and acts as output on a service's channel: **Direction, not ratified** (owner, 2026-09-28). Today they are tool calls through the permission path and ADR-0154's single egress seam, which every outbound call already passes.
 - Two kinds of channel, activating and service, declared per channel: **Direction, not ratified** (owner, 2026-09-28). What happens to a service's answer that arrives after its call has ended, such as a result after a timeout, is open with the durability questions on [#2584](https://github.com/leonapivato/ai-assistant/issues/2584).
+- A channel's description, what it is and what it expects, given to planning, which decides; requirements enforced by rule when a model falls short; the user waiving an expected reply for one message: **Direction, not ratified** (owner, 2026-09-28). Today every conversation input is answered on the request it arrived on ([ADR-0274](https://github.com/leonapivato/ai-assistant/blob/851200b5/docs/adr/0274-channel-input-and-reply-contract.md) §3–§4).
 - What each kind of channel declares in detail: left to the channel design on #2578.
 
 </details>

@@ -4,7 +4,7 @@
 
 Handling an [activation](https://github.com/leonapivato/ai-assistant/wiki/Activations) takes several separate jobs, each done by a **phase**. The **controller** is the part of the hub that decides which phase runs next and whether processing is done, much like the way a human brain moves from one step of reacting to the next without deliberating. It does none of the work itself, and it decides by fixed rules, never by a model.
 
-![An activation arrives on a channel and goes to the controller, which asks by fixed rules, with no model, whether a phase is due. It runs the phase that is due: recall, understanding, planning, authorizing, acting, digesting or closing. The phase adds what it found to the episode, everything the activation holds so far, and the rules read the episode to choose again. When nothing is due, processing ends and the channel gets what it is owed.](images/controller-loop.svg)
+![An activation arrives on a channel and goes to the controller, which asks by fixed rules, with no model, whether a phase is due. It runs the phase that is due: recall, understanding, planning, authorizing, acting, digesting or closing. The phase adds what it found to the episode, everything the activation holds so far, and the rules read the episode to choose again. When nothing is due, processing ends and the episode is recorded.](images/controller-loop.svg)
 
 ## It only chooses
 
@@ -44,16 +44,14 @@ Two rules hold a phase back:
 | **Phase limit** | Processing always ends: there is a limit on phases, and processing ends when no progress is made. |
 | **Start deadline** | After it, no new action begins. |
 | **Finish deadline** | Comes later, leaving room for running actions, closing and the reply. |
-| **Fixed message** | An owed reply is never dropped: when processing ends on a channel that is owed a reply and none was delivered, the controller delivers a fixed message without a model call, listing any effects that did happen. |
+| **Fixed message** | Failure is never silent: when processing cannot finish on a channel that expects a reply, the controller delivers a fixed message without a model call, listing any effects that did happen. |
 
 ### What the channel declares
 
-The controller reads two things each [channel](https://github.com/leonapivato/ai-assistant/wiki/Channels) declares:
-
-| What a channel declares | What the controller does with it |
+| What a channel declares | How it is met |
 | --- | --- |
-| What a finished activation owes it | [Planning](https://github.com/leonapivato/ai-assistant/wiki/Planning) is told what is owed and plans for it; the controller only checks it was delivered. A text chat is owed a reply; an inbox is owed nothing, though the user may be notified; a timer is owed what its story's plan calls for. |
-| Who may perceive its output | Holds everything sent there to it, so nothing private goes out where others may perceive it |
+| What it is and what it expects, such as a reply | Given to [planning](https://github.com/leonapivato/ai-assistant/wiki/Planning), which decides what to do; the controller does not enforce it |
+| Requirements, such as who may perceive its output | Enforced by rule, whatever a model produced: everything sent there is held to who may perceive it, so nothing private goes out where others may perceive it |
 
 ## Example
 

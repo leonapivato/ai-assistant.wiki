@@ -44,7 +44,7 @@ Planning runs again whenever the episode gains something the plan did not have:
 | Read results or evidence | Runs its next round |
 | Effects of actions in the world, while the plan has steps left | Runs its next round |
 
-Planning never starts while a [recall hook](https://github.com/leonapivato/ai-assistant/wiki/Recall#the-recall-hook) run is pending, so nothing appears during planning that the plan missed. A limit on rounds, and an end when no progress is made, keep it from running forever.
+A limit on rounds, and an end when no progress is made, keep it from running forever.
 
 ## Rules
 

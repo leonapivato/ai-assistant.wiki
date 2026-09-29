@@ -20,7 +20,6 @@ flowchart LR
 
 - **Only effects in the world make it due.** Setting a timer or watch, writing memory and linking a story are actions inside the assistant and never make closing due.
 - **Nothing is reported beyond the evidence.** An effect whose outcome is unknown is reported as unknown.
-- **It waits for recall.** Closing never starts while a [recall hook](https://github.com/leonapivato/ai-assistant/wiki/Recall#the-recall-hook) run is pending.
 
 ## Related pages
 

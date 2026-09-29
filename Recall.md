@@ -10,18 +10,18 @@
 
 Recall searches with one cue, the activation's own words, and looks **by similarity**: it finds the memories closest in meaning to the words, among what the assistant knows, such as beliefs and preferences, and older episodes. It keeps only memories close enough to the words, and a few at most, so a short reply with nothing in it, such as "yes", normally recalls nothing.
 
-In a normal flow recall searches twice: before understanding, from the activation's words, and again through the [recall hook](#the-recall-hook), from what the activation is understood to mean.
+Recall works only from what the episode holds when it runs. With nothing but the activation's words, it searches with them; once the episode holds more, such as an understanding of the activation, it searches with that too. It keeps no count of its runs and knows nothing of when the other phases run: when it runs, and what follows from what it finds, belong to the [controller](https://github.com/leonapivato/ai-assistant/wiki/Controller).
 
 **The user's word first.** Recall looks through what the user said, then what a connected source reported, then what the assistant worked out, and keeps them in that order.
 
-The channel's recent window is not a cue. It is already short-term memory, and a search over it would mostly find the same matter again or, on a busy channel, unrelated ones. What the activation is understood to mean is a better cue, and the recall hook searches with it.
+The channel's recent window is not a cue. It is already short-term memory, and a search over it would mostly find the same matter again or, on a busy channel, unrelated ones.
 
 ## What it adds
 
 | Part | What it holds |
 | --- | --- |
 | **The outcome** | Found, nothing found, failed or timed out, so later phases can tell a recall that found nothing from one that could not look. |
-| **The cue** | What recall searched with, and for the hook's searches, what set it off. |
+| **The cues** | Each cue recall searched with. |
 | **What was found** | Each memory's kind, stored identifier, a short excerpt, whether the user said it, a source reported it or the assistant worked it out, whether it rests on outside content, and how it was found, so the record stays readable if the memory is later deleted. For an earlier episode whose input was outside content, the excerpt comes from its understanding, never its raw input. |
 
 ## How it fails
@@ -33,25 +33,8 @@ Recall may fail without stopping the activation. It searches within a short time
 - **It always runs.** Whether memory holds something relevant cannot be known without looking, and an empty search costs little.
 - **No model, no interpretation.** Recall returns what is closest to its cue. Deciding that a memory answers an open question, or is out of date, belongs to the phases after it.
 - **It resolves nothing.** A memory close to a cue is a candidate, not an answer; the phases after it decide.
-- **Thin.** One search from the activation's words, keeping a few close matches at most. The rest is left to short-term memory, the phases after it and the hook.
+- **Thin.** One search from the activation's words, keeping a few close matches at most. The rest is left to short-term memory and the phases after it.
 - **Audience first.** Memories pass the audience rules before anything is returned, by what the activation's channel declares, as for the [episode window](https://github.com/leonapivato/ai-assistant/wiki/Episode-window).
-
-## The recall hook
-
-The hook runs in parallel with the other phases. It is set off when the episode gains a new understanding version, read results, effects or evidence, and searches again, by similarity, with cues built from them. A short reply, such as "yes, same as before", reaches long-term memory through its [story](https://github.com/leonapivato/ai-assistant/wiki/Stories): understanding links the reply to its question's story, the story brings the memories the question's episode cited, and the hook searches again with what the reply is understood to mean. Recall's own additions never set it off. The controller holds planning and closing until a pending run finishes.
-
-**It either adds quietly or contests a reference.** A quiet add joins the episode for the next planning round. A contest makes understanding due again. A found item contests a reference only when all of these hold:
-
-1. **It is new since that understanding was built.** An item understanding already saw and passed over cannot contest again, so the rule settles.
-2. **The reference was not settled from the user's own recent words.** What the user just said beats an old memory; a reference settled from an event, such as an email, can be contested.
-3. **Its similarity is close to or above the chosen referent's.**
-4. **Once a plan exists, the plan cited that reference.** A better match for someone mentioned in passing does not restart work that never relied on them.
-
-A reference understanding could not place, together with a new, well-matching candidate, also makes understanding due again.
-
-**After an action in the world,** a contest on a reference the action cited reruns nothing. It becomes a note for closing, and nothing is redone on its own. **At the rerun limit,** a contest becomes an unresolved matter for planning.
-
-**Contests are recorded.** When the same two memories keep contesting, such as two people with the same name, the observer or consolidation can learn what tells them apart, or ask the user once.
 
 ## Related pages
 
@@ -68,7 +51,7 @@ Checked against [d974519b](https://github.com/leonapivato/ai-assistant/commit/d9
 
 - **Built**, [ADR-0281](https://github.com/leonapivato/ai-assistant/blob/d974519b/docs/adr/0281-recall-runs-before-understanding-and-understanding-reads-what-it-found.md) (M39): recall as a stage the controller runs before understanding on every activation it runs (§1, §2); one cue, the activation's input text, with no window or goal cue (§3); reads per band, what the user asserted, then what a source attested, then what the assistant derived (§3); a closeness threshold set per embedder at the composition root and at most `RECALL_ITEM_LIMIT` (3) items kept (§3); no model and no interpretation (§1, §3); the record of the outcome, the cue and each item's kind, stored identifier, excerpt, provenance (`user` or `outside`) and how it was found, written once at capture, with an outside episode's raw input never entering it (§6); failure-tolerant under its own budget, the smaller of `RECALL_BUDGET` (2 seconds) and the time left, with understanding told that recall failed (§5, §7). The threshold's value for the default embedder is still to be measured ([#2601](https://github.com/leonapivato/ai-assistant/issues/2601)).
 - Audience: **Built**, ADR-0281 §4 applies the episode windows' audience predicate and, on a pass whose audience is unbounded, recalls no episode at all. Holding back only private episodes, by what the channel declares, as for the episode window: **Direction, not ratified** (owner, 2026-09-28), to be worked out later.
-- The recall hook, its cues and its rules: **Direction, not ratified** (owner, 2026-09-26 and 2026-09-27); the hook needs a stage that runs alongside the others ([#2591](https://github.com/leonapivato/ai-assistant/issues/2591)). Recall searching both before understanding and through the hook, and a short reply reaching long-term memory through its story's citations: **Direction, not ratified** (owner, 2026-09-29).
+- Recall working from what the episode holds, with no knowledge of its runs or of the other phases, and running again as the episode gains new things to search with: **Direction, not ratified** (owner, 2026-09-29). Which parts of an understanding it searches with is left open. Running a phase alongside the others needs a new controller stage ([#2591](https://github.com/leonapivato/ai-assistant/issues/2591)); the contest rules are on the [Controller](https://github.com/leonapivato/ai-assistant/wiki/Controller#when-recall-contests-a-reference).
 - A story's cited memories reach the phases through the story, not through recall; where they are resolved is left to the design of stories: **Direction, not ratified** (owner, 2026-09-29). Set aside when the page was aligned with the build (owner, 2026-09-29): recall suggesting candidate stories, and searching procedural memory. Following citations needs them recorded as memory identifiers ([#2528](https://github.com/leonapivato/ai-assistant/issues/2528)).
 - The hook's cues use fields understanding already records. A dedicated descriptive field (such as `about`) is left until measured misses show it is needed; it would change `ActivationUnderstanding` ([ADR-0276](https://github.com/leonapivato/ai-assistant/blob/82bfcbe0/docs/adr/0276-an-activation-is-understood-before-it-is-associated-and-the-understanding-is-retained-with-its-episode.md) §2) and need an ADR.
 - How a forget covers copies already recalled into episodes, and audience rules when a reply goes out on another channel: left to the design of those phases (owner, 2026-09-27).

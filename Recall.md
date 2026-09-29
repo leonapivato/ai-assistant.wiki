@@ -2,21 +2,20 @@
 
 ## What does the assistant recall for an activation?
 
-**Recall** brings the assistant's long-term memories to hand for an activation before the activation is [understood](https://github.com/leonapivato/ai-assistant/wiki/Understanding-an-activation), so that understanding can use them. It gathers what might bear on the activation and adds it to the episode without using or interpreting any of it, the way a remark brings related memories to mind for a human before any thought about what they mean. The [channel window](https://github.com/leonapivato/ai-assistant/wiki/Channel-window) and [episode window](https://github.com/leonapivato/ai-assistant/wiki/Episode-window) are short-term memory; recall is long-term memory, and deliberately thin: short-term memory and understanding carry most of the work of connecting an activation to what came before.
+**Recall** brings the assistant's long-term memories to hand for an activation before the activation is [understood](https://github.com/leonapivato/ai-assistant/wiki/Understanding-an-activation), so that understanding can use them. It gathers what might bear on the activation and adds it to the episode without using or interpreting any of it, the way a remark brings related memories to mind for a human before any thought about what they mean. The [channel window](https://github.com/leonapivato/ai-assistant/wiki/Channel-window) and [episode window](https://github.com/leonapivato/ai-assistant/wiki/Episode-window) are short-term memory; recall reaches into long-term memory, and is deliberately thin: short-term memory and understanding carry most of the work of connecting an activation to what came before.
 
 ```mermaid
 flowchart LR
-    W["The activation's words"] --> R["Recall<br/>one search, and links followed"]
-    S["The activation's stories"] -->|"memories their episodes cited"| R
-    M["Long-term memory"] --> R
-    R --> E["The activation's episode<br/>what was recalled"]
+    W["The activation's words"] -->|"the cue"| R["Recall"]
+    S["The activation's stories"] -->|"links to follow"| R
+    R <-->|"searches"| M[("Long-term memory")]
+    R -->|"what it found"| E["The episode"]
     E --> U["Understanding"]
-    E -->|"new understanding, results, evidence"| H["Recall hook"]
-    H -->|"adds, or contests a reference"| E
-    click U "https://github.com/leonapivato/ai-assistant/wiki/Understanding-an-activation"
     click S "https://github.com/leonapivato/ai-assistant/wiki/Stories"
+    click E "https://github.com/leonapivato/ai-assistant/wiki/Episodes"
+    click U "https://github.com/leonapivato/ai-assistant/wiki/Understanding-an-activation"
     classDef unbuilt stroke-dasharray: 5 5
-    class H,S unbuilt
+    class S unbuilt
 ```
 
 ## Where it looks
@@ -28,7 +27,7 @@ flowchart LR
 
 The channel's recent window is not a cue. Understanding reads it directly as short-term memory, and a search over it would mostly find the same matter again or, on a busy channel, unrelated ones. What understanding makes of the activation is a better cue, and the recall hook searches with it.
 
-It searches everything the assistant keeps long-term: beliefs, preferences, the user's goals and older episodes that have left the episode window. Once understanding names the task, it also searches **procedural memory**, how the assistant has done this kind of task before.
+It searches everything the assistant keeps long-term: beliefs, preferences and older episodes that have left the episode window. Once understanding names the task, it also searches **procedural memory**, how the assistant has done this kind of task before.
 
 Recall does not track open work. Before understanding, it follows only the stories the activation joined by rule, such as a question it answers or a timer that fired. A story found by understanding reaches recall through the hook.
 
@@ -91,7 +90,6 @@ Checked against [d974519b](https://github.com/leonapivato/ai-assistant/commit/d9
 - Audience: **Built**, ADR-0281 §4 applies the episode windows' audience predicate and, on a pass whose audience is unbounded, recalls no episode at all. Holding back only private episodes, by what the channel declares, as for the episode window: **Direction, not ratified** (owner, 2026-09-28), to be worked out later.
 - **Direction, not ratified** (owner, 2026-09-26 and 2026-09-27): stories as a second source followed by links, candidate stories, searching procedural memory once understanding names the task, recall not tracking open work, and the recall hook with its rules. Following a story's citations needs citations recorded as memory identifiers, not only as prompt text ([#2528](https://github.com/leonapivato/ai-assistant/issues/2528)'s available and cited); the hook needs a stage that runs alongside the others ([#2591](https://github.com/leonapivato/ai-assistant/issues/2591)).
 - The hook's cues use fields understanding already records. A dedicated descriptive field (such as `about`) is left until measured misses show it is needed; it would change `ActivationUnderstanding` ([ADR-0276](https://github.com/leonapivato/ai-assistant/blob/82bfcbe0/docs/adr/0276-an-activation-is-understood-before-it-is-associated-and-the-understanding-is-retained-with-its-episode.md) §2) and need an ADR.
-- The user's goals as knowledge: **Direction, not ratified** (owner, 2026-09-26). The nearest built record is `Goal` ([ADR-0249](https://github.com/leonapivato/ai-assistant/blob/82bfcbe0/docs/adr/0249-the-goal-carries-its-interpretation-the-attempt-carries-the-phase-and-the-planner-returns-its-understanding.md)), opened for every conversation turn, and today's `GoalAssociator` both gathers candidates and decides (ADR-0250).
 - How a forget covers copies already recalled into episodes, and audience rules when a reply goes out on another channel: left to the design of those phases (owner, 2026-09-27).
 
 </details>

@@ -34,9 +34,9 @@ One episode can belong to several stories. A preference can bear on several sepa
 
 ## Who links an episode
 
-**By rule, where the connection is mechanical.** An answer to a question still in the channel window, a timer or watch firing into its story, a newer activation taking over an older one, and the effects of the story's own actions are linked by rule. Effects are written to the story the moment they happen. Links made by rule are facts and do not move.
+**By rule, where the connection is mechanical.** An answer the channel itself ties to its question, such as a reply to that message or an answer chosen on the question, a timer or watch firing into its story, a newer activation taking over an older one, and the effects of the story's own actions are linked by rule. Effects are written to the story the moment they happen. Links made by rule are facts and do not move.
 
-**By judgment, where it takes interpretation.** [Understanding](https://github.com/leonapivato/ai-assistant/wiki/Understanding-an-activation) decides that a remark relates to a matter from days ago, and how. [Recall](https://github.com/leonapivato/ai-assistant/wiki/Recall) suggests the candidates; it never links. If nothing finds the story, through short-term memory, [recall](https://github.com/leonapivato/ai-assistant/wiki/Recall) or planning reading older episodes, the episode is not linked, and the assistant treats it as new or asks what it refers to.
+**By judgment, where it takes interpretation.** [Understanding](https://github.com/leonapivato/ai-assistant/wiki/Understanding-an-activation) decides that a remark relates to a matter from days ago, and how, and that a plain next message answers a question it reads in the channel window. [Recall](https://github.com/leonapivato/ai-assistant/wiki/Recall) suggests the candidates; it never links. If nothing finds the story, through short-term memory, [recall](https://github.com/leonapivato/ai-assistant/wiki/Recall) or planning reading older episodes, the episode is not linked, and the assistant treats it as new or asks what it refers to.
 
 ## Links that move
 
@@ -55,7 +55,7 @@ A move never undoes what already happened. When an action relied on a link that 
 
 | Reader | What it gets |
 | --- | --- |
-| **[Recall](https://github.com/leonapivato/ai-assistant/wiki/Recall)** | The memories the story's earlier episodes cited, followed by link rather than searched for, so a short reply such as "yes, same as before" reaches what the question was built on |
+| **[Recall](https://github.com/leonapivato/ai-assistant/wiki/Recall)** | The memories the story's earlier episodes cited, followed by link rather than searched for, so once a short reply such as "yes, same as before" is linked to its question's story, it reaches what the question was built on |
 | **Planning** | The earlier plans, questions and answers of the matter, to take up, change or drop |
 | **Authorizing** | The story's current approvals, computed by rule from its links (see [Authority](https://github.com/leonapivato/ai-assistant/wiki/Authorizing#authority)) |
 | **Timers and watches** | The whole matter when they fire, including anything said since they were set |
@@ -93,5 +93,6 @@ Checked against [82bfcbe0](https://github.com/leonapivato/ai-assistant/commit/82
 - The observer processing stories: **Direction, not ratified**, following [#2528](https://github.com/leonapivato/ai-assistant/issues/2528) ("A story may span several episodes"), the design issue of the blocked observation milestone, whose prerequisite is phase information in episodes.
 - Episodes never change once recorded: **Built**, [ADR-0275](https://github.com/leonapivato/ai-assistant/blob/82bfcbe0/docs/adr/0275-an-episode-records-one-activation-after-processing-ends.md) §8. That is why links, not episodes, are what move, and why effects are written to the story as they happen rather than when the episode is recorded.
 - Story links and cites change `ActivationUnderstanding` ([ADR-0276](https://github.com/leonapivato/ai-assistant/blob/82bfcbe0/docs/adr/0276-an-activation-is-understood-before-it-is-associated-and-the-understanding-is-retained-with-its-episode.md) §2) and need an ADR. How a story is stored, and when one counts as open or finished, are left to that design.
+- An answer linked by rule only where the channel ties it to its question; a plain next message answering a question linked by understanding: **Direction, not ratified** (owner, 2026-09-29).
 
 </details>

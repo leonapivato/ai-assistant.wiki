@@ -7,7 +7,7 @@
 ```mermaid
 flowchart LR
     W["The activation's words"] -->|"the cue"| R["Recall"]
-    S["The activation's stories"] -->|"links to follow"| R
+    S["Stories it joined by rule"] -->|"links to follow"| R
     R <-->|"searches"| M[("Long-term memory")]
     R -->|"what it found"| E["The episode"]
     R -->|"its outcome: found, nothing found,<br/>failed or timed out"| C["Controller"]
@@ -23,13 +23,13 @@ flowchart LR
 | Source | How | What it finds |
 | --- | --- | --- |
 | **The activation's own words** | One search | Memories tied to an exact phrasing, and memories close to what the words are about, such as the first mention of a matter from long ago. |
-| **The activation's [stories](https://github.com/leonapivato/ai-assistant/wiki/Stories)** | Following links, no search | The memories the story's earlier episodes cited. This is how a short reply reaches long-term memory: an answer joins the story of the question it answers, and the question's episode cites what it was built on. |
+| **[Stories](https://github.com/leonapivato/ai-assistant/wiki/Stories) the activation joined by rule** | Following links, no search | The memories the story's earlier episodes cited. Most activations join no story by rule, and recall is then the one search from the words; a story linked later is followed by the hook. |
 
 The channel's recent window is not a cue. It is already short-term memory, and a search over it would mostly find the same matter again or, on a busy channel, unrelated ones. What the activation is understood to mean is a better cue, and the recall hook searches with it.
 
 It searches everything the assistant keeps long-term: beliefs, preferences and older episodes that have left the episode window. Once the episode names the task, it also searches **procedural memory**, how the assistant has done this kind of task before.
 
-Recall does not track open work. On its first run, it follows only the stories the activation joined by rule, such as a question it answers or a timer that fired. A story linked later reaches recall through the hook.
+Recall does not track open work. On its first run, it follows only the stories the activation joined by rule, such as a reply the channel ties to a question or a timer that fired. A story linked later, by understanding, reaches recall through the hook.
 
 **Recall suggests candidate stories; it never chooses one.** The stories that episodes in the short-term windows belong to, and the stories of earlier episodes the search found, come back as candidates, each with its recent episodes. Finding them is following links, not another search. The second kind matters most: a matter named in the words but older than the windows can only reach the episode this way on recall's first run. Whether and how the activation links to a candidate is decided by a later phase.
 
@@ -51,14 +51,14 @@ Recall may fail without stopping the activation. It searches within a short time
 - **It always runs.** Whether memory holds something relevant cannot be known without looking, and an empty search costs little.
 - **No model, no interpretation.** Recall returns what is closest to its cues. Deciding that a memory answers an open question, or is out of date, belongs to the phases after it.
 - **It resolves nothing.** A memory close to a cue is a candidate, not an answer; the phases after it decide.
-- **Thin.** One search from the activation's words, plus the links of its stories, keeping only memories close enough to them, so a short reply with nothing in it, such as "yes", normally recalls nothing. The rest is left to short-term memory, the phases after it and the hook.
+- **Thin.** One search from the activation's words, plus the links of stories it joined by rule, keeping only memories close enough to them, so a short reply with nothing in it, such as "yes", normally recalls nothing. The rest is left to short-term memory, the phases after it and the hook.
 - **Bounded.** A fixed number of searches and results per activation.
 - **The user's word first.** What the user said is kept before what a connected source reported, and that before what the assistant worked out.
 - **Audience first.** Memories pass the audience rules before anything is returned, by what the activation's channel declares, as for the [episode window](https://github.com/leonapivato/ai-assistant/wiki/Episode-window).
 
 ## The recall hook
 
-The hook runs in parallel with the other phases. It is set off when the episode gains a new understanding version, read results, effects or evidence, and searches again with cues built from them. Recall's own additions never set it off. The controller holds planning and closing until a pending run finishes.
+The hook runs in parallel with the other phases. It is set off when the episode gains a new understanding version, a new link to a story, read results, effects or evidence, and searches again with cues built from them. For a new story link, it follows the story's links instead, bringing back what the story's earlier episodes cited. This is the main way a short reply, such as "yes, same as before", reaches what its question was built on: understanding links the reply to the question's story from the channel window, and the hook brings back the memories the question cited. Recall's own additions never set it off. The controller holds planning and closing until a pending run finishes.
 
 **It either adds quietly or contests a reference.** A quiet add joins the episode for the next planning round. A contest makes understanding due again. A found item contests a reference only when all of these hold:
 
@@ -91,5 +91,6 @@ Checked against [d974519b](https://github.com/leonapivato/ai-assistant/commit/d9
 - **Direction, not ratified** (owner, 2026-09-26 and 2026-09-27): stories as a second source followed by links, candidate stories, searching procedural memory once understanding names the task, recall not tracking open work, and the recall hook with its rules. Following a story's citations needs citations recorded as memory identifiers, not only as prompt text ([#2528](https://github.com/leonapivato/ai-assistant/issues/2528)'s available and cited); the hook needs a stage that runs alongside the others ([#2591](https://github.com/leonapivato/ai-assistant/issues/2591)).
 - The hook's cues use fields understanding already records. A dedicated descriptive field (such as `about`) is left until measured misses show it is needed; it would change `ActivationUnderstanding` ([ADR-0276](https://github.com/leonapivato/ai-assistant/blob/82bfcbe0/docs/adr/0276-an-activation-is-understood-before-it-is-associated-and-the-understanding-is-retained-with-its-episode.md) §2) and need an ADR.
 - How a forget covers copies already recalled into episodes, and audience rules when a reply goes out on another channel: left to the design of those phases (owner, 2026-09-27).
+- A short reply reaching its question's memories through understanding's story link and the hook, not a rule-made link; rule-made links to a question only where the channel ties the reply to it: **Direction, not ratified** (owner, 2026-09-29).
 
 </details>

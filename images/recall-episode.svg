@@ -61,7 +61,7 @@
   <text class="memname" x="670" y="116">Long-term</text>
   <text class="memname" x="670" y="136">memory</text>
   <path class="arrow" d="M516,92 L594,92" marker-start="url(#a)" marker-end="url(#a)"/>
-  <text class="label" x="560" y="82">by similarity</text>
+  <text class="label" x="560" y="82">searches</text>
 
   <!-- controller -->
   <path class="arrow" d="M415,220 L415,262" marker-end="url(#a)"/>

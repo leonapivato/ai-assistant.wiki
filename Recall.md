@@ -6,16 +6,21 @@
 
 ```mermaid
 flowchart LR
-    W["The activation's words"] -->|"the cue"| R["Recall"]
-    S["Stories it joined by rule"] -->|"links to follow"| R
-    R <-->|"searches"| M[("Long-term memory")]
+    W["The activation's words"] --> Q
+    S["Stories it joined by rule"] --> F
+    subgraph R["Recall"]
+        Q["Search by the words"]
+        F["Fetch what the stories cited"]
+    end
+    Q <-->|"closest memories"| M[("Long-term memory")]
+    F <-->|"by identifier"| M
     R -->|"what it found"| E["The episode"]
     R -->|"its outcome: found, nothing found,<br/>failed or timed out"| C["Controller"]
     click S "https://github.com/leonapivato/ai-assistant/wiki/Stories"
     click E "https://github.com/leonapivato/ai-assistant/wiki/Episodes"
     click C "https://github.com/leonapivato/ai-assistant/wiki/Controller"
     classDef unbuilt stroke-dasharray: 5 5
-    class S unbuilt
+    class S,F unbuilt
 ```
 
 ## Where it looks

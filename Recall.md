@@ -4,24 +4,7 @@
 
 **Recall** brings the assistant's long-term memories to hand for an activation. It gathers what might bear on the activation and adds it to the episode, for any later phase to use, without using or interpreting any of it, the way a remark brings related memories to mind for a human before any thought about what they mean.
 
-```mermaid
-flowchart LR
-    W["The activation's words"] --> Q
-    S["Stories it joined by rule"] --> F
-    subgraph R["Recall"]
-        Q["Search by the words"]
-        F["Fetch what the stories cited"]
-    end
-    Q <-->|"by similarity"| M[("Long-term memory")]
-    F <-->|"by identifier"| M
-    R -->|"what it found"| E["The episode"]
-    R -->|"its outcome: found, nothing found,<br/>failed or timed out"| C["Controller"]
-    click S "https://github.com/leonapivato/ai-assistant/wiki/Stories"
-    click E "https://github.com/leonapivato/ai-assistant/wiki/Episodes"
-    click C "https://github.com/leonapivato/ai-assistant/wiki/Controller"
-    classDef unbuilt stroke-dasharray: 5 5
-    class S,F unbuilt
-```
+![The activation's words go to recall's search, which looks up long-term memory by similarity. The stories the activation joined by rule go to recall's fetch, which looks up the memories those stories cited by identifier; both are not yet implemented. Recall adds what it found to the episode, for any later phase to use, and hands its outcome, found, nothing found, failed or timed out, back to the controller, which chooses what runs next.](images/recall-lookups.svg)
 
 ## Where it looks
 

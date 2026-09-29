@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 340" width="760" height="340" role="img" aria-labelledby="t d">
+  <title id="t">Recall reads the episode, searches long-term memory and writes what it found</title>
+  <desc id="d">Recall reads the episode and searches long-term memory by similarity with what it holds: the activation's words, and more once the episode holds an understanding. It keeps only close matches, a few at most, the user's word first, writes what it found back to the episode, and hands its outcome, found, nothing found, failed or timed out, back to the controller.</desc>
+  <style>
+    :root { --bg:#ffffff; --panel:#f8fafc; --line:#94a3b8; --ink:#0f172a; --muted:#475569;
+            --ph:#dbeafe; --ph-line:#2563eb; --ph-ink:#172554; --ep:#fef3c7; --ep-line:#d97706; --ep-ink:#451a03;
+            --mem:#dcfce7; --mem-line:#16a34a; --mem-ink:#052e16; --pill:#ffffff; --arrow:#475569; }
+    @media (prefers-color-scheme: dark) {
+      :root { --bg:#0d1117; --panel:#161b22; --line:#6e7681; --ink:#e6edf3; --muted:#9da7b3;
+              --ph:#172554; --ph-line:#60a5fa; --ph-ink:#dbeafe; --ep:#3b2a0a; --ep-line:#f59e0b; --ep-ink:#fef3c7;
+              --mem:#052e16; --mem-line:#4ade80; --mem-ink:#dcfce7; --pill:#0d1117; --arrow:#9da7b3; }
+    }
+    text { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; fill: var(--ink); text-anchor: middle; }
+    .bg { fill: var(--bg); }
+    .panel { fill: var(--panel); stroke: var(--line); stroke-width: 1.5; }
+    .dashed { stroke-dasharray: 6 5; }
+    .ph { fill: var(--ph); stroke: var(--ph-line); stroke-width: 2; }
+    .phname { font-size: 20px; font-weight: 700; fill: var(--ph-ink); }
+    .pill { fill: var(--pill); stroke: var(--ph-line); stroke-width: 1.2; }
+    .item { font-size: 14px; }
+    .ep { fill: var(--ep); stroke: var(--ep-line); stroke-width: 2; }
+    .epname { font-size: 16px; font-weight: 700; fill: var(--ep-ink); }
+    .epsub { font-size: 13px; fill: var(--ep-ink); }
+    .mem { fill: var(--mem); stroke: var(--mem-line); stroke-width: 2; }
+    .memname { font-size: 16px; font-weight: 700; fill: var(--mem-ink); }
+    .strong { font-size: 15px; font-weight: 700; }
+    .label { font-size: 13px; fill: var(--muted); }
+    .note { font-size: 12px; fill: var(--muted); font-style: italic; }
+    .arrow { stroke: var(--arrow); stroke-width: 2; fill: none; }
+    .head { fill: var(--arrow); }
+  </style>
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="head" d="M0,0 L10,5 L0,10 z"/></marker>
+  </defs>
+  <rect class="bg" width="760" height="340"/>
+
+  <!-- episode -->
+  <rect class="ep" x="20" y="40" width="170" height="170" rx="14"/>
+  <text class="epname" x="105" y="116">The episode</text>
+  <text class="epsub" x="105" y="138">what the activation</text>
+  <text class="epsub" x="105" y="156">holds so far</text>
+  <path class="arrow" d="M190,90 L296,90" marker-end="url(#a)"/>
+  <text class="label" x="243" y="80">reads</text>
+  <path class="arrow" d="M300,160 L194,160" marker-end="url(#a)"/>
+  <text class="label" x="243" y="150">writes</text>
+  <text class="label" x="243" y="180">what it found</text>
+
+  <!-- recall -->
+  <rect class="ph" x="300" y="30" width="230" height="190" rx="14"/>
+  <text class="phname" x="415" y="58">Recall</text>
+  <rect class="pill" x="318" y="72" width="194" height="40" rx="20"/>
+  <text class="item" x="415" y="97">Search by similarity</text>
+  <text class="label" x="415" y="136">with the words, and more once</text>
+  <text class="label" x="415" y="153">there is an understanding</text>
+  <text class="label" x="415" y="178">close matches only, a few at most</text>
+  <text class="label" x="415" y="198">the user's word first</text>
+
+  <!-- long-term memory -->
+  <path class="mem" d="M600,50 A70,15 0 0 1 740,50 L740,190 A70,15 0 0 1 600,190 Z"/>
+  <path class="mem" d="M600,50 A70,15 0 0 0 740,50 A70,15 0 0 0 600,50 Z"/>
+  <text class="memname" x="670" y="116">Long-term</text>
+  <text class="memname" x="670" y="136">memory</text>
+  <path class="arrow" d="M516,92 L594,92" marker-start="url(#a)" marker-end="url(#a)"/>
+  <text class="label" x="560" y="82">by similarity</text>
+
+  <!-- controller -->
+  <path class="arrow" d="M415,220 L415,262" marker-end="url(#a)"/>
+  <text class="label" x="425" y="246" style="text-anchor:start">its outcome: found, nothing found, failed or timed out</text>
+  <rect class="panel" x="315" y="266" width="200" height="60" rx="12"/>
+  <text class="strong" x="415" y="292">Controller</text>
+  <text class="label" x="415" y="312">chooses what runs next</text>
+</svg>

@@ -4,7 +4,7 @@
 
 **Recall** brings the assistant's long-term memories to hand for an activation. It gathers what might bear on the activation and adds it to the episode, for any later phase to use, without using or interpreting any of it, the way a remark brings related memories to mind for a human before any thought about what they mean.
 
-![The activation's words go to recall, which searches long-term memory by similarity and keeps only close matches, a few at most, the user's word first. Recall adds what it found to the episode, for any later phase to use, and hands its outcome, found, nothing found, failed or timed out, back to the controller, which chooses what runs next.](images/recall-search.svg)
+![Recall reads the episode and searches long-term memory by similarity with what it holds: the activation's words, and more once the episode holds an understanding. It keeps only close matches, a few at most, the user's word first, writes what it found back to the episode, and hands its outcome, found, nothing found, failed or timed out, back to the controller.](images/recall-episode.svg)
 
 ## How it searches
 

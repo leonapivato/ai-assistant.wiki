@@ -12,7 +12,7 @@ flowchart LR
         Q["Search by the words"]
         F["Fetch what the stories cited"]
     end
-    Q <-->|"closest memories"| M[("Long-term memory")]
+    Q <-->|"by similarity"| M[("Long-term memory")]
     F <-->|"by identifier"| M
     R -->|"what it found"| E["The episode"]
     R -->|"its outcome: found, nothing found,<br/>failed or timed out"| C["Controller"]

@@ -35,6 +35,7 @@ flowchart LR
 
 - **Written once.** An episode is recorded when processing ends and never updated. A later activation has its own episode and never rewrites an earlier one. Links between episodes can move; the episodes themselves do not.
 - **One activation, one episode.** Retries, reads, planning rounds and tool calls inside an activation all belong to its episode. A later input, even an answer to a question the episode asked, starts another.
+- **A log, read through current views.** While the activation runs, each phase's result is added in the order it arrived and nothing is overwritten: a phase that runs again adds a new result beside the earlier one, as understanding adds versions. Phases and the controller's rules read current views of it, such as the latest understanding.
 - **A record, not a proof.** A recorded reply says what was produced, not that anyone received it. "Completed" says processing ended normally, not that the user's aim was achieved. The status is never taken from model text.
 - **No authority.** Nothing in an episode grants permission or consent. A recorded approval is a historical fact; whether it still stands is read from the story it belongs to.
 - **Outside content stays outside.** Later readers see an event's episode through its understanding, marked as a report received, never through its raw input.
@@ -62,11 +63,11 @@ Checked against [31c793a3](https://github.com/leonapivato/ai-assistant/commit/31
 - The input, attached context and channel, with no audio kept: **Built**, ADR-0275 §4 (`RecordedChannelTrigger`, `RecordedSpeechInput`).
 - The response as produced, and status and reason from the actual ending, never from model text; "completed" is not goal achievement: **Built**, ADR-0275 §5.
 - Understanding versions or an omission: **Built**, [ADR-0276](https://github.com/leonapivato/ai-assistant/blob/31c793a3/docs/adr/0276-an-activation-is-understood-before-it-is-associated-and-the-understanding-is-retained-with-its-episode.md) §7, bounded at 8 versions with the latest never dropped.
-- Which phases ran: **Direction, not ratified**, [ADR-0280](https://github.com/leonapivato/ai-assistant/pull/2577) (M38), proposed. It records the controller's *stages*, which do not map one to one onto the phases; the record covers channel activations, not `resume`.
-- What was recalled: **Direction, not ratified**, [the M39 proposal](https://github.com/leonapivato/ai-assistant/pull/2579).
+- Which phases ran, in order, with the rule that made each due and its outcome: **Built**, [ADR-0280](https://github.com/leonapivato/ai-assistant/blob/d974519b/docs/adr/0280-an-activation-controller-runs-the-stages-by-rules-and-records-every-choice-with-the-episode.md) §6, which records the controller's *stages*; a stage may or may not map one to one onto a phase.
+- What was recalled: **Built**, [ADR-0281](https://github.com/leonapivato/ai-assistant/blob/d974519b/docs/adr/0281-recall-runs-before-understanding-and-understanding-reads-what-it-found.md) §6, as one recall result per activation. Every phase's result kept in order, a phase that runs again adding a result beside the earlier one, read through current views: **Direction, not ratified** (owner, 2026-09-29); today understanding keeps versions (ADR-0276 §7) and recall keeps one result.
 - No authority from an episode's contents; retention under `episode_retention` and forgetting every field: **Built**, ADR-0275 §9.
 - A restart never fabricates episodes: **Built**, ADR-0275 §8. Effects and timers written durably as they happen: **Direction, not ratified** (owner, 2026-09-27; [#2584](https://github.com/leonapivato/ai-assistant/issues/2584) holds the open details).
-- Outside content read through its understanding: **Built** for the episode window (ADR-0276 §4's projection); **Direction, not ratified** for recall.
+- Outside content read through its understanding: **Built**, for the episode window (ADR-0276 §4's projection) and for recall (ADR-0281 §6).
 - In the code an episode also carries `ActivationLinks` (goal, attempt, question, park); under the stories direction, links between activations belong to stories instead.
 
 </details>

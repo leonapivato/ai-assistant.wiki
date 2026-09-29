@@ -10,8 +10,10 @@ flowchart LR
     S["The activation's stories"] -->|"links to follow"| R
     R <-->|"searches"| M[("Long-term memory")]
     R -->|"what it found"| E["The episode"]
+    R -->|"its outcome: found, nothing found,<br/>failed or timed out"| C["Controller"]
     click S "https://github.com/leonapivato/ai-assistant/wiki/Stories"
     click E "https://github.com/leonapivato/ai-assistant/wiki/Episodes"
+    click C "https://github.com/leonapivato/ai-assistant/wiki/Controller"
     classDef unbuilt stroke-dasharray: 5 5
     class S unbuilt
 ```

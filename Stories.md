@@ -38,6 +38,8 @@ One episode can belong to several stories. A preference can bear on several sepa
 
 **By judgment, where it takes interpretation.** [Understanding](https://github.com/leonapivato/ai-assistant/wiki/Understanding-an-activation) decides that a remark relates to a matter from days ago, and how, and that a plain next message answers a question it reads in the channel window. If nothing finds the story, through short-term memory, [recall](https://github.com/leonapivato/ai-assistant/wiki/Recall) or planning reading older episodes, the episode is not linked, and the assistant treats it as new or asks what it refers to.
 
+**What the story brings.** The memories its earlier episodes cited reach the phases that read the story, so a short reply linked to its question's story reaches what the question was built on. [Recall](https://github.com/leonapivato/ai-assistant/wiki/Recall) does not fetch them; it only searches by similarity.
+
 ## Links that move
 
 A link made by judgment can turn out wrong, as a human finds out they misunderstood something. A later understanding, the observer, consolidation or the user can move it. Each story keeps two layers:
@@ -93,5 +95,6 @@ Checked against [82bfcbe0](https://github.com/leonapivato/ai-assistant/commit/82
 - Episodes never change once recorded: **Built**, [ADR-0275](https://github.com/leonapivato/ai-assistant/blob/82bfcbe0/docs/adr/0275-an-episode-records-one-activation-after-processing-ends.md) §8. That is why links, not episodes, are what move, and why effects are written to the story as they happen rather than when the episode is recorded.
 - Story links and cites change `ActivationUnderstanding` ([ADR-0276](https://github.com/leonapivato/ai-assistant/blob/82bfcbe0/docs/adr/0276-an-activation-is-understood-before-it-is-associated-and-the-understanding-is-retained-with-its-episode.md) §2) and need an ADR. How a story is stored, and when one counts as open or finished, are left to that design.
 - An answer linked by rule only where the channel ties it to its question; a plain next message answering a question linked by understanding: **Direction, not ratified** (owner, 2026-09-29).
+- The memories a story's earlier episodes cited reach the phases that read the story, not through recall: **Direction, not ratified** (owner, 2026-09-29).
 
 </details>

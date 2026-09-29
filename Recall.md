@@ -2,7 +2,7 @@
 
 ## What does the assistant recall for an activation?
 
-**Recall** brings the assistant's long-term memories to hand for an activation. It gathers what might bear on the activation and adds it to the episode, for any later phase to use, without using or interpreting any of it, the way a remark brings related memories to mind for a human before any thought about what they mean. The [channel window](https://github.com/leonapivato/ai-assistant/wiki/Channel-window) and [episode window](https://github.com/leonapivato/ai-assistant/wiki/Episode-window) are short-term memory; recall reaches into long-term memory, and is deliberately thin: short-term memory and understanding carry most of the work of connecting an activation to what came before.
+**Recall** brings the assistant's long-term memories to hand for an activation. It gathers what might bear on the activation and adds it to the episode, for any later phase to use, without using or interpreting any of it, the way a remark brings related memories to mind for a human before any thought about what they mean.
 
 ```mermaid
 flowchart LR

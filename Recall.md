@@ -8,9 +8,9 @@
 
 ## How it searches
 
-Recall searches with one cue, the activation's own words, and looks **by similarity**: it finds the memories closest in meaning to the words, among what the assistant knows, such as beliefs and preferences, and older episodes. It keeps only memories close enough to the words, and a few at most, so a short reply with nothing in it, such as "yes", normally recalls nothing.
+Recall looks **by similarity**: it finds the memories closest in meaning to its cues, among the facts the assistant knows and older episodes. It keeps only memories close enough to a cue, and a few at most, so a short reply with nothing in it, such as "yes", normally recalls nothing.
 
-Recall works only from what the episode holds when it runs. With nothing but the activation's words, it searches with them; once the episode holds more, such as an understanding of the activation, it searches with that too. It keeps no count of its runs and knows nothing of when the other phases run: when it runs, and what follows from what it finds, belong to the [controller](https://github.com/leonapivato/ai-assistant/wiki/Controller).
+Its cues come from what the episode holds when it runs. Before the episode holds an understanding, the one cue is the activation's words; once it holds one, recall searches with that too. It keeps no count of its runs and knows nothing of when the other phases run: when it runs, and what follows from what it finds, belong to the [controller](https://github.com/leonapivato/ai-assistant/wiki/Controller).
 
 **The user's word first.** Recall looks through what the user said, then what a connected source reported, then what the assistant worked out, and keeps them in that order.
 
@@ -26,14 +26,14 @@ The channel's recent window is not a cue. It is already short-term memory, and a
 
 ## How it fails
 
-Recall may fail without stopping the activation. It searches within a short time budget of its own, inside the activation's deadline. When memory cannot be searched or the budget runs out, recall records that it failed or ran out of time, so the episode says recall failed rather than found nothing, and processing goes on without recalled memories.
+Recall may fail in two ways without stopping the activation. It searches within a short time budget of its own, inside the activation's deadline. When memory cannot be searched or that budget runs out, recall records that it failed or ran out of time, so the episode says recall failed rather than found nothing, and processing goes on without recalled memories. Any other failure, or the activation's own deadline having passed, ends processing by the [controller's](https://github.com/leonapivato/ai-assistant/wiki/Controller) fixed default.
 
 ## Rules
 
 - **It always runs.** Whether memory holds something relevant cannot be known without looking, and an empty search costs little.
-- **No model, no interpretation.** Recall returns what is closest to its cue. Deciding that a memory answers an open question, or is out of date, belongs to the phases after it.
+- **No model, no interpretation.** Recall returns what is closest to its cues. Deciding that a memory answers an open question, or is out of date, belongs to the phases after it.
 - **It resolves nothing.** A memory close to a cue is a candidate, not an answer; the phases after it decide.
-- **Thin.** One search from the activation's words, keeping a few close matches at most. The rest is left to short-term memory and the phases after it.
+- **Thin.** A few close matches at most for each cue. The rest is left to short-term memory and the phases after it.
 - **Audience first.** Memories pass the audience rules before anything is returned, by what the activation's channel declares, as for the [episode window](https://github.com/leonapivato/ai-assistant/wiki/Episode-window).
 
 ## Related pages

@@ -2,7 +2,7 @@
 
 ## What does the assistant recall for an activation?
 
-**Recall** brings the assistant's long-term memories to hand for an activation, before the activation is [understood](https://github.com/leonapivato/ai-assistant/wiki/Understanding-an-activation), so that understanding can use them. It gathers what might bear on the activation and adds it to the episode without using or interpreting any of it, the way a remark brings related memories to mind for a human before any thought about what they mean. The [channel window](https://github.com/leonapivato/ai-assistant/wiki/Channel-window) and [episode window](https://github.com/leonapivato/ai-assistant/wiki/Episode-window) are short-term memory; recall is long-term memory. Recall is deliberately thin: short-term memory and understanding carry most of the work of connecting an activation to what came before, and recall adds what they cannot reach. A **recall hook** keeps searching while the activation is processed.
+**Recall** brings the assistant's long-term memories to hand for an activation before the activation is [understood](https://github.com/leonapivato/ai-assistant/wiki/Understanding-an-activation), so that understanding can use them. It gathers what might bear on the activation and adds it to the episode without using or interpreting any of it, the way a remark brings related memories to mind for a human before any thought about what they mean. The [channel window](https://github.com/leonapivato/ai-assistant/wiki/Channel-window) and [episode window](https://github.com/leonapivato/ai-assistant/wiki/Episode-window) are short-term memory; recall is long-term memory, and deliberately thin: short-term memory and understanding carry most of the work of connecting an activation to what came before.
 
 ```mermaid
 flowchart LR
@@ -14,8 +14,9 @@ flowchart LR
     E -->|"new understanding, results, evidence"| H["Recall hook"]
     H -->|"adds, or contests a reference"| E
     click U "https://github.com/leonapivato/ai-assistant/wiki/Understanding-an-activation"
+    click S "https://github.com/leonapivato/ai-assistant/wiki/Stories"
     classDef unbuilt stroke-dasharray: 5 5
-    class R,H,S unbuilt
+    class H,S unbuilt
 ```
 
 ## Where it looks
@@ -37,19 +38,24 @@ Recall does not track open work. Before understanding, it follows only the stori
 
 | Part | What it holds |
 | --- | --- |
+| **The outcome** | Found, nothing found, failed or timed out, so later phases can tell a recall that found nothing from one that could not look. |
 | **The cues** | Each search cue and each story followed, and for the hook's searches, what set it off. |
 | **Candidate stories** | Each story suggested, and which window episode or found episode led to it. |
 | **What was found** | Each memory's kind, stored identifier, a short excerpt, where it came from (the user or outside content) and how it was found, so the record stays readable if the memory is later deleted. For an earlier episode whose input was outside content, the excerpt comes from its understanding or digested evidence, never its raw input. |
-| **Nothing found** | An empty result, so later phases can tell that recall ran and found nothing. |
+
+## How it fails
+
+Recall may fail without stopping the activation. It searches within a short time budget of its own, inside the activation's deadline. When memory cannot be searched or the budget runs out, recall records that it failed or ran out of time, understanding is told that recall failed, and processing goes on without recalled memories.
 
 ## Rules
 
 - **It always runs.** Whether memory holds something relevant cannot be known without looking, and an empty search costs little.
-- **No model, no interpretation.** Recall returns what is closest to its cues, up to a fixed limit. Deciding that a memory answers an open question, or is out of date, belongs to the phases after it.
+- **No model, no interpretation.** Recall returns what is closest to its cues. Deciding that a memory answers an open question, or is out of date, belongs to the phases after it.
 - **It resolves nothing.** A memory close to a cue is a candidate, not an answer; understanding decides.
-- **Thin.** One search from the activation's words, plus the links of its stories. The rest is left to short-term memory, understanding and the hook.
+- **Thin.** One search from the activation's words, plus the links of its stories, keeping only memories close enough to them, so a short reply with nothing in it, such as "yes", normally recalls nothing. The rest is left to short-term memory, understanding and the hook.
 - **Bounded.** A fixed number of searches and results per activation.
-- **Audience first.** The audience rules filter memories before anything is returned.
+- **The user's word first.** What the user said is kept before what a connected source reported, and that before what the assistant worked out.
+- **Audience first.** Memories pass the audience rules before anything is returned, by what the activation's channel declares, as for the [episode window](https://github.com/leonapivato/ai-assistant/wiki/Episode-window).
 
 ## The recall hook
 
@@ -79,14 +85,13 @@ A reference understanding could not place, together with a new, well-matching ca
 <details>
 <summary>Sources and verification</summary>
 
-Checked against [82bfcbe0](https://github.com/leonapivato/ai-assistant/commit/82bfcbe0) on 2026-09-27. The source code is unchanged at [d2c25133](https://github.com/leonapivato/ai-assistant/commit/d2c25133).
+Checked against [d974519b](https://github.com/leonapivato/ai-assistant/commit/d974519b) on 2026-09-29.
 
-- Recall as a phase run first, its cues, what it adds, its rules and the recall hook: **Direction, not ratified** (owner, 2026-09-26 and 2026-09-27). Understanding seeing recalled memories would supersede ADR-0276 §1's exclusion of long-term memory.
-- What exists: each conversation turn already makes relevance reads of long-term memory before planning, keyed on the goal's statement rather than on an understanding ([`loop.py`](https://github.com/leonapivato/ai-assistant/blob/82bfcbe0/src/ai_assistant/orchestration/loop.py)). The default embedder runs on the hub (`FastEmbedEmbedder`, capped by `BoundedEmbedder`), and the search is a `sqlite-vec` table in the memory store ([`sqlite_store.py`](https://github.com/leonapivato/ai-assistant/blob/82bfcbe0/src/ai_assistant/memory/sqlite_store.py)), so one search costs milliseconds and no model call.
+- **Built**, [ADR-0281](https://github.com/leonapivato/ai-assistant/blob/d974519b/docs/adr/0281-recall-runs-before-understanding-and-understanding-reads-what-it-found.md) (M39): recall as a stage the controller runs before understanding on every activation it runs (§1, §2); one cue, the activation's input text, with no window or goal cue (§3); reads per band, what the user asserted, then what a source attested, then what the assistant derived (§3); a closeness threshold set per embedder at the composition root and at most `RECALL_ITEM_LIMIT` (3) items kept (§3); no model and no interpretation (§1, §3); the record of the outcome, the cue and each item's kind, stored identifier, excerpt, provenance (`user` or `outside`) and how it was found, written once at capture, with an outside episode's raw input never entering it (§6); failure-tolerant under its own budget, the smaller of `RECALL_BUDGET` (2 seconds) and the time left, with understanding told that recall failed (§5, §7). The threshold's value for the default embedder is still to be measured ([#2601](https://github.com/leonapivato/ai-assistant/issues/2601)).
+- Audience: **Built**, ADR-0281 §4 applies the episode windows' audience predicate and, on a pass whose audience is unbounded, recalls no episode at all. Holding back only private episodes, by what the channel declares, as for the episode window: **Direction, not ratified** (owner, 2026-09-28), to be worked out later.
+- **Direction, not ratified** (owner, 2026-09-26 and 2026-09-27): stories as a second source followed by links, candidate stories, searching procedural memory once understanding names the task, recall not tracking open work, and the recall hook with its rules. Following a story's citations needs citations recorded as memory identifiers, not only as prompt text ([#2528](https://github.com/leonapivato/ai-assistant/issues/2528)'s available and cited); the hook needs a stage that runs alongside the others ([#2591](https://github.com/leonapivato/ai-assistant/issues/2591)).
 - The hook's cues use fields understanding already records. A dedicated descriptive field (such as `about`) is left until measured misses show it is needed; it would change `ActivationUnderstanding` ([ADR-0276](https://github.com/leonapivato/ai-assistant/blob/82bfcbe0/docs/adr/0276-an-activation-is-understood-before-it-is-associated-and-the-understanding-is-retained-with-its-episode.md) §2) and need an ADR.
-- Recall as thin, one search from the activation's words with no channel-window cue, and stories as a second source followed by links, with candidate stories from the windows' episodes and from found episodes: **Direction, not ratified** (owner, 2026-09-27). Following a story's citations needs citations recorded as memory identifiers, not only as prompt text ([#2528](https://github.com/leonapivato/ai-assistant/issues/2528)'s available and cited).
 - The user's goals as knowledge: **Direction, not ratified** (owner, 2026-09-26). The nearest built record is `Goal` ([ADR-0249](https://github.com/leonapivato/ai-assistant/blob/82bfcbe0/docs/adr/0249-the-goal-carries-its-interpretation-the-attempt-carries-the-phase-and-the-planner-returns-its-understanding.md)), opened for every conversation turn, and today's `GoalAssociator` both gathers candidates and decides (ADR-0250).
-- A reference grounded in a recalled memory needs a new referent kind, because a referent today is the input, a channel item or an episode (ADR-0276 §2). That change needs an ADR.
 - How a forget covers copies already recalled into episodes, and audience rules when a reply goes out on another channel: left to the design of those phases (owner, 2026-09-27).
 
 </details>

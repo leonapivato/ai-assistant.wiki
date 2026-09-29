@@ -57,9 +57,9 @@
   <text class="memname" x="660" y="136">Long-term</text>
   <text class="memname" x="660" y="156">memory</text>
   <path class="arrow" d="M480,78 L574,78" marker-start="url(#a)" marker-end="url(#a)"/>
-  <text class="label" x="527" y="68">by similarity</text>
+  <text class="label" x="536" y="68">by similarity</text>
   <path class="arrow dashed" d="M480,198 L574,198" marker-start="url(#a)" marker-end="url(#a)"/>
-  <text class="label" x="527" y="188">by identifier</text>
+  <text class="label" x="536" y="188">by identifier</text>
 
   <!-- outputs -->
   <path class="arrow" d="M310,252 L250,326" marker-end="url(#a)"/>

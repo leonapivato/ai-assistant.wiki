@@ -103,7 +103,6 @@ When the user's yes arrives, it is a new activation, and the same rules take it 
 
 | Page | What you'll understand |
 | --- | --- |
-| [Episodes](https://github.com/leonapivato/ai-assistant/wiki/Episodes) | The record of one activation that the phases add to. |
 | [Stories](https://github.com/leonapivato/ai-assistant/wiki/Stories) | How episodes that belong together are linked across activations. |
 | [Model calls](https://github.com/leonapivato/ai-assistant/wiki/Model-calls) | What a model call may read, what it cites, and how many are made. |
 | [Concurrent activations](https://github.com/leonapivato/ai-assistant/wiki/Concurrent-activations) | What happens when two activations overlap. |
@@ -113,6 +112,7 @@ When the user's yes arrives, it is a new activation, and the same rules take it 
 
 | Page | What you'll understand |
 | --- | --- |
+| [Episodes](https://github.com/leonapivato/ai-assistant/wiki/Episodes) | The assistant's experience of an activation, which the phases add to as they run. |
 | [Activations](https://github.com/leonapivato/ai-assistant/wiki/Activations) | What an activation is made of. |
 | [Channels](https://github.com/leonapivato/ai-assistant/wiki/Channels) | The media activations arrive on and output leaves by, and what each declares. |
 

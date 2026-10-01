@@ -1,8 +1,8 @@
-[Home](https://github.com/leonapivato/ai-assistant/wiki) → [Hub](https://github.com/leonapivato/ai-assistant/wiki/Hub) → [Controller](https://github.com/leonapivato/ai-assistant/wiki/Controller) → **Episodes**
+[Home](https://github.com/leonapivato/ai-assistant/wiki) → [Hub](https://github.com/leonapivato/ai-assistant/wiki/Hub) → [Memory](https://github.com/leonapivato/ai-assistant/wiki/Memory) → **Episodes**
 
 ## What is an episode?
 
-An **episode** is the assistant's record of one [activation](https://github.com/leonapivato/ai-assistant/wiki/Activations): what arrived and where from, what the assistant understood and recalled, which phases ran, what it replied, and how processing ended. The phases add to it while the activation runs, and it is written once, when processing ends, and never changed afterwards, the way a human's memory of an event is fixed once the event is over while their reading of it can change. Episodes are the assistant's episodic memory: the short-term windows, recall, [stories](https://github.com/leonapivato/ai-assistant/wiki/Stories) and the observer all read them.
+An **episode** is the assistant's experience of processing one [activation](https://github.com/leonapivato/ai-assistant/wiki/Activations): what arrived and where from, what the assistant recalled and understood, which phases ran, what it replied, and how processing ended. It is the assistant's side of the event, not only the event: what the assistant made of the input belongs to the episode as much as the input itself. The episode builds up as the phases run, and once processing ends it is fixed and never changed, the way a human's memory of an event is fixed once the event is over while their reading of it can change. Episodes are the assistant's episodic memory: the short-term windows, recall, [stories](https://github.com/leonapivato/ai-assistant/wiki/Stories) and the observer all read them.
 
 ```mermaid
 flowchart LR
@@ -51,6 +51,7 @@ In the [Riverside example](https://github.com/leonapivato/ai-assistant/wiki/Rive
 | Page | What you'll understand |
 | --- | --- |
 | [Activations](https://github.com/leonapivato/ai-assistant/wiki/Activations) | What an activation is, and whose input carries authority. |
+| [Controller](https://github.com/leonapivato/ai-assistant/wiki/Controller) | How the phases that build an episode are chosen, one after another. |
 | [Episode window](https://github.com/leonapivato/ai-assistant/wiki/Episode-window) | The recent episodes, across channels, that understanding reads directly. |
 | [Stories](https://github.com/leonapivato/ai-assistant/wiki/Stories) | How episodes that belong together are linked, and why the links move while episodes do not. |
 
@@ -58,6 +59,8 @@ In the [Riverside example](https://github.com/leonapivato/ai-assistant/wiki/Rive
 <summary>Sources and verification</summary>
 
 Checked against [31c793a3](https://github.com/leonapivato/ai-assistant/commit/31c793a3) on 2026-09-27.
+
+On 2026-10-01 the page moved under [Memory](https://github.com/leonapivato/ai-assistant/wiki/Memory) and its opening was reframed around the episode as the assistant's experience of processing an activation (owner, 2026-10-01). The framing changes no claim below, which keep their checked revision.
 
 - An episode per activation, written once when processing ends, never updated; everything under one admission belongs to it: **Built**, [ADR-0275](https://github.com/leonapivato/ai-assistant/blob/31c793a3/docs/adr/0275-an-episode-records-one-activation-after-processing-ends.md) §1, §2 and §8. `resume` of parked work is an activation without a channel (`RecordedResumeTrigger`).
 - The input, attached context and channel, with no audio kept: **Built**, ADR-0275 §4 (`RecordedChannelTrigger`, `RecordedSpeechInput`).

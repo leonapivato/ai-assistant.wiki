@@ -38,10 +38,11 @@ The primary-parent map below is the maintained navigation structure. Each publis
 | Channels | Hub |
 | Activations | Hub |
 | Controller | Hub |
+| Memory | Hub |
+| Episodes | Memory |
 | Understanding an activation | Controller |
 | Recall | Controller |
 | Stories | Controller |
-| Episodes | Controller |
 | Riverside example | Controller |
 | Channel window | Understanding an activation |
 | Episode window | Understanding an activation |
@@ -123,7 +124,7 @@ Before publishing, check Markdown, page links, evidence references, and diagram 
 
 ## Continuing in a new session
 
-Read the live wiki to establish what exists; Git history holds prior revisions. Use the owner's latest request to choose the next edit. Review the overview's three routes before adding detail. The [Controller](https://github.com/leonapivato/ai-assistant/wiki/Controller) is the parent of the hub's workflow, and its page describes only the chooser: how it decides which phase is due and when processing ends, never what a phase does. Each phase (Recall, Understanding an activation, Planning, Authorizing, Acting, Digesting, Closing) is its direct child, alongside Model calls, Concurrent activations, Episodes and Stories. A phase page states only what the owner has agreed; what the direction leaves to a phase's design stays in its `design-review` issue ([#2593](https://github.com/leonapivato/ai-assistant/issues/2593) and its neighbours), not on the page. The detailed pages under Planning, Authorizing and Acting explain ratified mechanisms; where the controller direction would change one, the page's sources say so. Do not pre-create a full subsystem tree. Publish navigation links only for pages that exist.
+Read the live wiki to establish what exists; Git history holds prior revisions. Use the owner's latest request to choose the next edit. Review the overview's three routes before adding detail. The [Controller](https://github.com/leonapivato/ai-assistant/wiki/Controller) is the parent of the hub's workflow, and its page describes only the chooser: how it decides which phase is due and when processing ends, never what a phase does. Each phase (Recall, Understanding an activation, Planning, Authorizing, Acting, Digesting, Closing) is its direct child, alongside Model calls, Concurrent activations and Stories. Episodes sit under Memory, a placeholder for now. A phase page states only what the owner has agreed; what the direction leaves to a phase's design stays in its `design-review` issue ([#2593](https://github.com/leonapivato/ai-assistant/issues/2593) and its neighbours), not on the page. The detailed pages under Planning, Authorizing and Acting explain ratified mechanisms; where the controller direction would change one, the page's sources say so. Do not pre-create a full subsystem tree. Publish navigation links only for pages that exist.
 
 The owner's original planner questions concerned when more information is requested, how reads and actions differ, where permissions apply, what permits revision, and what stops the loop. Preserve these questions as motivation when developing those explanations; recheck implementation rather than inheriting earlier answers as facts.
 

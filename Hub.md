@@ -54,6 +54,7 @@ When you return through a client, a request can use that updated context. The br
 | [Controller](https://github.com/leonapivato/ai-assistant/wiki/Controller) | How the hub chooses which phase runs next for an activation, and the phases it chooses among. |
 | [Activations](https://github.com/leonapivato/ai-assistant/wiki/Activations) | What happens when pushed input wakes the assistant, and whose input carries authority. |
 | [Channels](https://github.com/leonapivato/ai-assistant/wiki/Channels) | The path between a spoke and the hub, for input and replies. |
+| [Memory](https://github.com/leonapivato/ai-assistant/wiki/Memory) | What the assistant keeps from one activation to the next. |
 
 ## Related pages
 

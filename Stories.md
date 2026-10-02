@@ -2,14 +2,13 @@
 
 ## What is a story?
 
-A **story** is the set of episodes that belong together: one matter as it unfolds across several activations, the way a human remembers something going on in their life as one thread rather than as separate moments. Each episode joins a story with a **link** that says how it relates. A story is memory of what happened, not a list of work to do. It lets a later activation find the earlier ones it continues, and it lets the observer see an experience with its context.
+A **story** is the set of episodes that belong together: one matter as it unfolds across several activations, the way a human remembers something going on in their life as one thread rather than as separate moments. Each episode joins a story with a **link**, which says only that it belongs. A story is memory of what happened, not a list of work to do. It lets a later activation find the earlier ones it continues, and it lets the observer see an experience with its context.
 
 ```mermaid
 flowchart LR
-    E1["Episode"] -->|"starts"| S["Story"]
-    E2["Episode"] -->|"answers"| S
-    E3["Episode"] -->|"changes"| S
-    E4["Episode"] -->|"concerns"| S
+    E1["Episode"] -->|"belongs to"| S["Story"]
+    E2["Episode"] -->|"belongs to"| S
+    E3["Episode"] -->|"belongs to"| S
     T["Timer or watch"] -.->|"points at"| S
     S --> V["Clean view<br/>read by the phases"]
     S --> L["Change log<br/>read by the observer"]
@@ -19,16 +18,7 @@ flowchart LR
 
 ## Links
 
-| Link | Meaning |
-| --- | --- |
-| **starts** | Begins the story |
-| **continues** | Carries it on |
-| **answers** | Answers a question the story asked |
-| **concerns** | Bears on it without changing it |
-| **changes** | Changes the outcome it is heading for |
-| **cancels** | Calls it off |
-| **approves** | The user's yes to a question the story asked, carrying the question's parts and limits |
-| **spends** | An effect that used one of the story's approvals |
+A link says that an episode belongs to the story, who linked it and when, and nothing more. It carries no meaning such as "changes" or "approves": one input can do several things to a matter at once, such as "make it Sunday, then yes", and a single label on a link cannot represent that. What an input does to the matter is part of what the assistant made of it, and is read from the episode.
 
 One episode can belong to several stories. A preference can bear on several separate matters without merging them into one.
 
@@ -51,38 +41,35 @@ A link made by judgment can turn out wrong, as a human finds out they misunderst
 
 A move never undoes what already happened. When an action relied on a link that later moved, the story keeps a one-line note beside the action.
 
-**Moves are asymmetric.** A move that takes authority away is always allowed. A move that would give authority back, such as a cancellation found to belong to another story, needs the user's confirmation.
-
 ## What stories are for
 
 | Reader | What it gets |
 | --- | --- |
 | **Planning** | The earlier plans, questions and answers of the matter, to take up, change or drop |
-| **Authorizing** | The story's current approvals, computed by rule from its links (see [Authority](https://github.com/leonapivato/ai-assistant/wiki/Authorizing#authority)) |
 | **Timers and watches** | The whole matter when they fire, including anything said since they were set |
 | **The observer** | Experiences with their context instead of isolated episodes, and the change log's corrections |
 | **The user** | An answer to "what is the assistant working on?": the open stories and their pending timers and watches |
 
 ## Example
 
-A camping trip planned over a week:
+A camping trip planned over a week is one story with six episodes:
 
-| Episode | Link |
+| Episode | What happened |
 | --- | --- |
-| The user asks to book Riverside for Saturday if the weekend is dry; the assistant asks to confirm the site and price | starts |
-| "Yes" | approves |
-| "Actually make it Sunday" | changes |
-| "Yes" | approves |
-| A campground email says the lake trail is closed | concerns |
-| The timer fires, the forecast is dry, the site is booked | spends |
+| 1 | The user asks to book Riverside for Saturday if the weekend is dry; the assistant asks to confirm the site and price |
+| 2 | "Yes" |
+| 3 | "Actually make it Sunday" |
+| 4 | "Yes" |
+| 5 | A campground email says the lake trail is closed |
+| 6 | The timer fires, the forecast is dry, and the site is booked |
 
-When the timer fires, it reads this story, so it acts on Sunday's approval, not Saturday's, and a later "never mind" would have reached it.
+Each is linked the same way: it belongs to the trip. When the timer fires, it reads the story, so it sees the change to Sunday, and a later "never mind" would have reached it too.
 
 ## Related pages
 
 | Page | What you'll understand |
 | --- | --- |
-| [Controller](https://github.com/leonapivato/ai-assistant/wiki/Controller) | How the phases read and add to stories, and how approvals are checked. |
+| [Controller](https://github.com/leonapivato/ai-assistant/wiki/Controller) | How the phases read and add to stories. |
 | [Episode window](https://github.com/leonapivato/ai-assistant/wiki/Episode-window) | The short-term memory of recent episodes, the first place a later activation looks for the story it continues. |
 
 <details>
@@ -90,7 +77,8 @@ When the timer fires, it reads this story, so it acts on Sunday's approval, not 
 
 Checked against [82bfcbe0](https://github.com/leonapivato/ai-assistant/commit/82bfcbe0) on 2026-09-27.
 
-- Stories, their links, who links, moving links with a clean view and a change log, the move asymmetry, and what reads stories: **Direction, not ratified** (owner, 2026-09-27). They replace an earlier idea of commitments, a separate record of the assistant's open work, which was dropped the same day.
+- Stories, who links, moving links with a clean view and a change log, and what reads stories: **Direction, not ratified** (owner, 2026-09-27).
+- Links are membership only, with no type: **Direction, not ratified** (owner, 2026-10-02). It replaces the earlier set of typed links (starts, continues, answers, concerns, changes, cancels, approves, spends). Where what an input does to a matter is recorded, and anything for authority (approvals, what spends them, which moves need the user), are left to the designs of understanding and authorizing. They replace an earlier idea of commitments, a separate record of the assistant's open work, which was dropped the same day.
 - The observer processing stories: **Direction, not ratified**, following [#2528](https://github.com/leonapivato/ai-assistant/issues/2528) ("A story may span several episodes"), the design issue of the blocked observation milestone, whose prerequisite is phase information in episodes.
 - Episodes never change once recorded: **Built**, [ADR-0275](https://github.com/leonapivato/ai-assistant/blob/82bfcbe0/docs/adr/0275-an-episode-records-one-activation-after-processing-ends.md) §8. That is why links, not episodes, are what move, and why effects are written to the story as they happen rather than when the episode is recorded.
 - Story links and cites change `ActivationUnderstanding` ([ADR-0276](https://github.com/leonapivato/ai-assistant/blob/82bfcbe0/docs/adr/0276-an-activation-is-understood-before-it-is-associated-and-the-understanding-is-retained-with-its-episode.md) §2) and need an ADR. How a story is stored, and when one counts as open or finished, are left to that design.

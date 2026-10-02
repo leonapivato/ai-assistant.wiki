@@ -48,7 +48,7 @@ A move never undoes what already happened. When an action relied on a link that 
 | **Planning** | The earlier plans, questions and answers of the matter, to take up, change or drop |
 | **Timers and watches** | The whole matter when they fire, including anything said since they were set |
 | **The observer** | Experiences with their context instead of isolated episodes, and the change log's corrections |
-| **The user** | An answer to "what is the assistant working on?": the open stories and their pending timers and watches |
+| **The user** | Context for answering "what is the assistant working on?": the assistant answers from its memory, grouping episodes by the matter they belong to, while the pending timers, watches and unanswered questions are what it is actually holding |
 
 ## Example
 
@@ -78,6 +78,7 @@ Each is linked the same way: it belongs to the trip. When the timer fires, it re
 Checked against [82bfcbe0](https://github.com/leonapivato/ai-assistant/commit/82bfcbe0) on 2026-09-27.
 
 - Stories, who links, moving links with a clean view and a change log, and what reads stories: **Direction, not ratified** (owner, 2026-09-27).
+- A story has no open or finished state, and none is worked out for it: "what is the assistant working on?" is answered from memory like any other question, with stories as context (owner, 2026-10-02). **Direction, not ratified.**
 - Links are membership only, with no type: **Direction, not ratified** (owner, 2026-10-02). It replaces the earlier set of typed links (starts, continues, answers, concerns, changes, cancels, approves, spends). Where what an input does to a matter is recorded, and anything for authority (approvals, what spends them, which moves need the user), are left to the designs of understanding and authorizing. They replace an earlier idea of commitments, a separate record of the assistant's open work, which was dropped the same day.
 - The observer processing stories: **Direction, not ratified**, following [#2528](https://github.com/leonapivato/ai-assistant/issues/2528) ("A story may span several episodes"), the design issue of the blocked observation milestone, whose prerequisite is phase information in episodes.
 - Episodes never change once recorded: **Built**, [ADR-0275](https://github.com/leonapivato/ai-assistant/blob/82bfcbe0/docs/adr/0275-an-episode-records-one-activation-after-processing-ends.md) §8. That is why links, not episodes, are what move, and why effects are written to the story as they happen rather than when the episode is recorded.

@@ -2,7 +2,7 @@
 
 ## What is a story?
 
-A **story** is the set of episodes that belong together: one matter as it unfolds across several activations, the way a human remembers something going on in their life as one thread rather than as separate moments. Each episode joins a story with a **link**, which says only that it belongs. A story is memory of what happened, not a list of work to do. It lets a later activation find the earlier ones it continues, and it lets the observer see an experience with its context.
+A **story** is the assistant's memory of which experiences belong to the same matter. Each [episode](https://github.com/leonapivato/ai-assistant/wiki/Episodes) is one experience; a story says that several of them are one thing going on, the way a human remembers a move or an illness as one situation rather than as separate moments, and reads each new moment in the light of the situation it belongs to. Each episode joins a story with a **link**, which says only that it belongs. A story holds no text, no state and no authority: what the matter is about is read from its episodes.
 
 ```mermaid
 flowchart LR
@@ -15,6 +15,28 @@ flowchart LR
     classDef unbuilt stroke-dasharray: 5 5
     class S,T,V,L unbuilt
 ```
+
+## Where stories sit in memory
+
+| Memory | What it holds | How things are found in it |
+| --- | --- | --- |
+| [Channel window](https://github.com/leonapivato/ai-assistant/wiki/Channel-window) | What a channel just carried | Recency, on one channel |
+| [Episode window](https://github.com/leonapivato/ai-assistant/wiki/Episode-window) | What the assistant just went through | Recency, across channels |
+| [Episodes](https://github.com/leonapivato/ai-assistant/wiki/Episodes) | Each experience of processing an activation | By identity, time or channel |
+| Facts and beliefs | What the assistant knows about the world and the user | Similarity, through [recall](https://github.com/leonapivato/ai-assistant/wiki/Recall) |
+| **Stories** | Which experiences belong together | **Belonging**: from an episode to its matter, and from the matter to the rest of it |
+
+The windows find what is recent, recall finds what is similar, and stories find what belongs. A booking confirmation that arrives days later is neither similar to the words that asked for it nor recent by the time a timer fires, but it belongs to the same matter.
+
+## Why stories are kept
+
+Which episodes go together is not worked out afresh each time it is needed:
+
+- **Some belonging is a fact.** What the assistant does while working on a matter belongs to it, and the hub knows that exactly. Working it out again could only lose it.
+- **A judgment is made once and remembered.** When understanding decides that an email is about a dispute with the landlord, every later phase, timer and activation sees the same answer rather than a fresh guess.
+- **Episodes are frozen; belonging can change.** A misread connection is corrected afterwards without touching the episode. A story is the part of memory about episodes that can change after they are written, which is why it keeps a log of its changes.
+
+A story is not a list of work to do (what is pending lives in timers, watches and questions), not where meaning lives (what an input did to the matter is in its episode), and not a summary.
 
 ## Links
 
@@ -79,6 +101,7 @@ Checked against [82bfcbe0](https://github.com/leonapivato/ai-assistant/commit/82
 
 - Stories, who links, moving links with a clean view and a change log, and what reads stories: **Direction, not ratified** (owner, 2026-09-27).
 - A story has no open or finished state, and none is worked out for it: "what is the assistant working on?" is answered from memory like any other question, with stories as context (owner, 2026-10-02). **Direction, not ratified.**
+- A story as the memory of which experiences belong to the same matter, where it sits among the kinds of memory, and why it is kept rather than worked out when needed: **Direction, not ratified** (owner, 2026-10-03).
 - Links are membership only, with no type: **Direction, not ratified** (owner, 2026-10-02). It replaces the earlier set of typed links (starts, continues, answers, concerns, changes, cancels, approves, spends). Where what an input does to a matter is recorded, and anything for authority (approvals, what spends them, which moves need the user), are left to the designs of understanding and authorizing. They replace an earlier idea of commitments, a separate record of the assistant's open work, which was dropped the same day.
 - The observer processing stories: **Direction, not ratified**, following [#2528](https://github.com/leonapivato/ai-assistant/issues/2528) ("A story may span several episodes"), the design issue of the blocked observation milestone, whose prerequisite is phase information in episodes.
 - Episodes never change once recorded: **Built**, [ADR-0275](https://github.com/leonapivato/ai-assistant/blob/82bfcbe0/docs/adr/0275-an-episode-records-one-activation-after-processing-ends.md) §8. That is why links, not episodes, are what move, and why effects are written to the story as they happen rather than when the episode is recorded.

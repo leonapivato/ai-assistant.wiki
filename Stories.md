@@ -89,6 +89,19 @@ Forgetting an episode removes it from every story it belongs to. Because the cha
 
 A summary of a story is a belief about it, so it rests on the episodes it was formed from, and forgetting any of them withdraws it: a summary may hold exactly what was forgotten. The story keeps its remaining members, which no summary now covers, so the observer is due to form a new one from what is left. Until then, the story is read from its episodes.
 
+Forgetting a story forgets the matter: everything that is only part of it, and nothing that also belongs to something the user did not ask to forget.
+
+| What | When the story is forgotten |
+| --- | --- |
+| The story and its change log | Forgotten |
+| Beliefs about the story | Forgotten |
+| Members that belong to no other story, episodes and smaller stories alike | Forgotten, and with an episode every belief resting on it |
+| Members that also belong to another story | Kept; they only leave this story |
+| Timers and watches pointing at the story | Cancelled |
+| Records of its effects | Forgotten; what was done in the world is not undone |
+
+Which matter a request to forget means is understood like any other input, and asked about when unclear.
+
 ## What is learned about a story
 
 A story is more than its episodes through what the assistant learns about the matter, such as where it stands or what it has been about so far. That is kept as knowledge, outside the story, the way what is learned from an episode is kept apart from the episode: the story stays the grouping, and its interpretation can be revised as it grows.
@@ -144,6 +157,7 @@ Checked against [82bfcbe0](https://github.com/leonapivato/ai-assistant/commit/82
 - A story starts only when something connects moments; members are activations' episodes and other stories, nothing else; merges keep the absorbed story's identity; relations between separate matters are knowledge, not links; a link that would close a loop is refused and the linker decides what it means: **Direction, not ratified** (owner, 2026-10-03).
 - Effects as their own records pointing at the story; a link an action relied on moving is seen through the change log, with nothing added to the story; linkers change membership directly; merge and split; the change log's contents with no free text; forgetting an episode removes it from its stories and an empty story is gone: **Direction, not ratified** (owner, 2026-10-03).
 - A story's summary is a belief about it and is withdrawn when an episode it rests on is forgotten, then formed again from what is left: **Direction, not ratified** (owner, 2026-10-03).
+- Forgetting a story: the story, its log and beliefs about it, members belonging nowhere else and what rests on them; shared members only leave; its timers and watches cancelled; effects not undone; which matter is meant is understood like any input: **Direction, not ratified** (owner, 2026-10-03).
 - What is learned about a story is kept as knowledge outside it; a belief's support is always episodes and what it is about may be a story; reading a matter combines the two, and how much each reader takes is that reader's design: **Direction, not ratified** (owner, 2026-10-03).
 - Links are membership only, with no type: **Direction, not ratified** (owner, 2026-10-02). It replaces the earlier set of typed links (starts, continues, answers, concerns, changes, cancels, approves, spends). Where what an input does to a matter is recorded, and anything for authority (approvals, what spends them, which moves need the user), are left to the designs of understanding and authorizing. They replace an earlier idea of commitments, a separate record of the assistant's open work, which was dropped the same day.
 - The observer processing stories: **Direction, not ratified**, following [#2528](https://github.com/leonapivato/ai-assistant/issues/2528) ("A story may span several episodes"), the design issue of the blocked observation milestone, whose prerequisite is phase information in episodes.

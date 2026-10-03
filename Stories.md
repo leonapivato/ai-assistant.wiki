@@ -66,7 +66,7 @@ One episode can belong to several stories, or to none. A preference can bear on 
 
 ## Who links an episode
 
-**By rule, where the hub already knows the story.** Whatever the assistant produces while working inside a story joins it mechanically: its own notes about the matter, the effects of the story's actions, and a timer or watch firing into the story that set it. Effects are written to the story the moment they happen. Links made by rule are facts and do not move.
+**By rule, where the hub already knows the story.** An activation the assistant starts from inside a story joins it mechanically, such as a timer or watch firing into the story that set it, or an action's result coming back. The effects of the story's actions are their own records, written the moment they happen and pointing at the story; the story itself holds only membership. Links made by rule are facts and do not move.
 
 **By judgment, for everything that arrives from outside.** [Understanding](https://github.com/leonapivato/ai-assistant/wiki/Understanding-an-activation) decides that a remark relates to a matter from days ago, and how, and that a message answers a question it reads in the channel window. A channel feature such as replying to a particular message is a strong hint to understanding, not a link: people reply to the wrong message, and membership never depends on which features a channel has. If nothing finds the story, through short-term memory, [recall](https://github.com/leonapivato/ai-assistant/wiki/Recall) or planning reading older episodes, the episode is not linked, and the assistant treats it as new or asks what it refers to.
 
@@ -74,14 +74,18 @@ One episode can belong to several stories, or to none. A preference can bear on 
 
 ## Links that move
 
-A link made by judgment can turn out wrong, as a human finds out they misunderstood something. A later understanding, the observer, consolidation or the user can move it. Each story keeps two layers:
+A link made by judgment can turn out wrong, as a human finds out they misunderstood something. A later understanding, the observer, consolidation or the user can move it. Each of them changes membership directly rather than proposing a change for someone else to make: membership grants nothing, and the change log keeps every change reversible. A story found to hold two matters is **split**, some of its members moving to a new story. Each story keeps two layers:
 
 | Layer | What it holds | Who reads it |
 | --- | --- | --- |
 | **Clean view** | The current membership and links | The phases, timers and watches |
-| **Change log** | One append-only line per change: what was added, moved or removed, by whom and when | The observer and consolidation, which learn from repeated misunderstandings, and explanations of why the assistant thought what it did |
+| **Change log** | One append-only line per change: what was added, removed, merged or split, by whom (which rule, understanding, the observer or the user), when, and what triggered it, such as the episode that led to it. It holds identities only, never free text, so nothing forgotten can survive in it | The observer and consolidation, which learn from repeated misunderstandings, and explanations of why the assistant thought what it did |
 
-A move never undoes what already happened. When an action relied on a link that later moved, the story keeps a one-line note beside the action.
+A move never undoes what already happened. When an action relied on a link that later moved, the change log shows it, and the observer learns from it; nothing is added to the story.
+
+## Forgetting
+
+Forgetting an episode removes it from every story it belongs to. Because the change log holds only identities, nothing of the episode survives there. A story left with no members is gone.
 
 ## What is learned about a story
 
@@ -136,10 +140,11 @@ Checked against [82bfcbe0](https://github.com/leonapivato/ai-assistant/commit/82
 - A story has no open or finished state, and none is worked out for it: "what is the assistant working on?" is answered from memory like any other question, with stories as context (owner, 2026-10-02). **Direction, not ratified.**
 - A story as the memory of which experiences belong to the same matter, where it sits among the kinds of memory, and why it is kept rather than worked out when needed: **Direction, not ratified** (owner, 2026-10-03).
 - A story starts only when something connects moments; members are activations' episodes and other stories, nothing else; merges keep the absorbed story's identity; relations between separate matters are knowledge, not links; a link that would close a loop is refused and the linker decides what it means: **Direction, not ratified** (owner, 2026-10-03).
+- Effects as their own records pointing at the story; a link an action relied on moving is seen through the change log, with nothing added to the story; linkers change membership directly; merge and split; the change log's contents with no free text; forgetting an episode removes it from its stories and an empty story is gone: **Direction, not ratified** (owner, 2026-10-03).
 - What is learned about a story is kept as knowledge outside it; a belief's support is always episodes and what it is about may be a story; reading a matter combines the two, and how much each reader takes is that reader's design: **Direction, not ratified** (owner, 2026-10-03).
 - Links are membership only, with no type: **Direction, not ratified** (owner, 2026-10-02). It replaces the earlier set of typed links (starts, continues, answers, concerns, changes, cancels, approves, spends). Where what an input does to a matter is recorded, and anything for authority (approvals, what spends them, which moves need the user), are left to the designs of understanding and authorizing. They replace an earlier idea of commitments, a separate record of the assistant's open work, which was dropped the same day.
 - The observer processing stories: **Direction, not ratified**, following [#2528](https://github.com/leonapivato/ai-assistant/issues/2528) ("A story may span several episodes"), the design issue of the blocked observation milestone, whose prerequisite is phase information in episodes.
-- Episodes never change once recorded: **Built**, [ADR-0275](https://github.com/leonapivato/ai-assistant/blob/82bfcbe0/docs/adr/0275-an-episode-records-one-activation-after-processing-ends.md) §8. That is why links, not episodes, are what move, and why effects are written to the story as they happen rather than when the episode is recorded.
+- Episodes never change once recorded: **Built**, [ADR-0275](https://github.com/leonapivato/ai-assistant/blob/82bfcbe0/docs/adr/0275-an-episode-records-one-activation-after-processing-ends.md) §8. That is why links, not episodes, are what move, and why effects are written as their own records as they happen rather than when the episode is recorded.
 - Story links and cites change `ActivationUnderstanding` ([ADR-0276](https://github.com/leonapivato/ai-assistant/blob/82bfcbe0/docs/adr/0276-an-activation-is-understood-before-it-is-associated-and-the-understanding-is-retained-with-its-episode.md) §2) and need an ADR. How a story is stored, and when one counts as open or finished, are left to that design.
 - Links by rule only where the hub already knows the story (the assistant's own notes, effects, timers and watches); everything from outside, a reply to a particular message included, linked by understanding, with the channel feature as a hint: **Direction, not ratified** (owner, 2026-09-30; supersedes the 2026-09-29 reading that a channel-tied answer is a rule link).
 - The memories a story's earlier episodes cited reach the phases that read the story, not through recall: **Direction, not ratified** (owner, 2026-09-29).

@@ -39,7 +39,7 @@ flowchart LR
 - **A record, not a proof.** A recorded reply says what was produced, not that anyone received it. "Completed" says processing ended normally, not that the user's aim was achieved. The status is never taken from model text.
 - **No authority.** Nothing in an episode grants permission or consent. A recorded approval is a historical fact; whether it still stands is read from the story it belongs to.
 - **Outside content stays outside.** Later readers see an event's episode through its understanding, marked as a report received, never through its raw input.
-- **What must survive a crash is not left to the episode.** An activation cut short by a crash may leave no episode, and a restart never invents one. Effects of actions in the world and timers are written durably as they happen, to the story, not at the end.
+- **What must survive a crash is not left to the episode.** An activation cut short by a crash may leave no episode, and a restart never invents one. Effects of actions in the world and timers are written durably as they happen, as their own records pointing at the story, not at the end.
 - **Kept and forgotten as a whole.** An episode is kept for the episode retention period, and forgetting it removes every part, input and context included.
 
 ## Example

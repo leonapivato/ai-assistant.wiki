@@ -102,6 +102,14 @@ Forgetting a story forgets the matter: everything that is only part of it, and n
 
 Which matter a request to forget means is understood like any other input, and asked about when unclear.
 
+A story has no retention period of its own: it lasts as long as it has members, each kept for its own period.
+
+## Who sees a story
+
+Belonging to a story changes nothing about who may see an episode. A reader of a story sees each member under that episode's own rules, so a story shared across settings never carries a private moment into a place it could not reach on its own.
+
+Content from outside can be a member, and stays marked by where it came from, as everywhere else. It joins a story only by rule, such as the reply a watch was waiting for, or by understanding's judgment; it never starts a story by itself.
+
 ## What is learned about a story
 
 A story is more than its episodes through what the assistant learns about the matter, such as where it stands or what it has been about so far. That is kept as knowledge, outside the story, the way what is learned from an episode is kept apart from the episode: the story stays the grouping, and its interpretation can be revised as it grows.
@@ -158,6 +166,7 @@ Checked against [82bfcbe0](https://github.com/leonapivato/ai-assistant/commit/82
 - Effects as their own records pointing at the story; a link an action relied on moving is seen through the change log, with nothing added to the story; linkers change membership directly; merge and split; the change log's contents with no free text; forgetting an episode removes it from its stories and an empty story is gone: **Direction, not ratified** (owner, 2026-10-03).
 - A story's summary is a belief about it and is withdrawn when an episode it rests on is forgotten, then formed again from what is left: **Direction, not ratified** (owner, 2026-10-03).
 - Forgetting a story: the story, its log and beliefs about it, members belonging nowhere else and what rests on them; shared members only leave; its timers and watches cancelled; effects not undone; which matter is meant is understood like any input: **Direction, not ratified** (owner, 2026-10-03).
+- No retention period of a story's own; membership changes nothing about who may see an episode; outside content as a member, joining only by rule or judgment and never starting a story: **Direction, not ratified** (owner, 2026-10-03).
 - What is learned about a story is kept as knowledge outside it; a belief's support is always episodes and what it is about may be a story; reading a matter combines the two, and how much each reader takes is that reader's design: **Direction, not ratified** (owner, 2026-10-03).
 - Links are membership only, with no type: **Direction, not ratified** (owner, 2026-10-02). It replaces the earlier set of typed links (starts, continues, answers, concerns, changes, cancels, approves, spends). Where what an input does to a matter is recorded, and anything for authority (approvals, what spends them, which moves need the user), are left to the designs of understanding and authorizing. They replace an earlier idea of commitments, a separate record of the assistant's open work, which was dropped the same day.
 - The observer processing stories: **Direction, not ratified**, following [#2528](https://github.com/leonapivato/ai-assistant/issues/2528) ("A story may span several episodes"), the design issue of the blocked observation milestone, whose prerequisite is phase information in episodes.

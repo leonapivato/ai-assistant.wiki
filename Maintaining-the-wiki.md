@@ -42,7 +42,7 @@ The primary-parent map below is the maintained navigation structure. Each publis
 | Episodes | Memory |
 | Understanding an activation | Controller |
 | Recall | Controller |
-| Stories | Controller |
+| Stories | Memory |
 | Riverside example | Controller |
 | Channel window | Understanding an activation |
 | Episode window | Understanding an activation |

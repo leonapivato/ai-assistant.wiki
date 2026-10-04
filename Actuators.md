@@ -14,11 +14,11 @@ flowchart LR
     subgraph H["Hub"]
         CO["Controller<br/>acting"] --> CH(["Channel"])
         CH --> IA["Internal actuator"]
+        CO -->|"actions inside the assistant,<br/>no channel"| R[("The hub's own records")]
     end
     IA --> SV["A service<br/>email, booking"]
     CH --> EA["External actuator<br/>on a spoke"]
     EA --> U["The user<br/>a screen, a speaker"]
-    CO -->|"actions inside the assistant,<br/>no channel"| R[("The hub's own records")]
     click CH "https://github.com/leonapivato/ai-assistant/wiki/Channels"
     click CO "https://github.com/leonapivato/ai-assistant/wiki/Acting"
     style H fill:#dbeafe,stroke:#2563eb,color:#172554

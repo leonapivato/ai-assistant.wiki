@@ -18,6 +18,7 @@ flowchart LR
     IA --> SV["A service<br/>email, booking"]
     CH --> EA["External actuator<br/>on a spoke"]
     EA --> U["The user<br/>a screen, a speaker"]
+    CO -->|"actions inside the assistant,<br/>no channel"| R[("The hub's own records")]
     click CH "https://github.com/leonapivato/ai-assistant/wiki/Channels"
     click CO "https://github.com/leonapivato/ai-assistant/wiki/Acting"
     style H fill:#dbeafe,stroke:#2563eb,color:#172554
@@ -35,6 +36,7 @@ flowchart LR
 ## Rules
 
 - **Nothing leaves before it is authorized.** Every output is an action that [planning](https://github.com/leonapivato/ai-assistant/wiki/Planning) chose, [authorizing](https://github.com/leonapivato/ai-assistant/wiki/Authorizing) allowed and [acting](https://github.com/leonapivato/ai-assistant/wiki/Acting) runs; an actuator carries out that decision and makes none of its own.
+- **Only what leaves needs an actuator.** An action inside the assistant changes only the hub's own records, such as writing a memory, linking a story or setting a timer. It runs directly, with no channel and no actuator, and is still chosen, authorized and recorded like any other action ([what crosses a channel](https://github.com/leonapivato/ai-assistant/wiki/Channels#what-crosses-a-channel)).
 - **Every outcome is recorded.** Each act is recorded as done, not done or unknown, and an unknown outcome is never treated as a failure.
 - **An external actuator keeps nothing that matters.** It shows or says what it is given; the record of what went out stays in the hub.
 
@@ -59,5 +61,6 @@ Checked against [851200b5](https://github.com/leonapivato/ai-assistant/commit/85
 - Spokes carry both a sensor and an actuator profile: [ADR-0094](https://github.com/leonapivato/ai-assistant/blob/851200b5/docs/adr/0094-client-sensor-and-actuator-are-profiles-of-one-spoke.md). No standalone actuator spoke exists.
 - Every output leaving on a channel, actuators taking output only from a channel, replies and questions as actions, reads and acts on service channels: **Direction, not ratified** (owner, 2026-09-28; [Channels](https://github.com/leonapivato/ai-assistant/wiki/Channels)). Delivering a reply as an action departs from [ADR-0170](https://github.com/leonapivato/ai-assistant/blob/851200b5/docs/adr/0170-a-reply-is-not-a-tool-the-turn-composes-its-answer-and-the-outcome-carries-it.md)'s "a reply is not a tool"; open on [#2593](https://github.com/leonapivato/ai-assistant/issues/2593).
 - Authorization, the done / not done / unknown record and the answer as a new activation: **Direction, not ratified**, on [Controller](https://github.com/leonapivato/ai-assistant/wiki/Controller). The built permission path is on [Permission and approval](https://github.com/leonapivato/ai-assistant/wiki/Permission-and-approval).
+- An actuator only for output that leaves the hub, and actions inside the assistant running directly on its own records with no channel: **Direction, not ratified** (owner, 2026-10-04; [Channels](https://github.com/leonapivato/ai-assistant/wiki/Channels#what-crosses-a-channel)), checked against [71a4ac3c](https://github.com/leonapivato/ai-assistant/commit/71a4ac3c) on 2026-10-04. It narrows the 2026-09-28 reading that every output, inside actions included, leaves on a channel. Every outbound call already passes ADR-0154's single egress seam, which matches actuators being the only way out.
 
 </details>

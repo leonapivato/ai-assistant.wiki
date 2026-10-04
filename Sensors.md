@@ -2,7 +2,7 @@
 
 ## What is a sensor?
 
-A **sensor** is anything that brings input from the world into the hub. It reads something and hands what it read to a [channel](https://github.com/leonapivato/ai-assistant/wiki/Channels), the medium held by the hub that carries all input in; a sensor never hands input to the rest of the hub directly.
+A **sensor** is anything that brings new input from the world into the hub. It reads something and hands what it read to a [channel](https://github.com/leonapivato/ai-assistant/wiki/Channels), the medium held by the hub that carries all new input in; a sensor never hands input to the rest of the hub directly. The hub looking up what it already holds is not sensing, and needs no sensor or channel ([what crosses a channel](https://github.com/leonapivato/ai-assistant/wiki/Channels#what-crosses-a-channel)).
 
 There are two kinds, by where they run:
 
@@ -36,5 +36,6 @@ Checked against [82bfcbe0](https://github.com/leonapivato/ai-assistant/commit/82
 - Push, doorbell and pull: [ADR-0094](https://github.com/leonapivato/ai-assistant/blob/82bfcbe0/docs/adr/0094-client-sensor-and-actuator-are-profiles-of-one-spoke.md) §1 names the three capabilities, §2 rules that the spoke always opens the connection and a pull rides it, §3 that a pull returns only released content, §4 that a doorbell carries no content. Doorbell and pull are ratified but not built ("Pull has no instance today"): the wire protocol is serial and spoke-initiated, so a hub-initiated request is not expressible, and how pull rides the connection is left to a later ADR. How long a spoke's connection stays open is not decided.
 - Internal sensors have no caller of their own: ADR-0093 §1, as quoted in ADR-0094; no clause of ADR-0094 binds them.
 - Every sensor's input arriving on a channel held by the hub, internal sensors included, and a push or doorbell on an activating channel starting an activation while a pull is answered on the same channel: **Direction, not ratified** (owner, 2026-09-28; [Channels](https://github.com/leonapivato/ai-assistant/wiki/Channels)). It replaces the earlier reading that an internal sensor is read directly, without a channel, and that the channel lies between the sensor and the hub. The picture was redrawn on 2026-09-28 to match.
+- Sensing as new input only, and the hub reading what it already holds as a direct read with no channel: **Direction, not ratified** (owner, 2026-10-04; [Channels](https://github.com/leonapivato/ai-assistant/wiki/Channels#what-crosses-a-channel)), checked against [71a4ac3c](https://github.com/leonapivato/ai-assistant/commit/71a4ac3c) on 2026-10-04.
 
 </details>

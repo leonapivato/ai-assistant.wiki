@@ -35,6 +35,7 @@ flowchart LR
 - **An unknown outcome is never a failure.** Nothing repeats it or does the same thing another way until a read checks what happened or the user is asked.
 - **A result is what the integration confirmed.** An accepted call proves only what the tool reports, and a reply never claims more than the record shows.
 - **Locked on the thing acted on.** Concurrent actions on the same thing take a lock and recheck it, and authorizing rechecks the approval, after taking it.
+- **Only output that leaves goes out on a channel.** A read, an act in the world and a reply leave through an [actuator](https://github.com/leonapivato/ai-assistant/wiki/Actuators) on a channel; an action inside the assistant, such as setting a timer or writing memory, runs directly on the hub's own records ([what crosses a channel](https://github.com/leonapivato/ai-assistant/wiki/Channels#what-crosses-a-channel)).
 - **Nothing is stopped halfway.** An action already running finishes; cancelling it afterwards is a new action.
 
 ## Explore deeper
@@ -50,6 +51,7 @@ flowchart LR
 Checked against [31c793a3](https://github.com/leonapivato/ai-assistant/commit/31c793a3) on 2026-09-27.
 
 - Acting as a controller phase, reads as actions, the done / not done / unknown record, routing of results to planning, digesting or closing, durable effects, timers and watches, the lock and recheck, and not stopping an action halfway: **Direction, not ratified** (owner, 2026-09-26 and 2026-09-27; [Controller](https://github.com/leonapivato/ai-assistant/wiki/Controller)). Which results count as structured, and delivery as an action (against [ADR-0170](https://github.com/leonapivato/ai-assistant/blob/31c793a3/docs/adr/0170-a-reply-is-not-a-tool-the-turn-composes-its-answer-and-the-outcome-carries-it.md)'s "a reply is not a tool"), are open on [#2593](https://github.com/leonapivato/ai-assistant/issues/2593); write-ahead durability on [#2584](https://github.com/leonapivato/ai-assistant/issues/2584).
+- Only output that leaves going out on a channel, and actions inside the assistant running directly: **Direction, not ratified** (owner, 2026-10-04), checked against [71a4ac3c](https://github.com/leonapivato/ai-assistant/commit/71a4ac3c) on 2026-10-04.
 - What is built: the step runner selects, permits, executes and assesses each step of a plan ([`runner.py`](https://github.com/leonapivato/ai-assistant/blob/31c793a3/src/ai_assistant/orchestration/runner.py)); a claim is recorded before a call is invoked; an indeterminate outcome is recorded as such ([ADR-0192](https://github.com/leonapivato/ai-assistant/blob/31c793a3/docs/adr/0192-an-authorisation-is-spent-by-the-act-it-authorises-and-the-trail-gains-an-invocation-row.md)); the reply may not claim more than the record ([ADR-0170](https://github.com/leonapivato/ai-assistant/blob/31c793a3/docs/adr/0170-a-reply-is-not-a-tool-the-turn-composes-its-answer-and-the-outcome-carries-it.md)). The earlier Execution page described that runner and remains in the wiki's Git history.
 
 </details>

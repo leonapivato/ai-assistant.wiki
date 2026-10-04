@@ -2,7 +2,7 @@
 
 ## What is a channel?
 
-A **channel** is a medium through which the hub meets the world: it carries input in and output out. All input the hub receives arrives on a channel, and all output it produces leaves on one. The channel is held by the hub, and the devices that reach it are only its presence out in the world. Each channel is a medium of its own, as separate from every other channel as a human's eyes are from their ears: it keeps its own brief memory of what it just carried and nothing flows between channels by itself. Channels of the same kind are separate media that follow the same rules.
+A **channel** is a medium through which the hub meets the world: it carries input in and output out. Everything that crosses the hub's edge crosses on a channel: all new input arrives on one, and all output that leaves goes out on one. The channel is held by the hub, and the devices that reach it are only its presence out in the world. Each channel is a medium of its own, as separate from every other channel as a human's eyes are from their ears: it keeps its own brief memory of what it just carried and nothing flows between channels by itself. Channels of the same kind are separate media that follow the same rules.
 
 ```mermaid
 flowchart LR
@@ -46,10 +46,23 @@ One device can carry channels of both sorts.
 
 **A service channel only answers the assistant's own calls.** A read is output followed by input on the same channel: the query goes out and the results come back to the activation that is waiting. A service that answers later does so on an activating channel, such as a booking confirmed by email, and that answer starts an activation of its own that can join the [story](https://github.com/leonapivato/ai-assistant/wiki/Stories).
 
+## What crosses a channel
+
+**A channel is needed only where something crosses the hub's edge.** New input coming in and output going out each cross on a channel, so the hub states where input came from, and what the channel declares applies to everything that leaves. What stays inside the hub crosses nothing and needs no channel.
+
+| | Crosses the hub's edge, on a channel | Stays inside the hub, directly |
+| --- | --- | --- |
+| **In** | New input, brought by a [sensor](https://github.com/leonapivato/ai-assistant/wiki/Sensors): a message from the user, an email arriving, a timer coming due, a search's results | The hub reading what it already holds: recalling a memory, the current time |
+| **Out** | Output that leaves, carried by an [actuator](https://github.com/leonapivato/ai-assistant/wiki/Actuators): a reply, a question, an email sent, a search sent | The hub changing its own records: writing a memory, linking a story, setting a timer, starting or deleting a chat |
+
+An action that stays inside the hub is still an action: [planning](https://github.com/leonapivato/ai-assistant/wiki/Planning) chooses it, [authorizing](https://github.com/leonapivato/ai-assistant/wiki/Authorizing) checks it and [acting](https://github.com/leonapivato/ai-assistant/wiki/Acting) runs and records it. Only the channel and the actuator are missing, because nothing leaves.
+
+**Commands to the hub are not input.** A command that operates the hub itself, such as stopping an activation that is running or starting a new chat, comes straight from a device and is carried out by rule, without a model; it crosses no channel and nothing the assistant reads. Commands are limited to what a device's admission alone can allow. The same operations asked for in words are input like any other, and go through authorizing.
+
 ## Rules
 
 - **The channel carries the input; the input never names its channel.** Which channel an input is on follows from what carried it, so where something came from is stated by the hub, never by its content.
-- **All output leaves on a channel.** Replying, asking, notifying, searching and booking are all output on some channel, and what that channel declares about who perceives it applies to every one.
+- **All output that leaves goes out on a channel.** Replying, asking, notifying, searching and booking are all output on some channel, and what that channel declares about who perceives it applies to every one.
 - **Expectations guide; requirements are enforced.** Planning is given what a channel expects and decides what to do, so the user can ask for no reply to one message. A requirement holds whatever a model produces: a rule checks it, and a fixed default takes over when it is not met.
 - **A channel's identity grants nothing.** It says where input came from, not what the input may authorize. Only the user's own input carries [authority](https://github.com/leonapivato/ai-assistant/wiki/Authorizing#authority).
 - **Channels do not share memory.** Each window holds only what its own channel carried. What connects channels is the rest of the assistant's memory: the [episode window](https://github.com/leonapivato/ai-assistant/wiki/Episode-window), [recall](https://github.com/leonapivato/ai-assistant/wiki/Recall) and [stories](https://github.com/leonapivato/ai-assistant/wiki/Stories).
@@ -85,5 +98,6 @@ Checked against [851200b5](https://github.com/leonapivato/ai-assistant/commit/85
 - Two kinds of channel, activating and service, declared per channel: **Direction, not ratified** (owner, 2026-09-28). What happens to a service's answer that arrives after its call has ended, such as a result after a timeout, is open with the durability questions on [#2584](https://github.com/leonapivato/ai-assistant/issues/2584).
 - A channel's description, what it is and what it expects, given to planning, which decides; requirements enforced by rule when a model falls short; the user waiving an expected reply for one message: **Direction, not ratified** (owner, 2026-09-28). Today every conversation input is answered on the request it arrived on ([ADR-0274](https://github.com/leonapivato/ai-assistant/blob/851200b5/docs/adr/0274-channel-input-and-reply-contract.md) §3–§4).
 - What each kind of channel declares in detail: left to the channel design on #2578.
+- Channels marking crossings: new input and output that leaves cross on a channel, while the hub reading or changing its own records is direct, with no channel and no actuator, and is still an action that is chosen, authorized and recorded; commands that operate the hub come straight from a device, are carried out by rule and are limited to what device admission alone allows: **Direction, not ratified** (owner, 2026-10-04). Checked against [71a4ac3c](https://github.com/leonapivato/ai-assistant/commit/71a4ac3c) on 2026-10-04: the hub holds no channel object; the hub's operations, such as abandoning a goal or cancelling a read, are reached as engine calls from the command line and the browser gateway, outside any channel; readers bring new content into the hub without a channel ([ADR-0093](https://github.com/leonapivato/ai-assistant/blob/71a4ac3c/docs/adr/0093-a-sensor-reads-a-source-and-proposes-what-it-read.md) §1), which this direction would change. No command to stop a running activation exists.
 
 </details>

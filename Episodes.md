@@ -2,12 +2,12 @@
 
 ## What is an episode?
 
-An **episode** is the assistant's experience of processing one [activation](https://github.com/leonapivato/ai-assistant/wiki/Activations): what arrived and where from, what the assistant recalled and understood, which phases ran, what it replied, and how processing ended. It is the assistant's side of the event, not only the event: what the assistant made of the input belongs to the episode as much as the input itself. The episode builds up as the phases run, and once processing ends it is fixed and never changed, the way a human's memory of an event is fixed once the event is over while their reading of it can change. Episodes are the assistant's episodic memory: the short-term windows, recall, [stories](https://github.com/leonapivato/ai-assistant/wiki/Stories) and the observer all read them.
+An **episode** is the assistant's experience of processing one [activation](https://github.com/leonapivato/ai-assistant/wiki/Activations): what arrived and where from, what the assistant recalled and understood, which phases ran, what it replied, and how processing ended. It is the assistant's side of the event, not only the event: what the assistant made of the input belongs to the episode as much as the input itself. The episode exists from the moment the activation is admitted, builds up as the phases run, and once processing ends it is fixed and never changed, the way a human's memory of an event is fixed once the event is over while their reading of it can change. Episodes are the assistant's episodic memory: the short-term windows, recall, [stories](https://github.com/leonapivato/ai-assistant/wiki/Stories) and the observer all read them.
 
 ```mermaid
 flowchart LR
-    A["An activation"] --> P["The phases<br/>add to it as they run"]
-    P -->|"written once,<br/>when processing ends"| E["Episode"]
+    A["An activation"] -->|"admitted:<br/>the episode opens"| P["The phases<br/>add to it as each ends"]
+    P -->|"frozen<br/>when processing ends"| E["Episode"]
     E --> W["Channel and episode windows<br/>short-term memory"]
     E --> R["Recall<br/>long-term memory"]
     E --> S["Stories<br/>link episodes that belong together"]
@@ -24,7 +24,7 @@ flowchart LR
 | Part | What it holds |
 | --- | --- |
 | **The input** | Exactly what arrived: typed text as typed, speech as its transcript, and any context attached to it. Audio itself is never kept. |
-| **Where it came from** | The channel, stated by the hub, so an episode from an event channel is a report received, never something the user said. |
+| **Where it came from** | The channel, and whether the input came from the user or from outside, both stated by the hub, so a report received is never mistaken for something the user said. |
 | **What was understood** | Every [understanding](https://github.com/leonapivato/ai-assistant/wiki/Understanding-an-activation) version the activation produced, or why it has none. |
 | **What was recalled** | What [recall](https://github.com/leonapivato/ai-assistant/wiki/Recall) found, or that it found nothing or failed, with an excerpt of each memory so the record stays readable after the memory is deleted. |
 | **Which phases ran** | Each step the [controller](https://github.com/leonapivato/ai-assistant/wiki/Controller) ran, the rule that made it due, and how it ended, closed by the rule that ended processing. |
@@ -33,14 +33,15 @@ flowchart LR
 
 ## Rules
 
-- **Written once.** An episode is recorded when processing ends and never updated. A later activation has its own episode and never rewrites an earlier one. Links between episodes can move; the episodes themselves do not.
+- **Open, then frozen.** An episode is written when its activation is admitted, extended as each phase ends, and frozen when processing ends; after that it never changes. While it is open, nothing is rewritten, only added to. A later activation has its own episode and never rewrites an earlier one. Links between episodes can move; the episodes themselves do not.
+- **An open episode is nobody's input.** Only inspection shows an episode while it is open, marked in progress. Recall, the windows and every other read that feeds a model pass over it until it is frozen.
 - **One activation, one episode.** Retries, reads, planning rounds and tool calls inside an activation all belong to its episode. A later input, even an answer to a question the episode asked, starts another.
 - **A log, read through current views.** While the activation runs, each phase's result is added in the order it arrived and nothing is overwritten: a phase that runs again adds a new result beside the earlier one, as understanding adds versions. Phases and the controller's rules read current views of it, such as the latest understanding.
 - **A record, not a proof.** A recorded reply says what was produced, not that anyone received it. "Completed" says processing ended normally, not that the user's aim was achieved. The status is never taken from model text.
 - **No authority.** Nothing in an episode grants permission or consent. A recorded approval is a historical fact; whether it still stands is read from the story it belongs to.
 - **Outside content stays outside.** Later readers see an event's episode through its understanding, marked as a report received, never through its raw input.
-- **What must survive a crash is not left to the episode.** An activation cut short by a crash may leave no episode, and a restart never invents one. Effects of actions in the world and timers are written durably as they happen, as their own records pointing at the story, not at the end.
-- **Kept and forgotten as a whole.** An episode is kept for the episode retention period, and forgetting it removes every part, input and context included.
+- **A crash leaves an honest record.** An activation cut short by a crash keeps its open episode, with the phases it got through, and the next start closes it as interrupted because the hub stopped. A restart never invents an episode that was not opened. What must survive a crash is still not left to the episode: Effects of actions in the world and timers are written durably as they happen, as their own records pointing at the story, not at the end.
+- **Kept until forgotten.** An episode is kept until it is forgotten, unless a deployment sets a retention period. Forgetting it removes every part, input and context included, and forgetting an open episode ends its capture.
 
 ## Example
 
@@ -59,6 +60,14 @@ In the [Riverside example](https://github.com/leonapivato/ai-assistant/wiki/Rive
 <summary>Sources and verification</summary>
 
 Checked against [31c793a3](https://github.com/leonapivato/ai-assistant/commit/31c793a3) on 2026-09-27.
+
+On 2026-10-04 the page was brought up to [032b30d1](https://github.com/leonapivato/ai-assistant/commit/032b30d1), the shared cutover of #2613's steps 2 and 3, deployed and live-checked the same day:
+
+- Where the input came from, user or outside, stated by the hub at admission and fixed on the episode: **Built**, [ADR-0284](https://github.com/leonapivato/ai-assistant/blob/032b30d1/docs/adr/0284-an-episode-is-the-experience-of-processing-its-activation.md) §2 (`InputOrigin`).
+- Open from admission, extended as each stage ends with nothing rewritten, frozen by the end entry: **Built**, [ADR-0286](https://github.com/leonapivato/ai-assistant/blob/032b30d1/docs/adr/0286-an-episode-is-open-while-its-activation-runs-and-frozen-when-it-ends.md) §1–§4, for resumes too (§9). An open episode is passed over by every read that feeds a model and shown in inspection as in progress: §6 and §11. A restart closes what it finds open as interrupted, `hub_stopped`: §7. Forgetting an open episode ends its capture: §8. The controller and stages still read the in-memory working episode; reading the stored one is [#2598](https://github.com/leonapivato/ai-assistant/issues/2598).
+- Kept until forgotten by default, with a deployment's retention setting still honoured: **Built**, [ADR-0287](https://github.com/leonapivato/ai-assistant/blob/032b30d1/docs/adr/0287-episodes-are-kept-until-forgotten-and-the-transcript-archive-is-retired.md) §1. Forgetting keeps its earlier rules (§4): a belief citing a forgotten episode keeps the id, and the fuller cascade is deferred.
+
+The claims below were checked against 31c793a3 and are superseded where the lines above say otherwise; ADR-0275 §8's "recorded when processing ends" is replaced by ADR-0286.
 
 On 2026-10-01 the page moved under [Memory](https://github.com/leonapivato/ai-assistant/wiki/Memory) and its opening was reframed around the episode as the assistant's experience of processing an activation (owner, 2026-10-01). The framing changes no claim below, which keep their checked revision.
 

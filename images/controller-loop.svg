@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 480" width="760" height="480" role="img" aria-labelledby="t d">
   <title id="t">The controller chooses which phase runs next</title>
-  <desc id="d">An activation arrives on a channel and goes to the controller, which asks whether a phase is due, by fixed rules and with no model. The controller runs the phase that is due: recall, understanding, planning, authorizing, acting, digesting or closing. The phase adds what it found to the episode, everything the activation holds so far, and the controller's rules read the episode to choose again. When nothing is due, processing ends and the episode is recorded.</desc>
+  <desc id="d">An activation arrives on a channel and goes to the controller, which asks whether a phase is due, by fixed rules and with no model. The controller runs the phase that is due: recall, understanding, planning, authorizing, acting or digesting. The phase adds what it found to the episode, everything the activation holds so far, and the controller's rules read the episode to choose again. When nothing is due, processing ends and the episode is recorded.</desc>
   <style>
     :root { --bg:#ffffff; --panel:#f8fafc; --line:#94a3b8; --ink:#0f172a; --muted:#475569;
              --hub:#dbeafe; --hub-line:#2563eb; --hub-ink:#172554; --ep:#fef3c7; --ep-line:#d97706; --ep-ink:#451a03; --pill:#ffffff; --arrow:#475569; }
@@ -59,7 +59,6 @@
   <rect class="pill" x="552" y="100" width="170" height="32" rx="16"/><text class="item" x="637" y="121">Authorizing</text>
   <rect class="pill" x="368" y="142" width="170" height="32" rx="16"/><text class="item" x="453" y="163">Acting</text>
   <rect class="pill" x="552" y="142" width="170" height="32" rx="16"/><text class="item" x="637" y="163">Digesting</text>
-  <rect class="pill" x="368" y="184" width="170" height="32" rx="16"/><text class="item" x="453" y="205">Closing</text>
 
   <!-- controller runs a phase -->
   <path class="arrow" d="M230,222 C280,222 300,150 350,150" marker-end="url(#a)"/>

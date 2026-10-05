@@ -24,21 +24,21 @@ flowchart LR
 | Part | What it holds |
 | --- | --- |
 | **The input** | Exactly what arrived: typed text as typed, speech as its transcript, and any context attached to it. Audio itself is never kept. |
-| **Where it came from** | The channel, and whether the input came from the user or from outside, both stated by the hub, so a report received is never mistaken for something the user said. |
+| **Where it came from** | The channel and the place within it, the spokes the input came through, and its author, all stated by the hub, so a report received is never mistaken for something the user said. |
 | **What was understood** | Every [understanding](https://github.com/leonapivato/ai-assistant/wiki/Understanding-an-activation) version the activation produced, or why it has none. |
 | **What was recalled** | What [recall](https://github.com/leonapivato/ai-assistant/wiki/Recall) found, or that it found nothing or failed, with an excerpt of each memory so the record stays readable after the memory is deleted. |
 | **Which phases ran** | Each step the [controller](https://github.com/leonapivato/ai-assistant/wiki/Controller) ran, the rule that made it due, and how it ended, closed by the rule that ended processing. |
-| **The response** | The whole reply or summary as it was produced, including a partial one. |
-| **How it ended** | A status (completed, waiting, failed or interrupted) and a reason, chosen from the actual ending. |
+| **The response** | What the assistant wrote, as it was produced, including a partial one. An activation may write several messages. |
+| **How it ended** | A status (completed, waiting, failed or interrupted) and a reason, chosen from the actual ending, such as the user stopping it. |
 
 ## Rules
 
 - **Open, then frozen.** An episode is written when its activation is admitted, extended as each phase ends, and frozen when processing ends; after that it never changes. While it is open, nothing is rewritten, only added to. A later activation has its own episode and never rewrites an earlier one. Links between episodes can move; the episodes themselves do not.
-- **An open episode is nobody's input.** Only inspection shows an episode while it is open, marked in progress. Recall, the windows and every other read that feeds a model pass over it until it is frozen.
+- **An open episode is not yet an episode to read.** Recall, the windows and every other read that feeds a model pass over it until it is frozen. What other activations may see of work still running is shown apart, marked in progress, beside the windows ([Concurrent activations](https://github.com/leonapivato/ai-assistant/wiki/Concurrent-activations)); inspection shows the open episode itself.
 - **One activation, one episode.** Retries, reads, planning rounds and tool calls inside an activation all belong to its episode. A later input, even an answer to a question the episode asked, starts another.
 - **A log, read through current views.** While the activation runs, each phase's result is added in the order it arrived and nothing is overwritten: a phase that runs again adds a new result beside the earlier one, as understanding adds versions. Phases and the controller's rules read current views of it, such as the latest understanding.
 - **A record, not a proof.** A recorded reply says what was produced, not that anyone received it. "Completed" says processing ended normally, not that the user's aim was achieved. The status is never taken from model text.
-- **No authority.** Nothing in an episode grants permission or consent. A recorded approval is a historical fact; whether it still stands is read from the story it belongs to.
+- **No authority.** Nothing in an episode grants permission or consent. An approval is the user's own record, stored when they give it, and whether it still stands is read from that record, found through the story.
 - **Outside content stays outside.** Later readers see an event's episode through its understanding, marked as a report received, never through its raw input.
 - **A crash leaves an honest record.** An activation cut short by a crash keeps its open episode, with the phases it got through, and the next start closes it as interrupted because the hub stopped. A restart never invents an episode that was not opened. What must survive a crash is still not left to the episode: Effects of actions in the world and timers are written durably as they happen, as their own records pointing at the story, not at the end.
 - **Kept until forgotten.** An episode is kept until it is forgotten, unless a deployment sets a retention period. Forgetting it removes every part, input and context included, and forgetting an open episode ends its capture.
@@ -59,7 +59,7 @@ In the [Riverside example](https://github.com/leonapivato/ai-assistant/wiki/Rive
 <details>
 <summary>Sources and verification</summary>
 
-Checked against [31c793a3](https://github.com/leonapivato/ai-assistant/commit/31c793a3) on 2026-09-27.
+Checked against [31c793a3](https://github.com/leonapivato/ai-assistant/commit/31c793a3) on 2026-09-27; the 2026-10-05 changes against [8fe54b36](https://github.com/leonapivato/ai-assistant/commit/8fe54b36).
 
 On 2026-10-04 the page was brought up to [032b30d1](https://github.com/leonapivato/ai-assistant/commit/032b30d1), the shared cutover of #2613's steps 2 and 3, deployed and live-checked the same day:
 
@@ -73,6 +73,7 @@ On 2026-10-01 the page moved under [Memory](https://github.com/leonapivato/ai-as
 
 - An episode per activation, written once when processing ends, never updated; everything under one admission belongs to it: **Built**, [ADR-0275](https://github.com/leonapivato/ai-assistant/blob/31c793a3/docs/adr/0275-an-episode-records-one-activation-after-processing-ends.md) §1, §2 and §8. `resume` of parked work is an activation without a channel (`RecordedResumeTrigger`).
 - The input, attached context and channel, with no audio kept: **Built**, ADR-0275 §4 (`RecordedChannelTrigger`, `RecordedSpeechInput`).
+- Episodes indexed by channel and place and recording the spokes an input came through, and every input carrying its author: **Ratified, not built**, [ADR-0292](https://github.com/leonapivato/ai-assistant/blob/8fe54b36/docs/adr/0292-a-channel-is-the-spokes-facing-one-thing-and-the-assistants-edge-is-its-own.md) §5:1–§5:2, §10:5. A stopped activation ends `interrupted / stopped`: **Built**, [ADR-0297](https://github.com/leonapivato/ai-assistant/blob/8fe54b36/docs/adr/0297-a-stop-is-marked-on-the-activation-and-recorded-where-claims-are-decided.md) §4. Several messages per activation: **Ratified**, [ADR-0293](https://github.com/leonapivato/ai-assistant/blob/8fe54b36/docs/adr/0293-the-hubs-chat-is-a-hosted-medium-and-a-conversation-keeps-its-own-transcript.md) §6. An approval being the user's own stored record: **Direction, not ratified** (owner, 2026-10-05).
 - The response as produced, and status and reason from the actual ending, never from model text; "completed" is not goal achievement: **Built**, ADR-0275 §5.
 - Understanding versions or an omission: **Built**, [ADR-0276](https://github.com/leonapivato/ai-assistant/blob/31c793a3/docs/adr/0276-an-activation-is-understood-before-it-is-associated-and-the-understanding-is-retained-with-its-episode.md) §7, bounded at 8 versions with the latest never dropped.
 - Which phases ran, in order, with the rule that made each due and its outcome: **Built**, [ADR-0280](https://github.com/leonapivato/ai-assistant/blob/d974519b/docs/adr/0280-an-activation-controller-runs-the-stages-by-rules-and-records-every-choice-with-the-episode.md) §6, which records the controller's *stages*; a stage may or may not map one to one onto a phase.

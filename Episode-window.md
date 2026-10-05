@@ -20,6 +20,7 @@ The choice of method is kept easy to change. It can move from a count to a time 
 
 - **Audience comes first.** Episodes pass through the audience rules before anything reads them, according to who the activation's [channel](https://github.com/leonapivato/ai-assistant/wiki/Channels) declares may perceive its output. On a channel that others might perceive, private episodes are held back.
 - **One exchange counts once.** An episode that is also an item in the [channel window](https://github.com/leonapivato/ai-assistant/wiki/Channel-window) is shown there, not here.
+- **Work in progress sits beside it.** Activations still running, on any channel and place, are shown next to the window, marked in progress, with what they took in and what was understood so far, under the same audience rules, so a correction arriving on one channel can relate to work started on another ([Concurrent activations](https://github.com/leonapivato/ai-assistant/wiki/Concurrent-activations)).
 
 ## Related pages
 
@@ -34,6 +35,8 @@ The choice of method is kept easy to change. It can move from a count to a time 
 <summary>Sources and verification</summary>
 
 Checked against [82bfcbe0](https://github.com/leonapivato/ai-assistant/commit/82bfcbe0) on 2026-09-26.
+
+- Activations in progress shown beside the window, across channels and places, under the audience rules: **Direction, not ratified** (owner, 2026-10-05, the phases' pass 0); ADR-0292 §10:4 (**Ratified, not built**) shows a running activation beside the window of its own place.
 
 - What each episode shows, and what it leaves out: **Built**, [ADR-0276](https://github.com/leonapivato/ai-assistant/blob/82bfcbe0/docs/adr/0276-an-activation-is-understood-before-it-is-associated-and-the-understanding-is-retained-with-its-episode.md) §4 (the projection), [`_EpisodeProjection`](https://github.com/leonapivato/ai-assistant/blob/82bfcbe0/src/ai_assistant/orchestration/understanding.py). Only the latest understanding's meaning, ground and unresolved matters are shown.
 - How it is chosen: **Built**, ADR-0276 §4. The initial selector ([`RecentEpisodes`](https://github.com/leonapivato/ai-assistant/blob/82bfcbe0/src/ai_assistant/orchestration/understanding.py#L200)) takes the `UNDERSTANDING_EPISODE_LIMIT` = 10 most recent episodes by occurrence. There is no age horizon, and no eligibility filter (ADR-0275 §7's flag is superseded for this read). The walls that fix what it is (bounded, all channels, no relevance ranking, no model, episodes only) are ADR-0276 §4. A different selector inside them needs no new ADR.

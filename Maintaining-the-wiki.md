@@ -71,14 +71,13 @@ The primary-parent map below is the maintained navigation structure. Each publis
 | Read servicing | Acting |
 | Empty read facts | Read servicing |
 | Digesting | Controller |
-| Closing | Controller |
 | Model calls | Controller |
 | Concurrent activations | Controller |
 | Actuators | Home |
 | Page template | Home |
 | Maintaining the wiki | Home |
 
-Redirect stubs are left where pages used to be, so that links from issues, milestones and older pages still land: `Understanding-the-request-proposed-design` and `Understanding-an-activation-proposed-design` (earlier proposal pages), `Spokes` and `System-overview` (moved), and `Execution`, `Request-lifecycle`, `Task-lifecycle`, `Understanding-the-request`, `Investigating-the-request`, `Plan-revision` and `Parked-lookup` (retired on 2026-09-27, when the controller's phases replaced the turn-based pipeline). They are not concept pages and are excluded from the primary-parent map.
+Redirect stubs are left where pages used to be, so that links from issues, milestones and older pages still land: `Understanding-the-request-proposed-design` and `Understanding-an-activation-proposed-design` (earlier proposal pages), `Spokes` and `System-overview` (moved), and `Execution`, `Request-lifecycle`, `Task-lifecycle`, `Understanding-the-request`, `Investigating-the-request`, `Plan-revision` and `Parked-lookup` (retired on 2026-09-27, when the controller's phases replaced the turn-based pipeline), and `Closing` (retired on 2026-10-05, when the report became planning's last round). They are not concept pages and are excluded from the primary-parent map.
 
 Breadcrumbs follow the parent chain. **Explore deeper** lists direct children and says what each one answers. **Related pages** connects other branches. A page's parent is its primary explanatory home, not a restriction on which maps may link to it. Home keeps maintenance guidance separate from the system's reading entry points. Do not create empty pages to fill out the hierarchy; a placeholder the owner asks for says so in one line.
 
@@ -124,7 +123,7 @@ Before publishing, check Markdown, page links, evidence references, and diagram 
 
 ## Continuing in a new session
 
-Read the live wiki to establish what exists; Git history holds prior revisions. Use the owner's latest request to choose the next edit. Review the overview's three routes before adding detail. The [Controller](https://github.com/leonapivato/ai-assistant/wiki/Controller) is the parent of the hub's workflow, and its page describes only the chooser: how it decides which phase is due and when processing ends, never what a phase does. Each phase (Recall, Understanding an activation, Planning, Authorizing, Acting, Digesting, Closing) is its direct child, alongside Model calls, Concurrent activations and Stories. Episodes sit under Memory, a placeholder for now. A phase page states only what the owner has agreed; what the direction leaves to a phase's design stays in its `design-review` issue ([#2593](https://github.com/leonapivato/ai-assistant/issues/2593) and its neighbours), not on the page. The detailed pages under Planning, Authorizing and Acting explain ratified mechanisms; where the controller direction would change one, the page's sources say so. Do not pre-create a full subsystem tree. Publish navigation links only for pages that exist.
+Read the live wiki to establish what exists; Git history holds prior revisions. Use the owner's latest request to choose the next edit. Review the overview's three routes before adding detail. The [Controller](https://github.com/leonapivato/ai-assistant/wiki/Controller) is the parent of the hub's workflow, and its page describes only the chooser: how it decides which phase is due and when processing ends, never what a phase does. Each phase (Recall, Understanding an activation, Planning, Authorizing, Acting, Digesting) is its direct child, alongside Model calls, Concurrent activations and Stories. Episodes sit under Memory, a placeholder for now. A phase page states only what the owner has agreed; what the direction leaves to a phase's design stays in its `design-review` issue ([#2593](https://github.com/leonapivato/ai-assistant/issues/2593) and its neighbours), not on the page. The detailed pages under Planning, Authorizing and Acting explain ratified mechanisms; where the controller direction would change one, the page's sources say so. Do not pre-create a full subsystem tree. Publish navigation links only for pages that exist.
 
 The owner's original planner questions concerned when more information is requested, how reads and actions differ, where permissions apply, what permits revision, and what stops the loop. Preserve these questions as motivation when developing those explanations; recheck implementation rather than inheriting earlier answers as facts.
 

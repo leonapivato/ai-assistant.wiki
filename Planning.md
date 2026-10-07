@@ -24,19 +24,21 @@ flowchart LR
     class S,D,CH,M unbuilt
 ```
 
-## What a plan holds
+## What a round holds
+
+A planning round is the model's own response, in the shape models are trained to act in:
 
 | Part | What it is |
 | --- | --- |
-| **Reads** | Information to fetch, such as a web search, a forecast or a file. Reads are actions like acts: authorized, then run by acting. |
-| **Acts** | Actions in the world, such as a booking or a message sent. |
-| **Inside actions** | Actions on the assistant's own records, such as writing a memory or linking a story. They run directly, with no channel, but are still authorized and recorded. |
-| **Timers and watches** | Notes to self that fire later, at a time or when something expected arrives, pointing at a story. |
-| **Messages** | What to write and into which place: a reply, a question or a notice. Replying where the input came from is the usual case, not a rule. An activation may write several messages, such as "looking into it" and then the answer. What the channel expects says whether a reply is wanted; the user can ask for no reply to one message, but a failure or an unknown outcome is always reported. |
+| **Its text** | The message: a reply, a question or a notice, written into a place. Planning writes the words itself; nothing rewords them afterwards. Replying where the input came from is the usual case, not a rule. What the channel expects says whether a reply is wanted; the user can ask for no reply to one message, but a failure or an unknown outcome is always reported. |
+| **Its tool calls** | What to do: a web search, a forecast, a booking, an email, a note on a story's page, a memory to keep. Calls in one response run in parallel. |
+| **Scratch notes** | Notes for this activation's next round only. |
 
-A **question** is an ordinary message. It shows what an answer would approve: the parts, the values that matter and any limits, and how a condition will be checked, such as "less than a 30% chance of rain". What it asks approval for is kept in the plan, beside the message, and the user's answer is an ordinary message that [understanding](https://github.com/leonapivato/ai-assistant/wiki/Understanding-an-activation) reads with the question in the window.
+There are no kinds of step. What a call does, whether it changes the world, whether its result needs digesting, whether it may be repeated, is declared by the capability it calls ([Acting](https://github.com/leonapivato/ai-assistant/wiki/Acting#what-each-capability-declares)), and every rule reads that declaration. Calls that depend on each other go in different rounds: a call that needs another's result, or its success, waits for the next round, which sees it. No call ever refers to another's output.
 
-A plan is never edited. A changed plan is a new plan that says which one it replaces.
+A **question** is an ordinary message. It shows what an answer would approve: the parts, the values that matter and any limits, and how a condition will be checked, such as "less than a 30% chance of rain". What it asks approval for is kept in the round, beside the message, and the user's answer is an ordinary message that [understanding](https://github.com/leonapivato/ai-assistant/wiki/Understanding-an-activation) reads with the question in the window.
+
+A round is never edited, and each is kept in the activation's episode.
 
 ## Rounds
 
@@ -57,7 +59,7 @@ Each round is one step the [controller](https://github.com/leonapivato/ai-assist
 
 - **It proposes; it never permits.** A plan grants nothing. Whether each action may run is authorizing's decision, by rule.
 - **It never reads raw outside content.** It sees outside content only through [understanding's](https://github.com/leonapivato/ai-assistant/wiki/Understanding-an-activation) and [digesting's](https://github.com/leonapivato/ai-assistant/wiki/Digesting) records, which keep the mark of where the content came from. That holds for memory too: a fact stored word for word from outside content, whether recall found it or planning searched for it, reaches planning through a digest. It may ask a digest a specific question.
-- **It searches memory when it needs to.** Beyond what [recall](https://github.com/leonapivato/ai-assistant/wiki/Recall) brought, planning searches memory itself, as a read of the assistant's own records.
+- **It looks things up when it needs to.** Beyond what [recall](https://github.com/leonapivato/ai-assistant/wiki/Recall) brought, planning searches memory, reads a story's page or pulls something like the calendar, as calls on the assistant's own records.
 - **It takes up what the story holds.** When a story holds an earlier plan, planning takes it up, changes it or drops it, the way a human remembers what they meant to do and reconsiders it.
 - **It asks about what it had to choose.** A direct instruction covers the values the user stated or that are obvious from context; anything material planning had to choose is asked about first. The approval question is generated from the parts and limits the plan shows (see [Authority](https://github.com/leonapivato/ai-assistant/wiki/Authorizing#authority)).
 - **It never substitutes.** When what the user approved turns out to be impossible, or has changed, such as a higher price, planning reports it and offers any alternative as a new question.
@@ -87,6 +89,7 @@ Checked against [31c793a3](https://github.com/leonapivato/ai-assistant/commit/31
 - Planning as a phase of the controller, its rounds, reads as actions, timers and watches in the plan, reading stories, never reading raw outside content, asking about material choices, and cites: **Direction, not ratified** (owner, 2026-09-26 and 2026-09-27; [Controller](https://github.com/leonapivato/ai-assistant/wiki/Controller)). Details the direction leaves to the phase's design, among them what exactly planning is given, the round limit, how plans encode steps that depend on each other, and when a clarification is material, are parked on [#2593](https://github.com/leonapivato/ai-assistant/issues/2593).
 - Planning is told what the activation's channel expects back, such as a reply, and decides what to do; the user can waive an expected reply for one message, and failures are still reported: **Direction, not ratified** (owner, 2026-09-28). Today a turn's answer is composed after the step runner, not planned ([ADR-0170](https://github.com/leonapivato/ai-assistant/blob/851200b5/docs/adr/0170-a-reply-is-not-a-tool-the-turn-composes-its-answer-and-the-outcome-carries-it.md)).
 - What is built: a planner-and-read loop in `LearningLoop` ([`loop.py`](https://github.com/leonapivato/ai-assistant/blob/31c793a3/src/ai_assistant/orchestration/loop.py)) with bounded rounds under [ADR-0251](https://github.com/leonapivato/ai-assistant/blob/31c793a3/docs/adr/0251-an-attempt-investigates-in-bounded-rounds-over-typed-read-outcomes-and-keeps-a-reserve-to-answer-with.md), where a read request sits beside the plan's steps rather than among them ([ADR-0226](https://github.com/leonapivato/ai-assistant/blob/31c793a3/docs/adr/0226-the-planner-names-one-more-read-beside-its-plan-and-the-loop-services-it-into-the-supply.md)), and the plan goes on to the step runner with no return after an effect. The direction would change all three.
+- A round as the model's own response, its text the message and its tool calls the steps, with no kinds of step and every rule reading the capability's declaration; calls that depend on each other in different rounds; scratch notes for the next round; planning writing its own words, with no streaming for now: **Direction, not ratified** (owner, 2026-10-07).
 - **Direction, not ratified** (owner, 2026-10-05, the phases' pass 0): planning's last round writes the report, replacing a closing phase; each round is one controller step; planning searches memory itself; verbatim outside-content memory reaches it through a digest; questions show what an answer would approve, including how a condition is checked, and are ordinary messages whose request for approval is kept in the plan (owner, 2026-10-05: questions and answers are ordinary messages, which would supersede ADR-0293 §6's options and an answer naming its question; recorded when the phases' ADRs are written); planning never substitutes for what was approved.
 - **Ratified, not built**, [ADR-0292](https://github.com/leonapivato/ai-assistant/blob/8fe54b36/docs/adr/0292-a-channel-is-the-spokes-facing-one-thing-and-the-assistants-edge-is-its-own.md): planning chooses the channel and place of an output, replying where the input came from being the usual case (§7:2); inside actions are actions planning chooses (§12:1–§12:2). [ADR-0293](https://github.com/leonapivato/ai-assistant/blob/8fe54b36/docs/adr/0293-the-hubs-chat-is-a-hosted-medium-and-a-conversation-keeps-its-own-transcript.md) §6: an activation may write several messages; the question with options is set aside, as above. Today the conversation's adapter writes the composed reply as one message (§10, **Built** for the chat).
 - A plan is immutable and a changed plan names the one it replaces (`supersedes`): **Built**, [ADR-0228](https://github.com/leonapivato/ai-assistant/blob/31c793a3/docs/adr/0228-a-serviced-read-may-revise-the-plan-once-and-the-turn-stops-looking-at-a-bound-or-a-deadline.md), on Action plan.

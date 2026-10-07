@@ -19,8 +19,11 @@ flowchart LR
 - **It cannot choose actions.** What it produces is evidence, which planning may use and authorizing still checks.
 - **One call per unstructured result.** Several pages are digested in parallel. Structured results, such as a forecast, skip digesting and go straight to planning.
 - **The mark of where it came from stays.** Evidence carries the source it was drawn from, so outside content never passes as the user's own words.
-- **Every digest answers a question.** Each call is given what the read was for, from the plan, such as the price, availability and cancellation terms, so it draws out what planning needs.
-- **Planning may ask again.** A follow-up question about a result already read is another digest call on the same stored result; nothing is remembered between calls.
+- **Every digest answers a question.** A call whose result is unstructured always says what it is looking for, such as the price, availability and cancellation terms, and the digest answers that.
+- **Planning may ask again.** A follow-up question about a result already read is a call that digests the same stored result again; nothing is remembered between calls.
+- **Long content is read in parts,** digested in parallel, and their evidence put together.
+- **Evidence is plain.** Each item is what the content says that bears on the question, where it came from, and a mark that it came from outside. It reaches a story's page only through planning's notes, keeping that mark.
+- **A digest that fails** tells planning it could not read that result; planning never gets the raw content instead.
 - **Memory from outside content is digested too.** A fact stored word for word from outside content reaches planning through a digest, like a read's unstructured result.
 
 ## Related pages
@@ -37,6 +40,7 @@ flowchart LR
 Checked against [851200b5](https://github.com/leonapivato/ai-assistant/commit/851200b5) on 2026-09-28; the 2026-10-05 changes against [8fe54b36](https://github.com/leonapivato/ai-assistant/commit/8fe54b36).
 
 - Digesting as a phase, one call per unstructured result, evidence to planning, and planning never reading raw outside content: **Direction, not ratified** (owner, 2026-09-26 and 2026-09-27). Its details are left to the phase's design ([#2593](https://github.com/leonapivato/ai-assistant/issues/2593)).
+- The question carried by the call itself, long content in parts, evidence as text, source and outside mark only, and a failed digest never passing raw content on: **Direction, not ratified** (owner, 2026-10-07).
 - Every digest taking a question, follow-ups as further digest calls on the stored result with no state between calls, and outside-content memory digested before planning reads it: **Direction, not ratified** (owner, 2026-10-05, the phases' pass 0).
 - Nothing like it is built: today a serviced read's result goes into the planner's supply ([ADR-0226](https://github.com/leonapivato/ai-assistant/blob/851200b5/docs/adr/0226-the-planner-names-one-more-read-beside-its-plan-and-the-loop-services-it-into-the-supply.md)).
 

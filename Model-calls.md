@@ -19,7 +19,7 @@ A judgment gets its own call only when it is a different judgment, runs under di
 | A quick question, such as the time | 2: understanding and planning |
 | Comparing a few campsites from the web | About 5: understanding, planning, digesting per page in parallel, planning again |
 | Booking something the user already approved | 3: understanding, planning, then planning again to report what happened |
-| An event that joins no story and needs nothing | 1: understanding |
+| An event that needs nothing | 2: understanding, and planning deciding nothing is due |
 
 ## Related pages
 

@@ -6,7 +6,7 @@
 
 ```mermaid
 flowchart LR
-    X["Acting<br/>an unstructured read result"] --> D["Digesting<br/>one call per result"]
+    X["Acting<br/>a result carrying outside text"] --> D["Digesting<br/>one call per result"]
     D -->|"evidence, marked<br/>with its source"| P["Planning"]
     click X "https://github.com/leonapivato/ai-assistant/wiki/Acting"
     click P "https://github.com/leonapivato/ai-assistant/wiki/Planning"
@@ -17,9 +17,9 @@ flowchart LR
 ## Rules
 
 - **It cannot choose actions.** What it produces is evidence, which planning may use and authorizing still checks.
-- **One call per unstructured result.** Several pages are digested in parallel. Structured results, such as a forecast, skip digesting and go straight to planning.
+- **One call per result carrying outside text.** What goes to a digest is the text someone other than the user or the assistant wrote: all of a web page, only the outside records of a memory search. Several are digested in parallel; the rest of a result, such as a forecast's values or the user's own notes, goes straight to planning.
 - **The mark of where it came from stays.** Evidence carries the source it was drawn from, so outside content never passes as the user's own words.
-- **Every digest answers a question.** A call whose result is unstructured always says what it is looking for, such as the price, availability and cancellation terms, and the digest answers that.
+- **Every digest answers a question.** A call whose result may carry outside text always says what it is looking for, such as the price, availability and cancellation terms, and the digest answers that. An outside fact that [recall](https://github.com/leonapivato/ai-assistant/wiki/Recall) finds has no call behind it, so its digest answers what understanding said the input means.
 - **Planning may ask again.** A follow-up question about a result already read is a call that digests the same stored result again; nothing is remembered between calls.
 - **Long content is read in parts,** digested in parallel, and their evidence put together.
 - **Evidence is plain.** Each item is what the content says that bears on the question, where it came from, and a mark that it came from outside. It reaches a story's page only through planning's notes, keeping that mark.

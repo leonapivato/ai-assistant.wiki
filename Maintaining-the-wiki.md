@@ -44,7 +44,7 @@ The primary-parent map below is the maintained navigation structure. Each publis
 | Recall | Controller |
 | Stories | Memory |
 | Riverside example | Controller |
-| Channel window | Understanding an activation |
+| Place window | Understanding an activation |
 | Episode window | Understanding an activation |
 | User's point of view | Understanding an activation |
 | Sense of now | Understanding an activation |
@@ -77,7 +77,7 @@ The primary-parent map below is the maintained navigation structure. Each publis
 | Page template | Home |
 | Maintaining the wiki | Home |
 
-Redirect stubs are left where pages used to be, so that links from issues, milestones and older pages still land: `Understanding-the-request-proposed-design` and `Understanding-an-activation-proposed-design` (earlier proposal pages), `Spokes` and `System-overview` (moved), and `Execution`, `Request-lifecycle`, `Task-lifecycle`, `Understanding-the-request`, `Investigating-the-request`, `Plan-revision` and `Parked-lookup` (retired on 2026-09-27, when the controller's phases replaced the turn-based pipeline), and `Closing` (retired on 2026-10-05, when the report became planning's last round). They are not concept pages and are excluded from the primary-parent map.
+Redirect stubs are left where pages used to be, so that links from issues, milestones and older pages still land: `Understanding-the-request-proposed-design` and `Understanding-an-activation-proposed-design` (earlier proposal pages), `Spokes` and `System-overview` (moved), and `Execution`, `Request-lifecycle`, `Task-lifecycle`, `Understanding-the-request`, `Investigating-the-request`, `Plan-revision` and `Parked-lookup` (retired on 2026-09-27, when the controller's phases replaced the turn-based pipeline), `Closing` (retired on 2026-10-05, when the report became planning's last round), and `Channel-window` (renamed `Place-window` on 2026-10-09, because the window belongs to the place). They are not concept pages and are excluded from the primary-parent map.
 
 Breadcrumbs follow the parent chain. **Explore deeper** lists direct children and says what each one answers. **Related pages** connects other branches. A page's parent is its primary explanatory home, not a restriction on which maps may link to it. Home keeps maintenance guidance separate from the system's reading entry points. Do not create empty pages to fill out the hierarchy; a placeholder the owner asks for says so in one line.
 

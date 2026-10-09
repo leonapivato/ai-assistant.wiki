@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 518" width="760" height="518" role="img" aria-labelledby="t d">
   <title id="t">What understanding reads</title>
-  <desc id="d">The activation and six kinds of context feed understanding. The activation, the channel window and the episode window are built. The user's point of view, a sense of now, a user profile built by consolidation, and recalled memories from the recall phase are drawn with dashed arrows labelled not built. Understanding, one model call, produces the activation understanding, a structured record, which is added to the episode.</desc>
+  <desc id="d">The activation and six kinds of context feed understanding. The activation, the place window and the episode window are built. The user's point of view, a sense of now, a user profile built by consolidation, and recalled memories from the recall phase are drawn with dashed arrows labelled not built. Understanding, one model call, produces the activation understanding, a structured record, which is added to the episode.</desc>
   <style>
     :root { --bg:#ffffff; --ink:#0f172a; --muted:#475569; --line:#94a3b8;
             --hub:#dbeafe; --hub-line:#2563eb; --hub-ink:#172554;
@@ -38,8 +38,8 @@
 
   <text class="zone" x="20" y="100">SHORT-TERM MEMORY</text>
   <rect class="box" x="20" y="108" width="220" height="48" rx="10"/>
-  <text class="name" x="130" y="129">Channel window</text>
-  <text class="sub" x="130" y="146">the thread on this channel</text>
+  <text class="name" x="130" y="129">Place window</text>
+  <text class="sub" x="130" y="146">the thread in this place</text>
   <rect class="box" x="20" y="166" width="220" height="48" rx="10"/>
   <text class="name" x="130" y="187">Episode window</text>
   <text class="sub" x="130" y="204">what the assistant did lately</text>

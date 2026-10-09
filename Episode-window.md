@@ -19,14 +19,14 @@ The choice of method is kept easy to change. It can move from a count to a time 
 ## Rules
 
 - **Audience comes first.** Episodes pass through the audience rules before anything reads them, according to who the activation's [channel](https://github.com/leonapivato/ai-assistant/wiki/Channels) declares may perceive its output. On a channel that others might perceive, private episodes are held back.
-- **One exchange counts once.** An episode that is also an item in the [channel window](https://github.com/leonapivato/ai-assistant/wiki/Channel-window) is shown there, not here.
+- **One exchange counts once.** An episode that is also an item in the [place window](https://github.com/leonapivato/ai-assistant/wiki/Place-window) is shown there, not here.
 - **Work in progress sits beside it.** Activations still running, on any channel and place, are shown next to the window, marked in progress, with what they took in and what was understood so far, under the same audience rules, so a correction arriving on one channel can relate to work started on another ([Concurrent activations](https://github.com/leonapivato/ai-assistant/wiki/Concurrent-activations)).
 
 ## Related pages
 
 | Page | What you'll understand |
 | --- | --- |
-| [Channel window](https://github.com/leonapivato/ai-assistant/wiki/Channel-window) | Continuity within one channel, next to this window's continuity across channels. |
+| [Place window](https://github.com/leonapivato/ai-assistant/wiki/Place-window) | Continuity within one place, next to this window's continuity across channels. |
 | [Activations](https://github.com/leonapivato/ai-assistant/wiki/Activations) | What an activation and its episode are. |
 | [Episodes](https://github.com/leonapivato/ai-assistant/wiki/Episodes) | What an episode holds, of which the window shows a part. |
 | [Channels](https://github.com/leonapivato/ai-assistant/wiki/Channels) | What a channel declares, including who may perceive its output. |

@@ -27,7 +27,7 @@ flowchart LR
 | --- | --- |
 | **Its kind** | The medium it is, such as a text chat, an inbox, a timer or a service the assistant calls. Channels of one kind share their rules. |
 | **Its identity** | Which channel this is. The hub states it; nothing carried on the channel can claim it. |
-| **Its window** | The last few things it carried, kept exactly as they arrived: the channel's brief, raw memory, much as a human's echoic memory holds what was just heard before any thought about it. Every channel keeps one. See [Channel window](https://github.com/leonapivato/ai-assistant/wiki/Channel-window). |
+| **Its window** | The last few things it carried, kept exactly as they arrived: the channel's brief, raw memory, much as a human's echoic memory holds what was just heard before any thought about it. Every channel keeps one. See [Place window](https://github.com/leonapivato/ai-assistant/wiki/Place-window). |
 | **What it declares** | How its input is sensed and its output produced, and whether it can carry output at all; a **description** of what it is and what it expects, such as a reply, which [planning](https://github.com/leonapivato/ai-assistant/wiki/Planning) is given and decides from; and its **requirements**, such as who may perceive what goes out on it, which the hub enforces by rule. |
 
 ## Activating and service channels
@@ -80,7 +80,7 @@ A text chat about a camping trip is open on a phone and a laptop: one channel, r
 | Page | What you'll understand |
 | --- | --- |
 | [Activations](https://github.com/leonapivato/ai-assistant/wiki/Activations) | What input on an activating channel starts. |
-| [Channel window](https://github.com/leonapivato/ai-assistant/wiki/Channel-window) | The channel's brief memory, as understanding reads it. |
+| [Place window](https://github.com/leonapivato/ai-assistant/wiki/Place-window) | The recent context of the place an input arrived in, as understanding reads it. |
 | [External sensors](https://github.com/leonapivato/ai-assistant/wiki/External-sensors) | The devices that reach the hub from outside. |
 | [Actuators](https://github.com/leonapivato/ai-assistant/wiki/Actuators) | How the hub's decisions leave it. |
 

@@ -93,7 +93,7 @@ When the user's yes arrives, it is a new activation, and the same rules take it 
 | Page | What you'll understand |
 | --- | --- |
 | [Episodes](https://github.com/leonapivato/ai-assistant/wiki/Episodes) | The assistant's experience of an activation, which the phases add to as they run. |
-| [Stories](https://github.com/leonapivato/ai-assistant/wiki/Stories) | Which experiences belong to the same matter, across activations. |
+| [Stories](https://github.com/leonapivato/ai-assistant/wiki/Stories) | Which experiences belong to the same matter across activations, and what the assistant keeps about it. |
 | [Activations](https://github.com/leonapivato/ai-assistant/wiki/Activations) | What an activation is made of. |
 | [Channels](https://github.com/leonapivato/ai-assistant/wiki/Channels) | The media activations arrive on and output leaves by, and what each declares. |
 

@@ -9,10 +9,10 @@ flowchart LR
     Z["Authorized actions"] --> X["Acting<br/>no model"]
     X -->|"structured read results,<br/>effects"| P["Planning"]
     X -->|"results carrying outside text"| D["Digesting"]
-    X -->|"effects, as they happen"| S["The story"]
+    X -->|"effects, as they happen"| S["The activation<br/>that made them"]
     click Z "https://github.com/leonapivato/ai-assistant/wiki/Authorizing"
     click P "https://github.com/leonapivato/ai-assistant/wiki/Planning"
-    click S "https://github.com/leonapivato/ai-assistant/wiki/Stories"
+    click S "https://github.com/leonapivato/ai-assistant/wiki/Activations"
     click D "https://github.com/leonapivato/ai-assistant/wiki/Digesting"
     classDef unbuilt stroke-dasharray: 5 5
     class D,S unbuilt
@@ -30,7 +30,7 @@ Acting runs calls, and what a call does is declared by its capability, set by th
 | **Outcome can be unknown** | Yes or no | An unknown outcome is never repeated or done another way |
 | **Safe to repeat** | Yes or no | Whether the same call may run twice in one matter |
 
-A message is the round's text, written by the place's writer into the place planning chose. It counts as sent once the place has recorded it, and a message cut off before it finished is recorded as cut off.
+A message is the round's text, written by the place's writer into the place planning chose. It counts as sent once the place has recorded it, and a message cut off before it finished is recorded as cut off. Its record names the activation that wrote it, so the [place window](https://github.com/leonapivato/ai-assistant/wiki/Place-window) links it to that activation.
 
 ## Rules
 
